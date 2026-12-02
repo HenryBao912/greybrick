@@ -1,0 +1,12 @@
+r0086 p2_6_steps2000               hutong_wall    1024  bpp  4.160  all  28.68  col  33.17  nrm  26.04  rgh  39.44  ao  27.44  ang  6.92     15s
+r0087 p2_6_steps4000               hutong_wall    1024  bpp  4.160  all  29.33  col  33.39  nrm  26.80  rgh  39.96  ao  27.97  ang  6.31     36s
+r0089 p2_6_steps8000               hutong_wall    1024  bpp  4.160  all  29.66  col  33.61  nrm  27.22  rgh  40.34  ao  28.07  ang  6.02     63s
+r0092 p2_6_steps16000              hutong_wall    1024  bpp  4.160  all  29.92  col  33.95  nrm  27.50  rgh  40.71  ao  28.19  ang  5.86    132s
+r0097 p2_6_steps32000              hutong_wall    1024  bpp  4.160  all  30.08  col  34.11  nrm  27.69  rgh  40.82  ao  28.25  ang  5.74    254s
+r0098 p2_6_constant_lr             hutong_wall    1024  bpp  4.160  all  29.59  col  33.79  nrm  27.12  rgh  39.73  ao  27.92  ang  6.10     42s
+r0099 p2_6_lr_grid0.03             hutong_wall    1024  bpp  4.160  all  29.96  col  33.92  nrm  27.56  rgh  40.60  ao  28.20  ang  5.82     42s
+r0100 p2_6_lr_grid0.003            hutong_wall    1024  bpp  4.160  all  29.07  col  33.27  nrm  26.49  rgh  39.96  ao  27.76  ang  6.53     42s
+r0101 p2_6_lr_mlp0.015             hutong_wall    1024  bpp  4.160  all  29.53  col  33.48  nrm  27.07  rgh  40.25  ao  28.02  ang  6.10     42s
+r0102 p2_6_lr_mlp0.0015            hutong_wall    1024  bpp  4.160  all  29.74  col  33.67  nrm  27.30  rgh  40.35  ao  28.19  ang  5.97     42s
+r0103 p2_6_batch16k_x4steps        hutong_wall    1024  bpp  4.160  all  30.05  col  34.04  nrm  27.66  rgh  40.78  ao  28.20  ang  5.78     68s
+r0104 p2_6_batch262k_quarter_steps hutong_wall    1024  bpp  4.160  all  29.04  col  33.17  nrm  26.50  rgh  39.45  ao  27.68  ang  6.57     34s

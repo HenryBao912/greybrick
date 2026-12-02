@@ -1,0 +1,333 @@
+{
+ "what": "How evenly are the latent codes used? Histogram and entropy of the headline files.",
+ "rows": [
+  {
+   "run": "r1049",
+   "folder": "out/p12_6_chain_hutong2k_d2",
+   "grid0": {
+    "values": 8388608,
+    "share": [
+     0.1475,
+     0.1879,
+     0.2833,
+     0.3814
+    ],
+    "entropy_bits": 1.9062,
+    "stored_bits_per_value": 2
+   },
+   "small_grids": {
+    "values": 559240,
+    "share": [
+     0.0311,
+     0.0215,
+     0.0289,
+     0.0382,
+     0.0489,
+     0.06,
+     0.0691,
+     0.0773,
+     0.0826,
+     0.0847,
+     0.084,
+     0.0801,
+     0.0734,
+     0.0637,
+     0.0543,
+     0.1022
+    ],
+    "entropy_bits": 3.8958,
+    "stored_bits_per_value": 4
+   },
+   "latent_bits_stored": 19014176,
+   "latent_bits_at_entropy": 18169052,
+   "saving_share": 0.0444
+  },
+  {
+   "run": "r1050",
+   "folder": "out/p12_6_chain_standin2k_d2",
+   "grid0": {
+    "values": 8388608,
+    "share": [
+     0.1539,
+     0.2053,
+     0.2956,
+     0.3453
+    ],
+    "entropy_bits": 1.9339,
+    "stored_bits_per_value": 2
+   },
+   "small_grids": {
+    "values": 559240,
+    "share": [
+     0.0319,
+     0.0238,
+     0.0319,
+     0.0409,
+     0.0496,
+     0.0583,
+     0.0651,
+     0.0714,
+     0.0779,
+     0.0829,
+     0.0876,
+     0.0882,
+     0.0828,
+     0.0704,
+     0.0546,
+     0.0828
+    ],
+    "entropy_bits": 3.9114,
+    "stored_bits_per_value": 4
+   },
+   "latent_bits_stored": 19014176,
+   "latent_bits_at_entropy": 18410140,
+   "saving_share": 0.0318
+  },
+  {
+   "run": "r1051",
+   "folder": "out/p12_6_chain_tiles101_d2",
+   "grid0": {
+    "values": 8388608,
+    "share": [
+     0.1813,
+     0.101,
+     0.2205,
+     0.4972
+    ],
+    "entropy_bits": 1.7629,
+    "stored_bits_per_value": 2
+   },
+   "small_grids": {
+    "values": 559240,
+    "share": [
+     0.0628,
+     0.0372,
+     0.036,
+     0.0359,
+     0.0364,
+     0.0362,
+     0.0386,
+     0.0422,
+     0.0485,
+     0.0577,
+     0.069,
+     0.0828,
+     0.0946,
+     0.0986,
+     0.0929,
+     0.1308
+    ],
+    "entropy_bits": 3.8597,
+    "stored_bits_per_value": 4
+   },
+   "latent_bits_stored": 19014176,
+   "latent_bits_at_entropy": 16946776,
+   "saving_share": 0.1087
+  },
+  {
+   "run": "r1052",
+   "folder": "out/p12_6_chain_ground054_d2",
+   "grid0": {
+    "values": 8388608,
+    "share": [
+     0.1889,
+     0.2981,
+     0.3071,
+     0.2059
+    ],
+    "entropy_bits": 1.9672,
+    "stored_bits_per_value": 2
+   },
+   "small_grids": {
+    "values": 559240,
+    "share": [
+     0.0208,
+     0.0227,
+     0.0371,
+     0.0534,
+     0.069,
+     0.0831,
+     0.0939,
+     0.1031,
+     0.1046,
+     0.1004,
+     0.09,
+     0.075,
+     0.0579,
+     0.04,
+     0.0252,
+     0.0238
+    ],
+    "entropy_bits": 3.8174,
+    "stored_bits_per_value": 4
+   },
+   "latent_bits_stored": 19014176,
+   "latent_bits_at_entropy": 18636912,
+   "saving_share": 0.0198
+  },
+  {
+   "run": "r1053",
+   "folder": "out/p12_6_chain_woodfloor051_d2",
+   "grid0": {
+    "values": 8388608,
+    "share": [
+     0.2461,
+     0.2508,
+     0.2417,
+     0.2614
+    ],
+    "entropy_bits": 1.9994,
+    "stored_bits_per_value": 2
+   },
+   "small_grids": {
+    "values": 559240,
+    "share": [
+     0.0555,
+     0.0375,
+     0.0467,
+     0.0592,
+     0.0703,
+     0.0799,
+     0.086,
+     0.0875,
+     0.0864,
+     0.0808,
+     0.0715,
+     0.0615,
+     0.0505,
+     0.04,
+     0.0323,
+     0.0543
+    ],
+    "entropy_bits": 3.9393,
+    "stored_bits_per_value": 4
+   },
+   "latent_bits_stored": 19014176,
+   "latent_bits_at_entropy": 18975197,
+   "saving_share": 0.002
+  },
+  {
+   "run": "r1054",
+   "folder": "out/p12_6_chain_fabric061_d2",
+   "grid0": {
+    "values": 8388608,
+    "share": [
+     0.2261,
+     0.2456,
+     0.2584,
+     0.27
+    ],
+    "entropy_bits": 1.9969,
+    "stored_bits_per_value": 2
+   },
+   "small_grids": {
+    "values": 559240,
+    "share": [
+     0.0341,
+     0.0349,
+     0.047,
+     0.0569,
+     0.067,
+     0.0769,
+     0.0836,
+     0.0869,
+     0.088,
+     0.0877,
+     0.0834,
+     0.0755,
+     0.0629,
+     0.0472,
+     0.0332,
+     0.0345
+    ],
+    "entropy_bits": 3.9164,
+    "stored_bits_per_value": 4
+   },
+   "latent_bits_stored": 19014176,
+   "latent_bits_at_entropy": 18941419,
+   "saving_share": 0.0038
+  },
+  {
+   "run": "r1055",
+   "folder": "out/p12_6_chain_rock035_d2",
+   "grid0": {
+    "values": 8388608,
+    "share": [
+     0.2123,
+     0.2495,
+     0.267,
+     0.2712
+    ],
+    "entropy_bits": 1.9936,
+    "stored_bits_per_value": 2
+   },
+   "small_grids": {
+    "values": 559240,
+    "share": [
+     0.0429,
+     0.0259,
+     0.0339,
+     0.0452,
+     0.0572,
+     0.0693,
+     0.0795,
+     0.0867,
+     0.0906,
+     0.0895,
+     0.0834,
+     0.0732,
+     0.0614,
+     0.0496,
+     0.0394,
+     0.0722
+    ],
+    "entropy_bits": 3.9186,
+    "stored_bits_per_value": 4
+   },
+   "latent_bits_stored": 19014176,
+   "latent_bits_at_entropy": 18914967,
+   "saving_share": 0.0052
+  },
+  {
+   "run": "r1056",
+   "folder": "out/p12_6_chain_bark012_d2",
+   "grid0": {
+    "values": 8388608,
+    "share": [
+     0.1957,
+     0.2533,
+     0.2775,
+     0.2734
+    ],
+    "entropy_bits": 1.9871,
+    "stored_bits_per_value": 2
+   },
+   "small_grids": {
+    "values": 559240,
+    "share": [
+     0.0323,
+     0.0249,
+     0.0356,
+     0.0489,
+     0.0627,
+     0.0761,
+     0.0875,
+     0.0953,
+     0.0979,
+     0.0952,
+     0.0871,
+     0.0746,
+     0.0595,
+     0.0454,
+     0.0324,
+     0.0446
+    ],
+    "entropy_bits": 3.8834,
+    "stored_bits_per_value": 4
+   },
+   "latent_bits_stored": 19014176,
+   "latent_bits_at_entropy": 18840756,
+   "saving_share": 0.0091
+  }
+ ]
+}

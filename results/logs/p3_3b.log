@@ -1,0 +1,3 @@
+r0407 p3_3_d2c8_dual_mlp64_raw     hutong_wall    1024  bpp 16.160  all  29.84  col  34.02  nrm  27.28  rgh  40.95  ao  28.49  ang  5.94    908s
+r0408 p3_3_d2c8_dual_mlp64_4x4_noft hutong_wall    1024  bpp  4.160  all  29.38  col  33.73  nrm  26.78  rgh  40.69  ao  28.02  ang  6.30    908s
+r0409 p3_3_d2c8_dual_mlp64_4x4     hutong_wall    1024  bpp  4.160  all  29.42  col  33.74  nrm  26.83  rgh  40.69  ao  28.04  ang  6.27    924s

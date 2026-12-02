@@ -1,0 +1,29 @@
+{
+  "name": "hutong_wall (BrickWall08 from Hutong After Rain, 8K source downsampled to 2K with Lanczos)",
+  "source": "Hutong After Rain, Content/Hutong/Imported/Surfaces/BrickWall08 (own scene asset)",
+  "maps": {
+    "color": {
+      "file": "hutong_wall_color_2k.png",
+      "channels": 3,
+      "space": "srgb"
+    },
+    "normal": {
+      "file": "hutong_wall_normal_dx_2k.png",
+      "channels": 3,
+      "space": "linear",
+      "note": "OpenGL convention (Unity), confirmed by data on 2026-11-13: green correlates with the height gradient with the same sign as the ambientCG NormalGL stand-in. The file is NAMED _dx because the downsample script assumed the Unreal export was DirectX and flipped green for the _gl file. The raw export was already OpenGL, so the _gl file is really DirectX. See results/data_check.json. Renormalized after downsampling."
+    },
+    "roughness": {
+      "file": "hutong_wall_roughness_2k.png",
+      "channels": 1,
+      "space": "linear",
+      "note": "G channel of T_BrickWall08_ARM"
+    },
+    "ao": {
+      "file": "hutong_wall_ao_2k.png",
+      "channels": 1,
+      "space": "linear",
+      "note": "R channel of T_BrickWall08_ARM"
+    }
+  }
+}

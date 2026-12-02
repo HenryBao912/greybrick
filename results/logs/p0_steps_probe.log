@@ -1,0 +1,5 @@
+r0001 p0_steps_1000                hutong_wall    1024  bpp  4.160  all  26.06  col  31.32  nrm  23.31  rgh  36.62  ao  24.72  ang  9.33      5s
+r0002 p0_steps_2000                hutong_wall    1024  bpp  4.160  all  26.86  col  31.81  nrm  24.13  rgh  38.34  ao  25.61  ang  8.45      9s
+r0013 p0_steps_4000                hutong_wall    1024  bpp  4.160  all  27.31  col  31.79  nrm  24.62  rgh  38.40  ao  26.25  ang  7.98     20s
+r0014 p0_steps_8000                hutong_wall    1024  bpp  4.160  all  27.62  col  32.20  nrm  24.99  rgh  39.11  ao  26.21  ang  7.68     38s
+r0015 p0_steps_16000               hutong_wall    1024  bpp  4.160  all  27.91  col  32.38  nrm  25.34  rgh  39.45  ao  26.33  ang  7.36     75s

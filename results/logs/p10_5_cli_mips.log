@@ -1,0 +1,2 @@
+r0841 cli_hutong_wall_Amip_4.5bpp    hutong_wall    2048  chain bpp  4.565  PSNR by level: 34.19  36.54  35.14  39.74  37.17  40.19    275s
+wrote out/hutong_wall_Amip_4.5bpp: 2393428 bytes counted (4.565 bpp for the whole chain), compression time 275 s

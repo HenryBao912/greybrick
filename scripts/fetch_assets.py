@@ -1,0 +1,88 @@
+"""Download what the repo does not carry: the astcenc binary and the six extra ambientCG materials.
+
+    python scripts/fetch_assets.py              everything
+    python scripts/fetch_assets.py astcenc      the ASTC encoder only (2 MB)
+    python scripts/fetch_assets.py materials    the six materials only (about 420 MB of zips, 4 PNGs kept from each)
+
+astcenc 5.7.1 goes to tools/astcenc/bin/astcenc, where ntc/astc.py looks for it. The zip is checked against the
+SHA-256 from the release page. Only the macOS build is fetched here, because that is the one every number in the
+repo was measured with. On another system, put an astcenc 5.7.1 binary at that path yourself.
+
+The materials are CC0 files from ambientcg.com (2K PNG packs). Each textures/acg_*/material.json names its page.
+The hutong wall and the stand-in bricks are already in the repo.
+"""
+import hashlib
+import io
+import os
+import platform
+import stat
+import sys
+import urllib.request
+import zipfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+ASTCENC_URL = "https://github.com/ARM-software/astc-encoder/releases/download/5.7.1/astcenc-5.7.1-macos-universal.zip"
+ASTCENC_SHA256 = "cb2dd75e33fcc12ebaae9e2230649e30da10c152b029a6d2f3440f6d45ed5c45"
+
+# folder in textures/ -> asset name on ambientcg.com
+MATERIALS = {
+    "acg_bark012": "Bark012",
+    "acg_fabric061": "Fabric061",
+    "acg_ground054": "Ground054",
+    "acg_rock035": "Rock035",
+    "acg_tiles101": "Tiles101",
+    "acg_woodfloor051": "WoodFloor051",
+}
+MAPS = ["Color", "NormalGL", "Roughness", "AmbientOcclusion"]
+
+
+def download(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "fetch_assets.py"})
+    with urllib.request.urlopen(req) as r:
+        return r.read()
+
+
+def fetch_astcenc():
+    target = os.path.join(ROOT, "tools", "astcenc", "bin", "astcenc")
+    if os.path.exists(target):
+        print("astcenc: already at", os.path.relpath(target, ROOT))
+        return
+    if platform.system() != "Darwin":
+        print("astcenc: this script fetches the macOS build only. Put an astcenc 5.7.1 binary at tools/astcenc/bin/astcenc.")
+        return
+    data = download(ASTCENC_URL)
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != ASTCENC_SHA256:
+        raise SystemExit("astcenc: SHA-256 of the download is %s, expected %s. Nothing was written." % (digest, ASTCENC_SHA256))
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    with zipfile.ZipFile(io.BytesIO(data)) as z, open(target, "wb") as f:
+        f.write(z.read("bin/astcenc"))
+    os.chmod(target, os.stat(target).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+    print("astcenc: wrote", os.path.relpath(target, ROOT))
+
+
+def fetch_materials():
+    for folder, asset in MATERIALS.items():
+        names = ["%s_2K-PNG_%s.png" % (asset, m) for m in MAPS]
+        dest = os.path.join(ROOT, "textures", folder)
+        if all(os.path.exists(os.path.join(dest, n)) for n in names):
+            print("%s: already there" % folder)
+            continue
+        print("%s: downloading %s_2K-PNG.zip" % (folder, asset), flush=True)
+        data = download("https://ambientcg.com/get?file=%s_2K-PNG.zip" % asset)
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            for n in names:
+                with open(os.path.join(dest, n), "wb") as f:
+                    f.write(z.read(n))
+        print("%s: wrote %d files" % (folder, len(names)))
+
+
+if __name__ == "__main__":
+    what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if what not in ("all", "astcenc", "materials"):
+        raise SystemExit(__doc__)
+    if what in ("all", "astcenc"):
+        fetch_astcenc()
+    if what in ("all", "materials"):
+        fetch_materials()

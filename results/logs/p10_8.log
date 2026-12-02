@@ -1,0 +1,8 @@
+r0852 p10_8_mobile_hutong_plain    hutong_wall    1024  bpp  4.017  all  32.54  col  34.28  nrm  30.99  rgh  40.95  ao  30.61  ang  3.96     68s
+r0853 p10_8_mobile_hutong_rowwise  hutong_wall    1024  bpp  4.017  all  32.57  col  34.43  nrm  30.94  rgh  41.17  ao  30.65  ang  3.95     68s
+r0854 p10_8_mobile_standin_plain   standin_bricks 1024  bpp  4.017  all  31.61  col  31.77  nrm  31.26  rgh  30.90  ao  33.35  ang  3.83     68s
+r0855 p10_8_mobile_standin_rowwise standin_bricks 1024  bpp  4.017  all  32.12  col  32.46  nrm  31.61  rgh  31.16  ao  34.26  ang  3.69     68s
+r0856 p10_8_mobile_standin_plain_seed1 standin_bricks 1024  bpp  4.017  all  32.31  col  32.41  nrm  32.22  rgh  31.01  ao  34.15  ang  3.52     68s
+r0857 p10_8_mobile_standin_rowwise_seed1 standin_bricks 1024  bpp  4.017  all  31.75  col  32.05  nrm  31.19  rgh  31.10  ao  33.83  ang  3.85     68s
+r0858 p10_8_mobile_standin2k_rowwise standin_bricks 2048  bpp  4.004  all  32.02  col  32.20  nrm  31.32  rgh  31.93  ao  34.44  ang  4.09    140s
+r0859 p10_8_mobile_woodfloor2k_rowwise acg_woodfloor051 2048  bpp  4.004  all  43.12  col  41.18  nrm  45.78  rgh  42.56  ao  45.75  ang  0.73    139s

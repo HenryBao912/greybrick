@@ -1,0 +1,38 @@
+{
+ "hutong_wall_2048": {
+  "ASTC 4.17 bpp (r0130)": {
+   "ssim_color": 0.8933,
+   "ssim_normal": 0.8763
+  },
+  "A 64,64 4.03 bpp (r0458)": {
+   "ssim_color": 0.9044,
+   "ssim_normal": 0.954
+  },
+  "A 16,16 4.00 bpp (r0470)": {
+   "ssim_color": 0.8928,
+   "ssim_normal": 0.941
+  },
+  "B 4.00 bpp (r0462)": {
+   "ssim_color": 0.8297,
+   "ssim_normal": 0.8992
+  }
+ },
+ "standin_bricks_2048": {
+  "ASTC 4.17 bpp (r0165)": {
+   "ssim_color": 0.8655,
+   "ssim_normal": 0.8841
+  },
+  "A 64,64 4.03 bpp (r0463)": {
+   "ssim_color": 0.8953,
+   "ssim_normal": 0.9124
+  },
+  "A 16,16 4.00 bpp (r0471)": {
+   "ssim_color": 0.8687,
+   "ssim_normal": 0.8574
+  },
+  "B 4.00 bpp (r0474)": {
+   "ssim_color": 0.8493,
+   "ssim_normal": 0.8423
+  }
+ }
+}

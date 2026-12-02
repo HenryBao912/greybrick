@@ -1,0 +1,32 @@
+{
+ "cfg": {
+  "material": "textures/hutong_wall/material.json",
+  "size": null,
+  "posenc": false,
+  "act": "hardgelu",
+  "normal_xy": false,
+  "noise": false,
+  "finetune_frac": 0.0,
+  "steps": 96000,
+  "batch": 16384,
+  "lr_grid": 0.06,
+  "lr_mlp": 0.005,
+  "schedule": "cosine",
+  "map_weights": null,
+  "seed": 0,
+  "weight_mode": "fp16",
+  "name": "p12_6_chain_hutong2k_d2",
+  "ch": 8,
+  "bits": 2,
+  "low_bits": 4,
+  "mip_decay": 2.0,
+  "save_folder": "out/p12_6_chain_hutong2k_d2",
+  "hidden": [
+   64,
+   64
+  ]
+ },
+ "size": 2048,
+ "weight_mode": "fp16",
+ "mip_chain": true
+}

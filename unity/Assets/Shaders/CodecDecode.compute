@@ -1,0 +1,23 @@
+// Decode at load: every texel of one mip level, written into three ordinary RGBA8 textures.
+// CodecDecoder.cs runs this kernel once per mip level.
+#pragma kernel Decode
+#include "CodecDecode.hlsl"
+
+RWTexture2D<float4> OutColor;    // rgb = colour (stored in sRGB, like the source PNG)
+RWTexture2D<float4> OutNormal;   // rgb = normal x, y, z
+RWTexture2D<float4> OutMask;     // r = AO, g = roughness
+int Level;                       // the mip level being decoded
+int LevelSize;                   // texels per side of that level
+
+[numthreads(8, 8, 1)]
+void Decode(uint3 id : SV_DispatchThreadID)
+{
+    // Thread groups are 8x8, so levels smaller than 8 texels get threads outside the texture.
+    if ((int)id.x >= LevelSize || (int)id.y >= LevelSize) return;
+
+    float v[CODEC_OUT];
+    DecodeTexel(int2(id.xy), Level, v);
+    OutColor[id.xy] = float4(v[0], v[1], v[2], 1.0);
+    OutNormal[id.xy] = float4(v[3], v[4], v[5], 1.0);
+    OutMask[id.xy] = float4(v[7], v[6], 0.0, 1.0);
+}

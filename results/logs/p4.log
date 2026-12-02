@@ -1,0 +1,8 @@
+r0396 p4_quality_fp32              hutong_wall    1024  bpp  4.231  all  33.48  col  35.34  nrm  31.91  rgh  41.76  ao  31.48  ang  3.68    186s
+r0397 p4_quality_ptq_fp16          hutong_wall    1024  bpp  4.115  all  33.48  col  35.34  nrm  31.91  rgh  41.77  ao  31.48  ang  3.68    186s
+r0398 p4_quality_ptq_int8          hutong_wall    1024  bpp  4.058  all  33.29  col  35.08  nrm  31.77  rgh  41.51  ao  31.23  ang  3.74    186s
+r0399 p4_quality_qat_int8          hutong_wall    1024  bpp  4.058  all  33.46  col  35.31  nrm  31.90  rgh  41.66  ao  31.46  ang  3.69    201s
+r0400 p4_mobile_fp32               hutong_wall    1024  bpp  4.034  all  32.53  col  34.25  nrm  30.99  rgh  40.93  ao  30.62  ang  3.96    150s
+r0401 p4_mobile_ptq_fp16           hutong_wall    1024  bpp  4.017  all  32.53  col  34.25  nrm  30.99  rgh  40.93  ao  30.62  ang  3.96    150s
+r0402 p4_mobile_ptq_int8           hutong_wall    1024  bpp  4.009  all  29.30  col  33.04  nrm  27.07  rgh  39.78  ao  27.19  ang  6.47    150s
+r0403 p4_mobile_qat_int8           hutong_wall    1024  bpp  4.009  all  31.78  col  33.67  nrm  30.07  rgh  39.93  ao  30.13  ang  4.49    163s

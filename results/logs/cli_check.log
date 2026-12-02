@@ -1,0 +1,11 @@
+r0454 cli_hutong_wall_A_4bpp       hutong_wall    1024  bpp  4.115  all  33.48  col  35.34  nrm  31.91  rgh  41.76  ao  31.49  ang  3.68    274s
+wrote out/hutong_wall_A_4bpp: 539408 bytes counted (4.115 bpp), compression time 274 s
+out/hutong_wall_A_4bpp
+  1024x1024  539408 bytes  4.115 bpp (mip 0 only)
+  PSNR dB: all 33.48 | color 35.34 | normal 31.91 | roughness 41.76 | AO 31.49 | normal angle 3.68 deg
+total 1064
+drwxr-xr-x  5 user  staff     160 Nov 13 05:57 .
+drwxr-xr-x  3 user  staff      96 Nov 13 05:57 ..
+-rw-r--r--  1 user  staff     596 Nov 13 05:57 header.json
+-rw-r--r--  1 user  staff  524288 Nov 13 05:57 latents.bin
+-rw-r--r--  1 user  staff   15120 Nov 13 05:57 weights.bin

@@ -1,0 +1,6 @@
+# The versions every number in the repo was measured with (results/environment.json).
+# Python 3.15.2, macOS 27.2.1, Apple M5 Pro. Training uses MPS when it is there and the CPU when it is not.
+torch==2.15.0
+numpy==2.5.4
+pillow==13.0.0
+matplotlib==3.11.2

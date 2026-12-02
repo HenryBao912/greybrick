@@ -1,0 +1,32 @@
+[
+ {
+  "material": "hutong_wall",
+  "ours": "r0846",
+  "ours_chain_bpp": 6.835674285888672,
+  "no_mips": "r0464",
+  "astc_same_bits": "r0847",
+  "astc_equal_quality": "r0848",
+  "astc_equal_quality_chain_bpp": 16.000213623046875,
+  "ratio_chain": 2.340692805693969,
+  "ratio_mip0_only": 1.9891441261426237,
+  "gain_level0_db": 6.1367649608220844,
+  "gain_level0_mip0_only_db": 4.123487677660933,
+  "worst_level_gain_db": 6.1367649608220844,
+  "worst_level_vs_equal_quality_db": -0.6853457277345214
+ },
+ {
+  "material": "standin_bricks",
+  "ours": "r0849",
+  "ours_chain_bpp": 6.835674285888672,
+  "no_mips": "r0469",
+  "astc_same_bits": "r0850",
+  "astc_equal_quality": "r0851",
+  "astc_equal_quality_chain_bpp": 11.230316162109375,
+  "ratio_chain": 1.642898080339031,
+  "ratio_mip0_only": 1.3959510524531948,
+  "gain_level0_db": 2.23589259154717,
+  "gain_level0_mip0_only_db": 1.835492575807848,
+  "worst_level_gain_db": 2.23589259154717,
+  "worst_level_vs_equal_quality_db": -0.11020798420391742
+ }
+]

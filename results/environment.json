@@ -1,0 +1,18 @@
+{
+ "date": "Fri Nov 13 01:55:46 PST 2026",
+ "chip": "Apple M5 Pro",
+ "cpu_cores": 18,
+ "memory_bytes": 51539607552,
+ "memory_gb": 48.0,
+ "model": "Mac17,12",
+ "macos": "27.2.1",
+ "python": "3.15.2",
+ "torch": "2.15.0",
+ "mps_available": true,
+ "numpy": "2.5.4",
+ "pillow": "13.0.0",
+ "matplotlib": "3.11.2",
+ "astcenc": "astcenc v5.7.1, 64-bit neon",
+ "astcenc_source": "github.com/ARM-software/astc-encoder release 5.7.1, astcenc-5.7.1-macos-universal.zip, sha256 checked against release-sha256.txt",
+ "astcenc_path": "tools/astcenc/bin/astcenc"
+}

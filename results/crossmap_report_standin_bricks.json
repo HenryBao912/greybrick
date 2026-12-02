@@ -1,0 +1,45 @@
+{
+ "joint_run": "r0486",
+ "joint_bpp": 4.230712890625,
+ "joint_latent_bpp": 4.0,
+ "maps": {
+  "color": {
+   "joint_psnr": 33.11971294181007,
+   "separate_bpp_needed": 1.6675424956073923,
+   "separate_latent_bpp_needed": 1.4762629956749709,
+   "separate_runs": [
+    "r0490",
+    "r0491",
+    "r0492",
+    "r0494",
+    "r0495"
+   ]
+  },
+  "normal": {
+   "joint_psnr": 33.26780249520406,
+   "separate_bpp_needed": 2.0560865061908027,
+   "separate_latent_bpp_needed": 1.8588294060955597,
+   "separate_runs": [
+    "r0496",
+    "r0497",
+    "r0498",
+    "r0499",
+    "r0500"
+   ]
+  },
+  "packed": {
+   "joint_psnr": 33.43280058056263,
+   "separate_bpp_needed": 1.5599216729904493,
+   "separate_latent_bpp_needed": 1.3702978780213653,
+   "separate_runs": [
+    "r0501",
+    "r0502",
+    "r0503",
+    "r0504",
+    "r0505"
+   ]
+  }
+ },
+ "separate_total_bpp": 5.2835506747886445,
+ "separate_total_latent_bpp": 4.705390279791896
+}

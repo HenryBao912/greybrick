@@ -1,0 +1,7 @@
+r0088 p2_3_posenc_off              hutong_wall    1024  bpp  4.160  all  29.66  col  33.62  nrm  27.22  rgh  40.36  ao  28.07  ang  6.01     64s
+r0090 p2_3_posenc_on               hutong_wall    1024  bpp  4.184  all  30.56  col  33.61  nrm  28.48  rgh  40.23  ao  28.61  ang  5.26     69s
+r0091 p2_4_concat4_posenc          hutong_wall    1024  bpp  4.231  all  32.60  col  34.37  nrm  31.07  rgh  41.03  ao  30.58  ang  4.01     76s
+r0093 p2_4_concat4_no_posenc       hutong_wall    1024  bpp  4.207  all  26.93  col  32.71  nrm  24.09  rgh  39.90  ao  25.51  ang  8.46     55s
+r0094 p2_3_base_seed1              hutong_wall    1024  bpp  4.160  all  29.61  col  33.73  nrm  27.15  rgh  40.45  ao  27.96  ang  6.07     71s
+r0095 p2_3_base_seed2              hutong_wall    1024  bpp  4.160  all  29.68  col  33.65  nrm  27.25  rgh  40.44  ao  28.06  ang  6.00     71s
+r0096 p2_3_finetune20              hutong_wall    1024  bpp  4.160  all  29.63  col  33.66  nrm  27.17  rgh  40.41  ao  28.04  ang  6.04     67s

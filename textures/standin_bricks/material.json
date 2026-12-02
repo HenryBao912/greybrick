@@ -1,0 +1,29 @@
+{
+  "name": "standin_bricks (ambientCG Bricks059, 2K, CC0). Stand-in for the hutong wall.",
+  "source": "https://ambientcg.com/a/Bricks059",
+  "license": "CC0",
+  "maps": {
+    "color": {
+      "file": "Bricks059_2K-PNG_Color.png",
+      "channels": 3,
+      "space": "srgb"
+    },
+    "normal": {
+      "file": "Bricks059_2K-PNG_NormalGL.png",
+      "channels": 3,
+      "space": "linear",
+      "note": "OpenGL convention (Unity). NormalDX is the Unreal convention. Renormalized at load: the shipped file has vectors from length 0.29 to 1.17, and ASTC normal mode assumes unit length.",
+      "renormalize": true
+    },
+    "roughness": {
+      "file": "Bricks059_2K-PNG_Roughness.png",
+      "channels": 1,
+      "space": "linear"
+    },
+    "ao": {
+      "file": "Bricks059_2K-PNG_AmbientOcclusion.png",
+      "channels": 1,
+      "space": "linear"
+    }
+  }
+}

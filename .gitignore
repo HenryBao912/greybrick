@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+runs_cache/
+*.astc
+textures/**/*.blend
+textures/**/*.usdc
+.DS_Store
+# 8K Unreal exports (about 430 MB). Kept on disk, never committed.
+textures/hutong_wall/source_8k/
+# 4K maps (about 100 MB). Rebuild from source_8k if needed.
+textures/hutong_wall_4k/*.png
+# astcenc download and binary. See results/environment.json for the version.
+tools/
+out/
+results/decoded/
+textures/acg_*/*.png
+# Plane renders of experiment variants (3 MB each). The two command-line ones are kept.
+results/figures/plane_p11_6_*.png
+# Crop figures of the six ambientCG materials (about 16 MB). Kept on disk; rebuild with scripts/make_crops.py. Hutong and stand-in are committed.
+results/figures/crops_acg_*.png
+results/figures/crops_mips_acg_*.png
+
+# The phone benchmark: its data folder (48 MB, written by scripts/phone_export.py) and what Xcode leaves in the package.
+phone/GreybrickBench.swiftpm/Data/
+phone/GreybrickBench.swiftpm/.build/
+phone/GreybrickBench.swiftpm/.swiftpm/

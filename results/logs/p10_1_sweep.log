@@ -1,0 +1,4 @@
+r0751 p10_1_dense                  hutong_wall    1024  bpp  4.115  all  33.48  col  35.35  nrm  31.91  rgh  41.76  ao  31.48  ang  3.68     88s
+r0752 p10_1_lazy_lr0.03            hutong_wall    1024  bpp  4.115  all  33.46  col  35.31  nrm  31.89  rgh  41.76  ao  31.45  ang  3.68     88s
+r0753 p10_1_lazy_lr0.06            hutong_wall    1024  bpp  4.115  all  33.52  col  35.36  nrm  31.97  rgh  41.86  ao  31.46  ang  3.66     87s
+r0754 p10_1_lazy_lr0.12            hutong_wall    1024  bpp  4.115  all  33.52  col  35.36  nrm  31.96  rgh  41.85  ao  31.49  ang  3.66     86s

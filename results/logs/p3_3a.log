@@ -1,0 +1,12 @@
+r0404 p3_3_d2c8_dual_rounds_raw    hutong_wall    1024  bpp 16.017  all  29.45  col  33.80  nrm  26.80  rgh  40.57  ao  28.29  ang  6.22    884s
+r0405 p3_3_d2c8_dual_rounds_4x4_noft hutong_wall    1024  bpp  4.017  all  29.04  col  33.51  nrm  26.38  rgh  40.33  ao  27.84  ang  6.55    885s
+r0406 p3_3_d2c8_dual_rounds_4x4    hutong_wall    1024  bpp  4.017  all  29.07  col  33.51  nrm  26.43  rgh  40.33  ao  27.85  ang  6.52    895s
+r0410 p3_3_d2c8_dual_rounds_4x4_r1 hutong_wall    1024  bpp  4.017  all  29.11  col  33.49  nrm  26.47  rgh  40.36  ao  27.90  ang  6.48    935s
+r0412 p3_3_d2c8_dual_rounds_4x4_r2 hutong_wall    1024  bpp  4.017  all  29.11  col  33.48  nrm  26.47  rgh  40.37  ao  27.90  ang  6.49    956s
+r0413 p3_3_d2c8_dual_rounds_4x4_r3 hutong_wall    1024  bpp  4.017  all  29.10  col  33.46  nrm  26.46  rgh  40.38  ao  27.89  ang  6.49    972s
+r0414 p3_3_d2c4_dual_raw           hutong_wall    1024  bpp  8.015  all  27.16  col  32.05  nrm  24.25  rgh  39.13  ao  26.73  ang  8.37    224s
+r0415 p3_3_d2c4_dual_4x4_noft      hutong_wall    1024  bpp  2.015  all  26.94  col  31.89  nrm  24.04  rgh  38.99  ao  26.38  ang  8.58    224s
+r0416 p3_3_d2c4_dual_4x4           hutong_wall    1024  bpp  2.015  all  26.95  col  31.89  nrm  24.06  rgh  38.98  ao  26.40  ang  8.57    236s
+r0418 p3_3_d2c12_dual_raw          hutong_wall    1024  bpp 24.019  all  30.93  col  34.80  nrm  28.49  rgh  41.37  ao  29.41  ang  5.09    809s
+r0419 p3_3_d2c12_dual_4x4_noft     hutong_wall    1024  bpp  6.019  all  30.38  col  34.45  nrm  27.88  rgh  41.10  ao  28.89  ang  5.49    810s
+r0420 p3_3_d2c12_dual_4x4          hutong_wall    1024  bpp  6.019  all  30.43  col  34.46  nrm  27.95  rgh  41.10  ao  28.91  ang  5.45    822s

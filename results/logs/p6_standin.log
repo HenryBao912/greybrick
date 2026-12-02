@@ -1,0 +1,16 @@
+r0486 p6s_joint_d2c8b2             standin_bricks 1024  bpp  4.231  all  33.25  col  33.12  nrm  33.27  rgh  32.18  ao  35.19  ang  3.19    236s
+r0490 p6s_only_color_d2c2b2        standin_bricks 1024  bpp  1.184  all   5.48  col  31.49  nrm   3.85  rgh   4.88  ao   1.54  ang 119.31    168s
+r0491 p6s_only_color_d2c3b2        standin_bricks 1024  bpp  1.692  all   5.06  col  33.20  nrm   3.66  rgh   4.28  ao   0.79  ang 129.90    171s
+r0492 p6s_only_color_d2c4b2        standin_bricks 1024  bpp  2.199  all   5.39  col  34.62  nrm   3.78  rgh   6.22  ao   0.89  ang 121.68    177s
+r0494 p6s_only_color_d2c6b2        standin_bricks 1024  bpp  3.215  all   5.15  col  36.91  nrm   3.85  rgh   4.28  ao   0.78  ang 125.51    117s
+r0495 p6s_only_color_d2c8b2        standin_bricks 1024  bpp  4.231  all   5.35  col  38.70  nrm   4.14  rgh   4.29  ao   0.94  ang 119.79     75s
+r0496 p6s_only_normal_d2c2b2       standin_bricks 1024  bpp  1.184  all   6.78  col   8.01  nrm  29.82  rgh   4.41  ao   0.75  ang  4.44     50s
+r0497 p6s_only_normal_d2c3b2       standin_bricks 1024  bpp  1.692  all   6.28  col   6.44  nrm  31.93  rgh   4.41  ao   0.75  ang  3.57     55s
+r0498 p6s_only_normal_d2c4b2       standin_bricks 1024  bpp  2.199  all   7.16  col   7.12  nrm  33.79  rgh   7.98  ao   0.99  ang  2.91     58s
+r0499 p6s_only_normal_d2c6b2       standin_bricks 1024  bpp  3.215  all   6.47  col   6.64  nrm  36.36  rgh   5.08  ao   0.75  ang  2.17     68s
+r0500 p6s_only_normal_d2c8b2       standin_bricks 1024  bpp  4.231  all   6.35  col   5.95  nrm  38.20  rgh   4.28  ao   1.44  ang  1.75     75s
+r0501 p6s_only_packed_d2c1b2       standin_bricks 1024  bpp  0.676  all   6.93  col   9.88  nrm   3.59  rgh  28.11  ao  29.80  ang 127.45     47s
+r0502 p6s_only_packed_d2c2b2       standin_bricks 1024  bpp  1.184  all   6.86  col  10.12  nrm   3.45  rgh  31.16  ao  32.76  ang 120.32     50s
+r0503 p6s_only_packed_d2c3b2       standin_bricks 1024  bpp  1.692  all   5.75  col   5.97  nrm   3.41  rgh  33.38  ao  34.67  ang 126.84     55s
+r0504 p6s_only_packed_d2c4b2       standin_bricks 1024  bpp  2.199  all   6.46  col   7.64  nrm   3.66  rgh  34.81  ao  36.03  ang 127.55     58s
+r0505 p6s_only_packed_d2c6b2       standin_bricks 1024  bpp  3.215  all   6.43  col   7.23  nrm   3.79  rgh  37.08  ao  38.17  ang 123.26     68s

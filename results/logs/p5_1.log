@@ -1,0 +1,5 @@
+r0411 p5_1_d2c8b2_s32k             hutong_wall    2048  bpp  4.029  all  34.11  col  35.03  nrm  32.60  rgh  41.57  ao  33.54  ang  3.37    471s
+r0417 p5_1_d2c8b2_s64k             hutong_wall    2048  bpp  4.029  all  34.32  col  35.19  nrm  32.82  rgh  41.75  ao  33.79  ang  3.31    648s
+r0444 p5_1_d2c8b2_s128k            hutong_wall    2048  bpp  4.029  all  34.43  col  35.26  nrm  32.97  rgh  41.80  ao  33.90  ang  3.25   1496s
+r0448 p5_1_d4c32b2_s32k            hutong_wall    2048  bpp  4.052  all  33.41  col  34.56  nrm  31.85  rgh  41.23  ao  32.51  ang  3.63    551s
+r0452 p5_1_d2c4b4_s32k             hutong_wall    2048  bpp  4.025  all  33.90  col  34.56  nrm  32.52  rgh  41.27  ao  33.42  ang  3.34    268s

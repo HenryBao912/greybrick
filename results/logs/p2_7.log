@@ -1,0 +1,15 @@
+r0134 p2_7_relu_64x64              hutong_wall    1024  bpp  4.231  all  33.36  col  35.20  nrm  31.80  rgh  41.78  ao  31.33  ang  3.73    135s
+r0154 p2_7_relu_32x32              hutong_wall    1024  bpp  4.084  all  32.82  col  34.68  nrm  31.21  rgh  41.28  ao  30.88  ang  3.96    132s
+r0174 p2_7_relu_16x16              hutong_wall    1024  bpp  4.034  all  31.82  col  33.93  nrm  30.00  rgh  40.79  ao  30.17  ang  4.33    120s
+r0189 p2_7_relu_64                 hutong_wall    1024  bpp  4.104  all  32.85  col  34.89  nrm  31.17  rgh  41.50  ao  30.86  ang  3.90    117s
+r0196 p2_7_relu_32                 hutong_wall    1024  bpp  4.052  all  32.11  col  34.24  nrm  30.35  rgh  40.94  ao  30.28  ang  4.32    109s
+r0202 p2_7_relu_16                 hutong_wall    1024  bpp  4.026  all  30.60  col  33.08  nrm  28.45  rgh  39.99  ao  29.55  ang  5.46     83s
+r0209 p2_7_relu_8                  hutong_wall    1024  bpp  4.013  all  29.19  col  32.36  nrm  26.80  rgh  39.49  ao  28.22  ang  6.45     90s
+r0218 p2_7_hardgelu_64x64          hutong_wall    1024  bpp  4.231  all  33.48  col  35.34  nrm  31.91  rgh  41.77  ao  31.48  ang  3.68    119s
+r0225 p2_7_hardgelu_32x32          hutong_wall    1024  bpp  4.084  all  33.15  col  35.08  nrm  31.58  rgh  41.58  ao  31.01  ang  3.81    104s
+r0232 p2_7_hardgelu_16x16          hutong_wall    1024  bpp  4.034  all  32.53  col  34.24  nrm  31.00  rgh  40.93  ao  30.61  ang  3.96    112s
+r0234 p2_7_hardgelu_64             hutong_wall    1024  bpp  4.104  all  32.71  col  34.80  nrm  31.02  rgh  41.47  ao  30.73  ang  3.95    120s
+r0235 p2_7_hardgelu_32             hutong_wall    1024  bpp  4.052  all  32.26  col  34.42  nrm  30.48  rgh  41.09  ao  30.42  ang  4.10    139s
+r0237 p2_7_hardgelu_16             hutong_wall    1024  bpp  4.026  all  31.16  col  33.58  nrm  29.28  rgh  40.38  ao  29.32  ang  4.80     94s
+r0239 p2_7_hardgelu_8              hutong_wall    1024  bpp  4.013  all  29.67  col  32.42  nrm  27.70  rgh  39.41  ao  27.68  ang  5.95    108s
+r0241 p2_7_relu_128x128            hutong_wall    1024  bpp  4.711  all  33.60  col  35.47  nrm  32.02  rgh  42.03  ao  31.60  ang  3.64    143s

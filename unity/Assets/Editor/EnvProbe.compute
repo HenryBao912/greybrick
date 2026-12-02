@@ -1,0 +1,18 @@
+// Env check only: the real decoder in miniature.
+// Read packed latent codes from a buffer, read weights from a buffer, write an RGBA8 texture.
+#pragma kernel Probe
+
+// One grid cell per uint. A buffer and not a texture: codec A never needs the hardware to
+// filter the latents (the decoder reads the four neighbours itself), and a buffer is simpler.
+StructuredBuffer<uint> Codes;
+StructuredBuffer<float> Weights;    // like the MLP weights
+RWTexture2D<float4> Result;         // RGBA8, like half of a decoded material
+
+[numthreads(8, 8, 1)]
+void Probe(uint3 id : SV_DispatchThreadID)
+{
+    uint code = Codes[id.y * 8 + id.x];
+    float a = float((code >> 0) & 3) / 3.0;     // unpack two 2-bit latents
+    float b = float((code >> 2) & 3) / 3.0;
+    Result[id.xy] = float4(a, b, Weights[0], Weights[1]);
+}

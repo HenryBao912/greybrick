@@ -1,0 +1,44 @@
+# Unity generated folders (rebuilt when the project is opened).
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# IDE project files (Unity writes them again).
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.unityproj
+.vs/
+.vscode/
+.idea/
+
+# Builds and crash reports.
+*.app
+*.apk
+*.aab
+*.unitypackage
+sysinfo.txt
+crashlytics-build.properties
+
+.DS_Store
+
+# The PyTorch reference decode (33.5 MB). Rebuild with scripts/unity_export.py.
+/Reference/*.u8
+
+# The uncompressed reference mip chain (45 MB of raw bytes). Rebuild with scripts/unity_export.py.
+/Assets/StreamingAssets/hutong_wall/original/
+/Assets/StreamingAssets/hutong_wall/original.meta
+
+# The repo ignores *.astc; the demo's ASTC baseline (8 MB) is kept so the scene runs from a fresh clone.
+!/Assets/StreamingAssets/**/*.astc

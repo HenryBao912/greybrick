@@ -1,0 +1,126 @@
+{
+ "hutong_wall": {
+  "shape": [
+   2048,
+   2048,
+   8
+  ],
+  "dtype": "uint8",
+  "color": {
+   "min": 0,
+   "max": 244,
+   "mean_0_1": 0.3981778761919807
+  },
+  "normal": {
+   "min": 0,
+   "max": 255,
+   "mean_0_1": 0.652205054276909
+  },
+  "roughness": {
+   "min": 191,
+   "max": 255,
+   "mean_0_1": 0.8802488018484677
+  },
+  "ao": {
+   "min": 0,
+   "max": 255,
+   "mean_0_1": 0.8685656229654948
+  },
+  "normal_length": {
+   "mean": 1.0003431206974305,
+   "min": 0.9933496666175339,
+   "max": 1.0064536083798588
+  },
+  "normal_z_positive_fraction": 1.0,
+  "normal_z_mean": 0.9258783864040001
+ },
+ "standin_bricks": {
+  "shape": [
+   2048,
+   2048,
+   8
+  ],
+  "dtype": "uint8",
+  "color": {
+   "min": 3,
+   "max": 255,
+   "mean_0_1": 0.47732099614112206
+  },
+  "normal": {
+   "min": 0,
+   "max": 255,
+   "mean_0_1": 0.6562439235986448
+  },
+  "roughness": {
+   "min": 2,
+   "max": 255,
+   "mean_0_1": 0.5843430939842673
+  },
+  "ao": {
+   "min": 37,
+   "max": 255,
+   "mean_0_1": 0.9100382804870606
+  },
+  "normal_length": {
+   "mean": 1.0002738565798013,
+   "min": 0.9939068500645077,
+   "max": 1.0063924861687112
+  },
+  "normal_z_positive_fraction": 1.0,
+  "normal_z_mean": 0.9325860116996018
+ },
+ "normal_convention": {
+  "standin_NormalGL": {
+   "corr_green_vs_dheight_down": 0.9105518777748013,
+   "corr_red_vs_dheight_right": -0.8734749514068584
+  },
+  "standin_NormalDX": {
+   "corr_green_vs_dheight_down": -0.9105518625193576,
+   "corr_red_vs_dheight_right": -0.8734749514068584
+  },
+  "hutong_file_named_gl": {
+   "corr_green_vs_dheight_down": -0.782841990781608,
+   "corr_red_vs_dheight_right": -0.7947388249932791
+  },
+  "hutong_file_named_dx": {
+   "corr_green_vs_dheight_down": 0.782841990781608,
+   "corr_red_vs_dheight_right": -0.7947388249932791
+  },
+  "hutong_raw_unreal_export": {
+   "corr_green_vs_dheight_down": 0.7777963349712451,
+   "corr_red_vs_dheight_right": -0.7883095512775902
+  },
+  "manifest_now_points_at": "hutong_wall_normal_dx_2k.png"
+ },
+ "ao_roughness": {
+  "standin (known labels)": {
+   "corr_ao_vs_height": 0.7867143397607688,
+   "corr_roughness_vs_height": -0.42718365518311746,
+   "ao_mean_lowest10pct_height": 0.6952390128827898,
+   "ao_mean_upper_half_height": 0.9683153924355566,
+   "roughness_mean_lowest10pct_height": 0.7418080599191265,
+   "roughness_mean_upper_half_height": 0.532149771457501,
+   "ao_mean": 0.9100382804870606,
+   "roughness_mean": 0.5843430939842673
+  },
+  "hutong as in manifest (AO=R, roughness=G)": {
+   "corr_ao_vs_height": 0.7059875158341707,
+   "corr_roughness_vs_height": -0.16699210659889677,
+   "ao_mean_lowest10pct_height": 0.5612462934729361,
+   "ao_mean_upper_half_height": 0.9301112960366642,
+   "roughness_mean_lowest10pct_height": 0.8997094149165016,
+   "roughness_mean_upper_half_height": 0.8783886441997455,
+   "ao_mean": 0.8685656229654948,
+   "roughness_mean": 0.8802488018484678
+  }
+ },
+ "arm_source": {
+  "mode": "RGBA",
+  "blue_max_2k": 0.03529411764705882,
+  "blue_mean_2k": 0.0005780378977457682,
+  "corr_ao_file_vs_R": 1.0,
+  "corr_ao_file_vs_G": -0.4044334275262437,
+  "corr_roughness_file_vs_G": 0.9999999999999999,
+  "corr_roughness_file_vs_R": -0.4044334275262437
+ }
+}

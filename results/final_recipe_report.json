@@ -1,0 +1,210 @@
+[
+ {
+  "material": "hutong_wall",
+  "run": "r1091",
+  "view_run": "r1150",
+  "chain_bpp": 4.577095031738281,
+  "bytes": 2399716.0,
+  "file_equals_computed": true,
+  "seconds": 391.4,
+  "level0_big": 33.94902673565955,
+  "level0_cheap": 33.24069704235898,
+  "level0_astc": 28.726859469738315,
+  "levels_above_astc_big": 6,
+  "levels_above_astc_cheap": 6,
+  "big_level0_vs_one_decoder": 0.004931816380882026,
+  "view": {
+   "big": 42.06291490061477,
+   "mixed": 41.144798943452834,
+   "small": 40.954032992613385
+  },
+  "view_astc": 34.09055100163299,
+  "view_cost": {
+   "big": 58333.78064516129,
+   "mixed": 26440.030721966206,
+   "small": 21120.851612903225
+  }
+ },
+ {
+  "material": "acg_tiles101",
+  "run": "r1093",
+  "view_run": "r1152",
+  "chain_bpp": 4.577095031738281,
+  "bytes": 2399716.0,
+  "file_equals_computed": true,
+  "seconds": 377.4,
+  "level0_big": 39.83230367671706,
+  "level0_cheap": 37.59481863191942,
+  "level0_astc": 32.644876910619935,
+  "levels_above_astc_big": 6,
+  "levels_above_astc_cheap": 6,
+  "big_level0_vs_one_decoder": -0.09283155883975525,
+  "view": {
+   "big": 46.69586925886748,
+   "mixed": 44.525406524835454,
+   "small": 44.06513986413547
+  },
+  "view_astc": 32.89586885249002,
+  "view_cost": {
+   "big": 58333.78064516129,
+   "mixed": 26440.030721966206,
+   "small": 21120.851612903225
+  }
+ },
+ {
+  "material": "acg_ground054",
+  "run": "r1094",
+  "view_run": "r1153",
+  "chain_bpp": 4.577095031738281,
+  "bytes": 2399716.0,
+  "file_equals_computed": true,
+  "seconds": 384.7,
+  "level0_big": 31.606322339699574,
+  "level0_cheap": 31.363404131996816,
+  "level0_astc": 27.22827862015845,
+  "levels_above_astc_big": 6,
+  "levels_above_astc_cheap": 6,
+  "big_level0_vs_one_decoder": -0.020378380336921964,
+  "view": {
+   "big": 41.07489782991721,
+   "mixed": 40.77651686652202,
+   "small": 40.67523896015682
+  },
+  "view_astc": 35.67656382038655,
+  "view_cost": {
+   "big": 58333.78064516129,
+   "mixed": 26440.030721966206,
+   "small": 21120.851612903225
+  }
+ },
+ {
+  "material": "acg_woodfloor051",
+  "run": "r1095",
+  "view_run": "r1155",
+  "chain_bpp": 4.577095031738281,
+  "bytes": 2399716.0,
+  "file_equals_computed": true,
+  "seconds": 384.7,
+  "level0_big": 44.97787193793894,
+  "level0_cheap": 44.30604160994556,
+  "level0_astc": 43.29758293017691,
+  "levels_above_astc_big": 6,
+  "levels_above_astc_cheap": 6,
+  "big_level0_vs_one_decoder": -0.012519795922962373,
+  "view": {
+   "big": 51.93690449736624,
+   "mixed": 51.18083831044946,
+   "small": 50.96216107324896
+  },
+  "view_astc": 46.96054147358129,
+  "view_cost": {
+   "big": 58333.78064516129,
+   "mixed": 26440.030721966206,
+   "small": 21120.851612903225
+  }
+ },
+ {
+  "material": "acg_fabric061",
+  "run": "r1108",
+  "view_run": "r1156",
+  "chain_bpp": 4.577095031738281,
+  "bytes": 2399716.0,
+  "file_equals_computed": true,
+  "seconds": 392.6,
+  "level0_big": 33.86743676011777,
+  "level0_cheap": 32.815806864398574,
+  "level0_astc": 27.996960508426312,
+  "levels_above_astc_big": 6,
+  "levels_above_astc_cheap": 5,
+  "big_level0_vs_one_decoder": -0.12340330519379705,
+  "view": {
+   "big": 42.77072287949278,
+   "mixed": 41.82164085656879,
+   "small": 41.374290371850904
+  },
+  "view_astc": 34.115498029349894,
+  "view_cost": {
+   "big": 58333.78064516129,
+   "mixed": 26440.030721966206,
+   "small": 21120.851612903225
+  }
+ },
+ {
+  "material": "acg_rock035",
+  "run": "r1126",
+  "view_run": "r1158",
+  "chain_bpp": 4.577095031738281,
+  "bytes": 2399716.0,
+  "file_equals_computed": true,
+  "seconds": 441.2,
+  "level0_big": 30.89129176738688,
+  "level0_cheap": 30.38130441316664,
+  "level0_astc": 24.409840222762213,
+  "levels_above_astc_big": 6,
+  "levels_above_astc_cheap": 6,
+  "big_level0_vs_one_decoder": 0.010678890836953059,
+  "view": {
+   "big": 38.40525317120897,
+   "mixed": 37.7694788159432,
+   "small": 37.56800718212948
+  },
+  "view_astc": 29.606430268410104,
+  "view_cost": {
+   "big": 58333.78064516129,
+   "mixed": 26440.030721966206,
+   "small": 21120.851612903225
+  }
+ },
+ {
+  "material": "acg_bark012",
+  "run": "r1148",
+  "view_run": "r1160",
+  "chain_bpp": 4.577095031738281,
+  "bytes": 2399716.0,
+  "file_equals_computed": true,
+  "seconds": 434.6,
+  "level0_big": 30.272393576216796,
+  "level0_cheap": 29.709970575579952,
+  "level0_astc": 26.455350414198957,
+  "levels_above_astc_big": 6,
+  "levels_above_astc_cheap": 6,
+  "big_level0_vs_one_decoder": -0.05369960087865522,
+  "view": {
+   "big": 37.30728741644786,
+   "mixed": 36.68148328789531,
+   "small": 36.499609285332376
+  },
+  "view_astc": 30.982541718125816,
+  "view_cost": {
+   "big": 58333.78064516129,
+   "mixed": 26440.030721966206,
+   "small": 21120.851612903225
+  }
+ },
+ {
+  "material": "standin_bricks",
+  "run": "r1092",
+  "view_run": "r1162",
+  "chain_bpp": 4.577095031738281,
+  "bytes": 2399716.0,
+  "file_equals_computed": true,
+  "seconds": 385.8,
+  "level0_big": 33.31940270662492,
+  "level0_cheap": 32.40141685897281,
+  "level0_astc": 32.027800750716594,
+  "levels_above_astc_big": 6,
+  "levels_above_astc_cheap": 6,
+  "big_level0_vs_one_decoder": -0.025455381381881637,
+  "view": {
+   "big": 39.44424291150778,
+   "mixed": 38.19073661463858,
+   "small": 37.90320986536385
+  },
+  "view_astc": 34.23948560170918,
+  "view_cost": {
+   "big": 58333.78064516129,
+   "mixed": 26440.030721966206,
+   "small": 21120.851612903225
+  }
+ }
+]

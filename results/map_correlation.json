@@ -1,0 +1,82 @@
+{
+ "hutong_wall_2048": {
+  "raw_color": 0.922,
+  "raw_normal": 0.0959,
+  "raw_roughness": 0.9498,
+  "raw_ao": 0.8314,
+  "detail_color": 0.8751,
+  "detail_normal": 0.0279,
+  "detail_roughness": 0.8909,
+  "detail_ao": 0.5437
+ },
+ "standin_bricks_2048": {
+  "raw_color": 0.6853,
+  "raw_normal": 0.094,
+  "raw_roughness": 0.3745,
+  "raw_ao": 0.8531,
+  "detail_color": 0.1735,
+  "detail_normal": 0.0821,
+  "detail_roughness": 0.1838,
+  "detail_ao": 0.5653
+ },
+ "acg_woodfloor051_2048": {
+  "raw_color": 0.0233,
+  "raw_normal": 0.0546,
+  "raw_roughness": 0.6884,
+  "raw_ao": 0.7123,
+  "detail_color": 0.069,
+  "detail_normal": 0.1179,
+  "detail_roughness": 0.7742,
+  "detail_ao": 0.7733
+ },
+ "acg_rock035_2048": {
+  "raw_color": 0.2745,
+  "raw_normal": 0.1033,
+  "raw_roughness": 0.8333,
+  "raw_ao": 0.74,
+  "detail_color": 0.2226,
+  "detail_normal": 0.0721,
+  "detail_roughness": 0.7057,
+  "detail_ao": 0.5504
+ },
+ "acg_ground054_2048": {
+  "raw_color": 0.6184,
+  "raw_normal": 0.0242,
+  "raw_roughness": 0.7249,
+  "raw_ao": 0.3534,
+  "detail_color": 0.8124,
+  "detail_normal": 0.0224,
+  "detail_roughness": 0.9537,
+  "detail_ao": 0.2594
+ },
+ "acg_tiles101_2048": {
+  "raw_color": 0.4709,
+  "raw_normal": 0.1828,
+  "raw_roughness": 0.9786,
+  "raw_ao": 0.8957,
+  "detail_color": 0.3164,
+  "detail_normal": 0.2174,
+  "detail_roughness": 0.9468,
+  "detail_ao": 0.6496
+ },
+ "acg_bark012_2048": {
+  "raw_color": 0.1185,
+  "raw_normal": 0.1402,
+  "raw_roughness": 0.6047,
+  "raw_ao": 0.7375,
+  "detail_color": 0.0778,
+  "detail_normal": 0.0947,
+  "detail_roughness": 0.5561,
+  "detail_ao": 0.6435
+ },
+ "acg_fabric061_2048": {
+  "raw_color": 0.0215,
+  "raw_normal": 0.0257,
+  "raw_roughness": 0.6919,
+  "raw_ao": 0.4808,
+  "detail_color": 0.1427,
+  "detail_normal": 0.0399,
+  "detail_roughness": 0.8637,
+  "detail_ao": 0.5641
+ }
+}

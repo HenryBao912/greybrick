@@ -1,0 +1,10 @@
+r0506 cli_hutong_wall_A_4bpp       hutong_wall    1024  bpp  4.115  all  33.48  col  35.34  nrm  31.91  rgh  41.77  ao  31.48  ang  3.68     90s
+wrote out/time_quality_1k/hutong_wall_A_4bpp: 539408 bytes counted (4.115 bpp), compression time 90 s
+r0507 cli_hutong_wall_A_4bpp       hutong_wall    1024  bpp  4.017  all  32.54  col  34.27  nrm  30.99  rgh  40.95  ao  30.62  ang  3.96     76s
+wrote out/time_mobile_1k/hutong_wall_A_4bpp: 526544 bytes counted (4.017 bpp), compression time 76 s
+r0508 cli_hutong_wall_B_4bpp       hutong_wall    1024  bpp  4.160  all  29.42  col  33.73  nrm  26.83  rgh  40.71  ao  28.05  ang  6.27    115s
+wrote out/time_b_1k/hutong_wall_B_4bpp: 545312 bytes counted (4.160 bpp), compression time 115 s
+r0509 cli_hutong_wall_A_4bpp       hutong_wall    2048  bpp  4.029  all  34.33  col  35.20  nrm  32.83  rgh  41.76  ao  33.78  ang  3.30    458s
+wrote out/time_quality_2k/hutong_wall_A_4bpp: 2112272 bytes counted (4.029 bpp), compression time 458 s
+r0510 cli_hutong_wall_A_4bpp       hutong_wall    2048  bpp  4.004  all  33.25  col  34.62  nrm  31.57  rgh  41.22  ao  32.34  ang  3.68    427s
+wrote out/time_mobile_2k/hutong_wall_A_4bpp: 2099408 bytes counted (4.004 bpp), compression time 427 s

@@ -1,0 +1,10 @@
+r0049 p2_2_d4c8b8_noqat            hutong_wall    1024  bpp  4.160  all  27.63  col  32.14  nrm  25.03  rgh  39.09  ao  26.14  ang  7.61     59s
+r0051 p2_2_d4c8b8                  hutong_wall    1024  bpp  4.160  all  27.69  col  32.33  nrm  25.05  rgh  39.19  ao  26.27  ang  7.55     57s
+r0053 p2_2_d4c16b4                 hutong_wall    1024  bpp  4.176  all  28.47  col  32.83  nrm  25.90  rgh  39.63  ao  27.02  ang  7.00     70s
+r0055 p2_2_d4c32b2                 hutong_wall    1024  bpp  4.207  all  27.57  col  31.84  nrm  24.98  rgh  38.94  ao  26.27  ang  7.76     96s
+r0057 p2_2_d2c2b8                  hutong_wall    1024  bpp  4.149  all  26.79  col  29.47  nrm  24.98  rgh  36.69  ao  24.40  ang  7.73     44s
+r0059 p2_2_d2c4b4                  hutong_wall    1024  bpp  4.153  all  29.46  col  33.43  nrm  27.04  rgh  40.28  ao  27.75  ang  6.11     46s
+r0060 p2_2_d2c8b2                  hutong_wall    1024  bpp  4.160  all  29.69  col  33.66  nrm  27.24  rgh  40.42  ao  28.12  ang  6.00     42s
+r0061 p2_2_d1c2b2                  hutong_wall    1024  bpp  4.149  all  27.30  col  29.07  nrm  25.79  rgh  36.08  ao  25.16  ang  7.44     36s
+r0062 p2_2_d4c16b4_noise_only      hutong_wall    1024  bpp  4.176  all  28.57  col  32.93  nrm  25.99  rgh  39.65  ao  27.15  ang  6.86     46s
+r0063 p2_2_d4c16b4_finetune_only   hutong_wall    1024  bpp  4.176  all  28.29  col  32.43  nrm  25.76  rgh  38.84  ao  26.89  ang  7.09     45s

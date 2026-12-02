@@ -1,0 +1,16 @@
+r0135 p2_5_xyz                     hutong_wall    1024  bpp  4.231  all  33.34  col  35.16  nrm  31.78  rgh  41.74  ao  31.33  ang  3.74    135s
+r0153 p2_5_xy                      hutong_wall    1024  bpp  4.229  all  33.35  col  35.32  nrm  31.70  rgh  41.87  ao  31.38  ang  3.77    131s
+r0173 p2_5_w_normal2               hutong_wall    1024  bpp  4.231  all  33.28  col  34.37  nrm  32.48  rgh  41.22  ao  30.51  ang  3.42    118s
+r0190 p2_5_w_color2                hutong_wall    1024  bpp  4.231  all  33.18  col  36.41  nrm  31.18  rgh  42.46  ao  30.88  ang  4.04    124s
+r0198 p2_5_w_normal_half           hutong_wall    1024  bpp  4.231  all  33.21  col  36.03  nrm  30.96  rgh  42.40  ao  32.12  ang  4.14    116s
+r0204 p2_9_rate_d4c8b2             hutong_wall    1024  bpp  1.231  all  28.05  col  31.49  nrm  25.65  rgh  38.77  ao  26.74  ang  7.31     82s
+r0211 p2_9_rate_d4c16b2            hutong_wall    1024  bpp  2.293  all  30.33  col  32.61  nrm  28.43  rgh  39.67  ao  28.67  ang  5.36     94s
+r0216 p2_9_rate_d2c2b2             hutong_wall    1024  bpp  1.184  all  27.31  col  30.57  nrm  24.86  rgh  37.86  ao  26.46  ang  8.06     95s
+r0223 p2_9_rate_d2c4b2             hutong_wall    1024  bpp  2.199  all  30.03  col  32.63  nrm  27.97  rgh  39.77  ao  28.47  ang  5.72     89s
+r0230 p2_9_rate_d2c6b2             hutong_wall    1024  bpp  3.215  all  31.95  col  34.17  nrm  30.13  rgh  41.05  ao  30.16  ang  4.49     92s
+r0233 p2_9_rate_d2c12b2            hutong_wall    1024  bpp  6.262  all  35.32  col  37.18  nrm  33.82  rgh  43.12  ao  33.14  ang  2.94    150s
+r0236 p2_9_rate_d2c16b2            hutong_wall    1024  bpp  8.293  all  36.82  col  38.82  nrm  35.33  rgh  44.05  ao  34.54  ang  2.48    173s
+r0238 p2_9_rate_d2c8b4             hutong_wall    1024  bpp  8.231  all  37.52  col  38.62  nrm  36.71  rgh  43.93  ao  34.88  ang  2.12    104s
+r0240 p2_9_rate_d1c4b2             hutong_wall    1024  bpp  8.199  all  35.98  col  37.81  nrm  34.56  rgh  43.48  ao  33.68  ang  2.78    170s
+r0242 p2_9_rate_d2c12b4            hutong_wall    1024  bpp 12.262  all  40.86  col  42.16  nrm  40.11  rgh  46.47  ao  38.00  ang  1.40    116s
+r0243 p2_9_rate_d1c6b2             hutong_wall    1024  bpp 12.215  all  38.97  col  40.69  nrm  37.72  rgh  45.03  ao  36.57  ang  1.94    171s

@@ -1,0 +1,15 @@
+r0421 astc_filtered_ref_c12x12_n12x12_p12x12 hutong_wall    1024  bpp  2.708  all  26.83  col  34.28  nrm  23.52  rgh  35.49  ao  27.34  ang  9.03      1s
+r0422 astc_filtered_ref_c12x12_n8x8_p10x10 hutong_wall    1024  bpp  4.198  all  28.81  col  34.28  nrm  25.82  rgh  36.15  ao  28.90  ang  6.92      1s
+r0423 astc_filtered_ref_c10x10_n6x6_p10x10 hutong_wall    1024  bpp  6.160  all  30.78  col  35.58  nrm  28.41  rgh  36.15  ao  28.90  ang  5.09      1s
+r0426 p3_4_d2c8_dual_raw           hutong_wall    1024  bpp 16.017  all  29.46  col  33.84  nrm  26.82  rgh  40.63  ao  28.30  ang  6.22    211s
+r0427 p3_4_d2c8_dual_4x4_noft      hutong_wall    1024  bpp  4.017  all  29.05  col  33.55  nrm  26.39  rgh  40.39  ao  27.84  ang  6.56    211s
+r0428 p3_4_d2c8_dual_4x4           hutong_wall    1024  bpp  4.017  all  29.09  col  33.55  nrm  26.43  rgh  40.40  ao  27.86  ang  6.52    221s
+r0431 p3_4_d2c8_dual_trainfilt_raw hutong_wall    1024  bpp 16.017  all  28.42  col  33.66  nrm  25.50  rgh  40.57  ao  27.78  ang  7.22    224s
+r0432 p3_4_d2c8_dual_trainfilt_4x4_noft hutong_wall    1024  bpp  4.017  all  28.20  col  33.44  nrm  25.30  rgh  40.39  ao  27.45  ang  7.41    225s
+r0433 p3_4_d2c8_dual_trainfilt_4x4 hutong_wall    1024  bpp  4.017  all  28.27  col  33.46  nrm  25.38  rgh  40.39  ao  27.51  ang  7.34    236s
+r0435 p3_4_d1c4_free_trainfilt_raw hutong_wall    1024  bpp 32.015  all  43.75  col  46.22  nrm  41.30  rgh  46.61  ao  46.58  ang  0.39    269s
+r0437 p3_4_d1c4_free_trainfilt_6x6_noft hutong_wall    1024  bpp  3.584  all  28.38  col  32.80  nrm  26.04  rgh  39.94  ao  26.05  ang  6.90    270s
+r0438 p3_4_d1c4_free_trainfilt_6x6 hutong_wall    1024  bpp  3.584  all  28.39  col  32.89  nrm  26.04  rgh  39.98  ao  26.07  ang  6.86    284s
+r0440 p3_4_d2c4_dual_trainfilt_raw hutong_wall    1024  bpp  8.015  all  26.76  col  32.06  nrm  23.73  rgh  39.19  ao  26.63  ang  8.88    161s
+r0441 p3_4_d2c4_dual_trainfilt_4x4_noft hutong_wall    1024  bpp  2.015  all  26.61  col  31.91  nrm  23.61  rgh  39.06  ao  26.31  ang  9.02    161s
+r0442 p3_4_d2c4_dual_trainfilt_4x4 hutong_wall    1024  bpp  2.015  all  26.65  col  31.92  nrm  23.65  rgh  39.06  ao  26.39  ang  8.98    172s

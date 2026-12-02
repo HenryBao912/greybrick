@@ -1,0 +1,10 @@
+r0003 astc_4x4                     hutong_wall    1024  bpp 24.000  all  40.51  col  50.34  nrm  36.99  rgh  43.02  ao  44.75  ang  1.90      1s
+r0004 astc_5x5                     hutong_wall    1024  bpp 15.390  all  35.10  col  45.95  nrm  31.37  rgh  40.17  ao  39.54  ang  3.62      1s
+r0005 astc_6x6                     hutong_wall    1024  bpp 10.708  all  32.10  col  41.88  nrm  28.41  rgh  38.73  ao  35.47  ang  5.09      1s
+r0006 astc_8x8                     hutong_wall    1024  bpp  6.000  all  29.34  col  37.74  nrm  25.82  rgh  37.06  ao  31.24  ang  6.92      1s
+r0007 astc_10x10                   hutong_wall    1024  bpp  3.885  all  27.81  col  35.58  nrm  24.40  rgh  36.15  ao  28.90  ang  8.15      1s
+r0008 astc_12x12                   hutong_wall    1024  bpp  2.708  all  26.83  col  34.28  nrm  23.52  rgh  35.49  ao  27.34  ang  9.03      1s
+r0009 astc_c5x5_n4x4_p6x6          hutong_wall    1024  bpp 16.699  all  38.64  col  45.95  nrm  36.99  rgh  38.73  ao  35.47  ang  1.90      1s
+r0010 astc_c6x6_n5x5_p8x8          hutong_wall    1024  bpp 10.699  all  33.80  col  41.88  nrm  31.37  rgh  37.06  ao  31.24  ang  3.62      1s
+r0011 astc_c8x8_n6x6_p10x10        hutong_wall    1024  bpp  6.865  all  31.00  col  37.74  nrm  28.41  rgh  36.15  ao  28.90  ang  5.09      1s
+r0012 astc_c10x10_n8x8_p12x12      hutong_wall    1024  bpp  4.198  all  28.69  col  35.58  nrm  25.82  rgh  35.49  ao  27.34  ang  6.92      1s

@@ -1,0 +1,6 @@
+r0106 p2_6b_b16k_s32k              hutong_wall    1024  bpp  4.231  all  33.27  col  35.07  nrm  31.75  rgh  41.69  ao  31.17  ang  3.75    125s
+r0109 p2_6b_b16k_s32k_lrg0.03      hutong_wall    1024  bpp  4.231  all  33.36  col  35.23  nrm  31.77  rgh  41.77  ao  31.35  ang  3.73    116s
+r0111 p2_6b_b16k_s32k_lrg0.1       hutong_wall    1024  bpp  4.231  all  33.34  col  35.20  nrm  31.77  rgh  41.81  ao  31.31  ang  3.74    117s
+r0118 p2_6b_b4k_s128k_lrg0.03      hutong_wall    1024  bpp  4.231  all  33.42  col  35.27  nrm  31.80  rgh  41.84  ao  31.56  ang  3.73    381s
+r0119 p2_6b_b16k_s64k_lrg0.03      hutong_wall    1024  bpp  4.231  all  33.50  col  35.34  nrm  31.93  rgh  41.89  ao  31.52  ang  3.68    148s
+r0120 p2_6b_b16k_s32k_lrg0.03_lrm0.002 hutong_wall    1024  bpp  4.231  all  33.35  col  35.27  nrm  31.77  rgh  41.86  ao  31.29  ang  3.75     74s

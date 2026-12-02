@@ -1,0 +1,137 @@
+# Greybrick: a small neural texture codec, measured against ASTC
+
+A PBR material (color, normal, roughness, AO) is stored as one grid of 2-bit numbers plus a tiny neural network that turns them back into all eight channels. This repo trains that codec in PyTorch, measures it against ASTC on memory, quality and decode cost, and runs it in Metal shaders and in a Unity scene.
+
+It is a scaled-down rebuild of the design in NVIDIA's neural texture compression paper, done to find out what the idea costs and where it stops paying. The numbers below include the ones that go against it.
+
+The code, the tables and the figures call the main design "codec A". "Codec B" is a second design, kept as a negative result.
+
+![128x128 crop of the hutong wall at about 4 bpp: original, ASTC, codec A with two decoder sizes, codec B](results/figures/crops_hutong_wall_2048.png)
+
+## Result
+
+Eight materials at 2048x2048, full mip chain, three seeds. Codec A is 4.57 bits per pixel for the whole chain. ASTC is astcenc 5.7.1 at `-exhaustive`, with the best mix of block sizes for the three textures of each material.
+
+| | range over eight materials | median |
+|---|---|---|
+| Memory at the same level-0 quality | 1.22x to 2.86x less than ASTC | 2.30x |
+| Level-0 quality at the same chain memory | +1.19 to +7.15 dB | +4.74 dB |
+| Mip levels 0 to 5 above ASTC, all seeds | 144 of 144 | |
+
+Full table with run ids: [`results/figures/headline_table.md`](results/figures/headline_table.md). The long comparison, row by row, with the limits of each number: [`docs/astc-vs-ours.md`](docs/astc-vs-ours.md).
+
+The gain depends on the material. Two of the eight gain little: a wood floor (1.22x) and a brick wall (1.43x). I predicted which materials would gain most from how much their maps repeat each other, and the prediction failed (rank correlation 0.38).
+
+## What it costs
+
+ASTC is decoded and filtered by the GPU hardware. Codec A runs a network for every texel it reads. Measured on an Apple M5 Pro laptop GPU:
+
+| | codec A, 64,64 decoder | 32,32 | 16,16 | ASTC |
+|---|---|---|---|---|
+| One decode per pixel, 2048x2048 | 10.4 ms | 4.2 ms | 1.4 ms | 0.12 to 0.15 ms |
+| Trilinear filtering, 1080p (8 decodes per pixel) | 54.5 ms | 18.6 ms | 7.4 ms | about 0.2 ms |
+
+Compression is slow too: 213 s for one 2K material without mips, against about 5 s for ASTC `-thorough`.
+
+So a renderer cannot sample this codec per pixel the way it samples ASTC. Three ways around that are in the repo.
+
+**The texel cache (the one that works).** Decode each texel once when it comes into view, into an ordinary texture, and let the hardware filter that. The Metal prototype (`shader/cache_demo.swift`) has a feedback pass, a budget of 32 tiles per frame, a fixed cache with eviction and a fallback level. At 1080p it takes 0.21 to 0.22 ms per frame with a still camera and 0.36 to 0.56 ms with a moving one, plus 0.13 to 0.19 ms of CPU, on a view where ASTC samples in 0.15 ms. The image equals full trilinear filtering of the decoded chain; at most 0.6% of pixels are briefly on a coarser level. The price is a cache of about 21 MB at 1080p, whatever the number of materials. Runtime memory is then the compressed files plus the cache: 1.9x less than ASTC with 64 materials loaded, no gain under about 8, and no gain against an engine that already streams only the visible ASTC tiles. That memory statement is arithmetic on measured sizes, not a measurement in an engine. Table: [`results/figures/texel_cache_table.md`](results/figures/texel_cache_table.md).
+
+**Stochastic filtering.** One decode per pixel with a random texel choice. After 8 averaged frames it is above ASTC on all eight materials. One frame alone is 3 to 9 dB below ASTC, so it needs temporal anti-aliasing. Table: `results/figures/stochastic_table.md`.
+
+**Decode once at load.** This is what the Unity demo does. It saves download and file size. It saves no runtime memory, because the GPU then holds a full uncompressed texture.
+
+## The Unity demo
+
+`unity/` is a Unity 6 project (6000.3.14f1, built-in pipeline). It loads the headline file of the hutong wall, decodes all 12 mip levels with an HLSL compute shader in 59 to 77 ms, and shows five modes side by side: original, ASTC at the same size, ASTC at the same quality, codec A decoded at load, codec A decoded per pixel.
+
+![Unity demo, mode 4: codec A decoded once at load](results/figures/unity/screen/mode_4.png)
+
+The compute decoder was checked against the PyTorch decode on every value of every level: 828 of 44,739,240 values differ, each by 1 of 255. The per-pixel mode takes 169 to 360 ms per frame, which is the reason the texel cache exists. The texel cache is not ported to Unity. Write-up with every check and timing: [`docs/unity-demo.md`](docs/unity-demo.md).
+
+## How the codec works
+
+- One latent grid at half the texture's resolution, 8 channels, 2 bits per value.
+- To decode a texel, a 64,64 MLP (8,328 weights, stored as 16-bit floats) reads the 4 nearest latent vectors, a position code and the mip level, and returns all 8 channels at once.
+- Compression is training: the grid and the MLP are fitted to one material. The file is the grid plus the weights.
+- One grid serves two mip levels, and the smaller grids use 4 bits. The whole chain adds 13% to level 0. An ASTC chain adds 33%.
+- One file can carry a second, cheaper decoder for the same latents (0.1% to 0.3% more file).
+
+Part of the gain is that ASTC compresses each texture alone, while one set of latents stores what the maps share.
+
+## What is not here
+
+- No phone. Every runtime number is from one laptop GPU.
+- No engine around the texel cache, and no anisotropic filtering.
+- Quality is PSNR and normal angle, with an SSIM check at one rate. No perceptual metric.
+- Eight materials from two sources. The design was tuned on the hutong wall; the other seven saw the frozen recipe once. It is not a benchmark.
+- Codec B (latents stored as ASTC so the hardware can filter them) only ties ASTC. It is kept as a negative result, with two other side results, at the end of `docs/astc-vs-ours.md`.
+
+## Run it
+
+Measured with Python 3.15, PyTorch 2.15 and astcenc 5.7.1 on macOS (Apple silicon). Training uses MPS when it is there and the CPU when it is not. The shader programs need macOS and Metal.
+
+```
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/fetch_assets.py        # astcenc (2 MB) and six CC0 materials (about 420 MB download)
+
+for t in tests/test_*.py; do .venv/bin/python $t; done
+```
+
+Compress one material with a full mip chain, then decode it from the files and score it:
+
+```
+.venv/bin/python compress.py --material textures/standin_bricks/material.json --target-bpp 4.57 --mips
+.venv/bin/python evaluate.py
+```
+
+For a first try in a few seconds, add `--size 512 --steps 3000`.
+
+The headline runs are `.venv/bin/python experiments/p12_6_chain_decay.py 2 hutong2k` and the same for the other seven keys in that script (run it from the repo root; seeds through the `SEED` variable), and `scripts/headline_report.py` builds the table from the run records. Every run appends one line to `results/runs.jsonl`; the 1,654 lines in the repo are the runs behind every number here, and the tables name them by id.
+
+For the Unity demo, run `.venv/bin/python scripts/unity_export.py` once (it writes the uncompressed reference chain, which is not in the repo), then open `unity/` in Unity and press Play in `Assets/Scenes/Demo.unity`.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `ntc/` | The codec: model, training, mip chain, file format, ASTC wrapper, metrics |
+| `compress.py`, `evaluate.py` | Command line: train and write a file; decode a file and score it |
+| `experiments/` | One script per experiment (`p0` to `p16`) |
+| `scripts/` | Reports, figures, plane renders, the cache simulation, shader drivers |
+| `shader/` | Metal programs: decode timing, the mip chain with filtering, the texel cache prototype |
+| `unity/` | The engine demo |
+| `results/` | Run records, tables and figures |
+| `tests/` | Checks on the metrics, the file format, the mip chain and the cache rules |
+
+## Other projects
+
+Read on 2 Dec 2026, from each project's own pages. I have not run any of them, so the table gives what each one reports. It does not rank them.
+
+| Project | What it is | Baseline it reports | Filtering at runtime |
+|---|---|---|---|
+| [NVIDIA RTXNTC](https://github.com/NVIDIA-RTX/RTXNTC) | The production SDK, with a CUDA compressor | BCn: 2.5 MB against 12 MB for a 2K material | Stochastic filtering with a denoiser or DLSS; a feedback mode that decodes visible tiles to BCn (DX12) |
+| [Intel TSNC sample](https://github.com/GameTechDev/TextureSetNeuralCompressionSample) | Latents stored as BC1 textures, small MLP | Uncompressed and BC, with FLIP | The hardware filters the latents |
+| [richgel999/nntc](https://github.com/richgel999/nntc) | No network: two texture samples and one small matrix per pixel | Not stated | Full hardware filtering |
+| [adprogit/mini_neural_texture_compr](https://github.com/adprogit/mini_neural_texture_compr) | PyTorch and WebGPU rebuild of the NVIDIA paper | Downsampling at equal rate, one material | Bilinear, mip 0 only |
+| [bhouston/three-ntc](https://github.com/bhouston/three-ntc) | three.js loader and in-browser trainer | No quality numbers | Not described |
+| [mmathew23/neural-compression-textures](https://github.com/mmathew23/neural-compression-textures) | PyTorch rebuild of the NVIDIA paper | No numbers | Python only |
+
+What this repo adds to that list:
+
+- ASTC as the baseline, at its strongest: `-exhaustive`, the best mix of block sizes, a full mip chain, three seeds. None of the pages above compares with ASTC.
+- A way to run with no TAA and no denoiser, measured in Metal: the texel cache.
+- A run record for every number, tables per material, and the results that went against the codec.
+
+What the others have and this repo does not: fast compression (NVIDIA compresses on the GPU with CUDA; this takes minutes per material), BCn output, latents the hardware can filter (Intel, nntc), and a maintained SDK.
+
+## Prior work
+
+- Vaidyanathan et al., "Random-Access Neural Compression of Material Textures", SIGGRAPH 2023, and NVIDIA's RTXNTC SDK. The latent grids, the small MLP, one grid for two mip levels and stochastic filtering come from there. The SDK also describes inference on sample, on load and on feedback; the texel cache here is related to the third.
+- Belcour, "Neural Texture Compression using Hypernetworks", arXiv 2606.26913, 2026. Several decoder sizes on the same latents is that paper's idea. This repo measures it.
+- Shi et al., "Neural Block Compression: Variable Bitrates Feature Blocks for Texture Representation", AAAI 2025.
+
+## License
+
+The code and documents are under the MIT license (`LICENSE`). The textures and tools have their own terms; see [`THIRD_PARTY.md`](THIRD_PARTY.md).

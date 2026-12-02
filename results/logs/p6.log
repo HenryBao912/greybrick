@@ -1,0 +1,14 @@
+r0424 p6_only_color_d2c1b2         hutong_wall    1024  bpp  0.676  all   4.75  col  33.09  nrm   3.50  rgh   1.11  ao   2.47  ang 126.82    110s
+r0425 p6_only_color_d2c2b2         hutong_wall    1024  bpp  1.184  all   4.71  col  35.31  nrm   3.96  rgh   1.41  ao   1.10  ang 116.70    103s
+r0429 p6_only_color_d2c3b2         hutong_wall    1024  bpp  1.692  all   4.49  col  37.19  nrm   3.58  rgh   1.25  ao   1.10  ang 128.14    122s
+r0430 p6_only_color_d2c4b2         hutong_wall    1024  bpp  2.199  all   5.08  col  38.93  nrm   4.07  rgh   2.09  ao   1.61  ang 122.55    129s
+r0434 p6_only_color_d2c6b2         hutong_wall    1024  bpp  3.215  all   4.45  col  41.76  nrm   3.56  rgh   1.10  ao   1.10  ang 126.94    181s
+r0436 p6_only_normal_d2c2b2        hutong_wall    1024  bpp  1.184  all   6.69  col  12.11  nrm  25.73  rgh   1.20  ao   1.18  ang  7.20    125s
+r0439 p6_only_normal_d2c3b2        hutong_wall    1024  bpp  1.692  all   6.20  col   9.08  nrm  27.75  rgh   1.16  ao   1.10  ang  5.72    116s
+r0443 p6_only_normal_d2c4b2        hutong_wall    1024  bpp  2.199  all   6.68  col  10.30  nrm  29.32  rgh   1.76  ao   1.14  ang  4.75    134s
+r0445 p6_only_normal_d2c6b2        hutong_wall    1024  bpp  3.215  all   6.43  col   8.53  nrm  32.08  rgh   2.08  ao   1.10  ang  3.47    200s
+r0446 p6_only_normal_d2c8b2        hutong_wall    1024  bpp  4.231  all   6.19  col   8.16  nrm  33.88  rgh   1.11  ao   1.61  ang  2.82    227s
+r0447 p6_only_packed_d2c1b2        hutong_wall    1024  bpp  0.676  all   7.14  col  12.07  nrm   3.45  rgh  34.26  ao  26.53  ang 124.91    125s
+r0450 p6_only_packed_d2c2b2        hutong_wall    1024  bpp  1.184  all   7.31  col  12.94  nrm   3.52  rgh  36.45  ao  29.55  ang 119.40    124s
+r0451 p6_only_packed_d2c3b2        hutong_wall    1024  bpp  1.692  all   6.16  col   7.92  nrm   3.15  rgh  37.72  ao  31.59  ang 123.55    146s
+r0453 p6_only_packed_d2c4b2        hutong_wall    1024  bpp  2.199  all   7.13  col  10.71  nrm   3.66  rgh  38.61  ao  33.22  ang 119.78    169s

@@ -1,0 +1,386 @@
+{
+ "full trilinear, 8 decodes|default|trilinear": {
+  "min": 5.066846328253888,
+  "max": 14.152832792346807,
+  "median": 7.220406402930536,
+  "above": 8
+ },
+ "full trilinear, 8 decodes|steep|trilinear": {
+  "min": 1.6554644837765622,
+  "max": 9.039094155078693,
+  "median": 5.480972263619783,
+  "above": 8
+ },
+ "full trilinear, 8 decodes|grazing|trilinear": {
+  "min": 7.86475863111405,
+  "max": 17.137795586008806,
+  "median": 9.194469024872756,
+  "above": 8
+ },
+ "full trilinear, 8 decodes|close|trilinear": {
+  "min": 1.0088269335847855,
+  "max": 9.205278437662642,
+  "median": 4.61367842597225,
+  "above": 8
+ },
+ "two blocks, 2 decodes|default|trilinear": {
+  "min": -1.3096142053344195,
+  "max": 4.70992244155487,
+  "median": 2.2093048069366077,
+  "above": 7
+ },
+ "two blocks, 2 decodes|steep|trilinear": {
+  "min": -3.1089350685809194,
+  "max": 3.989017358113607,
+  "median": 2.1794145347835414,
+  "above": 6
+ },
+ "two blocks, 2 decodes|grazing|trilinear": {
+  "min": 0.3972828641554216,
+  "max": 5.362590389377445,
+  "median": 2.6184564317469032,
+  "above": 8
+ },
+ "two blocks, 2 decodes|close|trilinear": {
+  "min": -0.6246133590556227,
+  "max": 5.561587880985421,
+  "median": 4.064286969164852,
+  "above": 7
+ },
+ "one block, 1 decode|default|trilinear": {
+  "min": -3.903851429221689,
+  "max": 2.5356861358894243,
+  "median": 0.20611930979621107,
+  "above": 4
+ },
+ "one block, 1 decode|steep|trilinear": {
+  "min": -4.48479480375164,
+  "max": 2.802006419392626,
+  "median": 1.0631226184865792,
+  "above": 5
+ },
+ "one block, 1 decode|grazing|trilinear": {
+  "min": -1.9880987277856903,
+  "max": 3.0765415601200132,
+  "median": 0.30699179919711383,
+  "above": 4
+ },
+ "one block, 1 decode|close|trilinear": {
+  "min": -1.5442093523686538,
+  "max": 4.887611546943184,
+  "median": 3.496136461038448,
+  "above": 7
+ },
+ "greedy, 1 decode|default|trilinear": {
+  "min": -2.7663124890948367,
+  "max": 3.0524706520000784,
+  "median": 0.8319719618453583,
+  "above": 6
+ },
+ "greedy, 1 decode|steep|trilinear": {
+  "min": -4.843328738130836,
+  "max": 2.4375240522924067,
+  "median": 0.8204974650951389,
+  "above": 5
+ },
+ "greedy, 1 decode|grazing|trilinear": {
+  "min": -0.3670532204852961,
+  "max": 3.582288233321691,
+  "median": 1.155561018746159,
+  "above": 5
+ },
+ "greedy, 1 decode|close|trilinear": {
+  "min": -0.9080667958570672,
+  "max": 5.09551085034844,
+  "median": 3.5720695157722613,
+  "above": 7
+ },
+ "point sampling, 1 decode, nothing shared|default|trilinear": {
+  "min": -6.35214478765198,
+  "max": -0.6847484390455705,
+  "median": -2.4909330947674118,
+  "above": 0
+ },
+ "point sampling, 1 decode, nothing shared|steep|trilinear": {
+  "min": -7.0270859786056405,
+  "max": -0.16415904313850405,
+  "median": -1.5977483531620287,
+  "above": 0
+ },
+ "point sampling, 1 decode, nothing shared|grazing|trilinear": {
+  "min": -5.746452581895145,
+  "max": -0.6832174988753046,
+  "median": -2.9738595629512385,
+  "above": 0
+ },
+ "point sampling, 1 decode, nothing shared|close|trilinear": {
+  "min": -6.204650389640001,
+  "max": 0.08395692538832833,
+  "median": -1.3083924471719222,
+  "above": 1
+ },
+ "32,32 full trilinear, 8 decodes|default|trilinear": {
+  "min": 3.6637242636546716,
+  "max": 11.16927101164545,
+  "median": 6.190274779093478,
+  "above": 8
+ },
+ "32,32 full trilinear, 8 decodes|steep|trilinear": {
+  "min": 0.7355193805134164,
+  "max": 6.711643169010742,
+  "median": 4.7276739386561655,
+  "above": 8
+ },
+ "32,32 full trilinear, 8 decodes|grazing|trilinear": {
+  "min": 5.938110455924004,
+  "max": 13.308827393506931,
+  "median": 7.559246999910808,
+  "above": 8
+ },
+ "32,32 full trilinear, 8 decodes|close|trilinear": {
+  "min": 0.4186255223552564,
+  "max": 6.47743400303159,
+  "median": 4.161628199343152,
+  "above": 8
+ },
+ "32,32 two blocks, 2 decodes|default|trilinear": {
+  "min": -1.5785762159125767,
+  "max": 4.410242910818955,
+  "median": 1.9412348334978518,
+  "above": 7
+ },
+ "32,32 two blocks, 2 decodes|steep|trilinear": {
+  "min": -3.348803708275369,
+  "max": 3.6960273473040814,
+  "median": 1.8737320446675003,
+  "above": 5
+ },
+ "32,32 two blocks, 2 decodes|grazing|trilinear": {
+  "min": 0.1267346049438416,
+  "max": 5.1467872337898655,
+  "median": 2.217799372155717,
+  "above": 8
+ },
+ "32,32 two blocks, 2 decodes|close|trilinear": {
+  "min": -1.0490369219795497,
+  "max": 5.04340593066707,
+  "median": 3.5846213452031446,
+  "above": 7
+ },
+ "32,32 one block, 1 decode|default|trilinear": {
+  "min": -4.1045469964677395,
+  "max": 2.34408044081783,
+  "median": 0.016238230679920918,
+  "above": 4
+ },
+ "32,32 one block, 1 decode|steep|trilinear": {
+  "min": -4.684888995336479,
+  "max": 2.5793078284059234,
+  "median": 0.8343456812861891,
+  "above": 5
+ },
+ "32,32 one block, 1 decode|grazing|trilinear": {
+  "min": -2.1810513206509867,
+  "max": 2.960184405187128,
+  "median": 0.1380539435711725,
+  "above": 4
+ },
+ "32,32 one block, 1 decode|close|trilinear": {
+  "min": -1.9034844895730743,
+  "max": 4.44020388982986,
+  "median": 3.149001908883683,
+  "above": 6
+ },
+ "full trilinear, 8 decodes|default|ideal": {
+  "min": 1.4812903866187028,
+  "max": 3.670842696804904,
+  "median": 2.6521441685165463,
+  "above": 8
+ },
+ "full trilinear, 8 decodes|steep|ideal": {
+  "min": 1.259991194024309,
+  "max": 5.594252762831758,
+  "median": 4.197703941357357,
+  "above": 8
+ },
+ "full trilinear, 8 decodes|grazing|ideal": {
+  "min": 1.6488317349416377,
+  "max": 3.198406787756255,
+  "median": 2.2357360980703973,
+  "above": 8
+ },
+ "full trilinear, 8 decodes|close|ideal": {
+  "min": 0.8718147173137041,
+  "max": 4.560406233267884,
+  "median": 3.417393380475552,
+  "above": 8
+ },
+ "two blocks, 2 decodes|default|ideal": {
+  "min": 0.047216704307324164,
+  "max": 2.9936322478800896,
+  "median": 1.9764689774933117,
+  "above": 8
+ },
+ "two blocks, 2 decodes|steep|ideal": {
+  "min": -2.0308107288594712,
+  "max": 3.508225666411523,
+  "median": 1.6175833017567154,
+  "above": 7
+ },
+ "two blocks, 2 decodes|grazing|ideal": {
+  "min": 0.9691698843994274,
+  "max": 2.8249955189423446,
+  "median": 1.7904169080219283,
+  "above": 8
+ },
+ "two blocks, 2 decodes|close|ideal": {
+  "min": -0.10515270675264787,
+  "max": 4.2383526752550225,
+  "median": 3.219911935798285,
+  "above": 7
+ },
+ "one block, 1 decode|default|ideal": {
+  "min": -1.4153614767523024,
+  "max": 2.1190890684029995,
+  "median": 0.9971533003517052,
+  "above": 7
+ },
+ "one block, 1 decode|steep|ideal": {
+  "min": -3.2012680934059574,
+  "max": 2.6305675784677547,
+  "median": 0.6258035439036309,
+  "above": 5
+ },
+ "one block, 1 decode|grazing|ideal": {
+  "min": 0.10238816426903696,
+  "max": 2.1684211447856683,
+  "median": 1.142792140886046,
+  "above": 8
+ },
+ "one block, 1 decode|close|ideal": {
+  "min": -0.7430784619713791,
+  "max": 3.764977873078177,
+  "median": 2.836196439464759,
+  "above": 7
+ },
+ "greedy, 1 decode|default|ideal": {
+  "min": -0.9138862485404289,
+  "max": 2.1819036568729224,
+  "median": 1.1416743966126734,
+  "above": 7
+ },
+ "greedy, 1 decode|steep|ideal": {
+  "min": -3.5848033750829558,
+  "max": 2.1917838834836445,
+  "median": 0.3968017474143952,
+  "above": 5
+ },
+ "greedy, 1 decode|grazing|ideal": {
+  "min": 0.36172063114381814,
+  "max": 2.2326812744151567,
+  "median": 1.1899869378389187,
+  "above": 8
+ },
+ "greedy, 1 decode|close|ideal": {
+  "min": -0.337678393574393,
+  "max": 3.8851976067140264,
+  "median": 2.9153660932533008,
+  "above": 7
+ },
+ "point sampling, 1 decode, nothing shared|default|ideal": {
+  "min": -2.447742390143837,
+  "max": 0.8520172148459189,
+  "median": -0.3012890433050117,
+  "above": 3
+ },
+ "point sampling, 1 decode, nothing shared|steep|ideal": {
+  "min": -5.249201824619114,
+  "max": 0.16989777383624372,
+  "median": -1.5214485953791144,
+  "above": 2
+ },
+ "point sampling, 1 decode, nothing shared|grazing|ideal": {
+  "min": -0.7506423896234153,
+  "max": 1.1872413655672744,
+  "median": -0.001772761682683921,
+  "above": 4
+ },
+ "point sampling, 1 decode, nothing shared|close|ideal": {
+  "min": -4.42796595733526,
+  "max": 0.5359930474734291,
+  "median": -0.619469919638652,
+  "above": 2
+ },
+ "32,32 full trilinear, 8 decodes|default|ideal": {
+  "min": 1.28479432601155,
+  "max": 3.5251601436082787,
+  "median": 2.4753043619171464,
+  "above": 8
+ },
+ "32,32 full trilinear, 8 decodes|steep|ideal": {
+  "min": 0.876852722548378,
+  "max": 5.2651607861311405,
+  "median": 3.685715438810389,
+  "above": 8
+ },
+ "32,32 full trilinear, 8 decodes|grazing|ideal": {
+  "min": 1.489741758131025,
+  "max": 3.026572476440627,
+  "median": 1.9733958091640655,
+  "above": 8
+ },
+ "32,32 full trilinear, 8 decodes|close|ideal": {
+  "min": 0.4923488547827617,
+  "max": 4.191756362336111,
+  "median": 3.1045669395763777,
+  "above": 8
+ },
+ "32,32 two blocks, 2 decodes|default|ideal": {
+  "min": -0.10140478363662453,
+  "max": 2.8811299784268662,
+  "median": 1.8321556615953245,
+  "above": 7
+ },
+ "32,32 two blocks, 2 decodes|steep|ideal": {
+  "min": -2.212962229188186,
+  "max": 3.3060703886277594,
+  "median": 1.411459059622553,
+  "above": 6
+ },
+ "32,32 two blocks, 2 decodes|grazing|ideal": {
+  "min": 0.8434131030474461,
+  "max": 2.6806886048390695,
+  "median": 1.6145836869524466,
+  "above": 8
+ },
+ "32,32 two blocks, 2 decodes|close|ideal": {
+  "min": -0.4197036549900446,
+  "max": 3.917851027985069,
+  "median": 2.910408338068814,
+  "above": 7
+ },
+ "32,32 one block, 1 decode|default|ideal": {
+  "min": -1.5464301189867058,
+  "max": 2.0273984130837626,
+  "median": 0.8817640322232663,
+  "above": 7
+ },
+ "32,32 one block, 1 decode|steep|ideal": {
+  "min": -3.3602096210404397,
+  "max": 2.469478679193262,
+  "median": 0.47103033251853255,
+  "above": 5
+ },
+ "32,32 one block, 1 decode|grazing|ideal": {
+  "min": -0.012647894650541502,
+  "max": 2.0283173025031758,
+  "median": 0.9966484100462765,
+  "above": 7
+ },
+ "32,32 one block, 1 decode|close|ideal": {
+  "min": -1.026024256520202,
+  "max": 3.4787188235968145,
+  "median": 2.5359065147977304,
+  "above": 7
+ }
+}

@@ -1,0 +1,12 @@
+r0064 p2_2c_d2c2b2                 hutong_wall    1024  bpp  1.149  all  25.41  col  29.17  nrm  22.84  rgh  36.34  ao  24.51  ang 10.03     59s
+r0066 p2_2c_d2c4b2                 hutong_wall    1024  bpp  2.153  all  27.67  col  32.52  nrm  24.97  rgh  39.54  ao  26.32  ang  7.78     55s
+r0068 p2_2c_d2c6b2                 hutong_wall    1024  bpp  3.156  all  28.85  col  33.20  nrm  26.28  rgh  39.89  ao  27.41  ang  6.71     61s
+r0070 p2_2c_d2c12b2                hutong_wall    1024  bpp  6.168  all  30.81  col  34.08  nrm  28.53  rgh  40.74  ao  29.29  ang  5.20     80s
+r0072 p2_2c_d2c16b2                hutong_wall    1024  bpp  8.176  all  31.44  col  34.14  nrm  29.36  rgh  40.79  ao  29.90  ang  4.81     92s
+r0075 p2_2c_d2c24b2                hutong_wall    1024  bpp 12.192  all  32.22  col  34.58  nrm  30.26  rgh  41.21  ao  30.66  ang  4.34    114s
+r0076 p2_2c_hi_d2c8b4              hutong_wall    1024  bpp  8.160  all  32.68  col  35.04  nrm  30.96  rgh  41.18  ao  30.47  ang  3.99     69s
+r0078 p2_2c_hi_d1c4b2              hutong_wall    1024  bpp  8.153  all  32.25  col  34.18  nrm  30.99  rgh  40.78  ao  29.40  ang  4.23     74s
+r0080 p2_2c_hi_d2c12b4             hutong_wall    1024  bpp 12.168  all  34.12  col  35.91  nrm  32.40  rgh  41.97  ao  32.68  ang  3.36     76s
+r0082 p2_2c_hi_d1c6b2              hutong_wall    1024  bpp 12.156  all  35.45  col  37.17  nrm  34.35  rgh  42.53  ao  32.60  ang  2.88     90s
+r0084 p2_2c_lo_d4c8b2              hutong_wall    1024  bpp  1.160  all  26.10  col  31.17  nrm  23.37  rgh  38.36  ao  24.69  ang  9.31     41s
+r0085 p2_2c_lo_d4c16b2             hutong_wall    1024  bpp  2.176  all  27.07  col  31.73  nrm  24.38  rgh  38.85  ao  25.79  ang  8.25     45s

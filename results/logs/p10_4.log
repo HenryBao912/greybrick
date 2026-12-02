@@ -1,0 +1,91 @@
+r0813 cli_hutong_wall_A_4bpp       hutong_wall    2048  bpp  4.029  all  34.39  col  35.34  nrm  32.89  rgh  42.00  ao  33.66  ang  3.29    213s
+wrote out/time_lazy_A_quality_2048/hutong_wall_A_4bpp: 2112272 bytes counted (4.029 bpp), compression time 213 s
+r0814 p10_3_mip_hutong2k_c8_s96k_d4_lb4_mobile hutong_wall    2048  chain bpp  4.538  PSNR by level: 32.94  34.92  33.00  37.03  33.81  35.37    254s
+r0815 p10_3_mip_standin2k_c8_s96k_d4_lb4_mobile standin_bricks 2048  chain bpp  4.538  PSNR by level: 31.94  32.92  31.57  31.86  29.96  30.71    262s
+r0816 p10_1_hutong4k_lazy_s256k    hutong_wall_4k 4096  bpp  4.007  all  36.26  col  36.70  nrm  35.05  rgh  42.70  ao  35.85  ang  2.60    795s
+r0817 p10_3_mip_hutong2k_c5_s96k_d4_lb4 hutong_wall    2048  chain bpp  2.862  PSNR by level: 31.86  34.31  32.39  37.54  34.46  38.63    277s
+r0818 p10_3_astc_chain_hutong2k_c12x12_n12x12_p12x12 hutong_wall    2048  chain bpp  3.584  PSNR by level: 27.70  27.02  28.24  29.78  31.24  32.85      8s
+r0819 p10_3_astc_chain_hutong2k_c10x10_n6x6_p12x12 hutong_wall    2048  chain bpp  7.675  PSNR by level: 32.04  30.50  31.16  32.12  32.82  33.63      8s
+r0820 p10_3_mip_standin2k_c5_s96k_d4_lb4 standin_bricks 2048  chain bpp  2.862  PSNR by level: 31.25  32.76  32.84  35.33  31.96  33.64    282s
+r0821 p10_3_astc_chain_standin2k_c12x12_n12x12_p12x12 standin_bricks 2048  chain bpp  3.584  PSNR by level: 31.09  30.60  30.06  28.98  27.67  27.94      9s
+r0822 p10_3_mip_woodfloor051_c8_s96k_d4_lb4_mobile acg_woodfloor051 2048  chain bpp  4.538  PSNR by level: 43.44  44.47  46.40  46.84  47.32  48.40    237s
+r0823 p10_3_mip_rock035_c8_s96k_d4_lb4_mobile acg_rock035    2048  chain bpp  4.538  PSNR by level: 29.85  31.65  30.89  34.74  32.33  36.39    977s
+r0824 p10_3_mip_ground054_c8_s96k_d4_lb4_mobile acg_ground054  2048  chain bpp  4.538  PSNR by level: 31.17  34.71  37.94  41.26  39.42  41.74    224s
+r0825 p10_3_mip_tiles101_c8_s96k_d4_lb4_mobile acg_tiles101   2048  chain bpp  4.538  PSNR by level: 36.18  36.08  33.38  33.10  32.55  34.36    222s
+r0826 p10_3_mip_bark012_c8_s96k_d4_lb4_mobile acg_bark012    2048  chain bpp  4.538  PSNR by level: 29.36  31.28  29.27  34.08  30.22  28.38    224s
+r0827 p10_3_mip_fabric061_c8_s96k_d4_lb4_mobile acg_fabric061  2048  chain bpp  4.538  PSNR by level: 31.85  34.56  35.96  37.82  35.57  38.74    226s
+r0828 p10_3_astc_chain_hutong2k_c12x12_n5x5_p12x12 hutong_wall    2048  chain bpp  9.236  PSNR by level: 33.05  31.83  32.22  32.58  32.81  33.52      8s
+r0829 p10_3_astc_chain_woodfloor051_c10x10_n12x12_p12x12 acg_woodfloor051 2048  chain bpp  4.106  PSNR by level: 42.88  42.69  42.66  42.80  43.15  43.18      4s
+r0830 p10_3_astc_chain_woodfloor051_c8x8_n12x12_p12x12 acg_woodfloor051 2048  chain bpp  5.056  PSNR by level: 43.94  43.64  43.54  43.77  44.49  44.51      4s
+r0831 p10_3_astc_chain_rock035_c12x12_n10x10_p12x12 acg_rock035    2048  chain bpp  4.106  PSNR by level: 24.35  24.20  24.73  25.54  26.73  28.18      8s
+r0832 p10_3_astc_chain_rock035_c12x12_n5x5_p12x12 acg_rock035    2048  chain bpp  9.236  PSNR by level: 29.97  29.50  29.85  30.57  31.75  33.11      8s
+r0833 p10_3_astc_chain_ground054_c12x12_n10x10_p12x12 acg_ground054  2048  chain bpp  4.106  PSNR by level: 26.96  29.86  32.97  33.20  32.09  31.95      9s
+r0834 p10_3_astc_chain_ground054_c8x8_n5x5_p12x12 acg_ground054  2048  chain bpp 10.708  PSNR by level: 31.53  33.69  36.70  38.14  37.72  37.43      8s
+r0835 p10_3_astc_chain_tiles101_c10x10_n12x12_p12x12 acg_tiles101   2048  chain bpp  4.106  PSNR by level: 32.53  28.46  26.21  26.07  25.67  29.08      4s
+r0836 p10_3_astc_chain_tiles101_c6x6_n12x12_p12x12 acg_tiles101   2048  chain bpp  7.153  PSNR by level: 37.88  35.19  33.73  33.34  33.61  34.96      4s
+r0837 p10_3_astc_chain_bark012_c12x12_n10x10_p12x12 acg_bark012    2048  chain bpp  4.106  PSNR by level: 26.05  25.03  25.45  26.70  28.79  31.89      9s
+r0838 p10_3_astc_chain_bark012_c8x8_n6x6_p12x12 acg_bark012    2048  chain bpp  8.625  PSNR by level: 29.80  28.16  28.19  29.03  30.82  33.87      8s
+r0839 p10_3_astc_chain_fabric061_c12x12_n10x10_p12x12 acg_fabric061  2048  chain bpp  4.106  PSNR by level: 27.61  28.55  28.85  26.92  24.29  45.23      9s
+r0840 p10_3_astc_chain_fabric061_c8x8_n6x6_p10x10 acg_fabric061  2048  chain bpp  9.148  PSNR by level: 31.98  32.78  32.68  34.38  40.37  46.71      8s
+# Full mip chain, 2048: codec A (MLP 16,16, 8 channels, shared grids, 4-bit small grids) against ASTC
+
+Hutong wall: downsampled from an 8K source. All others: ambientCG 2K files as shipped.
+Chain bpp = all bits of all levels / texels of level 0. Level 0 is 2048x2048, level 5 is 64x64.
+
+## Summary
+
+| material | ours: chain bpp (run) | ours: level 0 dB | cost of the chain on level 0 dB | gain on level 0 at equal chain memory dB (mip 0 only: earlier table) | smallest gain on levels 0 to 5 dB | ASTC chain bpp for our level-0 quality (run) | memory ratio, full chain (mip 0 only) | our worst level against that ASTC chain dB |
+|---|---|---|---|---|---|---|---|---|
+| hutong_wall | 4.54 (r0814) | 32.94 | -0.29 | +4.35 (+3.21) | +2.30 | 9.24 (r0828) | 2.04x (1.82x) | -0.11 |
+| acg_tiles101 | 4.54 (r0825) | 36.18 | -1.06 | +3.65 (+2.35) | +3.65 | 7.15 (r0836) | 1.58x (1.34x) | -1.70 |
+| acg_ground054 | 4.54 (r0824) | 31.17 | -0.23 | +4.22 (+3.40) | +4.22 | 10.71 (r0834) | 2.36x (2.00x) | -0.36 |
+| acg_woodfloor051 | 4.54 (r0822) | 43.44 | -0.07 | +0.56 (-0.96) | +0.56 | 5.06 (r0830) | 1.11x (0.95x) | -0.49 |
+| acg_fabric061 | 4.54 (r0827) | 31.85 | -0.45 | +4.24 (+2.78) | -6.49 | 9.15 (r0840) | 2.02x (1.89x) | -7.97 |
+| acg_rock035 | 4.54 (r0823) | 29.85 | -0.40 | +5.49 (+4.50) | +5.49 | 9.24 (r0832) | 2.04x (1.92x) | -0.12 |
+| acg_bark012 | 4.54 (r0826) | 29.36 | -0.55 | +3.32 (+2.40) | -3.51 | 8.63 (r0838) | 1.90x (1.71x) | -5.49 |
+| standin_bricks | 4.54 (r0815) | 31.94 | +0.05 | +0.33 (-0.88) | +0.33 | 4.63 (r0793) | 1.02x (0.86x) | -0.09 |
+
+Level-0 gain at equal chain memory: +0.33 to +5.49 dB, median +3.93. Memory ratio with the full chain: 1.02x to 2.36x, median 1.96x (8 materials).
+
+## PSNR per level (all channels), ours against the ASTC chain of equal memory
+
+| material | codec (chain bpp, run) | level 0 | level 1 | level 2 | level 3 | level 4 | level 5 |
+|---|---|---|---|---|---|---|---|
+| hutong_wall | ours (4.54, r0814) | 32.94 | 34.92 | 33.00 | 37.03 | 33.81 | 35.37 |
+| | ASTC (4.11, r0776) | 28.59 | 27.69 | 28.79 | 30.23 | 31.51 | 32.96 |
+| acg_tiles101 | ours (4.54, r0825) | 36.18 | 36.08 | 33.38 | 33.10 | 32.55 | 34.36 |
+| | ASTC (4.11, r0835) | 32.53 | 28.46 | 26.21 | 26.07 | 25.67 | 29.08 |
+| acg_ground054 | ours (4.54, r0824) | 31.17 | 34.71 | 37.94 | 41.26 | 39.42 | 41.74 |
+| | ASTC (4.11, r0833) | 26.96 | 29.86 | 32.97 | 33.20 | 32.09 | 31.95 |
+| acg_woodfloor051 | ours (4.54, r0822) | 43.44 | 44.47 | 46.40 | 46.84 | 47.32 | 48.40 |
+| | ASTC (4.11, r0829) | 42.88 | 42.69 | 42.66 | 42.80 | 43.15 | 43.18 |
+| acg_fabric061 | ours (4.54, r0827) | 31.85 | 34.56 | 35.96 | 37.82 | 35.57 | 38.74 |
+| | ASTC (4.11, r0839) | 27.61 | 28.55 | 28.85 | 26.92 | 24.29 | 45.23 |
+| acg_rock035 | ours (4.54, r0823) | 29.85 | 31.65 | 30.89 | 34.74 | 32.33 | 36.39 |
+| | ASTC (4.11, r0831) | 24.35 | 24.20 | 24.73 | 25.54 | 26.73 | 28.18 |
+| acg_bark012 | ours (4.54, r0826) | 29.36 | 31.28 | 29.27 | 34.08 | 30.22 | 28.38 |
+| | ASTC (4.11, r0837) | 26.05 | 25.03 | 25.45 | 26.70 | 28.79 | 31.89 |
+| standin_bricks | ours (4.54, r0815) | 31.94 | 32.92 | 31.57 | 31.86 | 29.96 | 30.71 |
+| | ASTC (4.11, r0780) | 31.60 | 31.05 | 30.52 | 29.38 | 27.80 | 27.99 |
+# Full mip chain, 2048: codec A (MLP 64,64, 5 channels, shared grids, 4-bit small grids) against ASTC
+
+Hutong wall: downsampled from an 8K source. All others: ambientCG 2K files as shipped.
+Chain bpp = all bits of all levels / texels of level 0. Level 0 is 2048x2048, level 5 is 64x64.
+
+## Summary
+
+| material | ours: chain bpp (run) | ours: level 0 dB | cost of the chain on level 0 dB | gain on level 0 at equal chain memory dB (mip 0 only: earlier table) | smallest gain on levels 0 to 5 dB | ASTC chain bpp for our level-0 quality (run) | memory ratio, full chain (mip 0 only) | our worst level against that ASTC chain dB |
+|---|---|---|---|---|---|---|---|---|
+| hutong_wall | 2.86 (r0817) | 31.86 | -0.22 | +4.16 (+2.06) | +3.21 | 7.68 (r0819) | 2.68x (2.43x) | -0.18 |
+| standin_bricks | 2.86 (r0820) | 31.25 | -0.13 | +0.16 (-1.38) | +0.16 | 4.11 (r0780) | 1.43x (1.21x) | -0.35 |
+
+Level-0 gain at equal chain memory: +0.16 to +4.16 dB, median +2.16. Memory ratio with the full chain: 1.43x to 2.68x, median 2.06x (2 materials).
+
+## PSNR per level (all channels), ours against the ASTC chain of equal memory
+
+| material | codec (chain bpp, run) | level 0 | level 1 | level 2 | level 3 | level 4 | level 5 |
+|---|---|---|---|---|---|---|---|
+| hutong_wall | ours (2.86, r0817) | 31.86 | 34.31 | 32.39 | 37.54 | 34.46 | 38.63 |
+| | ASTC (3.58, r0818) | 27.70 | 27.02 | 28.24 | 29.78 | 31.24 | 32.85 |
+| standin_bricks | ours (2.86, r0820) | 31.25 | 32.76 | 32.84 | 35.33 | 31.96 | 33.64 |
+| | ASTC (3.58, r0821) | 31.09 | 30.60 | 30.06 | 28.98 | 27.67 | 27.94 |

@@ -1,0 +1,12 @@
+{
+  "name": "Ground054 (ambientCG, 2K, CC0). Extra control material, chosen by name before any result was seen.",
+  "source": "https://ambientcg.com/a/Ground054",
+  "license": "CC0",
+  "maps": {
+    "color": {"file": "Ground054_2K-PNG_Color.png", "channels": 3, "space": "srgb"},
+    "normal": {"file": "Ground054_2K-PNG_NormalGL.png", "channels": 3, "space": "linear", "renormalize": true,
+               "note": "OpenGL convention. Renormalized at load, like the stand-in, because ASTC normal mode assumes unit length."},
+    "roughness": {"file": "Ground054_2K-PNG_Roughness.png", "channels": 1, "space": "linear"},
+    "ao": {"file": "Ground054_2K-PNG_AmbientOcclusion.png", "channels": 1, "space": "linear"}
+  }
+}
