@@ -18,6 +18,8 @@ Eight materials at 2048x2048, full mip chain, three seeds. Codec A is 4.57 bits 
 | Level-0 quality at the same chain memory | +1.19 to +7.15 dB | +4.74 dB |
 | Mip levels 0 to 5 above ASTC, all seeds | 144 of 144 | |
 
+![Bits per pixel that Greybrick, RTXNTC and ASTC need for the same level-0 quality, one row per material](results/figures/headline.png)
+
 Full table with run ids: [`results/figures/headline_table.md`](results/figures/headline_table.md). The long comparison, row by row, with the limits of each number: [`docs/astc-vs-ours.md`](docs/astc-vs-ours.md).
 
 ### Against RTXNTC
@@ -137,7 +139,7 @@ Compress one material with a full mip chain, then decode it from the files and s
 
 For a first try in a few seconds, add `--size 512 --steps 3000`.
 
-The headline runs are `.venv/bin/python experiments/p12_6_chain_decay.py 2 hutong2k` and the same for the other seven keys in that script (run it from the repo root; seeds through the `SEED` variable), and `scripts/headline_report.py` builds the table from the run records. Every run appends one line to `results/runs.jsonl`; the 1,766 lines in the repo are the runs behind every number here, and the tables name them by id.
+The headline runs are `.venv/bin/python experiments/p12_6_chain_decay.py 2 hutong2k` and the same for the other seven keys in that script (run it from the repo root; seeds through the `SEED` variable), and `scripts/headline_report.py` builds the table from the run records. `scripts/plot_headline.py` draws the figure of the Result section from that table and the RTXNTC one. Every run appends one line to `results/runs.jsonl`; the 1,766 lines in the repo are the runs behind every number here, and the tables name them by id.
 
 For the Unity demo, run `.venv/bin/python scripts/unity_export.py` once (it writes the uncompressed reference chain, which is not in the repo), then open `unity/` in Unity and press Play in `Assets/Scenes/Demo.unity`.
 
