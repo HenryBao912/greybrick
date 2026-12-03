@@ -104,6 +104,8 @@ def train(model, target, cfg, curve_path=None, anchors=None):
         model.freeze()  # the shipped latents are always the rounded ones
     if dev.type == "mps":
         torch.mps.synchronize()
+    elif dev.type == "cuda":
+        torch.cuda.synchronize()
     seconds = time.time() - t0
     if curve_path:
         with open(curve_path, "w") as f:

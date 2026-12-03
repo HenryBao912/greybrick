@@ -26,7 +26,10 @@ _cache = {}
 
 
 def device():
-    return torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+    """MPS on a Mac, CUDA where there is an NVIDIA GPU, the CPU otherwise. Every run of 13 to 15 Nov 2026 was on MPS."""
+    if torch.backends.mps.is_available():
+        return torch.device("mps")
+    return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
 def get_material(manifest, size):

@@ -65,6 +65,8 @@ def train_mips(model, mips, cfg):
     model.freeze()
     if dev.type == "mps":
         torch.mps.synchronize()
+    elif dev.type == "cuda":
+        torch.cuda.synchronize()
     return time.time() - t0
 
 

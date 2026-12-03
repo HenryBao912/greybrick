@@ -3,6 +3,7 @@
     python scripts/fetch_assets.py              everything
     python scripts/fetch_assets.py astcenc      the ASTC encoder only (2 MB)
     python scripts/fetch_assets.py materials    the six materials only (about 420 MB of zips, 4 PNGs kept from each)
+    python scripts/fetch_assets.py bench30      the 30 benchmark materials of textures/bench30/selection.json (about 2 GB of zips)
 
 astcenc 5.7.1 goes to tools/astcenc/bin/astcenc, where ntc/astc.py looks for it. The zip is checked against the
 SHA-256 from the release page. Only the macOS build is fetched here, because that is the one every number in the
@@ -13,9 +14,11 @@ The hutong wall and the stand-in bricks are already in the repo.
 """
 import hashlib
 import io
+import json
 import os
 import platform
 import stat
+import struct
 import sys
 import urllib.request
 import zipfile
@@ -78,8 +81,68 @@ def fetch_materials():
         print("%s: wrote %d files" % (folder, len(names)))
 
 
+def png_size(data):
+    """Width and height from the IHDR chunk of a PNG file."""
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    return struct.unpack(">II", data[16:24])
+
+
+def fetch_one(asset, dest):
+    """Download one 2K-PNG pack and keep the four maps. Returns None, or the reason the pack cannot be used."""
+    names = ["%s_2K-PNG_%s.png" % (asset, m) for m in MAPS]
+    if all(os.path.exists(os.path.join(dest, n)) for n in names):
+        return None
+    data = download("https://ambientcg.com/get?file=%s_2K-PNG.zip" % asset)
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        inside = set(z.namelist())
+        for n in names:
+            if n not in inside:
+                return "the pack has no file %s" % n
+        files = {n: z.read(n) for n in names}
+    for n, d in files.items():
+        if png_size(d) != (2048, 2048):
+            return "%s is %s, not 2048x2048" % (n, png_size(d))
+    os.makedirs(dest, exist_ok=True)
+    for n, d in files.items():
+        with open(os.path.join(dest, n), "wb") as f:
+            f.write(d)
+    return None
+
+
+def fetch_bench30():
+    """The picks of scripts/select_materials.py. A pick whose pack does not hold four square 2048 maps is replaced
+    by the next reserve, and the replacement is written into the selection file with the reason (rule 4 there)."""
+    path = os.path.join(ROOT, "textures", "bench30", "selection.json")
+    sel = json.load(open(path))
+    picks, reserves, changed = list(sel["picks"]), list(sel["reserves"]), False
+    i = 0
+    while i < len(picks):
+        asset = picks[i]
+        print("%s: fetching" % asset, flush=True)
+        reason = fetch_one(asset, os.path.join(ROOT, "textures", "acg_" + asset.lower()))
+        if reason is None:
+            i += 1
+            continue
+        if not reserves:
+            raise SystemExit("%s cannot be used (%s) and no reserve is left" % (asset, reason))
+        new = reserves.pop(0)
+        print("%s: replaced by %s, because %s" % (asset, new, reason))
+        sel["replacements"].append({"removed": asset, "added": new, "reason": reason})
+        picks[i] = new
+        changed = True
+    if changed:
+        sel["picks"], sel["reserves"] = picks, reserves
+        with open(path, "w") as f:
+            json.dump(sel, f, indent=1)
+    print("bench30: %d materials ready, %d replaced" % (len(picks), len(sel["replacements"])))
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if what == "bench30":
+        fetch_bench30()
+        sys.exit(0)
     if what not in ("all", "astcenc", "materials"):
         raise SystemExit(__doc__)
     if what in ("all", "astcenc"):
