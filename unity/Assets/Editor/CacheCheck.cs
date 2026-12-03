@@ -24,6 +24,21 @@ public static class CacheCheck
     [MenuItem("Demo/Cache Check")]
     public static void Run()
     {
+        Check("Codec A, texel cache", "texel_cache_check", "mode 6 (texel cache)", true);
+    }
+
+    // The same checks for mode 7, the cache with ASTC tiles. Its picture is not the one of mode 4, because the tiles
+    // are compressed a second time, so here the differences are a measurement and not a pass or fail; only a
+    // pixel on a coarser level in a complete view fails.
+    //   Unity -batchmode -projectPath unity -executeMethod CacheCheck.RunCompressed -quit
+    [MenuItem("Demo/Cache Check, ASTC cache")]
+    public static void RunCompressed()
+    {
+        Check("Codec A, texel cache, ASTC", "texel_cache_astc_check", "mode 7 (texel cache with ASTC 4x4 tiles)", false);
+    }
+
+    static void Check(string modeName, string recordName, string what, bool exact)
+    {
         EditorSceneManager.OpenScene(SceneBuilder.ScenePath);
         demo = Object.FindFirstObjectByType<Demo>();
         demo.Load();
@@ -31,9 +46,12 @@ public static class CacheCheck
         target = new RenderTexture(Width, Height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         picture = new Texture2D(Width, Height, TextureFormat.RGB24, false);
         camera.targetTexture = target;
-        cacheMode = demo.sets.Count - 1;
+        for (int i = 0; i < demo.sets.Count; i++)
+        {
+            if (demo.sets[i].name == modeName) cacheMode = i;
+            if (demo.sets[i].name == "Codec A") loadMode = i;
+        }
         cache = demo.sets[cacheMode].cache;
-        for (int i = 0; i < demo.sets.Count; i++) if (demo.sets[i].name == "Codec A") loadMode = i;
         bool ok = true;
 
         // 1. Complete cache against decode at load.
@@ -59,15 +77,18 @@ public static class CacheCheck
                 byte[] loaded = Render();
                 int maxAbs = 0;
                 long differ = 0;
+                double squares = 0;
                 for (int i = 0; i < cached.Length; i++)
                 {
                     int d = System.Math.Abs(cached[i] - loaded[i]);
                     if (d > maxAbs) maxAbs = d;
                     if (d != 0) differ++;
+                    squares += (double)d * d;
                 }
-                if (maxAbs > 2 || coarser > 0) ok = false;
+                if ((exact && maxAbs > 2) || coarser > 0) ok = false;
+                double db = squares == 0 ? 999.0 : 10.0 * System.Math.Log10(255.0 * 255.0 * cached.Length / squares);
                 complete.Add("{\"view\": \"" + names[p] + "\", \"shown\": \"" + viewNames[v] + "\", \"values\": " + cached.Length
-                    + ", \"differ\": " + differ + ", \"max_abs\": " + maxAbs + ", \"wall_pixels\": " + wallPixels
+                    + ", \"differ\": " + differ + ", \"max_abs\": " + maxAbs + ", \"psnr\": " + RunLog.Num(db, "F2") + ", \"wall_pixels\": " + wallPixels
                     + ", \"pixels_on_a_coarser_level\": " + coarser + ", \"steps_to_fill\": " + steps
                     + ", \"slots_in_use\": " + cache.Used + "}");
             }
@@ -81,11 +102,12 @@ public static class CacheCheck
         paths.Add(Path("zoom", 120, 30, f => new Vector3(0f, 0f, Mathf.Lerp(-2.6f, -0.9f, f / 119f)),
             "straight towards the wall, from 2.6 m (levels 1 and 2) to 0.9 m (level 0); in between the whole wall is in view between levels 0 and 1, which is more tiles than the cache holds"));
 
-        string id = RunLog.Append("texel_cache_check",
-            "\"what\": \"mode 6 (texel cache) in the editor, 1920x1080 pictures, 8-bit RGB values\", "
+        string id = RunLog.Append(recordName,
+            "\"what\": \"" + what + " in the editor, 1920x1080 pictures, 8-bit RGB values, against codec A decoded at load; psnr 999 = identical\", "
+            + "\"cache_is_astc\": " + (cache.compressed ? "true" : "false") + ", "
             + "\"device\": \"" + SystemInfo.graphicsDeviceName + "\", \"unity\": \"" + Application.unityVersion + "\", "
-            + "\"cache\": {\"tile\": " + TexelCache.Tile + ", \"capacity_tiles\": " + TexelCache.Capacity + ", \"always_present_tiles\": 7"
-            + ", \"budget_tiles_per_frame\": " + TexelCache.Budget + ", \"cache_texture\": [" + cache.cacheA.width + ", " + cache.cacheA.height + "]"
+            + "\"cache\": {\"tile\": " + TexelCache.Tile + ", \"capacity_tiles\": " + cache.capacity + ", \"always_present_tiles\": 7"
+            + ", \"budget_tiles_per_frame\": " + TexelCache.Budget + ", \"cache_texture\": [" + cache.CacheWidth + ", " + cache.CacheHeight + "]"
             + ", \"cache_bytes\": " + cache.CacheBytes + ", \"latent_and_weight_bytes\": " + cache.LatentBytes + ", \"page_table_bytes\": " + cache.PageBytes
             + ", \"feedback_picture_bytes\": " + cache.FeedbackBytes(Width, Height) + ", \"gpu_bytes\": " + cache.GpuBytes(Width, Height) + "}, "
             + "\"complete_cache_against_decode_at_load\": [" + string.Join(", ", complete) + "], "

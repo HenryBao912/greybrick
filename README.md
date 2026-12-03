@@ -72,7 +72,7 @@ That is 1.7 times ASTC's sampling cost with a still camera and 1.9 to 4.0 times 
 
 ## The Unity demo
 
-`unity/` is a Unity 6 project (6000.3.14f1, built-in pipeline). It loads the headline file of the hutong wall, decodes all 12 mip levels with an HLSL compute shader in 59 to 77 ms, and shows six modes side by side: original, ASTC at the same size, ASTC at the same quality, codec A decoded at load, codec A decoded per pixel, and codec A through the texel cache.
+`unity/` is a Unity 6 project (6000.3.14f1, built-in pipeline). It loads the headline file of the hutong wall, decodes all 12 mip levels with an HLSL compute shader in 59 to 77 ms, and shows seven modes side by side: original, ASTC at the same size, ASTC at the same quality, codec A decoded at load, codec A decoded per pixel, codec A through the texel cache, and the same with the cache stored as ASTC.
 
 ![Unity demo, mode 6: codec A through the texel cache](results/figures/unity/screen/mode_6.png)
 
@@ -94,6 +94,8 @@ A second scene puts 1, 2, 4 and 8 materials on screen with one shared cache, aga
 - **New materials pop in.** At walking speed the worst frame is 30 to 32 dB, even with a large cache.
 - **No anisotropic filtering.** A game that uses it gets a softer floor from the cache than from ASTC.
 
+**A compressed cache helps, but not enough.** Mode 7 stores the cache tiles as ASTC 4x4, encoded on the GPU by a compute shader (u0051 to u0066). That is 3 bytes per texel where the plain cache has 8. The second compression costs 0.7 to 2.9 dB on level 0 (median 1.4), so the fair baseline is ASTC at that lower quality, 33.7 MB for the eight materials. With eight materials the cache mode then needs 30.7 MB with 628 tiles and 56.8 MB with 2,512 tiles. By arithmetic the break-even moves from 9, 18 and 35 materials to 7, 12 and 22 for the three cache sizes, and the saving at 64 materials with the large cache is 1.36x. The GPU encoder is 1 to 5 dB below astcenc `-fast` on the same tiles; an encoder as good as `-fast` would give 18 materials by arithmetic. Tested on Metal on a Mac only.
+
 The memory sizes are computed from the formats; Metal's own counter agrees to about 8 MB. The reason for all of this is that a decoded tile in the cache is uncompressed, 8 bytes per texel, about eight times ASTC at the same quality. The cache pays only when a small part of the loaded texels is in view. Write-up with every check and timing: [`docs/unity-demo.md`](docs/unity-demo.md).
 
 ## How the codec works
@@ -109,7 +111,7 @@ Part of the gain is that ASTC compresses each texture alone, while one set of la
 ## What is not here
 
 - One phone, the fastest iPhone of its year, in two runs of about four minutes at 1080p off screen. No Android device, no mid-range phone, no long session, no power draw. Every other runtime number is from one laptop GPU.
-- The texel cache in Unity is measured with up to eight materials. More than eight, a compressed cache, a rule against pop-in, anisotropic filtering and a Unity build on a phone are not done.
+- The texel cache in Unity is measured with up to eight materials. More than eight, a better encoder for the compressed cache, a rule against pop-in, anisotropic filtering and a Unity build on a phone are not done.
 - Quality is PSNR and normal angle, with an SSIM check at one rate. No perceptual metric.
 - Eight materials from two sources. The design was tuned on the hutong wall; the other seven saw the frozen recipe once. It is not a benchmark.
 - Codec B (latents stored as ASTC so the hardware can filter them) only ties ASTC. It is kept as a negative result, with two other side results, at the end of `docs/astc-vs-ours.md`.

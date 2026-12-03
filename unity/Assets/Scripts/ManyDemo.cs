@@ -180,9 +180,11 @@ public class ManyDemo : MonoBehaviour
     }
 
     // One texel cache for all loaded materials.
+    // compressedCache: the cache texture is ASTC 4x4 (the built player sets it with -astc-cache).
+    public bool compressedCache;
     public TexelCache NewCache(int capacity)
     {
-        return new TexelCache(files, cacheShader, feedbackShader, capacity);
+        return new TexelCache(files, cacheShader, feedbackShader, capacity, compressedCache);
     }
 
     // Codec A decoded at load into ordinary textures: the reference picture of the checks. 67 MB per material.
@@ -206,10 +208,11 @@ public class ManyDemo : MonoBehaviour
             Material material = materials[p];
             int m = p % count;
             material.DisableKeyword("TEXEL_CACHE");
+            material.DisableKeyword("TEXEL_CACHE_ASTC");
             material.SetFloat("_UvScale", 1f);
             if (name == "cache")
             {
-                material.EnableKeyword("TEXEL_CACHE");
+                material.EnableKeyword(cache.Keyword);
                 cache.Bind(material, m);
             }
             else
@@ -278,6 +281,15 @@ public class ManyDemo : MonoBehaviour
                 Arrange(Arrangements[(System.Array.IndexOf(Arrangements, arrangement) + 1) % Arrangements.Length]);
                 pathFrame = arrangement == "walk" ? 0 : -1;
             }
+            if (Input.GetKeyDown(KeyCode.C) && cache != null)
+            {
+                // The other kind of cache texture: two RGBA8 textures, or one ASTC 4x4 texture.
+                string was = mode;
+                cache.Release();
+                compressedCache = !compressedCache;
+                cache = NewCache(TexelCache.Capacity);
+                Show(was);
+            }
             if (Input.GetKeyDown(KeyCode.N))
             {
                 int next = Counts[(System.Array.IndexOf(Counts, count) + 1) % Counts.Length];
@@ -311,7 +323,9 @@ public class ManyDemo : MonoBehaviour
             GUILayout.Label("codec A on the GPU: " + Megabytes(cache.GpuBytes(Screen.width, Screen.height)) + "  (latents and weights "
                 + Megabytes(cache.LatentBytes) + ", cache " + Megabytes(cache.CacheBytes) + ");  " + cache.Used + " of " + cache.Slots
                 + " slots in use, " + cache.decodedLast + " tiles decoded this frame, " + cache.waitingLast + " waiting", text);
-        GUILayout.Label("keys: 1 ASTC, 2 texel cache, N number of materials, A arrangement, F vsync", text);
+        if (cache != null)
+            GUILayout.Label("cache texture: " + (cache.compressed ? "ASTC 4x4 (the tiles are compressed a second time)" : "two RGBA8 textures"), text);
+        GUILayout.Label("keys: 1 ASTC, 2 texel cache, C cache texture RGBA8 or ASTC, N number of materials, A arrangement, F vsync", text);
         GUILayout.EndArea();
     }
 
@@ -324,6 +338,7 @@ public class ManyDemo : MonoBehaviour
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = -1;
         Screen.SetResolution(1920, 1080, false);
+        compressedCache = RunLog.HasFlag("-astc-cache");
         for (int i = 0; i < 30; i++) yield return null;
         var sync = new RenderTexture(1, 1, 0, RenderTextureFormat.ARGB32);
         sync.Create();
@@ -339,7 +354,7 @@ public class ManyDemo : MonoBehaviour
                 Arrange(a);
                 pathFrame = a == "walk" ? 0 : -1;
                 for (int i = 0; i < 200; i++) yield return null;
-                ScreenCapture.CaptureScreenshot(Path.Combine(shots, "many_" + a + ".png"));
+                ScreenCapture.CaptureScreenshot(Path.Combine(shots, "many_" + a + (compressedCache ? "_astc_cache" : "") + ".png"));
                 for (int i = 0; i < 5; i++) yield return null;
             }
             pathFrame = -1;
@@ -415,7 +430,8 @@ public class ManyDemo : MonoBehaviour
             computed = cache.GpuBytes(Screen.width, Screen.height);
             parts = "\"latent_and_weight_bytes\": " + cache.LatentBytes + ", \"cache_texture_bytes\": " + cache.CacheBytes
                 + ", \"page_table_bytes\": " + cache.PageBytes + ", \"feedback_picture_bytes\": " + cache.FeedbackBytes(Screen.width, Screen.height)
-                + ", \"cache_texture\": [" + cache.cacheA.width + ", " + cache.cacheA.height + "], \"slots\": " + cache.Slots;
+                + ", \"cache_texture\": [" + cache.CacheWidth + ", " + cache.CacheHeight + "], \"slots\": " + cache.Slots
+                + ", \"cache_is_astc\": " + (cache.compressed ? "true" : "false");
         }
         Arrange("walls");
         for (int i = 0; i < 300; i++) yield return null;
@@ -442,8 +458,9 @@ public class ManyDemo : MonoBehaviour
                 + "and the smallest value counts (metal_before, metal_loaded; the largest is given too); before = after 600 frames with nothing "
                 + "loaded; loaded = after the configuration is loaded and 300 frames are drawn; measured_bytes = loaded - before, as "
                 + "MTLDevice.currentAllocatedSize reports it for the whole process; computed_bytes = from the formats: ASTC blocks, or latents "
-                + "(two cells of grid 0 per uint) + weights (32-bit floats) + the cache texture (two RGBA8) + the page table + the feedback "
-                + "picture (RGBA8 + 16-bit depth); mode latents = only the latent and weight buffers\", "
+                + "(two cells of grid 0 per uint) + weights (32-bit floats) + the cache texture (two RGBA8; or, where cache_is_astc is true, "
+                + "one ASTC 4x4 texture and what a frame's tiles pass through: the block texture and two small RGBA8 textures) + the page "
+                + "table + the feedback picture (RGBA8 + 16-bit depth); mode latents = only the latent and weight buffers\", "
                 + "\"device\": \"" + SystemInfo.graphicsDeviceName + "\", \"unity\": \"" + Application.unityVersion + "\", "
                 + "\"screen\": [" + Screen.width + ", " + Screen.height + "], \"materials_in_order\": [\"" + string.Join("\", \"", Names) + "\"], "
                 + "\"rows\": [" + string.Join(", ", rows) + "]");
@@ -514,7 +531,7 @@ public class ManyDemo : MonoBehaviour
                 string rounds = Join(wall[r]);
                 wall[r].Sort();
                 string row = "{\"materials\": " + n + ", \"arrangement\": \"" + a + "\", \"mode\": \"" + (c < 0 ? "astc" : "cache")
-                    + "\", \"capacity_tiles\": " + (c < 0 ? 0 : Capacities[c])
+                    + "\", \"capacity_tiles\": " + (c < 0 ? 0 : Capacities[c]) + (c < 0 ? "" : ", \"cache_is_astc\": " + (caches[c].compressed ? "true" : "false"))
                     + ", \"ms_per_frame_median\": " + RunLog.Num(wall[r][Rounds / 2]) + ", \"ms_per_frame_min\": " + RunLog.Num(wall[r][0])
                     + ", \"ms_per_frame_max\": " + RunLog.Num(wall[r][Rounds - 1]) + ", \"ms_per_frame_rounds\": [" + rounds + "]";
                 if (c >= 0)
@@ -528,7 +545,8 @@ public class ManyDemo : MonoBehaviour
             for (int i = 0; i < 30; i++) yield return null;
         }
         string id = RunLog.Append("many_materials_timing",
-            "\"how\": \"built player, vsync off, 1920x1080, labels off, 5 rounds over all rows of one number of materials; "
+            "\"cache_is_astc\": " + (compressedCache ? "true" : "false") + ", "
+            + "\"how\": \"built player, vsync off, 1920x1080, labels off, 5 rounds over all rows of one number of materials; "
             + "ms_per_frame = wall clock until the GPU has finished 600 frames / 600, after 200 frames that are not counted; "
             + "frames follow each other with no pause in every row; floor and walls: still camera; walk: the camera goes along "
             + "the row of 8 walls (16 m in 600 frames) and back; every cache row starts from an empty cache; "

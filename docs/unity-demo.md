@@ -1,6 +1,6 @@
 # Unity demo: codec A in a real engine
 
-Built Sun 15 Nov 2026; mode 6 (the texel cache) added 2 Dec 2026; the latents packed tightly on the GPU and the second scene (many materials, one cache) added later on 2 Dec. Unity 6000.3.14f1, Metal, Apple M5 Pro. Every measured number below names its run in `results/unity_runs.jsonl` (ids `u....`) or `results/runs.jsonl` (ids `r....`). Sizes that are computed say how. 1 MB = 10^6 bytes.
+Built Sun 15 Nov 2026; mode 6 (the texel cache) added 2 Dec 2026; the latents packed tightly on the GPU and the second scene (many materials, one cache) added later on 2 Dec; mode 7 (the cache with its tiles stored as ASTC) added that night. Unity 6000.3.14f1, Metal, Apple M5 Pro. Every measured number below names its run in `results/unity_runs.jsonl` (ids `u....`) or `results/runs.jsonl` (ids `r....`). Sizes that are computed say how. 1 MB = 10^6 bytes.
 
 ## What this is, and what it is not
 
@@ -14,12 +14,12 @@ Built Sun 15 Nov 2026; mode 6 (the texel cache) added 2 Dec 2026; the latents pa
 
 - **Editor:** Unity Hub > Add project from disk > `unity/`. Open `Assets/Scenes/Demo.unity`, press Play.
 - **Built app:** `unity/Build/NeuralTextureDemo.app` (not in git; rebuild with the menu Demo > Build Player).
-- **Keys:** 1 to 6 mode, V view (lit, colour, normal, roughness, AO), F vsync on or off, arrows or WASD move, Q and E zoom.
+- **Keys:** 1 to 7 mode, V view (lit, colour, normal, roughness, AO), F vsync on or off, arrows or WASD move, Q and E zoom.
 - **First:** `.venv/bin/python scripts/unity_export.py` must have run once on this machine. It copies the files the scene loads and writes the references for the checks.
 
-Screenshots of every mode with the labels: `results/figures/unity/screen/mode_1.png` to `mode_6.png` (taken again on 2 Dec with the six-mode labels).
+Screenshots of every mode with the labels: `results/figures/unity/screen/mode_1.png` to `mode_7.png` (taken again on 2 Dec with the seven-mode labels).
 
-## The six modes
+## The seven modes
 
 | Key | Mode | File, full mip chain | Level-0 PSNR | GPU memory this mode needs |
 |---|---|---|---|---|
@@ -29,13 +29,15 @@ Screenshots of every mode with the labels: `results/figures/unity/screen/mode_1.
 | 4 | Codec A, decoded once at load | 4.57 bpp, 2.39 MB | 33.94 dB | 67.11 MB (3 x RGBA8) |
 | 5 | Codec A, decoded per pixel every frame | 4.57 bpp, 2.39 MB | as mode 4 | 2.41 MB (latents + weights) |
 | 6 | Codec A, texel cache | 4.57 bpp, 2.39 MB | as mode 4 | 25.13 MB (latents + weights + cache) |
+| 7 | Codec A, texel cache, ASTC | 4.57 bpp, 2.39 MB | 32.57 dB (u0053) | 13.06 MB (latents + weights + ASTC cache) |
 
 - Sizes: u0007 (export) and u0022. PSNR: measured in Unity by reading the textures back from the GPU, u0022.
 - ASTC is astcenc `-exhaustive` (the P13 files), the same baseline the headline quotes. Block sizes are for colour, normal, packed.
 - GPU sizes are computed from the texture formats, not read from a profiler.
 - Mode 5's 2.41 MB is computed: (594,193 `uint`s of latents + 8,328 weights) x 4 bytes. A cell of grid 0 is 16 bits, so two of them share one `uint`; the 69,905 cells of the smaller grids are 32 bits each. That is the file's latents rounded up to whole `uint`s. The weights are 32-bit floats on the GPU (33 kB) and FP16 in the file (17 kB). Until 2 Dec every cell had its own `uint` and the mode needed 4.51 MB; the decode is the same value for value (u0034, u0035).
 - Mode 6's 25.13 MB is computed (u0035): latents and weights 2.41 MB as mode 5, the cache texture 22.51 MB (2508 x 1122 texels, two RGBA8 textures: 635 slots of 66 x 66), the page table 0.009 MB, the feedback picture 0.19 MB at 1920x1080 (RGBA8 and a 16-bit depth buffer).
-- The column is what each mode needs by itself. The demo keeps all six loaded so that switching is instant, about 170 MB in total.
+- Mode 7's 13.06 MB is computed (u0065): latents and weights 2.41 MB, the ASTC cache texture 8.82 MB (2,448 x 3,604 texels at 8 bits each: 635 slots of 204 x 68), the three small textures a frame's tiles pass through 1.63 MB, the page table and the feedback picture as mode 6. Its level-0 score is under mode 4's because the tiles are compressed a second time; the screen says "under mode 4". See "The compressed cache: tiles stored as ASTC".
+- The column is what each mode needs by itself. The demo keeps all seven loaded so that switching is instant, about 183 MB in total.
 
 ## Checks
 
@@ -318,8 +320,188 @@ Built player, 1920x1080, vsync off, labels off. Wall-clock ms per frame as in th
 - A phone. A screen larger than 1080p wants more tiles.
 - Anisotropic filtering in the cache mode.
 - A policy against the pop-in: asking for tiles ahead of the camera, a larger budget, or showing level L+1 until level L is complete.
-- A cache held in a compressed format. The cache is two RGBA8 textures; block-compressing its tiles would shrink the fixed cost and add work per decoded tile.
+- A cache held in a compressed format: done later the same day, see "The compressed cache: tiles stored as ASTC".
 - Splitting GPU time from CPU time for the whole frame. Only the cache's own CPU step is timed.
+
+## The compressed cache: tiles stored as ASTC
+
+The many-materials test found that a tile in the cache costs 8 bytes per texel, about eight times ASTC at the same quality, and that this is why the cache pays so late. Here the cache stores its tiles as ASTC 4x4: three maps of 8 bits per texel, 3 bytes per texel. It is mode 7 of the first scene and an option of the second one (key C, or `-astc-cache` for the runs of the built player). The RGBA8 cache is unchanged. Added on the night of 2 Dec 2026.
+
+### The way into an ASTC texture (u0049, u0050, u0051)
+
+A compute shader cannot write into a compressed texture (`astc_4x4_loadstore` and `astc_4x4_render` are false on this machine). Two ways from blocks made on the GPU to an ASTC texture that the hardware samples were tried, with void-extent blocks (one colour each), so that the result can be checked exactly:
+
+- **Direct, and the one in use.** The compute shader writes the blocks into an integer texture (`R32G32B32A32_UInt`, random write), one 128-bit texel per block. `Graphics.CopyTexture` with a region then copies a tile's blocks into the ASTC texture. The source region is counted in blocks and the place in the destination in texels. Every block of three checked rounds of 32 tiles arrived in its slot (u0051). No readback, no added delay: a tile is in the cache in the frame that decodes it.
+- **The same call for the whole texture is refused:** "mismatching texture sizes" (51 x 544 against 204 x 2,176). Only the region form works.
+- **Readback, not used.** Blocks into a buffer, the buffer read back, `SetPixelData` into a small ASTC texture, a region copy from there (ASTC to ASTC). Also exact (u0051). It costs frames of delay, so it is the fallback for a platform where the direct copy does not exist.
+- **Cost of the direct way:** the 32 copies of a frame take 0.21 ms of CPU (mean of 200 rounds). A round of 32 tiles, with the probe's dispatch and a wait for the GPU, took 1.05 ms (0.88 to 2.11; in the editor; u0051).
+- **Not tried:** any graphics API but Metal on this Mac. The direct copy is the part of this step that is most likely to differ on another platform.
+- `AsyncGPUReadback` refuses an integer texture as its source, so the checks copy the block texture into a buffer first (`AstcProbe.compute`).
+
+### The layout
+
+- A tile keeps its 64 x 64 texels and gets a border of 2 texels (the RGBA8 cache has 1), so that it is a whole number of blocks: 68 x 68 texels = 17 x 17 blocks.
+- A slot holds the three maps of a tile side by side, 204 x 68 texels, in ONE ASTC texture: colour; the normal with X in red, green and blue and Y in alpha (the layout of astcenc's normal mode; Z is rebuilt in the shader); AO in red, green and blue with roughness in alpha. A slot is 13,872 bytes; a slot of the RGBA8 cache is 34,848.
+- The picture pass takes three filtered reads of that texture per mip level in place of two (`Wall.shader`, keyword `TEXEL_CACHE_ASTC`). The page table, the feedback pass and the tile manager are the same.
+- A frame's tiles pass through three small textures of fixed size: two RGBA8 textures for their texels (68 x 2,176) and the integer texture for their blocks (51 x 544), 1.63 MB together. They are counted in every size below.
+
+### The encoder (u0061; first version u0052)
+
+`AstcEncode.hlsl`, used by the kernel `EncodeTiles` of `TexelCache.compute`. Two block forms, both with one partition and a 4x4 weight grid:
+
+- **Colour:** endpoint mode 8 (LDR RGB, direct), 8-bit endpoints, one weight plane, 3-bit weights. The endpoints are the ends of the block's colours along their main axis (four steps of power iteration); each weight is the nearest of the 8 levels a decoder can make.
+- **Two channels** (normal; AO with roughness): endpoint mode 4 (luminance and alpha, direct), two weight planes, weights with 6 levels (a trit and a bit each, packed five trits to a byte), 6-bit endpoints. Each channel by itself: its smallest and largest value are the endpoints. A first form with 2-bit weights and 8-bit endpoints was 2.6 to 4.4 dB worse on crops of three materials (a test that is not in the log) and was dropped.
+
+`unity/Checks/astc_blocks.py` is the same encoder in Python with a decoder. Its blocks were decoded by astcenc and compared with its own decoder on random and on real data, and no value differed (a test that is not in the log; the logged check follows). For 12 tiles of each of the eight materials (6 of level 0, 3 of level 1, 2 of level 2, 1 of level 3; `AstcEncodeCheck.Run`, scored by `unity/Checks/astc_tile_check.py`):
+
+- **The GPU's blocks are valid ASTC.** astcenc decodes them, and the hardware's decode of the same blocks differs from astcenc's by at most 1 of 255, on 12.5% of 5,326,848 values. The two round the 16-bit result in different ways.
+- **The GPU encoder is the reference encoder:** 64,215 of the 64,800 blocks that could be compared are equal byte for byte (99.10%).
+- **Quality, against the tile before the second compression,** PSNR in dB over the 64 x 64 texels of the tiles, with astcenc 4x4 on the same texels:
+
+| Map, all eight materials | GPU encoder | astcenc `-fast` | astcenc `-thorough` | GPU encoder behind `-fast`, per material |
+|---|---|---|---|---|
+| colour | 40.62 | 45.41 | 46.19 | 1.7 to 7.2 dB |
+| normal X and Y | 35.46 | 36.55 | 38.24 | 0.6 to 5.5 dB |
+| AO and roughness | 41.73 | 42.84 | 44.80 | 1.2 dB ahead to 4.4 dB behind |
+
+- **Colour is the weak map:** 6.6 dB behind `-fast` on the tiles (35.88 against 42.44) and 7.2 dB on the fabric (39.54 against 46.78). The form has one partition, so a block with an edge between two colours and a third colour has one line to fit them all. astcenc has blocks with two partitions for that.
+- **Cost:** 32 tiles in one frame took 2.67 ms with the ASTC cache and 2.20 ms with the RGBA8 cache, wall-clock in the editor until the GPU was done (u0061, mean of 160 rounds).
+- **The first version was slower, and much slower with several materials.** It decoded and encoded in one kernel, one thread per block with 16 texels each: 3.65 ms for 32 tiles (u0052). With tiles of several materials in one frame it needed one dispatch per material, and each took about as long as one such thread. The timing runs of that version show it: eight materials on the floor with 628 tiles, where 6 tiles of several materials are decoded per frame, took 4.26 and 4.24 ms a frame (u0056, u0058); the RGBA8 cache took 0.83 (u0057). Now the texels are decoded first, one thread per texel, and the blocks are made in a second step with one dispatch for all tiles: 0.66 and 0.70 ms for that row (u0062, u0063). The blocks of the two versions are the same: all 96 block files of the check are equal byte for byte. So the quality records made with the first version (u0052 to u0055) stand; its timing records (u0056, u0058, u0059, u0060) are replaced.
+
+### What the second compression costs (u0053)
+
+Level 0 of each material as the cache holds it: all 1,024 tiles through the GPU encoder (`AstcEncodeCheck.Level0`), decoded by astcenc, the borders cut away, normal Z rebuilt. All-channel PSNR over the 8 channels against the original, as the headline table scores level 0 (`unity/Checks/astc_cache_quality.py`).
+
+| Material | Codec A's decode | In the ASTC cache | Cost | If the cache used astcenc `-fast`, `-thorough` | ASTC at the decode's quality | ASTC at the cache's quality |
+|---|---|---|---|---|---|---|
+| hutong_wall | 33.94 | 32.57 | 1.37 | 33.01, 33.36 | 8x8, 5x5, 12x12: 5.61 MB | 8x8, 6x6, 10x10: 4.80 MB |
+| acg_tiles101 | 39.93 | 37.02 | 2.91 | 39.42, 39.51 | 5x5, 10x10, 12x12: 5.12 MB | 6x6, 12x12, 12x12: 3.75 MB |
+| acg_ground054 | 31.63 | 30.93 | 0.70 | 31.12, 31.24 | 8x8, 5x5, 10x10: 5.89 MB | 10x10, 5x5, 10x10: 5.39 MB |
+| acg_woodfloor051 | 44.99 | 43.47 | 1.52 | 44.40, 44.71 | 8x8, 12x12, 10x10: 2.92 MB | 10x10, 10x10, 12x12: 2.43 MB |
+| acg_fabric061 | 33.99 | 32.61 | 1.38 | 33.28, 33.63 | 6x6, 5x5, 10x10: 6.99 MB | 8x8, 6x6, 8x8: 5.29 MB |
+| acg_rock035 | 30.88 | 29.13 | 1.75 | 29.46, 29.79 | 12x12, 4x4, 12x12: 6.85 MB | 12x12, 5x5, 12x12: 4.84 MB |
+| acg_bark012 | 30.33 | 29.15 | 1.18 | 29.71, 29.99 | 8x8, 6x6, 8x8: 5.29 MB | 10x10, 6x6, 10x10: 4.30 MB |
+| standin_bricks | 33.34 | 32.65 | 0.69 | 33.05, 33.16 | 8x8, 8x8, 12x12: 3.42 MB | 8x8, 10x10, 12x12: 2.92 MB |
+
+- **The second compression costs 0.69 to 2.91 dB on level 0, median 1.38.**
+- **So the ASTC to compare with is smaller.** The baseline is the cheapest `-exhaustive` mix whose level-0 PSNR reaches the picture's quality, the rule of this document. At the quality of what the ASTC cache holds, ASTC needs 33.72 MB for the eight materials, 4.22 MB a material; at the quality of codec A's decode it needed 42.09 MB, 5.26 MB a material. A fifth of ASTC's size is gone, and with it a third of what each material saves (1.80 MB in place of 2.84).
+- **Even the best 4x4 encoder costs something.** The columns with astcenc are not runs of the cache: they are codec A's decode compressed by astcenc 4x4 in place of the GPU encoder, to show what a better encoder in the cache could reach. With `-thorough` the cost is still 0.2 to 1.1 dB. With `-fast` it is 0.3 to 1.4 dB, and ASTC at that quality is 37.12 MB for the eight.
+- These ASTC mixes were not loaded in Unity. Their sizes are exact (128 bits per block); the ASTC rows of the frame-time table below still show the mixes of the many-materials section.
+
+### The picture (u0054, u0055)
+
+Against codec A decoded at load with hardware trilinear filtering, 1920x1080, 8-bit RGB values of the lit picture. These two records were made with the first version of the kernel; the blocks are the same (see above).
+
+- **First scene, mode 7, complete cache (u0054):** no pixel on a coarser level on the four views. The picture differs from mode 4, as it must: 51.99 dB (the whole wall), 49.76 dB (a corner, between two levels), 42.39 dB (the wall fills the screen) and 42.19 dB (single texels are large). On the corner view by map: colour 56.53, normal 41.92, roughness 57.71, AO 48.33 dB. The normal map carries most of the loss.
+- **First scene, moving camera:** the pan is complete at frame 8, as with the RGBA8 cache; the lowest frame is 37.59 dB. The zoom, which wants more tiles than the cache holds, has up to 72% of its pixels on a coarser level; its lowest frame is 37.44 dB.
+- **Second scene (u0055, the same rows as u0041):** the share of pixels on a coarser level is the same as with the RGBA8 cache in all 36 rows, to five decimals. The tile manager does not know how a tile is stored.
+- **Where the cache holds the view, the picture is 39 to 46 dB** against the full decode: floor 43.35 to 46.23 dB, walls 39.23 to 45.41 dB. The RGBA8 cache had 56 to 64 dB there. This is the second compression, seen in the lit picture.
+- **The walk is as before:** with a cache that holds it, the worst frame is 30.0 to 31.5 dB with two or more materials (30.3 to 31.7 with the RGBA8 cache). That is the pop-in of a new wall, not the compression.
+
+### GPU memory (u0065, u0066)
+
+Computed from the formats as before, and measured with Metal's counter for the whole process, one process per cell, two sweeps. 1920x1080. The ASTC column is computed only (see above).
+
+| Materials | ASTC textures at the cache's quality, computed | ASTC cache, 628 tiles: computed; measured | 1,256 tiles | 2,512 tiles |
+|---|---|---|---|---|
+| 1 | 4.80 | 13.06; 8.1, 20.7 | 21.89; 29.9, 30.0 | 39.20; 47.9, 39.5 |
+| 2 | 8.55 | 15.65; 23.2, 19.0 | 24.31; 24.0, 19.8 | 41.78; 46.5, 45.1 |
+| 4 | 16.36 | 20.65; 28.4, 28.4 | 29.31; 33.0, 37.2 | 46.79; 47.2, 47.2 |
+| 8 | 33.72 | 30.66; 34.3, 25.9 | 39.48; 35.1, 43.5 | 56.80; 53.1, 57.3 |
+
+- **Computed** = latents and weights (2.41 MB a material) + the cache texture (one ASTC 4x4 texture of 2,448 texels across; 8.82, 17.65 and 34.96 MB for one material, 7 more slots for each further one) + the three small textures a frame's tiles pass through (1.63 MB) + the page table and the feedback picture as before.
+- **The cache texture is 2.5 times smaller than the RGBA8 one** for the same number of tiles: 35.6 MB against 90.1 MB for 2,512 tiles and eight materials.
+- The measured numbers are as coarse as before (steps of 4.19 MB). They agree with the computed sizes to within 9 MB.
+- The texture for 2,512 tiles is 14,552 texels high, close to the limit of 16,384. A larger cache needs more slots per row.
+
+### Frame time (u0062, u0063, u0064; u0057)
+
+The built player and the method of the many-materials section: wall-clock ms per frame until the GPU has finished 600 frames, frames back to back, five rounds per run, the run medians. Two runs with the ASTC cache (u0062, u0063) and two with the RGBA8 cache from the same evening (u0057, u0064). Each cell gives the two runs.
+
+| Materials | Arrangement | ASTC textures | RGBA8 cache: 628; 1,256; 2,512 tiles | ASTC cache: 628; 1,256; 2,512 tiles | Tiles decoded a frame, ASTC cache | CPU part, ASTC cache |
+|---|---|---|---|---|---|---|
+| 1 | floor | 0.11 to 0.15 | 0.30, 0.30; 0.32, 0.30; 0.29, 0.34 | 0.34, 0.29; 0.40, 0.30; 0.29, 0.29 | 0.0, 0.0, 0.0 | 0.15 to 0.15 |
+| 1 | walls | 0.11 to 0.14 | 0.31, 0.33; 0.32, 0.33; 0.31, 0.32 | 0.34, 0.35; 0.33, 0.33; 0.34, 0.31 | 0.0, 0.0, 0.0 | 0.18 to 0.18 |
+| 1 | walk | 0.13 to 0.18 | 0.56, 0.56; 0.32, 0.32; 0.33, 0.36 | 0.56, 0.56; 0.34, 0.32; 0.40, 0.34 | 1.0, 0.0, 0.0 | 0.18 to 0.21 |
+| 2 | floor | 0.12 to 0.14 | 0.31, 0.29; 0.31, 0.35; 0.31, 0.33 | 0.41, 0.31; 0.30, 0.32; 0.30, 0.29 | 0.0, 0.0, 0.0 | 0.15 to 0.15 |
+| 2 | walls | 0.11 to 0.34 | 0.35, 0.34; 0.36, 0.37; 0.33, 0.33 | 0.33, 0.34; 0.33, 0.32; 0.36, 0.32 | 0.0, 0.0, 0.0 | 0.18 to 0.19 |
+| 2 | walk | 0.13 to 0.16 | 1.41, 1.48; 1.11, 1.09; 0.33, 0.36 | 1.51, 1.52; 1.15, 1.17; 0.36, 0.32 | 14.7, 10.8, 0.0 | 0.18 to 0.31 |
+| 4 | floor | 0.11 to 0.14 | 0.48, 0.47; 0.31, 0.34; 0.31, 0.31 | 0.44, 0.43; 0.32, 0.39; 0.32, 0.33 | 2.4, 0.0, 0.0 | 0.15 to 0.16 |
+| 4 | walls | 0.13 to 0.14 | 0.39, 0.38; 0.34, 0.34; 0.34, 0.33 | 0.37, 0.39; 0.37, 0.34; 0.35, 0.33 | 0.0, 0.0, 0.0 | 0.18 to 0.20 |
+| 4 | walk | 0.14 to 0.17 | 1.47, 1.48; 1.10, 1.09; 0.96, 0.96 | 1.57, 1.60; 1.16, 1.18; 1.02, 1.02 | 15.4, 10.7, 8.8 | 0.25 to 0.31 |
+| 8 | floor | 0.11 to 0.18 | 0.83, 0.83; 0.31, 0.45; 0.31, 0.36 | 0.66, 0.70; 0.31, 0.42; 0.29, 0.34 | 4.8, 0.0, 0.0 | 0.15 to 0.21 |
+| 8 | walls | 0.14 to 0.23 | 0.45, 0.65; 0.43, 0.44; 0.41, 0.43 | 0.43, 0.44; 0.39, 0.42; 0.34, 0.34 | 0.0, 0.0, 0.0 | 0.19 to 0.24 |
+| 8 | walk | 0.15 to 0.20 | 1.59, 1.59; 1.03, 1.08; 0.91, 1.02 | 1.68, 1.72; 1.09, 1.15; 0.95, 1.01 | 18.4, 10.7, 8.6 | 0.25 to 0.36 |
+
+- **Still camera, nothing decoded: no difference.** Three reads of one ASTC texture cost what two reads of two RGBA8 textures cost: 0.29 to 0.44 ms with the ASTC cache, 0.29 to 0.65 ms with the RGBA8 cache.
+- **While tiles are decoded, the ASTC cache costs 2% to 7% more:** 0.95 to 1.72 ms on the walk with two or more materials, against 0.91 to 1.59 ms. By the tile: 0.076 ms with the ASTC cache (0.068 to 0.080) and 0.070 ms with the RGBA8 cache (0.058 to 0.076); that is the walk minus the still floor, by the tiles decoded per frame, in the four rows where the cache holds the view.
+- **The CPU part is the same**, 0.15 to 0.36 ms: the 32 copies of a full budget are 0.2 ms of it at most (u0051), and a frame of the walk has 9 to 18.
+- **Against the ASTC textures the cache mode is where it was:** 1.7 to 3.3 times with a still camera, 5.7 to 10.9 times while new materials come into view (ASTC textures: 0.11 to 0.34 ms in these four runs).
+- **First scene, mode 7 against mode 6 (u0067, u0068):** 0.33 and 0.28 ms against 0.31 and 0.27 ms with a still camera; 0.31 and 0.30 ms against 0.29 and 0.29 ms on the pan path, where 1.2 tiles are decoded per frame. ASTC at the same quality: 0.12 to 0.15 ms. Two earlier runs of this scene, u0059 and u0060, used the first version of the kernel (0.39 and 0.40 ms on the path).
+
+### The break-even
+
+Computed sizes (`unity/Checks/astc_cache_breakeven.py`), the ASTC cache against ASTC textures at the quality of what the cache holds. MB.
+
+| Materials | ASTC textures | ASTC cache, 628 tiles | 1,256 tiles | 2,512 tiles |
+|---|---|---|---|---|
+| 1 | 4.80 | 13.06 | 21.89 | 39.20 |
+| 2 | 8.55 | 15.65 | 24.31 | 41.78 |
+| 4 | 16.36 | 20.65 | 29.31 | 46.79 |
+| 8 | 33.72 | 30.66 | 39.48 | 56.80 |
+
+- **With eight materials the smallest cache is now under ASTC:** 30.66 MB against 33.72 MB, 1.10 times smaller. That cache does not hold the picture: 92% of the walls view is on a coarser level with it, as before. The cache that holds every view tried, 2,512 tiles, makes the mode 1.7 times LARGER than ASTC at eight materials (56.80 against 33.72 MB). With the RGBA8 cache it was 2.6 times larger.
+- **So up to eight materials there is still no memory saving with a cache that holds the picture.** What follows is arithmetic from the sizes above, not a run: a material costs 4.22 MB as ASTC at this quality and 2.41 MB as codec A, so each one more saves 1.80 MB.
+
+| Cache | Size of the cache, 8 materials | Cache mode smaller than ASTC from | At 64 materials: ASTC, cache mode, ratio | The same for the RGBA8 cache (at the decode's quality) |
+|---|---|---|---|---|
+| 628 tiles | 11.1 MB | 7 materials | 270 MB, 172 MB, 1.57x | 23.8 MB, from 9, 1.74x |
+| 1,256 tiles | 19.9 MB | 12 materials | 270 MB, 180 MB, 1.50x | 46.4 MB, from 18, 1.57x |
+| 2,512 tiles | 37.3 MB | 22 materials | 270 MB, 198 MB, 1.36x | 90.1 MB, from 35, 1.30x |
+
+- **The break-even of the cache that holds the picture moved from 35 materials to 22, not to a few.** The cache is 2.4 times smaller (37.3 against 90.1 MB), but the comparison is now at a lower quality, where ASTC is a fifth smaller and each material saves a third less.
+- **At 64 materials the ratio hardly changes** (1.36x against 1.30x for the large cache), and for the small caches it is lower than before, because there the cache was already a small part of the total and the lower saving per material counts more.
+- **If the comparison is not made at equal quality** (the ASTC cache against ASTC at the quality of codec A's decode), the numbers look much better: smaller from 4, 8 and 14 materials, and 1.96x, 1.87x and 1.70x at 64. That is not a fair statement: the picture of the ASTC cache is 0.7 to 2.9 dB worse on level 0 than that ASTC.
+- **With an encoder as good as astcenc `-fast`** (arithmetic on the simulation of u0053, not a run): smaller from 6, 10 and 18 materials; 1.73x, 1.65x and 1.50x at 64.
+
+### Larger blocks, arithmetic only
+
+Not built. The size of a slot with three maps, a border that makes the tile a whole number of blocks, and the cache for 2,512 tiles and eight materials (2,568 slots):
+
+| Block | Tile with border | Bytes per slot | Cache | Against the RGBA8 slot |
+|---|---|---|---|---|
+| 4x4 (built) | 68 x 68 | 13,872 | 35.6 MB | 2.5 times smaller |
+| 6x6 | 66 x 66 | 5,808 | 14.9 MB | 6.0 times smaller |
+| 8x8 | 72 x 72 | 3,888 | 10.0 MB | 9.0 times smaller |
+
+The same trade would apply again, and harder: 6x6 is 3.56 bits per texel for each map. For four of the eight materials the ASTC baseline itself needs 5x5 or 4x4 for the normal at the decode's quality (5.12 or 8 bits per texel), so 6x6 tiles would hold the normal well below that. The second compression would cost more than the 0.7 to 2.9 dB of 4x4, and the ASTC to compare with would be smaller again. A real-time encoder for 6x6 also needs weight grids smaller than the block, which this one does not have. Whether the cache then wins at equal quality cannot be said from arithmetic.
+
+### Against codec A, said plainly
+
+- **The compressed cache did not bring the break-even to a few materials.** With a cache that holds every view tried, it is 22 materials by arithmetic, from 35. Up to eight materials, measured as computed sizes, the mode is still larger than ASTC with that cache.
+- **The reason is the comparison at equal quality.** Storing the tiles as ASTC makes the picture 0.7 to 2.9 dB worse on level 0, and ASTC textures of that lower quality are a fifth smaller. A codec that is then compressed again into the very format it competes with gives back part of its advantage.
+- **The encoder here is behind astcenc,** by 4.8 dB on colour over the eight materials and by about 1 dB on the other two maps (against `-fast`). A better one helps (18 materials by arithmetic) but does not change the order of the result: with astcenc `-thorough` in the cache, level 0 is still 0.2 to 1.1 dB under the decode.
+- **What did work:** the tiles go from the compute shader into an ASTC texture with no readback and no delay; the cache texture is 2.5 times smaller; the frame costs the same with a still camera and 2% to 7% more while tiles are decoded.
+- The pop-in, the missing anisotropic filtering and the limit of eight materials are as in the many-materials section. Nothing here changes them.
+
+### What I found on the way, compressed cache
+
+- **`Graphics.CopyTexture` copies from an integer texture into a compressed one, but only with a region.** The whole-texture form compares the sizes in texels and refuses.
+- **One thread per block was the wrong grain.** 289 threads that each decode 16 texels take as long as one thread does, whatever the number of tiles, and with one dispatch per material that time is paid per material. One thread per texel for the decode and one per block for the encode fixed it (see "The encoder").
+- **The six-level weights need the trit packing and a table for the order of the stored numbers** (level 0, 1, 2, 3, 4, 5 is stored as 0, 2, 4, 5, 3, 1). The table of 243 trit codes in `AstcEncode.hlsl` comes from running the decoding rule of the specification backwards (`astc_blocks.py`).
+- **astcenc writes the top 8 bits of the 16-bit result into an 8-bit picture; a GPU hands the sampler the 16-bit result as a fraction.** The two differ by 1 on an eighth of the values. Neither is wrong.
+- **The second compression moves the baseline.** I expected the smaller cache to be the whole effect. A third of the saving per material went with the quality.
+- Unity adds entries for iPhone icons to `ProjectSettings.asset` on every batch run since the iOS module was installed. The file was restored each time.
+- **The repo's ignore file hides any folder named `tools`, in any place and in any case** (the line `tools/` for the astcenc download, on a file system that does not tell upper case from lower). The Python checks were first in `unity/Tools/`; they are in `unity/Checks/` now. The records u0052, u0053 and u0061 still name the old folder.
+- **The uncompressed cache is unchanged by this step:** the mode 6 check, run again at the end (u0069), has the same counts as u0040, frame for frame.
+
+### Not done, compressed cache
+
+- Any platform but Metal on this Mac. No phone.
+- An encoder with two partitions, or any search over block modes. Block sizes larger than 4x4.
+- The ASTC baseline at the cache's quality loaded in Unity: its sizes are computed, its frame time is not measured.
+- More than eight materials: the break-even is arithmetic.
+- The many-materials pictures (`results/figures/unity/many/`) were not taken again with the ASTC cache.
 
 ## What I found on the way
 
@@ -346,6 +528,10 @@ Built player, 1920x1080, vsync off, labels off. Wall-clock ms per frame as in th
 | u0038, u0042, u0043 | many-materials memory | two ways to measure that did not work (several configurations in one process; one read per state). Repeated as u0047 and u0048 |
 | u0039 | many-materials timing | ASTC with forced anisotropic filtering, and the tile manager before its fix. Repeated as u0044, u0045, u0046 |
 | u0033, u0034, u0035 | loader check, quality check, texel cache check | again after the latents were packed tightly on the GPU and the cache was changed to hold several materials: the same results as u0021, u0022 and u0026, value for value |
+| u0049, u0050 | ASTC path check | two earlier runs of the check while it grew: u0049 did not read the result of the direct region copy, u0050 did not time it. Repeated as u0051, with the same results where they overlap |
+| u0052 | ASTC encode check | the first version of the encode kernel (one thread per block). Its blocks and all its scores are the same as in u0061; only its time for 32 tiles is replaced |
+| u0056, u0058 | many-materials timing, ASTC cache | the first version of the encode kernel. Quoted only for the slow row with several materials. Repeated as u0062 and u0063 |
+| u0059, u0060 | timing, first scene with mode 7 | the first version of the encode kernel. Repeated as u0067 and u0068 |
 
 ## Code map
 
@@ -357,17 +543,20 @@ Built player, 1920x1080, vsync off, labels off. Wall-clock ms per frame as in th
 | `Assets/Shaders/CodecDecode.compute` | Decode at load: runs the decoder for every texel of one mip level |
 | `Assets/Scripts/CodecDecoder.cs` | Uploads latents and weights, dispatches once per mip level, times the decode |
 | `Assets/Scripts/AstcFile.cs` | Loads astcenc `.astc` files as GPU textures |
-| `Assets/Scripts/MaterialSets.cs`, `MaterialSet.cs` | Build the six modes and their sizes |
+| `Assets/Scripts/MaterialSets.cs`, `MaterialSet.cs` | Build the seven modes and their sizes |
 | `Assets/Shaders/Wall.shader` | The wall's material: three texture reads (or the decoder, for mode 5; or the page table and the cache texture, for mode 6), then simple lighting |
 | `Assets/Scripts/Demo.cs` | The scene: mode switch, labels, camera, the camera path, the timing run |
 | `Assets/Scripts/TexelCache.cs` | The texel cache, for one material (mode 6) or several that share it: the cache texture, the page table, the tile manager, the feedback draw and its readback |
-| `Assets/Shaders/TexelCache.compute` | Mode 6: decodes the new tiles of a frame into the cache texture |
+| `Assets/Shaders/TexelCache.compute` | Mode 6: decodes the new tiles of a frame into the cache texture. Mode 7: decodes them into two small textures and encodes them into ASTC blocks |
+| `Assets/Shaders/AstcEncode.hlsl` | Mode 7: the two ASTC 4x4 block forms, encoded on the GPU |
+| `unity/Checks/astc_blocks.py` | The same encoder in Python, with a decoder and a writer of `.astc` files |
+| `unity/Checks/astc_tile_check.py`, `astc_cache_quality.py`, `astc_cache_breakeven.py` | Score the GPU's blocks against astcenc; score level 0 as the ASTC cache holds it and choose the ASTC baseline at that quality; the break-even tables |
 | `Assets/Shaders/CacheFeedback.shader` | Mode 6: the feedback pass |
 | `Assets/Shaders/TexelCacheCommon.hlsl` | Mode 6: tiles, page table rows and the mip level, shared by the picture pass and the feedback pass |
 | `Assets/Scripts/ManyDemo.cs` | The second scene: eight places, three arrangements, ASTC and the shared cache, the memory and timing runs of the built player |
 | `Assets/Scripts/GpuMemory.cs` | What Metal has allocated for the process (`MTLDevice.currentAllocatedSize`), through the Objective-C runtime |
 | `Assets/Scripts/RunLog.cs` | Appends each measurement to `results/unity_runs.jsonl` |
-| `Assets/Editor/*.cs` | Menu "Demo": project settings, scene builder, env check, loader check, quality check, cache check, pictures, player build; `ManyBuild.cs` and `ManyCheck.cs` build and check the second scene |
+| `Assets/Editor/*.cs` | Menu "Demo": project settings, scene builder, env check, loader check, quality check, cache check, pictures, player build; `ManyBuild.cs` and `ManyCheck.cs` build and check the second scene; `AstcPathCheck.cs` and `AstcEncodeCheck.cs` (with `AstcProbe.compute`) are the checks of the compressed cache |
 
 ## Re-running
 
@@ -410,10 +599,30 @@ done
 
 The memory loop is 20 short runs of the player, one configuration each; the last one logs all rows as one run. `ManyCheck.Run` takes about two minutes, the timing run about two.
 
+The compressed cache. The scripts in `unity/Checks/` need numpy, Pillow and astcenc; `astc_cache_quality.py` also needs PyTorch.
+
+```
+$U -batchmode -projectPath unity -executeMethod AstcPathCheck.Run -quit
+$U -batchmode -projectPath unity -executeMethod AstcEncodeCheck.Run -quit
+.venv/bin/python unity/Checks/astc_tile_check.py
+$U -batchmode -projectPath unity -executeMethod AstcEncodeCheck.Level0 -quit
+.venv/bin/python unity/Checks/astc_cache_quality.py
+.venv/bin/python unity/Checks/astc_cache_breakeven.py
+$U -batchmode -projectPath unity -executeMethod CacheCheck.RunCompressed -quit
+$U -batchmode -projectPath unity -executeMethod ManyCheck.RunCompressed -quit
+$A -timing -astc-cache -runlog "$L"
+for n in 1 2 4 8; do for c in 628 1256 2512; do
+  last=""; [ $n = 8 ] && [ $c = 2512 ] && last="-memfinish"
+  $A -memory cache -astc-cache -n $n -capacity $c -memrows /tmp/memrows_astc.jsonl $last -runlog "$L"
+done; done
+```
+
+`AstcEncodeCheck.Run` empties `unity/Build/astc_check/` first, so run `Level0` after it. `AstcEncodeCheck.Mixed` prints the cost of 8 tiles of one material against 8 tiles of 8 materials to the Unity log and logs nothing.
+
 ## Not done
 
 - Play mode inside the editor was not run by hand; the built player and the batch-mode checks were.
 - No phone, no Android or iOS build (this Unity install has the macOS build module only), one material.
-- More than eight materials in one cache: up to eight, the second scene shows no memory saving (see "Many materials, one cache" and its own list of what is not done).
+- More than eight materials in one cache: up to eight, the second scene shows no memory saving (see "Many materials, one cache" and its own list of what is not done). With the tiles stored as ASTC the cache is 2.5 times smaller, but the break-even of a cache that holds the picture is still 22 materials by arithmetic (see "The compressed cache: tiles stored as ASTC").
 - Mode 6 in the timing run is wall-clock only: GPU time and CPU time are not separated.
 - Anisotropic filtering, a second decoder size, and a tilted view like the prototype's ground plane.

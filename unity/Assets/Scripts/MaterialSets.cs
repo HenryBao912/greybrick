@@ -65,6 +65,17 @@ public static class MaterialSets
             cached.gpuBytes = cached.cache.GpuBytes(1920, 1080);
             cached.gpuNote = "latents + weights + cache";
             sets.Add(cached);
+
+            // 7. The same with the compressed cache: the tiles are stored as ASTC 4x4, 3 bytes per texel and not 8.
+            // The picture is no longer the one of mode 4: the tiles are compressed a second time.
+            var compressed = new MaterialSet();
+            compressed.name = "Codec A, texel cache, ASTC";
+            compressed.file = file;
+            compressed.cache = new TexelCache(new[] { file }, cacheShader, feedbackShader, TexelCache.Capacity, true);
+            compressed.fileBytes = codec.fileBytes;
+            compressed.gpuBytes = compressed.cache.GpuBytes(1920, 1080);
+            compressed.gpuNote = "latents + weights + ASTC cache";
+            sets.Add(compressed);
         }
         foreach (MaterialSet set in sets) set.size = file.size;
         return sets;

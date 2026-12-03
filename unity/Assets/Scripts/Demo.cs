@@ -63,6 +63,7 @@ public class Demo : MonoBehaviour
         shown = set;
         material.DisableKeyword("PER_PIXEL_DECODE");
         material.DisableKeyword("TEXEL_CACHE");
+        material.DisableKeyword("TEXEL_CACHE_ASTC");
         if (set.perPixel)
         {
             // No textures: the shader gets the latents and weights and decodes in every pixel.
@@ -76,7 +77,7 @@ public class Demo : MonoBehaviour
         else if (set.cache != null)
         {
             // No decoded texture: the shader reads the page table and the cache texture.
-            material.EnableKeyword("TEXEL_CACHE");
+            material.EnableKeyword(set.cache.Keyword);
             set.cache.Bind(material);
         }
         else
@@ -167,7 +168,7 @@ public class Demo : MonoBehaviour
         var text = new GUIStyle(GUI.skin.label) { fontSize = 18, richText = true, wordWrap = true };
         double texels = (double)sets[0].size * sets[0].size;
 
-        GUILayout.BeginArea(new Rect(12, 12, 1010, 560), GUI.skin.box);
+        GUILayout.BeginArea(new Rect(12, 12, 1010, 650), GUI.skin.box);
         Row(text, "<b>key  mode</b>", "<b>file, full mip chain</b>", "<b>level-0 PSNR</b>", "<b>GPU memory this mode needs</b>");
         for (int i = 0; i < sets.Count; i++)
         {
@@ -175,6 +176,7 @@ public class Demo : MonoBehaviour
             string size = (set.fileBytes * 8.0 / texels).ToString("F2") + " bpp,  " + Megabytes(set.fileBytes);
             string score = "not measured";
             if (i == 0) score = "reference";
+            else if (set.cache != null && set.cache.compressed) score = "under mode 4";   // compressed a second time
             else if (set.perPixel || set.cache != null) score = "as mode 4";   // the same decoder and the same texels
             else if (quality != null && i < quality.psnr_level0.Length) score = quality.psnr_level0[i].ToString("F2") + " dB";
             if (set.cache != null) set.gpuBytes = set.cache.GpuBytes(Screen.width, Screen.height);
@@ -190,7 +192,9 @@ public class Demo : MonoBehaviour
             + "the GPU then holds a full uncompressed texture.</color>", text);
         GUILayout.Label("<color=#ffb060>Mode 5 keeps only the latents on the GPU, but runs the decoder up to 8 times per pixel "
             + "in every frame.</color>", text);
-        TexelCache cache = sets[sets.Count - 1].cache;
+        TexelCache cache = null, compressedCache = null;
+        foreach (MaterialSet s in sets)
+            if (s.cache != null) { if (s.cache.compressed) compressedCache = s.cache; else cache = s.cache; }
         if (cache != null)
         {
             GUILayout.Label("Mode 6: the texel cache. A texel is decoded once, when it comes into view, into a cache texture of fixed size ("
@@ -198,9 +202,15 @@ public class Demo : MonoBehaviour
             GUILayout.Label("<color=#ffb060>This demo has one material, so mode 6 needs more GPU memory than ASTC (modes 2 and 3). "
                 + "The cache has the same size for any number of materials: the saving starts only when many are loaded, "
                 + "and this demo cannot show that.</color>", text);
+            if (compressedCache != null)
+                GUILayout.Label("Mode 7: the same cache with its tiles stored as ASTC 4x4 (" + Megabytes(compressedCache.CacheBytes)
+                    + "). The tiles are compressed a second time, so the picture is no longer exactly the one of mode 4.", text);
             if (sets[current].cache != null)
-                GUILayout.Label("cache: " + cache.Used + " of " + cache.Slots + " slots in use, "
-                    + cache.decodedLast + " tiles decoded this frame, " + cache.waitingLast + " waiting", text);
+            {
+                TexelCache shownCache = sets[current].cache;
+                GUILayout.Label("cache: " + shownCache.Used + " of " + shownCache.Slots + " slots in use, "
+                    + shownCache.decodedLast + " tiles decoded this frame, " + shownCache.waitingLast + " waiting", text);
+            }
         }
         GUILayout.Label("view: " + ViewNames[view] + "      frame: " + frameMs.ToString("F2") + " ms, vsync "
             + (QualitySettings.vSyncCount == 0 ? "off" : "on") + ", labels included"

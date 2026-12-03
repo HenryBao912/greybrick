@@ -3,7 +3,10 @@
 // thread groups per tile. Cells and Weights are that material's.
 // A tile is stored with a border of one texel on every side, so that the hardware can filter across tile edges.
 #pragma kernel DecodeTiles
+#pragma kernel DecodeScratch
+#pragma kernel EncodeTiles
 #include "CodecDecode.hlsl"
+#include "AstcEncode.hlsl"
 
 // Five ints per tile: mip level, tile x, tile y, then the top-left pixel of its slot in the cache texture.
 StructuredBuffer<int> Tiles;
@@ -30,4 +33,65 @@ void DecodeTiles(uint3 id : SV_DispatchThreadID)
     int2 pixel = int2(Tiles[5 * n + 3], Tiles[5 * n + 4]) + int2(id.xy);
     CacheA[pixel] = float4(v[0], v[1], v[2], v[3]);
     CacheB[pixel] = float4(v[4], v[5], v[6], v[7]);
+}
+
+// The compressed cache: the same tiles, stored as ASTC 4x4. A compute shader cannot write into a compressed
+// texture, so the blocks go into an integer texture, one 128-bit texel per block, and TexelCache.cs copies each
+// tile's blocks from there into the ASTC cache texture (Graphics.CopyTexture; no readback).
+// A tile is stored with a border of 2 texels, 68x68 = 17x17 blocks, three maps side by side:
+//   blocks 0..16    colour
+//   blocks 17..33   normal: X in red, green and blue, Y in alpha (the layout of astcenc's normal mode)
+//   blocks 34..50   AO in red, green and blue, roughness in alpha
+// Two steps. DecodeScratch decodes the texels of this frame's tiles into two small RGBA8 textures, one thread per
+// texel, one dispatch per material. EncodeTiles then makes the blocks from those textures, one thread per block,
+// one dispatch for all tiles of the frame. (A first version decoded and encoded in one kernel, 16 texels per
+// thread: with tiles of several materials in one frame every dispatch then took about 1.2 ms, because so few
+// threads did so much each.)
+RWTexture2D<float4> ScratchA;    // 68 texels across; tile n of this frame is in rows 68 n to 68 n + 67. Layout as CacheA
+RWTexture2D<float4> ScratchB;    // the same for CacheB
+
+[numthreads(8, 8, 1)]
+void DecodeScratch(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= 68u || id.y >= 68u) return;
+    int n = TileBase + (int)id.z;
+    int level = Tiles[5 * n];
+    int size = TextureSize >> level;
+    int tile = min(CacheTile, size);             // a level smaller than a tile is one tile, and its slot repeats it
+    int2 t = int2(Tiles[5 * n + 1], Tiles[5 * n + 2]) * tile - 2 + int2(id.xy);
+    t = ((t % size) + size) % size;
+    float v[CODEC_OUT];
+    DecodeTexel(t, level, v);
+    int2 pixel = int2(id.x, 68 * n + (int)id.y);
+    ScratchA[pixel] = float4(v[0], v[1], v[2], v[3]);
+    ScratchB[pixel] = float4(v[4], v[5], v[6], v[7]);
+}
+
+Texture2D<float4> TexelsA;       // the two scratch textures, read
+Texture2D<float4> TexelsB;
+RWTexture2D<uint4> Blocks;       // 51 blocks across; tile n of this frame is in rows 17 n to 17 n + 16
+
+[numthreads(8, 8, 1)]
+void EncodeTiles(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= 17u || id.y >= 17u) return;
+    int n = (int)id.z;
+    int2 first = int2(4 * (int)id.x, 68 * n + 4 * (int)id.y);
+    float3 colour[16];
+    float nx[16], ny[16], ao[16], roughness[16];
+    for (int i = 0; i < 16; i++)
+    {
+        int2 p = first + int2(i & 3, i >> 2);
+        // The 8-bit values the RGBA8 textures hold.
+        float4 a = floor(TexelsA[p] * 255.0 + 0.5), b = floor(TexelsB[p] * 255.0 + 0.5);
+        colour[i] = a.rgb;
+        nx[i] = a.a;
+        ny[i] = b.r;
+        roughness[i] = b.b;
+        ao[i] = b.a;
+    }
+    int row = 17 * n + (int)id.y;
+    Blocks[int2(id.x, row)] = EncodeRgb(colour);
+    Blocks[int2(17 + id.x, row)] = EncodeLa(nx, ny);
+    Blocks[int2(34 + id.x, row)] = EncodeLa(ao, roughness);
 }

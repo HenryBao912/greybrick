@@ -1,0 +1,46 @@
+// Probe for AstcPathCheck and AstcEncodeCheck. CopyToBuffer copies a block texture into a buffer, because an
+// integer texture cannot be read back directly. The other two kernels write ASTC blocks of one colour each (void-extent blocks) into a buffer and into an
+// integer texture, one 128-bit block per element. Block (x, y) gets the colour (x, y, Seed) in 8 bits per channel.
+#pragma kernel WriteBuffer
+#pragma kernel WriteTexture
+#pragma kernel CopyToBuffer
+
+RWStructuredBuffer<uint4> Blocks;      // row by row, BlocksPerRow blocks in a row
+RWTexture2D<uint4> BlockTexture;       // one texel per block
+int BlocksPerRow;
+int Seed;
+
+// An LDR void-extent block: 9 bits 111111100, the LDR flag, two reserved bits, 52 bits of ones for "no extent",
+// then R, G, B, A as 16-bit numbers.
+uint4 VoidExtent(uint r, uint g, uint b)
+{
+    uint4 block;
+    block.x = 0xFFFFFDFCu;
+    block.y = 0xFFFFFFFFu;
+    block.z = (r * 257u) | ((g * 257u) << 16);
+    block.w = (b * 257u) | (0xFFFFu << 16);
+    return block;
+}
+
+[numthreads(8, 8, 1)]
+void WriteBuffer(uint3 id : SV_DispatchThreadID)
+{
+    if ((int)id.x >= BlocksPerRow) return;
+    Blocks[id.y * BlocksPerRow + id.x] = VoidExtent(id.x & 255u, id.y & 255u, (uint)Seed & 255u);
+}
+
+[numthreads(8, 8, 1)]
+void WriteTexture(uint3 id : SV_DispatchThreadID)
+{
+    if ((int)id.x >= BlocksPerRow) return;
+    BlockTexture[id.xy] = VoidExtent(id.x & 255u, id.y & 255u, (uint)Seed & 255u);
+}
+
+Texture2D<uint4> Source;               // a block texture, BlocksPerRow blocks wide
+
+[numthreads(8, 8, 1)]
+void CopyToBuffer(uint3 id : SV_DispatchThreadID)
+{
+    if ((int)id.x >= BlocksPerRow) return;
+    Blocks[id.y * BlocksPerRow + id.x] = Source[id.xy];
+}

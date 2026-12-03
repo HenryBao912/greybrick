@@ -25,9 +25,24 @@ public static class ManyCheck
     [MenuItem("Demo/Many Materials Check")]
     public static void Run()
     {
+        Check(false);
+    }
+
+    // The same with the compressed cache (ASTC 4x4 tiles). Its picture differs from the full decode also where
+    // every tile is in the cache, because the tiles are compressed a second time.
+    //   Unity -batchmode -projectPath unity -executeMethod ManyCheck.RunCompressed -quit
+    [MenuItem("Demo/Many Materials Check, ASTC cache")]
+    public static void RunCompressed()
+    {
+        Check(true);
+    }
+
+    static void Check(bool compressed)
+    {
         EditorSceneManager.OpenScene(ManyBuild.ScenePath);
         demo = Object.FindFirstObjectByType<ManyDemo>();
         demo.Init();
+        demo.compressedCache = compressed;
         camera = Camera.main;
         target = new RenderTexture(Width, Height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         picture = new Texture2D(Width, Height, TextureFormat.RGB24, false);
@@ -67,8 +82,9 @@ public static class ManyCheck
             demo.Unload();
         }
 
-        string id = RunLog.Append("many_materials_check",
-            "\"what\": \"the shared texel cache against codec A decoded at load (hardware trilinear), second scene, in the editor, "
+        string id = RunLog.Append(compressed ? "many_materials_astc_cache_check" : "many_materials_check",
+            "\"cache_is_astc\": " + (compressed ? "true" : "false") + ", "
+            + "\"what\": \"the shared texel cache against codec A decoded at load (hardware trilinear), second scene, in the editor, "
             + "1920x1080 pictures, 8-bit RGB values; place p shows material p mod N; feedback used exactly one frame later; "
             + "psnr 999 = identical\", "
             + "\"device\": \"" + SystemInfo.graphicsDeviceName + "\", \"unity\": \"" + Application.unityVersion + "\", "
