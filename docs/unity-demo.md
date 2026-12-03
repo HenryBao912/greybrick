@@ -503,6 +503,17 @@ The same trade would apply again, and harder: 6x6 is 3.56 bits per texel for eac
 - More than eight materials: the break-even is arithmetic.
 - The many-materials pictures (`results/figures/unity/many/`) were not taken again with the ASTC cache.
 
+## On an iPhone
+
+The second scene (one to eight materials, one cache) as an iOS player on an iPhone 17 Pro Max, iOS 27.2.1, at the screen's own size, 2868x1320 at 120 Hz. One round, about six minutes, started from the Mac (`scripts/unity_phone.py run -rounds 1 -coolwait 600`). Records ui0001 to ui0003 in `results/phone/iphone17promax_unity.jsonl`; table `results/figures/unity_phone_table.md` (`scripts/unity_phone_report.py`). The phone was cool at the start (thermal state nominal) and reached "fair". Code: `ManyDemoPhone.cs` (the three parts of the run), `IosBuild.cs` (the build), `Plugins/iOS/GreybrickDevice.mm` (thermal state, low power mode, calls).
+
+- **Frame rate.** On the screen the player holds 120 Hz in all 30 rows: ASTC textures and the cache in four forms (628 or 2,512 tiles, RGBA8 or ASTC 4x4), with 1 and with 8 materials, floor, walls and walk. No frame interval is above 1.5 times 8.33 ms. The 99th percentile is 8.5 to 10.5 ms.
+- **GPU time, back to back off screen.** ASTC: 0.35 to 0.90 ms per frame. Cache, still camera: 1.2 to 4.4 ms, which is 3.1 to 7.8 times ASTC. Cache, camera moving along the walls from an empty cache: 1.9 to 9.8 ms, 3.4 to 10.9 times ASTC. At 120 Hz a frame has 8.33 ms, so the moving cases with 2 or more materials and the small cache take all of it.
+- **Dropped tiles.** A still floor with 2 or more materials asks for more than the 628-tile cache holds (3.6 to 5.7 tiles dropped per frame). In the walk, the 2,512-tile cache drops 8.6 tiles per frame with 4 and 8 materials, and the small one 12 to 16.
+- **The picture.** At this screen size the walls view is not complete in the 2,512-tile cache after 2,000 steps. The cache picture is 36.6 dB (walls) and 40.5 dB (floor) from the picture with the ASTC textures. The ASTC 4x4 cache is 41.0 and 44.1 dB from the RGBA8 cache.
+- **An earlier run of three rounds** heated the phone to the thermal state "serious" in its nine minutes of back-to-back frames, and its record was not kept. One round stays at "fair".
+- **Not measured:** Unity's GPU frame time on the screen is in the records but not in the table. For the cache rows it is near or above the frame interval while no frame is late, so on this device it is not GPU work alone. No power draw, no other phone.
+
 ## What I found on the way
 
 - **Unity refuses integer textures for sampling here** (`R16_UInt`, `R32_UInt`; u0020). The latents go in a `uint` buffer (结构化缓冲区). That is also the simpler choice: codec A never needs hardware filtering of the latents, because the decoder reads the four neighbours itself.
@@ -622,7 +633,7 @@ done; done
 ## Not done
 
 - Play mode inside the editor was not run by hand; the built player and the batch-mode checks were.
-- No phone, no Android or iOS build (this Unity install has the macOS build module only), one material.
+- No Android build. On the iPhone: one device, one round, the second scene only (see "On an iPhone").
 - More than eight materials in one cache: up to eight, the second scene shows no memory saving (see "Many materials, one cache" and its own list of what is not done). With the tiles stored as ASTC the cache is 2.5 times smaller, but the break-even of a cache that holds the picture is still 22 materials by arithmetic (see "The compressed cache: tiles stored as ASTC").
 - Mode 6 in the timing run is wall-clock only: GPU time and CPU time are not separated.
 - Anisotropic filtering, a second decoder size, and a tilted view like the prototype's ground plane.

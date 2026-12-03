@@ -12,7 +12,7 @@ using UnityEngine;
 // Three arrangements: a floor seen in perspective, walls that face the camera, and a walk past a row of walls.
 // The data comes from scripts/unity_export.py materials (StreamingAssets/materials, not in git).
 // Keys: 1 ASTC, 2 texel cache, N number of materials, A arrangement, F vsync.
-public class ManyDemo : MonoBehaviour
+public partial class ManyDemo : MonoBehaviour
 {
     public ComputeShader decodeShader;   // Assets/Shaders/CodecDecode.compute
     public Shader wallShader;            // Assets/Shaders/Wall.shader
@@ -50,6 +50,8 @@ public class ManyDemo : MonoBehaviour
     {
         Application.runInBackground = true;
         Init();
+        phone = Application.isMobilePlatform || RunLog.HasFlag("-phone");   // touch buttons and the phone's timing: ManyDemoPhone.cs
+        if (phone) { StartPhone(); return; }
         if (RunLog.Argument("-memory") != null || RunLog.HasFlag("-timing") || RunLog.Argument("-shots") != null)
         {
             StartCoroutine(Runs());
@@ -272,6 +274,7 @@ public class ManyDemo : MonoBehaviour
 
     void Update()
     {
+        if (phone && PhoneUpdate()) return;
         if (count > 0 && mode != "none")
         {
             if (Input.GetKeyDown(KeyCode.Alpha1) && astc != null) Show("astc");
@@ -311,6 +314,7 @@ public class ManyDemo : MonoBehaviour
 
     void OnGUI()
     {
+        if (phone) { PhoneGui(); return; }
         if (!showLabels || count == 0) return;
         float scale = Screen.height / 1080f;
         GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));

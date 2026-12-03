@@ -58,6 +58,14 @@ public class TexelCache
     public int wantedLast;                 // tiles the latest feedback picture named (the always-present ones not counted)
     public long decodedTotal, evictedTotal;
     public double stepCpuMs;               // CPU time of the last Step: readback, tile manager, queueing the decode and the feedback draw
+    // Set by a loop that draws many frames inside one frame of the player (the phone's back-to-back timing):
+    // Unity then does not look at the readback requests by itself, so Step asks each one.
+    public bool pollReadback;
+    // A tile that gets a slot in a step can lose it again in the same step, when the cache is full and a later
+    // tile of the step takes the slot of the tile seen longest ago. Such a tile is still decoded, to nowhere (and
+    // the compressed cache then logs an error for its copy). With this set, it is left out of the decode.
+    // The pictures are the same either way. Set by the phone's timing; not set in the Mac runs logged so far.
+    public bool skipLostTiles;
     public int Used { get { return fixedTiles + capacity - free.Count; } }
     public int Slots { get { return fixedTiles + capacity; } }
 
@@ -416,6 +424,7 @@ public class TexelCache
         {
             AsyncGPUReadbackRequest request = requests.Peek();
             if (wait) request.WaitForCompletion();
+            else if (pollReadback) request.Update();
             if (!request.done) break;
             requests.Dequeue();
             if (request.hasError) continue;
@@ -466,6 +475,7 @@ public class TexelCache
             list.Add(t);
         }
         pending = keep;
+        if (skipLostTiles) list.RemoveAll(t => slotOf[t] < 0);
         Decode(list);
         if (list.Count > 0 || evictedLast > 0) pageBuffer.SetData(pageTable);
         decodedLast = list.Count;

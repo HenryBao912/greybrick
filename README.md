@@ -132,6 +132,8 @@ A second scene puts 1, 2, 4 and 8 materials on screen with one shared cache, aga
 
 The memory sizes are computed from the formats; Metal's own counter agrees to about 14 MB. One MB is 10^6 bytes in this document. The reason for all of this is that a decoded tile in the cache is uncompressed, 8 bytes per texel, about eight times ASTC at the same quality. The cache pays only when a small part of the loaded texels is in view. Write-up with every check and timing: [`docs/unity-demo.md`](docs/unity-demo.md).
 
+**On an iPhone.** The same scene, built for iOS, on an iPhone 17 Pro Max at the screen's own size (2868x1320, 120 Hz), one round (ui0001 to ui0003). It holds 120 Hz in every row, with ASTC textures and with the texel cache: no late frame in 30 rows of 600 frames. Drawn back to back, ASTC takes 0.35 to 0.90 ms of GPU time per frame. The texel cache takes 1.2 to 4.4 ms with a still camera (3.1 to 7.8 times ASTC) and 1.9 to 9.8 ms when the camera moves along the walls (3.4 to 10.9 times). With 4 or 8 materials and a moving camera the large cache still drops about 9 tiles per frame, so parts of the picture show a coarser level for a moment. Table: [`results/figures/unity_phone_table.md`](results/figures/unity_phone_table.md).
+
 ## How the codec works
 
 - One latent grid at half the texture's resolution, 8 channels, 2 bits per value.
@@ -145,7 +147,7 @@ Part of the gain is that ASTC compresses each texture alone, while one set of la
 ## What is not here
 
 - One phone, a high-end one, in two runs of about two minutes at 1080p off screen. No Android device, no mid-range phone, no long session, no power draw. Every other runtime number is from one laptop GPU.
-- The texel cache in Unity is measured with up to eight materials. More than eight, a better encoder for the compressed cache, a rule against pop-in, anisotropic filtering and a Unity build on a phone are not done.
+- The texel cache in Unity is measured with up to eight materials. More than eight, a better encoder for the compressed cache, a rule against pop-in and anisotropic filtering are not done. The Unity scene ran on one iPhone, in one round of about six minutes.
 - Quality is PSNR and normal angle, with an SSIM check at one rate. No perceptual metric.
 - ASTC has the six square block sizes only (not the eight non-square ones), and the same block size on every mip level. RTXNTC has one seed and its default settings.
 - The eight development materials are not a held-out test. The grid and the decoder were tuned on the hutong wall. The later choices (the mip chain, the second decoder, decay 2 against decay 4) were compared on all eight before the headline recipe was fixed: about 12 training runs on each ambientCG material and more on the stand-in bricks. The 30 benchmark materials are held out, but they are from one source (ambientCG), at one resolution, with one set of four maps.
@@ -179,7 +181,7 @@ The benchmark: `scripts/select_materials.py` wrote the selection file (do not ru
 
 Every run appends one line to a record file: `results/runs.jsonl` (codec A and the first ASTC layout), `results/astc_layout_runs.jsonl` (the five ASTC layouts), `results/rtxntc_runs.jsonl` and `results/rtxntc_int8_runs.jsonl` (RTXNTC; the second file has the FP8 and the INT8 score of each file), `results/unity_runs.jsonl` (Unity). These files hold the runs behind every number here, and the tables name them by id.
 
-For the Unity demo, run `.venv/bin/python scripts/unity_export.py` once (it writes the uncompressed reference chain, which is not in the repo), then open `unity/` in Unity and press Play in `Assets/Scenes/Demo.unity`.
+For the Unity demo, run `.venv/bin/python scripts/unity_export.py` once (it writes the uncompressed reference chain, which is not in the repo), then open `unity/` in Unity and press Play in `Assets/Scenes/Demo.unity`. The iPhone build, install, start and record transfer are in `scripts/unity_phone.py` (see its docstring); it needs Xcode, Unity's iOS module and a paired phone.
 
 ## Layout
 
@@ -214,7 +216,7 @@ What this repo adds to that list:
 - Decode on feedback with an uncompressed cache (the texel cache), built in Metal on a laptop and a phone and in Unity, with its costs measured. It needs no TAA and no denoiser.
 - A run record for every number, tables per material, and the results that went against the codec.
 
-What the others have and this repo does not: fast compression (RTXNTC took 13 to 20 s per material on an RTX 4080; this takes about five minutes on an Apple M5 Pro), BCn output, latents the hardware can filter (Intel, nntc), and a maintained SDK.
+What the others have and this repo does not: fast compression (RTXNTC took 13 to 20 s per material on an RTX 4080 for the eight development materials; this takes about five minutes on the same card or on an Apple M5 Pro), BCn output, latents the hardware can filter (Intel, nntc), and a maintained SDK.
 
 ## Prior work
 
