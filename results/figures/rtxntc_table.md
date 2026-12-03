@@ -23,9 +23,24 @@ Runs: `results/rtxntc_runs.jsonl` (48 records, 8 materials). Rules: the docstrin
 
 At equal chain memory, level 0, 8 materials: codec A better on 5, RTXNTC better on 3, level (under 0.2 dB) on 0.
 Codec A minus RTXNTC: -1.94 to +1.34 dB, median +0.44, mean -0.13.
-The scored RTXNTC decodes use its FP8 weights. By ntc-cli's own numbers its INT8 weights are -0.17 to +0.54 dB better at level 0 (mean +0.17, 48 runs). With that added (an estimate, not a scored decode): codec A minus RTXNTC -2.45 to +1.27 dB, median +0.26, mean -0.36; codec A better on 4, RTXNTC better on 3, level on 1.
+The numbers above use the first RTXNTC runs, decoded with its FP8 weights. The runs were made again and each new file was scored with both weight sets (`results/rtxntc_int8_runs.jsonl`, 48 runs). INT8 minus FP8 at level 0, same file: -0.02 to +0.56 dB, median +0.10, mean +0.13.
+New runs, FP8 weights: codec A minus RTXNTC -2.02 to +1.33 dB, median +0.44, mean -0.15; codec A better on 5, RTXNTC better on 3, level on 0.
+New runs, INT8 weights (a scored decode): codec A minus RTXNTC -2.48 to +1.23 dB, median +0.32, mean -0.31; codec A better on 5, RTXNTC better on 3, level on 0. RTXNTC memory for codec A's level-0 quality: 0.60x to 1.30x, median 1.08x, mean 0.96x.
 RTXNTC memory for codec A's level-0 quality: 0.64x to 1.34x, median 1.11x, mean 0.99x (above 1 means RTXNTC needs more).
 **RTXNTC wins on: acg_tiles101, acg_woodfloor051, standin_bricks.**
+
+## At codec A's memory, RTXNTC with each of its two weight sets (the runs made again)
+
+| material | codec A level 0 | RTXNTC, first runs, FP8 | RTXNTC, new runs, FP8 | RTXNTC, new runs, INT8 | codec A minus RTXNTC INT8 | levels 0 to 5 where codec A is above RTXNTC INT8 | RTXNTC INT8 memory for codec A's level-0 quality | better, against INT8 |
+|---|---|---|---|---|---|---|---|---|
+| hutong_wall | 33.95 | 33.38 | 33.41 | 33.61 | +0.34 | 4 of 6 | 1.07x | codec A |
+| acg_tiles101 | 39.95 | 41.90 | 41.98 | 42.43 | -2.48 | 4 of 6 | 0.60x | RTXNTC |
+| acg_ground054 | 31.61 | 30.26 | 30.28 | 30.38 | +1.23 | 5 of 6 | 1.30x | codec A |
+| acg_woodfloor051 | 44.92 | 46.80 | 46.85 | 46.94 | -2.02 | 3 of 6 | 0.63x | RTXNTC |
+| acg_fabric061 | 33.93 | 33.57 | 33.59 | 33.63 | +0.29 | 6 of 6 | 1.09x | codec A |
+| acg_rock035 | 30.91 | 29.73 | 29.72 | 29.85 | +1.06 | 5 of 6 | 1.15x | codec A |
+| acg_bark012 | 30.33 | 29.81 | 29.79 | 29.88 | +0.46 | 4 of 6 | 1.11x | codec A |
+| standin_bricks | 33.31 | 34.53 | 34.51 | 34.65 | -1.34 | 2 of 6 | 0.71x | RTXNTC |
 
 ## RTXNTC against ASTC -exhaustive, every rate that was run
 

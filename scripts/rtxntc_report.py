@@ -19,8 +19,11 @@ The winner of a row is named from the interpolated level-0 difference. Under 0.2
 largest seed spread of codec A's level 0 is 0.19 dB.
 The two weight sets. A .ntc file holds INT8 and FP8 weights. The decodes that are scored (Vulkan and CUDA) use the FP8 set.
 ntc-cli prints its own level PSNR for both sets, and the records keep them (tool_reported.mip_psnr: INT8 first, then FP8).
-The INT8 reading adds the tool's own difference between the two sets at level 0 to the scored FP8 value of each run.
-It is an estimate: it is not a decode that this repo scored.
+results/rtxntc_int8_runs.jsonl (scripts/rtxntc_compare.py --int8) holds the same runs made again, and each new file scored two
+times through the same Vulkan path: with the FP8 set and with the INT8 set. When that file has every rate of a material, the
+INT8 reading of that material is the scored INT8 decode of the new runs, read at codec A's memory in the same way.
+When it does not, the INT8 reading is an estimate: the tool's own difference between the two sets at level 0, added to the
+scored FP8 value of each run.
 Writes results/figures/rtxntc_table.md and results/rtxntc_report.json.
 """
 import json
@@ -62,10 +65,14 @@ def main():
         sys.exit("results/rtxntc_runs.jsonl does not exist. Run scripts/rtxntc_compare.py on a PC with an NVIDIA GPU first.")
     ntc = [json.loads(line) for line in open("results/rtxntc_runs.jsonl") if line.strip()]
     ntc = [r for r in ntc if r["training_steps"] == 100000 and "genmips" not in r["name"]]   # the default recipe only
+    again = {}                                                                               # the same runs made again, FP8 and INT8 scored
+    if os.path.exists("results/rtxntc_int8_runs.jsonl"):
+        again = {r["name"]: r for r in (json.loads(line) for line in open("results/rtxntc_int8_runs.jsonl") if line.strip())}
     runs = {r["run_id"]: r for r in (json.loads(line) for line in open("results/runs.jsonl"))}
     best_layout = os.path.exists("results/astc_layout_mixes.json")
     mixes = json.load(open("results/astc_layout_mixes.json" if best_layout else "results/astc_exhaustive_mixes.json"))
     headline = json.load(open("results/headline_report.json"))
+    ntc = [r for r in ntc if r["material"] in {h["material"] for h in headline["rows"]}]     # the file also holds the 30-material benchmark
     out_rows, rate_rows = [], []
     for h in headline["rows"]:
         material = h["material"]
@@ -79,6 +86,16 @@ def main():
             points.append({"rate": rate, "bpp": mean([r["bpp"] for r in same]), "seeds": len(same), "runs": [r["run_id"] for r in same], "int8_more": mean([int8_more(r) for r in same]),
                            "level": [mean([r["mips"][k]["psnr_all"] for r in same]) for k in range(6)]})
         points.sort(key=lambda p: p["bpp"])
+        # The same runs made again: one point per rate for each weight set, when every run of the material is there.
+        new = [again.get(r["name"]) for r in mine]
+        points_fp8 = points_int8 = None
+        if all(new):
+            rates = sorted({r["requested_bpp"] for r in new})
+            at = lambda rate: [r for r in new if r["requested_bpp"] == rate]  # noqa: E731
+            points_fp8 = sorted(({"bpp": mean([r["bpp"] for r in at(q)]), "level": [mean([r["mips"][k]["psnr_all"] for r in at(q)]) for k in range(6)]}
+                                 for q in rates), key=lambda p: p["bpp"])
+            points_int8 = sorted(({"bpp": mean([r["bpp"] for r in at(q)]), "level": [mean([r["int8"]["mips"][k]["psnr_all"] for r in at(q)]) for k in range(6)]}
+                                  for q in rates), key=lambda p: p["bpp"])
         for p in points:
             under = [m for m in mixes[material] if m["bpp"] <= p["bpp"] * 1.01 * 0.75]
             reach = [m for m in mixes[material] if m["psnr"][0] >= p["level"][0]]
@@ -96,11 +113,22 @@ def main():
         need, note = bpp_reaching(points, a_level[0])
         diff = a_level[0] - line[0] if line[0] is not None else (a_level[0] - best["level"][0] if best else None)
         line_int8 = interp(points, a_bpp, lambda p: p["level"][0] + p["int8_more"])
-        winner = "not covered" if diff is None else "level" if abs(diff) < LEVEL else "codec A" if diff > 0 else "RTXNTC"
+        name = lambda d: "not covered" if d is None else "level" if abs(d) < LEVEL else "codec A" if d > 0 else "RTXNTC"  # noqa: E731
+        winner = name(diff)
+        scored = None
+        if points_int8:
+            l_fp8, l_int8 = (interp(q, a_bpp, lambda p: p["level"][0]) for q in (points_fp8, points_int8))
+            need8, note8 = bpp_reaching(points_int8, a_level[0])
+            scored = {"runs": [r["run_id"] for r in new], "line_fp8": l_fp8, "line_int8": l_int8,
+                      "diff_fp8": a_level[0] - l_fp8 if l_fp8 is not None else None, "diff_int8": a_level[0] - l_int8 if l_int8 is not None else None,
+                      "a_above_line_int8": sum(a > interp(points_int8, a_bpp, lambda p, k=k: p["level"][k]) for k, a in enumerate(a_level)) if l_int8 is not None else None,
+                      "need_bpp": need8, "need_note": note8, "ratio": need8 / a_bpp,
+                      "int8_minus_fp8": [b["level"][0] - a["level"][0] for a, b in zip(points_fp8, points_int8)]}
+            scored["winner"] = name(scored["diff_int8"])
         out_rows.append({"material": material, "a_bpp": a_bpp, "a_level": a_level, "a_runs": h["runs"], "astc_level0": astc_at_a,
                          "best": best, "line": line, "diff": diff, "diff_measured": a_level[0] - best["level"][0] if best else None,
                          "a_above_line": sum(a > b for a, b in zip(a_level, line)) if line[0] is not None else None,
-                         "diff_int8": a_level[0] - line_int8 if line_int8 is not None else None,
+                         "diff_int8": a_level[0] - line_int8 if line_int8 is not None else None, "int8_scored": scored,
                          "need_bpp": need, "need_note": note, "ratio": need / a_bpp, "winner": winner})
     if not out_rows:
         sys.exit("no RTXNTC record of the default recipe (100,000 steps, our mip chain) in results/rtxntc_runs.jsonl")
@@ -135,7 +163,21 @@ def main():
         out.append("Codec A minus RTXNTC: %+.2f to %+.2f dB, median %+.2f, mean %+.2f." % (min(diffs), max(diffs), med(diffs), mean(diffs)))
         d8 = [r["diff_int8"] for r in out_rows if r["diff_int8"] is not None]
         more = [p["int8_more"] for p in rate_rows]
-        if d8:
+        sc = [r["int8_scored"] for r in out_rows]
+        if all(sc) and all(s["diff_int8"] is not None for s in sc):
+            count = lambda key: tuple(sum(s[key] is not None and test(s[key]) for s in sc) for test in (  # noqa: E731
+                lambda d: d >= LEVEL, lambda d: d <= -LEVEL, lambda d: abs(d) < LEVEL))
+            gap, f8, i8 = [d for s in sc for d in s["int8_minus_fp8"]], [s["diff_fp8"] for s in sc], [s["diff_int8"] for s in sc]
+            out.append("The numbers above use the first RTXNTC runs, decoded with its FP8 weights. The runs were made again and each new file was scored with "
+                       "both weight sets (`results/rtxntc_int8_runs.jsonl`, %d runs). INT8 minus FP8 at level 0, same file: %+.2f to %+.2f dB, median %+.2f, mean %+.2f." % (
+                           len(gap), min(gap), max(gap), med(gap), mean(gap)))
+            out.append("New runs, FP8 weights: codec A minus RTXNTC %+.2f to %+.2f dB, median %+.2f, mean %+.2f; codec A better on %d, RTXNTC better on %d, level on %d." % (
+                (min(f8), max(f8), med(f8), mean(f8)) + count("diff_fp8")))
+            out.append("New runs, INT8 weights (a scored decode): codec A minus RTXNTC %+.2f to %+.2f dB, median %+.2f, mean %+.2f; codec A better on %d, RTXNTC better on %d, level on %d. "
+                       "RTXNTC memory for codec A's level-0 quality: %.2fx to %.2fx, median %.2fx, mean %.2fx." % (
+                           (min(i8), max(i8), med(i8), mean(i8)) + count("diff_int8") + (
+                               min(s["ratio"] for s in sc), max(s["ratio"] for s in sc), med([s["ratio"] for s in sc]), mean([s["ratio"] for s in sc]))))
+        elif d8:
             out.append("The scored RTXNTC decodes use its FP8 weights. By ntc-cli's own numbers its INT8 weights are %+.2f to %+.2f dB better at level 0 "
                        "(mean %+.2f, %d runs). With that added (an estimate, not a scored decode): codec A minus RTXNTC %+.2f to %+.2f dB, "
                        "median %+.2f, mean %+.2f; codec A better on %d, RTXNTC better on %d, level on %d." % (
@@ -149,6 +191,16 @@ def main():
             out.append("**RTXNTC wins on: %s.**" % ", ".join(r["material"] for r in out_rows if r["winner"] == "RTXNTC"))
         else:
             out.append("RTXNTC wins on no material in this table.")
+    if all(r["int8_scored"] for r in out_rows):
+        out += ["", "## At codec A's memory, RTXNTC with each of its two weight sets (the runs made again)", "",
+                "| material | codec A level 0 | RTXNTC, first runs, FP8 | RTXNTC, new runs, FP8 | RTXNTC, new runs, INT8 | codec A minus RTXNTC INT8 | levels 0 to 5 where codec A is above RTXNTC INT8 | RTXNTC INT8 memory for codec A's level-0 quality | better, against INT8 |",
+                "|" + "---|" * 9]
+        for r in out_rows:
+            s = r["int8_scored"]
+            ratio = {"": "%.2fx", "under": "at most %.2fx", "over": "over %.2fx"}[s["need_note"]] % s["ratio"]
+            out.append("| %s | %.2f | %s | %s | %s | %s | %s | %s | %s |" % (
+                r["material"], r["a_level"][0], f(r["line"][0]), f(s["line_fp8"]), f(s["line_int8"]), f(s["diff_int8"], "%+.2f"),
+                f(s["a_above_line_int8"], "%d of 6"), ratio, s["winner"]))
     out += ["", "## RTXNTC against ASTC -exhaustive, every rate that was run", "",
             "| material | rate asked | chain bpp | level 0 dB (runs) | level 0 over ASTC at equal chain memory | memory ratio at equal level-0 quality | levels 0 to 5 above ASTC | PSNR levels 1 to 5 |",
             "|" + "---|" * 8]

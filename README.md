@@ -10,39 +10,60 @@ The code, the tables and the figures call the main design "codec A". "Codec B" i
 
 ## Result
 
-Eight materials at 2048x2048, full mip chain, three seeds. Codec A is 4.57 bits per pixel for the whole chain. ASTC is astcenc 5.7.1 at `-exhaustive`. For each material it gets the best of five texture layouts and of every mix of the six square block sizes (540 mixes).
+Two sets of materials, all at 2048x2048 with a full mip chain and three seeds. The first set is the eight materials the codec was developed on. The second is a benchmark of 30 materials that were drawn at random before any of them was compressed, with the recipe frozen. Codec A is 4.57 bits per pixel for the whole chain. ASTC is astcenc 5.7.1 at `-exhaustive`. For each material it gets the best of five texture layouts and of every mix of the six square block sizes (540 mixes).
 
-| | range over eight materials | median |
+Against ASTC, codec A needs about half the memory for the same quality, and that holds on the benchmark. Against NVIDIA's RTXNTC, codec A loses on the benchmark by about 0.8 dB at the same memory.
+
+| Against ASTC | eight development materials | 30 benchmark materials |
 |---|---|---|
-| Memory at the same level-0 quality | 1.18x to 2.67x less than ASTC | 2.23x |
-| Level-0 quality at the same chain memory | +1.11 to +5.87 dB | +4.20 dB |
-| Mip levels 0 to 5 above ASTC, all seeds | 144 of 144 | |
+| ASTC memory for codec A's level-0 quality | 1.18x to 2.67x, median 2.23x, mean 2.10x | 0.90x to over 7.01x, median 2.04x, mean 2.16x |
+| Level-0 quality at the same chain memory | +1.11 to +5.87 dB, median +4.20, mean +3.91 | -0.74 to +10.06 dB, median +3.20, mean +3.39 |
+| Materials where codec A is above ASTC | 8 of 8 | 29 of 30 |
+| Mip levels 0 to 5 above ASTC, all seeds | 144 of 144 | 536 of 540 |
 
-![Bits per pixel that Greybrick, RTXNTC and ASTC need for the same level-0 quality, one row per material](results/figures/headline.png)
+![Bits per pixel that Greybrick, RTXNTC and ASTC need for the same level-0 quality, one row per development material](results/figures/headline.png)
 
-The memory ratio uses the cheapest real ASTC mix that reaches codec A's quality, and that mix is then a little above it (0.03 to 1.05 dB). On a straight line between ASTC mixes, at exactly the same quality, the ratio is 1.13x to 2.63x, median 2.17x.
+The memory ratio uses the cheapest real ASTC mix that reaches codec A's quality, and that mix is then a little above it (0.03 to 1.05 dB on the eight). On a straight line between ASTC mixes, at exactly the same quality, the ratio on the eight is 1.13x to 2.63x, median 2.17x.
 
-The layouts are: color, normal and a third texture for AO and roughness (in two channels, or as luminance and alpha), and three two-texture layouts that put AO or roughness in the alpha of the color or beside the normal's X and Y. With the first layout alone, the one an earlier version of this table used, the numbers are 2.30x and +4.74 dB. All layouts per material: [`results/figures/astc_layouts_table.md`](results/figures/astc_layouts_table.md).
+The layouts are: color, normal and a third texture for AO and roughness (in two channels, or as luminance and alpha), and three two-texture layouts that put AO or roughness in the alpha of the color or beside the normal's X and Y. With the first layout alone, the one an earlier version of this table used, the numbers on the eight are 2.30x and +4.74 dB. All layouts per material: [`results/figures/astc_layouts_table.md`](results/figures/astc_layouts_table.md).
 
-Full table with run ids: [`results/figures/headline_table.md`](results/figures/headline_table.md). The long comparison, row by row, with the limits of each number: [`docs/astc-vs-ours.md`](docs/astc-vs-ours.md).
+Full table of the eight with run ids: [`results/figures/headline_table.md`](results/figures/headline_table.md). The long comparison, row by row, with the limits of each number: [`docs/astc-vs-ours.md`](docs/astc-vs-ours.md).
+
+### The 30-material benchmark
+
+The eight development materials are not a fair test, because the recipe was chosen with them in view. So I fixed a rule, drew 30 other materials with it, and committed the list before the first run: every ambientCG material that has the four maps and a 2K PNG download and is not one of the eight, shuffled with a fixed seed, the first 30 taken (`scripts/select_materials.py`, `textures/bench30/selection.json`). No material was looked at before the draw. One pick was replaced by the next reserve because its files are not square, and none was replaced because of a result. The codec A recipe is the headline recipe with no change. These runs were trained on an RTX 4080. The same recipe on that card gives the hutong wall within 0.02 dB of the laptop run at level 0.
+
+![The same figure for the 30 benchmark materials](results/figures/bench30.png)
+
+- ASTC is above codec A on one material, RoofingTiles011B (-0.74 dB at the same memory, 0.90x). WoodFloor024 is level with ASTC (+0.08 dB, 1.08x).
+- The 7.01x of Fabric081A is a lower bound: no ASTC mix reaches codec A's quality on it, so the ratio uses the largest mix.
+- RTXNTC is above ASTC on all 30.
+
+Full table, per material and per category, with both ASTC baselines: [`results/figures/bench30_table.md`](results/figures/bench30_table.md). The PC, the versions and the times: [`results/bench30_environment.json`](results/bench30_environment.json).
 
 ### Against RTXNTC
 
-I ran NVIDIA's RTXNTC SDK (v0.10.1 beta) on the same eight materials, on an RTX 4080, with the same mip chain as input and the same scoring. At codec A's memory, level 0:
+I ran NVIDIA's RTXNTC SDK (v0.10.1 beta) on all 38 materials, on an RTX 4080, with the same mip chain as input and the same scoring. An RTXNTC file holds two sets of network weights, FP8 and INT8. I scored both from the same files, and INT8 is the better one (by 0.10 dB at the median on the eight and 0.15 dB on the 30), so the rows below use INT8. Codec A minus RTXNTC at codec A's memory, level 0:
 
-| | |
-|---|---|
-| Codec A better | 5 materials, by +0.35 to +1.34 dB |
-| RTXNTC better | 3 materials (Tiles101, WoodFloor051, Bricks059), by +1.22 to +1.94 dB |
-| Codec A minus RTXNTC, all eight | -1.94 to +1.34 dB, median +0.44 dB, mean -0.13 dB |
+| | eight development materials | 30 benchmark materials |
+|---|---|---|
+| Codec A better | 5 | 9 |
+| RTXNTC better | 3 | 17 |
+| Level (under 0.2 dB) | 0 | 4 |
+| Codec A minus RTXNTC | -2.48 to +1.23 dB, median +0.32, mean -0.31 | -4.59 to +2.22 dB, median -0.83, mean -0.84 |
+| RTXNTC memory for codec A's quality | 0.60x to 1.30x, median 1.08x | 0.40x to 1.57x, median 0.81x |
 
-Neither wins on every material. The median is on codec A's side and the mean is on RTXNTC's, because RTXNTC's three wins are larger than codec A's five. RTXNTC compresses a material in 13 to 20 s on the RTX 4080. Codec A takes about five minutes on an Apple M5 Pro.
+RTXNTC wins the benchmark. On the eight development materials the two looked level, and that was the view from materials the recipe had seen. With RTXNTC's FP8 weights the benchmark gives -0.69 dB at the median and 11 materials to 17.
 
-The limits of this test: RTXNTC had one seed and its default training length, and codec A's recipe was chosen with these eight materials in view (see "What is not here"). I ran six of RTXNTC's latent shapes, and none lands on 4.57 bpp, so its value there is a straight line between two measured runs. The decodes that I scored use RTXNTC's FP8 weights. Its files also hold INT8 weights, and by the tool's own numbers those are 0.17 dB better on average at level 0. With that added, as an estimate and not a scored decode, the median is +0.26 dB and the mean -0.36 dB, and the count is 4 materials for codec A, 3 for RTXNTC and 1 level. Full table, with RTXNTC against ASTC at every rate: [`results/figures/rtxntc_table.md`](results/figures/rtxntc_table.md).
+Where codec A loses is not random. The easier a material is for ASTC, the more codec A loses to RTXNTC (rank correlation -0.71 over the 30). On the seven materials where ASTC is above 36 dB at this memory, RTXNTC is better on all seven, by 1.8 to 4.6 dB. On the other 23 the count is 9 for codec A, 10 for RTXNTC and 4 level. All six Tiles materials go to RTXNTC. This is a pattern in the rows, not a tested claim.
+
+RTXNTC also compresses much faster: 13 to 57 s per material on the RTX 4080, against about five minutes for codec A on the same card or on an Apple M5 Pro.
+
+The limits of this test: RTXNTC had one seed and its default training length. I ran six of its latent shapes, and none lands on 4.57 bpp, so its value there is a straight line between two measured runs. Tables: [`results/figures/rtxntc_table.md`](results/figures/rtxntc_table.md) for the eight, with RTXNTC against ASTC at every rate, and the benchmark table above for the 30.
 
 ### Where the gain is small
 
-The gain depends on the material. Two of the eight gain little: the wood floor (WoodFloor051, 1.18x) and the Bricks059 wall (1.43x). The score is the error over all eight channels together, and a single map can be below ASTC: at equal memory that is so on 4 of 32 maps (normal, roughness and AO of the wood floor, roughness of Bricks059). I predicted which materials would gain most from how much their maps repeat each other, and the prediction failed (rank correlation 0.38).
+The gain depends on the material. On the benchmark it runs from below ASTC to more than 7x. Two of the eight development materials gain little: the wood floor (WoodFloor051, 1.18x) and the Bricks059 wall (1.43x). The score is the error over all eight channels together, and a single map can be below ASTC: at equal memory that is so on 4 of 32 maps (normal, roughness and AO of the wood floor, roughness of Bricks059). I predicted which materials would gain most from how much their maps repeat each other, and the prediction failed (rank correlation 0.38).
 
 ## What it costs
 
@@ -119,8 +140,9 @@ Part of the gain is that ASTC compresses each texture alone, while one set of la
 - One phone, a high-end one, in two runs of about two minutes at 1080p off screen. No Android device, no mid-range phone, no long session, no power draw. Every other runtime number is from one laptop GPU.
 - The texel cache in Unity is measured with up to eight materials. More than eight, a better encoder for the compressed cache, a rule against pop-in, anisotropic filtering and a Unity build on a phone are not done.
 - Quality is PSNR and normal angle, with an SSIM check at one rate. No perceptual metric.
-- ASTC has the six square block sizes only (not the eight non-square ones), and the same block size on every mip level. RTXNTC has one seed, and its INT8 weights were not decoded and scored.
-- Eight materials from two sources. It is not a benchmark, and the eight are not a held-out test. The grid and the decoder were tuned on the hutong wall. The later choices (the mip chain, the second decoder, decay 2 against decay 4) were compared on all eight before the headline recipe was fixed: about 12 training runs on each ambientCG material and more on the stand-in bricks.
+- ASTC has the six square block sizes only (not the eight non-square ones), and the same block size on every mip level. RTXNTC has one seed and its default settings.
+- The eight development materials are not a held-out test. The grid and the decoder were tuned on the hutong wall. The later choices (the mip chain, the second decoder, decay 2 against decay 4) were compared on all eight before the headline recipe was fixed: about 12 training runs on each ambientCG material and more on the stand-in bricks. The 30 benchmark materials are held out, but they are from one source (ambientCG), at one resolution, with one set of four maps.
+- Nothing here explains why codec A loses to RTXNTC on the easy materials, and no change to the codec was tried after the benchmark.
 - Codec B (latents stored as ASTC so the hardware can filter them) only ties ASTC. It is kept as a negative result, with two other side results, at the end of `docs/astc-vs-ours.md`.
 
 ## Run it
@@ -144,7 +166,11 @@ Compress one material with a full mip chain, then decode it from the files and s
 
 For a first try in a few seconds, add `--size 512 --steps 3000`.
 
-The headline runs are `.venv/bin/python experiments/p12_6_chain_decay.py 2 hutong2k` and the same for the other seven keys in that script (run it from the repo root; seeds through the `SEED` variable), and `scripts/headline_report.py` builds the table from the run records. The ASTC side is `experiments/p18_astc_layouts.py` (about 50 minutes of CPU for the eight materials) and `scripts/astc_layouts_report.py`. `scripts/plot_headline.py` draws the figure of the Result section from that table and the RTXNTC one. Every run appends one line to `results/runs.jsonl` (the RTXNTC runs to `results/rtxntc_runs.jsonl`, the Unity runs to `results/unity_runs.jsonl`). These three files hold the runs behind every number here, and the tables name them by id.
+The headline runs are `.venv/bin/python experiments/p12_6_chain_decay.py 2 hutong2k` and the same for the other seven keys in that script (run it from the repo root; seeds through the `SEED` variable), and `scripts/headline_report.py` builds the table from the run records. The ASTC side is `experiments/p18_astc_layouts.py` (about 50 minutes of CPU for the eight materials) and `scripts/astc_layouts_report.py`. `scripts/plot_headline.py` draws the figures of the Result section from the tables (`--bench30` for the benchmark).
+
+The benchmark: `scripts/select_materials.py` wrote the selection file (do not run it again, the ambientCG list changes), `scripts/fetch_assets.py bench30` downloads the 30 materials (about 2 GB), `experiments/p17_bench30.py` runs the three methods (about 10 hours on an RTX 4080; the RTXNTC part needs the SDK's `ntc-cli` on an NVIDIA GPU), `experiments/p18_astc_layouts.py` with the 30 folder names makes the other ASTC layouts (about 3 hours of CPU), and `scripts/bench30_report.py` builds the table.
+
+Every run appends one line to a record file: `results/runs.jsonl` (codec A and the first ASTC layout), `results/astc_layout_runs.jsonl` (the five ASTC layouts), `results/rtxntc_runs.jsonl` and `results/rtxntc_int8_runs.jsonl` (RTXNTC; the second file has the FP8 and the INT8 score of each file), `results/unity_runs.jsonl` (Unity). These files hold the runs behind every number here, and the tables name them by id.
 
 For the Unity demo, run `.venv/bin/python scripts/unity_export.py` once (it writes the uncompressed reference chain, which is not in the repo), then open `unity/` in Unity and press Play in `Assets/Scenes/Demo.unity`.
 
@@ -154,7 +180,7 @@ For the Unity demo, run `.venv/bin/python scripts/unity_export.py` once (it writ
 |---|---|
 | `ntc/` | The codec: model, training, mip chain, file format, ASTC wrapper, metrics |
 | `compress.py`, `evaluate.py` | Command line: train and write a file; decode a file and score it |
-| `experiments/` | One script per experiment (`p0` to `p16`, with gaps) |
+| `experiments/` | One script per experiment (`p0` to `p18`, with gaps) |
 | `scripts/` | Reports, figures, plane renders, the cache simulation, shader drivers, the RTXNTC comparison |
 | `phone/` | The Metal measurements as an iPhone app |
 | `shader/` | Metal programs: decode timing, the mip chain with filtering, the texel cache prototype |
