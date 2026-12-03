@@ -271,6 +271,9 @@ func medianOfSorted(_ v: [Double]) -> Double {                 // as numpy.media
     return s.count % 2 == 1 ? s[s.count / 2] : (s[s.count / 2 - 1] + s[s.count / 2]) / 2
 }
 
+/// Frames before the timed ones of each repeat: of the pass itself in the alone state, with the load pass in the loaded state.
+let warmUpAlone = 300, warmUpLoaded = 30
+
 public final class CacheBench {
     let gpu: Gpu
     let folder: URL
@@ -366,6 +369,11 @@ public final class CacheBench {
         return records
     }
 
+    /// ASTC on every move, without the texel cache runs.
+    public func runAstcOnly(repeats: Int = 5) throws -> [Record] {
+        return try moves.map { try runAstc($0, repeats: repeats) }
+    }
+
     func cameraBuffers(_ move: (name: String, speed: Double, turn: Double)) -> [MTLBuffer] {
         return cameras(move).map { c in gpu.device.makeBuffer(bytes: c, length: 16, options: .storageModeShared)! }
     }
@@ -401,7 +409,7 @@ public final class CacheBench {
             blocks.append(entry["block"] as! String)
         }
         let cams = cameraBuffers(move)
-        func frame(_ f: Int) throws -> Double {
+        func frame(_ f: Int, _ load: LoadPass?) throws -> Double {
             let cb = gpu.queue.makeCommandBuffer()!
             let enc = cb.makeRenderCommandEncoder(descriptor: pass(outA, outB))!
             enc.setRenderPipelineState(astcPipeline)
@@ -409,20 +417,34 @@ public final class CacheBench {
             enc.setFragmentBuffer(cams[f], offset: 0, index: 3)
             enc.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
             enc.endEncoding()
-            return try finish(cb)
+            return try finish(cb, after: load)
         }
         let before = thermalName()
-        var times = [[Double]](repeating: [], count: cams.count)
-        for _ in 0..<repeats {
-            for _ in 0..<300 { _ = try frame(0) }               // warm up: a busy GPU, as in a game that renders the rest of its frame
-            for f in 0..<cams.count { times[f].append(try frame(f)) }
+        // Both states (see Support.swift). Alone: a pause, then 300 frames of the pass itself before each repeat.
+        // Loaded: the load pass before every frame, so 30 frames are enough to settle.
+        func timed(_ load: LoadPass?) throws -> [[Double]] {
+            var times = [[Double]](repeating: [], count: cams.count)
+            if load == nil { idlePause() }
+            for _ in 0..<repeats {
+                for _ in 0..<(load == nil ? warmUpAlone : warmUpLoaded) { _ = try frame(0, load) }
+                for f in 0..<cams.count { times[f].append(try frame(f, load)) }
+            }
+            return times
         }
-        let perFrame = times.map(median)
+        let load = try gpu.load()
+        let alone = try timed(nil), loaded = try timed(load)
+        let perFrame = alone.map(median), perFrameLoaded = loaded.map(median)
         var rec: Record = ["method": "astc_shader", "name": "phone_cache_astc_" + move.name, "material": meta["material"] as! String,
                            "resolution": size, "device": "Metal, " + gpu.device.name, "move": move.name, "repeats": repeats,
                            "mip": "full chain, hardware trilinear, three ASTC textures, \(width)x\(height); lookups computed on the device",
                            "astc_blocks": blocks, "frames_of_move": cams.count, "gpu_ms": perFrame, "gpu_ms_per_frame": mean(perFrame),
                            "gpu_ms_min": perFrame.min()!, "gpu_ms_max": perFrame.max()!, "decodes_per_pixel": 0,
+                           "gpu_ms_fastest_per_frame": mean(alone.map { $0.min()! }),
+                           "repeats_loaded": repeats, "gpu_ms_loaded": perFrameLoaded, "gpu_ms_per_frame_loaded": mean(perFrameLoaded),
+                           "gpu_ms_min_loaded": perFrameLoaded.min()!, "gpu_ms_max_loaded": perFrameLoaded.max()!,
+                           "gpu_ms_fastest_per_frame_loaded": mean(loaded.map { $0.min()! }),
+                           "warm_up_frames": warmUpAlone, "warm_up_frames_loaded": warmUpLoaded,
+                           "load_pass": load.info, "idle_pause_s": idlePauseSeconds, "states": statesNote,
                            "share_of_pixels_showing_the_material": Double(shown) / Double(width * height),
                            "thermal_before": before, "thermal_after": thermalName()]
         rec.merge(environment(gpu.device)) { $1 }
@@ -612,7 +634,9 @@ final class CacheLoop {
     }
 
     /// One frame of the loop. f counts frames; cam is the camera. Returns GPU ms, CPU ms, tiles decoded, tiles still waiting, tiles evicted.
-    func step(_ f: Int, _ cam: MTLBuffer) throws -> (Double, Double, Int, Int, Int) {
+    /// With `load` set, the load pass runs just before the frame's command buffer; it is not in the GPU time, and the
+    /// CPU time does not count it either (it falls between t1 and t2).
+    func step(_ f: Int, _ cam: MTLBuffer, load: LoadPass? = nil) throws -> (Double, Double, Int, Int, Int) {
         let t0 = DispatchTime.now().uptimeNanoseconds
         var s = state                                      // work on a local copy; it goes back when the frame ends
         state = LoopState()
@@ -656,7 +680,7 @@ final class CacheLoop {
         enc.setFragmentBuffer(cam, offset: 0, index: 3)
         enc.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
         enc.endEncoding()
-        let gpuMs = try finish(cb)
+        let gpuMs = try finish(cb, after: load)
         let t2 = DispatchTime.now().uptimeNanoseconds
         feed.getBytes(&s.feedback, bytesPerRow: feedW * 4, from: MTLRegionMake2D(0, 0, feedW, feedH), mipmapLevel: 0)
         let t3 = DispatchTime.now().uptimeNanoseconds
@@ -668,20 +692,30 @@ final class CacheLoop {
         func cam(_ f: Int) -> MTLBuffer { return cams[min(f, frames - 1)] }   // after the move the camera holds still for `hold` frames
         let before = thermalName()
         // Timing: `repeats` runs from an empty cache, nothing read back but the small feedback image.
-        var gpuMs = [[Double]](repeating: [], count: total), cpuMs = gpuMs
-        var decoded = [Int](repeating: 0, count: total), backlog = decoded, evictions = decoded
-        for _ in 0..<repeats {
-            try reset()
-            for _ in 0..<300 {                                 // warm up: a busy GPU, as in a game that renders the rest of its frame
-                let cb = gpu.queue.makeCommandBuffer()!
-                encodePicture(cb, b.outA, b.outB, page, cacheA, cacheB, cams[0])
-                _ = try finish(cb)
+        // Both states (see Support.swift). Alone: a pause, then 300 frames of the sampling pass before each repeat.
+        // Loaded: the load pass before every frame of the loop, and before 30 frames of the sampling pass first.
+        // The load pass draws to its own target, so the loop decodes and evicts the same tiles in both states.
+        func timing(_ load: LoadPass?) throws -> (gpu: [[Double]], cpu: [[Double]], decoded: [Int], backlog: [Int], evictions: [Int]) {
+            var gpuMs = [[Double]](repeating: [], count: total), cpuMs = gpuMs
+            var decoded = [Int](repeating: 0, count: total), backlog = decoded, evictions = decoded
+            if load == nil { idlePause() }
+            for _ in 0..<repeats {
+                try reset()
+                for _ in 0..<(load == nil ? warmUpAlone : warmUpLoaded) {
+                    let cb = gpu.queue.makeCommandBuffer()!
+                    encodePicture(cb, b.outA, b.outB, page, cacheA, cacheB, cams[0])
+                    _ = try finish(cb, after: load)
+                }
+                for f in 0..<total {
+                    let (g, c, n, w, e) = try step(f, cam(f), load: load)
+                    gpuMs[f].append(g); cpuMs[f].append(c); decoded[f] = n; backlog[f] = w; evictions[f] = e
+                }
             }
-            for f in 0..<total {
-                let (g, c, n, w, e) = try step(f, cam(f))
-                gpuMs[f].append(g); cpuMs[f].append(c); decoded[f] = n; backlog[f] = w; evictions[f] = e
-            }
+            return (gpuMs, cpuMs, decoded, backlog, evictions)
         }
+        let load = try gpu.load()
+        let (gpuMs, cpuMs, decoded, backlog, evictions) = try timing(nil)
+        let loadedRun = try timing(load)
         let after = thermalName()
         // Quality: the same run once more (the loop is deterministic), each frame compared with the image that has every tile.
         var psnr = [Double](repeating: 0, count: total), differs = psnr
@@ -718,6 +752,8 @@ final class CacheLoop {
         }
 
         let g = gpuMs.map(median), c = cpuMs.map(median)
+        let gl = loadedRun.gpu.map(median), cl = loadedRun.cpu.map(median)
+        let fastest = gpuMs.map { $0.min()! }, fastestLoaded = loadedRun.gpu.map { $0.min()! }
         let moving = (fps / 2 + 1)...fps                       // the second half of the move: the cold start is over
         func part(_ v: [Double], _ r: ClosedRange<Int>) -> [Double] { return Array(v[r]) }
         let done = (0..<total).first { differs[$0] <= 0.001 }
@@ -737,6 +773,19 @@ final class CacheLoop {
                            "moving_decoded_mean": mean(decoded[moving].map(Double.init)), "evicted_total": evictions.reduce(0, +),
                            "hold_gpu_ms": mean(Array(g.suffix(10))), "hold_share_differs_last": differs[total - 1], "hold_psnr_last": psnr[total - 1],
                            "thermal_before": before, "thermal_after": after]
+        // The same definitions in the loaded state, and the fastest repeat of each frame in both states.
+        let loadedFields: Record = [
+            "repeats_loaded": repeats, "gpu_ms_loaded": gl, "cpu_ms_loaded": cl,
+            "gpu_ms_fastest": fastest, "gpu_ms_fastest_loaded": fastestLoaded,
+            "moving_gpu_ms_min": part(g, moving).min()!, "hold_gpu_ms_min": g.suffix(10).min()!, "hold_gpu_ms_max": g.suffix(10).max()!,
+            "cold_start_gpu_ms_mean_loaded": mean(part(gl, 1...(fps / 2))), "moving_gpu_ms_mean_loaded": mean(part(gl, moving)),
+            "moving_gpu_ms_min_loaded": part(gl, moving).min()!, "moving_gpu_ms_max_loaded": part(gl, moving).max()!,
+            "all_frames_gpu_ms_max_loaded": gl.max()!, "moving_cpu_ms_mean_loaded": mean(part(cl, moving)),
+            "hold_gpu_ms_loaded": mean(Array(gl.suffix(10))), "hold_gpu_ms_min_loaded": gl.suffix(10).min()!, "hold_gpu_ms_max_loaded": gl.suffix(10).max()!,
+            "loaded_same_tiles_as_alone": loadedRun.decoded == decoded && loadedRun.backlog == backlog && loadedRun.evictions == evictions,
+            "warm_up_frames": warmUpAlone, "warm_up_frames_loaded": warmUpLoaded,
+            "load_pass": load.info, "idle_pause_s": idlePauseSeconds, "states": statesNote]
+        rec.merge(loadedFields) { $1 }
         // The last frame against the view computed in Python (scripts/phone_export.py), on the rows the app carries.
         let reference = b.folder.appendingPathComponent("py_last_\(move.name)_\(which).u8")
         if let py = try? Data(contentsOf: reference) {

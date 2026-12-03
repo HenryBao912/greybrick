@@ -133,7 +133,9 @@ public final class DecodeBench {
     }
 
     /// 10 warm-up frames (shader compile, caches, clock ramp-up), then `frames` timed ones. Sorted times in ms.
-    func time(_ pipeline: MTLRenderPipelineState, _ textures: [MTLTexture], _ weights: MTLBuffer?, _ frames: Int) throws -> [Double] {
+    /// load nil: the pass alone, after a pause. load set: one load pass before every frame (see Support.swift).
+    func time(_ pipeline: MTLRenderPipelineState, _ textures: [MTLTexture], _ weights: MTLBuffer?, _ frames: Int, load: LoadPass? = nil) throws -> [Double] {
+        if load == nil { idlePause() }
         func frame() throws -> Double {
             let cb = gpu.queue.makeCommandBuffer()!
             let rp = MTLRenderPassDescriptor()
@@ -151,7 +153,7 @@ public final class DecodeBench {
             }
             enc.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
             enc.endEncoding()
-            return try finish(cb)
+            return try finish(cb, after: load)
         }
         for _ in 0..<10 { _ = try frame() }
         var times: [Double] = []
@@ -196,10 +198,68 @@ public final class DecodeBench {
                 "reference_rows": "every \(rowsStep)th row"]
     }
 
+    func astcTextures() throws -> ([MTLTexture], [String]) {
+        var textures: [MTLTexture] = [], blocks: [String] = []
+        for entry in meta["astc"] as! [[String: String]] {
+            textures.append(try gpu.astc(entry["block"]!, size, [try readFile(folder.appendingPathComponent(entry["file"]!))]))
+            blocks.append(entry["block"]!)
+        }
+        return (textures, blocks)
+    }
+
+    /// How the size of the load pass was chosen: the ASTC pass and the decoders of the first set (one decode per pixel),
+    /// alone and loaded, `repeats` times each, for several sizes of the load. One record per size.
+    public func loadTest(targets: [Double], repeats: Int = 5, frames: Int = 50, real: String = "half", progress: (String) -> Void = { _ in }) throws -> [Record] {
+        let (textures, _) = try astcTextures()
+        let astcPipeline = try pipeline("fastc", hidden: 4, taps: 1, real: real)
+        let set = (meta["sets"] as! [[String: Any]])[0]
+        let dir = folder.appendingPathComponent(set["folder"] as! String)
+        let lat = gpu.texture(.r16Uint, grid, grid, try readFile(dir.appendingPathComponent("latents.r16")), 2)
+        var decoders: [(String, MTLRenderPipelineState, MTLBuffer)] = []
+        for dec in set["decoders"] as! [[String: Any]] {
+            decoders.append((dec["label"] as! String, try pipeline("fmain", hidden: dec["hidden"] as! Int, taps: 1, real: real),
+                             gpu.buffer(try readFile(dir.appendingPathComponent((dec["weights"] as! String) + (real == "half" ? ".f16" : ".f32"))))))
+        }
+        var records: [Record] = []
+        for target in targets {
+            progress("load of \(target) ms")
+            let load = try LoadPass(gpu: gpu, targetMs: target)
+            var rec: Record = ["name": "phone_load_test", "load_pass": load.info, "frames": frames, "repeats": repeats, "idle_pause_s": idlePauseSeconds]
+            var astcAlone: [Double] = [], astcLoaded: [Double] = [], astcLoadedMin: [Double] = []
+            var decAlone = [String: [Double]](), decLoaded = [String: [Double]]()
+            for _ in 0..<repeats {
+                astcAlone.append(median(try time(astcPipeline, textures, nil, frames)))
+                let t = try time(astcPipeline, textures, nil, frames, load: load)
+                astcLoaded.append(median(t)); astcLoadedMin.append(t.first!)
+                for (label, p, w) in decoders {
+                    decAlone[label, default: []].append(median(try time(p, [lat], w, frames)))
+                    decLoaded[label, default: []].append(median(try time(p, [lat], w, frames, load: load)))
+                }
+            }
+            rec["astc_alone_ms"] = astcAlone; rec["astc_loaded_ms"] = astcLoaded; rec["astc_loaded_min_ms"] = astcLoadedMin
+            rec["decoder_alone_ms"] = decAlone; rec["decoder_loaded_ms"] = decLoaded
+            rec.merge(environment(gpu.device)) { $1 }
+            records.append(rec)
+        }
+        return records
+    }
+
     /// Every decoder with 1 and 4 decodes per pixel, then the ASTC baseline. One record per run.
     public func run(frames: Int = 50, real: String = "half", progress: (String) -> Void = { _ in }) throws -> [Record] {
         var records: [Record] = []
         let material = meta["material"] as! String
+        let load = try gpu.load()
+        // Both states of one pass (see Support.swift), as the fields of a record.
+        func both(_ pipeline: MTLRenderPipelineState, _ textures: [MTLTexture], _ weights: MTLBuffer?) throws -> Record {
+            let alone = try time(pipeline, textures, weights, frames)
+            let loaded = try time(pipeline, textures, weights, frames, load: load)
+            return ["frames": frames, "pixels_per_frame": size * size,
+                    "gpu_ms_per_frame": median(alone), "gpu_ms_min": alone.first!, "gpu_ms_max": alone.last!,
+                    "gpu_ns_per_pixel": median(alone) * 1e6 / Double(size * size),
+                    "frames_loaded": frames, "gpu_ms_per_frame_loaded": median(loaded), "gpu_ms_min_loaded": loaded.first!,
+                    "gpu_ms_max_loaded": loaded.last!, "gpu_ns_per_pixel_loaded": median(loaded) * 1e6 / Double(size * size),
+                    "load_pass": load.info, "idle_pause_s": idlePauseSeconds, "states": statesNote]
+        }
         for set in meta["sets"] as! [[String: Any]] {
             let dir = folder.appendingPathComponent(set["folder"] as! String)
             let lat = gpu.texture(.r16Uint, grid, grid, try readFile(dir.appendingPathComponent("latents.r16")), 2)
@@ -209,14 +269,13 @@ public final class DecodeBench {
                 for taps in [1, 4] {
                     progress("decode \(label), \(taps) per pixel")
                     let before = thermalName()
-                    let times = try time(try pipeline("fmain", hidden: hidden, taps: taps, real: real), [lat], weights, frames)
+                    let times = try both(try pipeline("fmain", hidden: hidden, taps: taps, real: real), [lat], weights)
                     var rec: Record = ["method": "ours", "name": "phone_decode_\(label)_taps\(taps)_\(real)", "shader_variant": real == "half" ? "half" : "vec",
                                        "material": material, "resolution": size, "mip": "0 only",
-                                       "device": "Metal fragment shader, " + gpu.device.name, "frames": frames, "pixels_per_frame": size * size,
-                                       "gpu_ms_per_frame": median(times), "gpu_ms_min": times.first!, "gpu_ms_max": times.last!,
-                                       "gpu_ns_per_pixel": median(times) * 1e6 / Double(size * size), "decodes_per_pixel": taps,
+                                       "device": "Metal fragment shader, " + gpu.device.name, "decodes_per_pixel": taps,
                                        "mlp_madds_per_decode": (4 * channels + 12) * hidden + hidden * hidden + hidden * 8,
                                        "folder": set["source_folder"] as! String, "thermal_before": before, "thermal_after": thermalName()]
+                    rec.merge(times) { $1 }
                     if taps == 1 { rec.merge(check(try readFile(dir.appendingPathComponent(dec["reference"] as! String)))) { $1 } }
                     rec.merge(environment(gpu.device)) { $1 }
                     records.append(rec)
@@ -224,20 +283,14 @@ public final class DecodeBench {
             }
         }
         progress("ASTC in hardware")
-        var textures: [MTLTexture] = []
-        var blocks: [String] = []
-        for entry in meta["astc"] as! [[String: String]] {
-            textures.append(try gpu.astc(entry["block"]!, size, [try readFile(folder.appendingPathComponent(entry["file"]!))]))
-            blocks.append(entry["block"]!)
-        }
+        let (textures, blocks) = try astcTextures()
         let before = thermalName()
-        let times = try time(try pipeline("fastc", hidden: 4, taps: 1, real: real), textures, nil, frames)
+        let times = try both(try pipeline("fastc", hidden: 4, taps: 1, real: real), textures, nil)
         var rec: Record = ["method": "astc_shader", "name": "phone_decode_astc_taps1_hardware", "shader_variant": "hardware",
                            "material": material, "resolution": size, "mip": "0 only", "astc_blocks": blocks,
-                           "device": "Metal fragment shader, " + gpu.device.name, "frames": frames, "pixels_per_frame": size * size,
-                           "gpu_ms_per_frame": median(times), "gpu_ms_min": times.first!, "gpu_ms_max": times.last!,
-                           "gpu_ns_per_pixel": median(times) * 1e6 / Double(size * size), "decodes_per_pixel": 0,
+                           "device": "Metal fragment shader, " + gpu.device.name, "decodes_per_pixel": 0,
                            "thermal_before": before, "thermal_after": thermalName()]
+        rec.merge(times) { $1 }
         rec.merge(environment(gpu.device)) { $1 }
         records.append(rec)
         return records

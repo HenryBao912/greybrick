@@ -38,15 +38,18 @@ final class Runner: ObservableObject {
 
     static func line(_ r: Record) -> String {
         let name = r["name"] as? String ?? "?"
+        // Every line gives the alone state first and the loaded state second (see Core/Support.swift).
         if let moving = r["moving_gpu_ms_mean"] as? Double, let holding = r["hold_gpu_ms"] as? Double, let cpu = r["moving_cpu_ms_mean"] as? Double {
             let most = r["moving_gpu_ms_max"] as? Double ?? 0
-            return String(format: "%@: moving %.3f ms (most %.3f), still %.3f ms, CPU %.3f ms", name, moving, most, holding, cpu)
+            let movingLoaded = r["moving_gpu_ms_mean_loaded"] as? Double ?? 0, holdingLoaded = r["hold_gpu_ms_loaded"] as? Double ?? 0
+            return String(format: "%@: moving %.3f ms (most %.3f), still %.3f ms, CPU %.3f ms | loaded: moving %.3f ms, still %.3f ms",
+                          name, moving, most, holding, cpu, movingLoaded, holdingLoaded)
         }
-        let ms = r["gpu_ms_per_frame"] as? Double ?? 0
+        let ms = r["gpu_ms_per_frame"] as? Double ?? 0, loaded = r["gpu_ms_per_frame_loaded"] as? Double ?? 0
         if let share = r["share_within_1_of_torch"] as? Double {
-            return String(format: "%@: %.3f ms, %.4f%% within 1 step", name, ms, 100 * share)
+            return String(format: "%@: %.3f ms | loaded %.3f ms, %.4f%% within 1 step", name, ms, loaded, 100 * share)
         }
-        return String(format: "%@: %.3f ms", name, ms)
+        return String(format: "%@: %.3f ms | loaded %.3f ms", name, ms, loaded)
     }
 
     func start(decode: Bool, cache: Bool) {

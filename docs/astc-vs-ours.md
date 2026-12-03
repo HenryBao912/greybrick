@@ -4,6 +4,8 @@ Every number here is from a run in `results/runs.jsonl` (run ids in brackets). A
 
 The headline is the row "Memory with a full mip chain": three seeds, decay 2, table `results/figures/headline_table.md`, against ASTC `-exhaustive`. Every other ASTC number in this document is `-thorough` unless the row says otherwise. Rows that use the mip chain say "full chain"; everything else is mip 0 only. Decode times are from Metal shaders on an Apple M5 Pro laptop GPU. The P numbers (P6, P9, P13.5 and so on) are experiment ids; the scripts are `experiments/p*`.
 
+Correction of 2 Dec 2026 to the row "Decode cost": the hardware ASTC pass is too light to bring the GPU to full clock by itself. At full clock it takes 0.074 ms at 2048x2048, and 0.35 ms after a pause (r1655 to r1734). The 0.12 to 0.15 ms in that row lies between the two states, and the decoders ran at full clock, so "10 to 87 times ASTC" is too low: at the same clock state one decode costs 19, 56 and 140 times ASTC for the 16,16, 32,32 and 64,64 decoders. The texel cache row holds in both states: 1.5 times ASTC's sampling cost with a still camera, 1.7 to 3.7 times with a moving one.
+
 ## The two methods in two sentences each
 
 **ASTC (自适应可伸缩纹理压缩).** The texture is cut into blocks (4x4 up to 12x12 texels). Every block is stored in exactly 128 bits as two endpoint colors plus a small weight per texel, and the GPU decodes and filters it in hardware (硬件解码). A material is three separate ASTC textures: color, normal, and roughness + AO packed together.
