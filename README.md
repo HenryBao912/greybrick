@@ -40,6 +40,8 @@ The gain depends on the material. Two of the eight gain little: a wood floor (1.
 
 ## What it costs
 
+The 2.3x above is the size of the compressed data. It becomes a saving of GPU memory at run time only if the renderer never holds the decoded textures, and in the engine test further down it does not become one with up to eight materials.
+
 ASTC is decoded and filtered by the GPU hardware. Codec A runs a network for every texel it reads. Measured on an Apple M5 Pro laptop GPU:
 
 | | codec A, 64,64 decoder | 32,32 | 16,16 | ASTC |
@@ -53,7 +55,7 @@ Compression is slow too: 213 s for one 2K material without mips, against about 5
 
 So a renderer cannot sample this codec per pixel the way it samples ASTC. Three ways around that are in the repo.
 
-**The texel cache (the one that works).** Decode each texel once when it comes into view, into an ordinary texture, and let the hardware filter that. The Metal prototype (`shader/cache_demo.swift`) has a feedback pass, a budget of 32 tiles per frame, a fixed cache with eviction and a fallback level. At 1080p it takes 0.21 to 0.22 ms per frame with a still camera and 0.36 to 0.56 ms with a moving one, plus 0.13 to 0.19 ms of CPU, on a view where ASTC samples in 0.15 ms. The image equals full trilinear filtering of the decoded chain; at most 0.6% of pixels are briefly on a coarser level. The price is a cache of about 21 MB at 1080p, whatever the number of materials. That size was enough for the ground-plane views of the prototype. It is not a general bound: in the Unity demo, a wall that faces the camera between two mip levels wants up to 1,344 tiles, and the cache holds 628. The coarser level then stands in, and the picture stays at 39 dB or better against the full decode (u0026). Runtime memory is then the compressed files plus the cache: 1.9x less than ASTC with 64 materials loaded, no gain under about 8, and no gain against an engine that already streams only the visible ASTC tiles. That memory statement is arithmetic on measured sizes, not a measurement in an engine. Measured again in both GPU clock states, the cache costs 1.5 times ASTC's sampling with a still camera and 1.7 to 3.7 times with a moving one (r1655 to r1734). Table: [`results/figures/texel_cache_table.md`](results/figures/texel_cache_table.md).
+**The texel cache (the one that works).** Decode each texel once when it comes into view, into an ordinary texture, and let the hardware filter that. The Metal prototype (`shader/cache_demo.swift`) has a feedback pass, a budget of 32 tiles per frame, a fixed cache with eviction and a fallback level. At 1080p it takes 0.21 to 0.22 ms per frame with a still camera and 0.36 to 0.56 ms with a moving one, plus 0.13 to 0.19 ms of CPU, on a view where ASTC samples in 0.15 ms. The image equals full trilinear filtering of the decoded chain; at most 0.6% of pixels are briefly on a coarser level. The price is a cache of about 21 MB at 1080p, whatever the number of materials. That size was enough for the ground-plane views of the prototype. It is not a general bound: in the Unity demo, a wall that faces the camera between two mip levels wants up to 1,344 tiles, and the cache holds 628. The coarser level then stands in, and the picture stays at 39 dB or better against the full decode (u0026). Runtime memory is then the compressed files plus the cache. The first estimate, arithmetic on measured sizes, was 1.9x less than ASTC with 64 materials loaded and no gain under about 8. The Unity test with one to eight materials (below) is less kind: no saving up to eight, and the cache that holds the picture in every view tried there is four times larger than the prototype's. There is also no gain against an engine that already streams only the visible ASTC tiles. Measured again in both GPU clock states, the cache costs 1.5 times ASTC's sampling with a still camera and 1.7 to 3.7 times with a moving one (r1655 to r1734). Table: [`results/figures/texel_cache_table.md`](results/figures/texel_cache_table.md).
 
 **On a phone.** The same texel cache loop on an iPhone 17 Pro Max (A19 Pro), 1920x1080, hutong wall, two runs (r1735 to r1766):
 
@@ -76,7 +78,23 @@ That is 1.7 times ASTC's sampling cost with a still camera and 1.9 to 4.0 times 
 
 The compute decoder was checked against the PyTorch decode on every value of every level: 828 of 44,739,240 values differ, each by 1 of 255. The per-pixel mode takes 169 to 360 ms per frame, which is the reason the texel cache exists.
 
-Mode 6 is the texel cache in the engine: a feedback pass at 1/8 resolution, a compute shader that decodes the wanted tiles into a cache texture of fixed size, and hardware filtering of that texture. With a complete cache its picture differs from mode 4 by at most 1 of 255 (u0026). In the built player at 1080p it takes 0.23 to 0.33 ms per frame, against 0.11 to 0.24 ms for ASTC; this is wall-clock time with the CPU work included, and the spread between the three runs is large (u0027 to u0029). The demo has one material, so mode 6 needs more GPU memory than ASTC here: 27.2 MB against 5.6 MB. The saving starts only when many materials share the one cache, and this demo does not show that. Write-up with every check and timing: [`docs/unity-demo.md`](docs/unity-demo.md).
+Mode 6 is the texel cache in the engine: a feedback pass at 1/8 resolution, a compute shader that decodes the wanted tiles into a cache texture of fixed size, and hardware filtering of that texture. With a complete cache its picture differs from mode 4 by at most 1 of 255 (u0026). In the built player at 1080p it takes 0.23 to 0.33 ms per frame, against 0.11 to 0.24 ms for ASTC; this is wall-clock time with the CPU work included, and the spread between the three runs is large (u0027 to u0029). With one material mode 6 needs more GPU memory than ASTC: 25.1 MB against 5.6 MB, because the cache has a fixed size.
+
+A second scene puts 1, 2, 4 and 8 materials on screen with one shared cache, against ASTC at the same quality (u0033 to u0048). The results go against the codec:
+
+| | ASTC | Codec A, texel cache |
+|---|---|---|
+| GPU memory, 8 materials, cache of 628 tiles | 42.1 MB | 43.4 MB |
+| The same, cache of 2,512 tiles | 42.1 MB | 109.6 MB |
+| Frame time, still camera | 0.11 to 0.23 ms | 0.3 to 0.5 ms |
+| Frame time, walking past new materials | 0.11 to 0.23 ms | 1.0 to 1.5 ms |
+
+- **No memory saving up to eight materials.** The two are equal at eight with the smallest cache, and that cache does not hold the picture: with walls that face the camera, 92% of the pixels are on a coarser level.
+- **The cache that holds every view tried has 2,512 tiles, about 90 MB.** By arithmetic it breaks even with ASTC at 35 materials and is 1.3x smaller at 64. With the smallest cache the arithmetic gives 9 materials and 1.7x.
+- **New materials pop in.** At walking speed the worst frame is 30 to 32 dB, even with a large cache.
+- **No anisotropic filtering.** A game that uses it gets a softer floor from the cache than from ASTC.
+
+The memory sizes are computed from the formats; Metal's own counter agrees to about 8 MB. The reason for all of this is that a decoded tile in the cache is uncompressed, 8 bytes per texel, about eight times ASTC at the same quality. The cache pays only when a small part of the loaded texels is in view. Write-up with every check and timing: [`docs/unity-demo.md`](docs/unity-demo.md).
 
 ## How the codec works
 
@@ -91,7 +109,7 @@ Part of the gain is that ASTC compresses each texture alone, while one set of la
 ## What is not here
 
 - One phone, the fastest iPhone of its year, in two runs of about four minutes at 1080p off screen. No Android device, no mid-range phone, no long session, no power draw. Every other runtime number is from one laptop GPU.
-- The texel cache in Unity has one material. Many materials in one scene, a study of the cache size, anisotropic filtering and a Unity build on a phone are not done.
+- The texel cache in Unity is measured with up to eight materials. More than eight, a compressed cache, a rule against pop-in, anisotropic filtering and a Unity build on a phone are not done.
 - Quality is PSNR and normal angle, with an SSIM check at one rate. No perceptual metric.
 - Eight materials from two sources. The design was tuned on the hutong wall; the other seven saw the frozen recipe once. It is not a benchmark.
 - Codec B (latents stored as ASTC so the hardware can filter them) only ties ASTC. It is kept as a negative result, with two other side results, at the end of `docs/astc-vs-ours.md`.

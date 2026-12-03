@@ -16,6 +16,16 @@ Into unity/Reference/ (what the checks compare against; the .u8 files are not in
   export_check.json      hashes of the latent cells and weights as Unity must hold them, and the recorded scores
   decode_level{k}.u8     the PyTorch decode of every level (the decode evaluate.py scores)
 The run is logged in results/unity_runs.jsonl.
+
+    .venv/bin/python scripts/unity_export.py materials [SOURCE]
+
+The second scene (Assets/Scenes/Materials.unity) shows up to eight materials at once. This mode writes what it loads
+into unity/Assets/StreamingAssets/materials/<material>/ (about 60 MB, not in git): the codec A file of each of the
+eight headline materials (out/p12_6_chain_<key>_d2, seed 0) and its ASTC baseline of the same quality, astc_same_quality/
+(the cheapest -exhaustive mix of results/astc_exhaustive_mixes.json whose level-0 PSNR reaches ours, the same rule as
+above). SOURCE is the folder that holds out/ and runs_cache/ (default: the repo). An ASTC level that is not in
+SOURCE/runs_cache is encoded here with astcenc -exhaustive from the reference mip chain. The list goes to
+materials/materials.json.
 """
 import hashlib
 import json
@@ -126,6 +136,78 @@ def main(folder):
             name, a["blocks"], a["bytes"], a["bytes"] * 8 / model.size ** 2, a["recorded_chain_bpp"], a["recorded_psnr_levels"][0]))
 
 
+# The eight materials of the headline table, in its order: key of the trained file, name of the material.
+MATERIALS = [("hutong2k", "hutong_wall"), ("tiles101", "acg_tiles101"), ("ground054", "acg_ground054"),
+             ("woodfloor051", "acg_woodfloor051"), ("fabric061", "acg_fabric061"), ("rock035", "acg_rock035"),
+             ("bark012", "acg_bark012"), ("standin2k", "standin_bricks")]
+MANY = "unity/Assets/StreamingAssets/materials"
+
+
+def export_materials(source):
+    """The codec A file and the same-quality ASTC chain of each headline material, for the many-material scene."""
+    from ntc.astc import roundtrip
+    runs = [json.loads(line) for line in open("results/runs.jsonl")]
+    mixes = json.load(open("results/astc_exhaustive_mixes.json"))
+    listing = []
+    for key, material in MATERIALS:
+        name = "p12_6_chain_%s_d2" % key
+        folder = os.path.join(source, "out", name)
+        dest = os.path.join(MANY, material)
+        os.makedirs(os.path.join(dest, "astc_same_quality"), exist_ok=True)
+        for f in FILES:
+            shutil.copyfile(os.path.join(folder, f), os.path.join(dest, f))
+        run = [r for r in runs if r.get("name") == name][-1]
+        ours = run["psnr_all"]                                                   # level 0, all channels
+        mix = min((m for m in mixes[material] if m["psnr"][0] >= ours), key=lambda m: m["chain_bpp"])
+        header = json.load(open(os.path.join(folder, "header.json")))
+        size = header["size"]
+        levels = size.bit_length()
+        mips, total, encoded = None, 0, 0
+        for k in range(levels):
+            for m, block, mode in zip(MAPS, mix["mix"], ("srgb", "normal", "linear")):
+                found = None
+                for cache in ("astc_exhaustive_", "astc_exh_frontier_"):
+                    path = os.path.join(source, "runs_cache", cache + material, "level%d" % k, "%s_%s.astc" % (m, block))
+                    if os.path.exists(path):
+                        found = path
+                        break
+                if found is None:                                                # encode it now, as P13.5 did
+                    if mips is None:
+                        mips = build_mips(load_material(header["cfg"]["material"], header["cfg"].get("size"))[0])
+                    level = mips[k]
+                    if m == "color":
+                        image = level[..., 0:3]
+                    elif m == "normal":
+                        image = level[..., 3:6]
+                    else:                                                        # R = AO, G = roughness, as in ntc/astc.py
+                        image = np.zeros(level.shape[:2] + (3,), np.uint8)
+                        image[..., 0], image[..., 1] = level[..., 7], level[..., 6]
+                    work = os.path.join("out", "unity_astc", material, "level%d" % k)
+                    roundtrip(np.ascontiguousarray(image), block, mode, work, m, "-exhaustive")
+                    found = os.path.join(work, "%s_%s.astc" % (m, block))
+                    encoded += 1
+                shutil.copyfile(found, os.path.join(dest, "astc_same_quality", "%s_%d.astc" % (m, k)))
+                total += os.path.getsize(found) - 16                             # the file header is not stored on the GPU
+        chain_bpp = total * 8 / size ** 2
+        assert abs(chain_bpp - mix["chain_bpp"]) < 1e-9, (material, chain_bpp, mix["chain_bpp"])
+        codec_bytes = sum(os.path.getsize(os.path.join(dest, f)) for f in FILES[1:])   # header.json is not counted
+        listing.append({"material": material, "key": key, "source_run": run["run_id"], "level0_psnr": ours,
+                        "codec_bytes": codec_bytes, "codec_chain_bpp": codec_bytes * 8 / size ** 2,
+                        "astc_blocks": mix["mix"], "astc_bytes": total, "astc_chain_bpp": chain_bpp,
+                        "astc_level0_psnr_recorded": mix["psnr"][0], "astc_files_encoded_here": encoded})
+        print("  %-18s %s  ours %.2f dB at %.3f bpp | ASTC %s %.2f dB at %.3f bpp (%d files encoded here)" % (
+            material, run["run_id"], ours, codec_bytes * 8 / size ** 2, " ".join(mix["mix"]), mix["psnr"][0], chain_bpp, encoded))
+    with open(os.path.join(MANY, "materials.json"), "w") as f:
+        json.dump({"materials": listing}, f, indent=1)
+    run_id = log_unity_run({"name": "export_materials", "source": "out/p12_6_chain_<key>_d2 (seed 0) and runs_cache/",
+                            "rule": "ASTC same quality = the cheapest -exhaustive mix of results/astc_exhaustive_mixes.json "
+                                    "whose level-0 PSNR reaches ours", "materials": listing})
+    print(run_id, "wrote", MANY)
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "materials":
+        export_materials(sys.argv[2] if len(sys.argv) > 2 else ".")
+        sys.exit(0)
     default = "out/p12_6_chain_hutong2k_d2"
     main(sys.argv[1] if len(sys.argv) > 1 else default if os.path.isdir(default) else STREAMING)

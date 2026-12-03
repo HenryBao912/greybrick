@@ -35,7 +35,9 @@ Shader "Demo/Wall"
             #include "TexelCacheCommon.hlsl"
             // One entry per tile: the tile's first texel in the cache texture, x in the low 16 bits and y in the
             // high 16 bits. 0 = the tile is not in the cache. A buffer, for the same reason as the latents.
+            // Several materials can share one cache; the entries of this surface's material start at CachePageBase.
             StructuredBuffer<uint> PageTable;
+            int CachePageBase;
             sampler2D _CacheA;       // rgb = colour (stored in sRGB), a = normal x
             sampler2D _CacheB;       // r = normal y, g = normal z, b = roughness, a = AO
             float4 CacheTexel;       // 1 / width and 1 / height of the cache texture
@@ -142,10 +144,34 @@ Shader "Demo/Wall"
                     {
                         float2 t = TexelOfLevel(p, k);
                         int2 tile = TileOf(t, k);
-                        uint entry = PageTable[(PageRowOf(k) + tile.y) * CachePageWidth + tile.x];
+                        int row = PageRowOf(k), per = TilesPerSide(k);
+                        int tileSize = min(CacheTile, CacheTextureSize >> k);
+                        float2 origin = float2(tile * tileSize);
+                        uint entry = PageTable[CachePageBase + (row + tile.y) * CachePageWidth + tile.x];
+                        if (entry == 0u)
+                        {
+                            // Within half a texel of a tile edge the neighbouring tile holds the same texels in its
+                            // border, so it can serve the lookup. This matters at the edge of a surface, where this
+                            // pass and the feedback pass can land on different sides of a tile edge.
+                            float2 inside = t - origin;
+                            int2 side = int2(inside.x < 0.5 ? -1 : (inside.x > tileSize - 0.5 ? 1 : 0),
+                                             inside.y < 0.5 ? -1 : (inside.y > tileSize - 0.5 ? 1 : 0));
+                            if (side.x != 0)
+                            {
+                                int2 other = int2((tile.x + side.x + per) % per, tile.y);          // the texture repeats
+                                uint e = PageTable[CachePageBase + (row + other.y) * CachePageWidth + other.x];
+                                if (e != 0u) { entry = e; origin = float2((tile.x + side.x) * tileSize, tile.y * tileSize); }
+                            }
+                            if (entry == 0u && side.y != 0)
+                            {
+                                int2 other = int2(tile.x, (tile.y + side.y + per) % per);
+                                uint e = PageTable[CachePageBase + (row + other.y) * CachePageWidth + other.x];
+                                if (e != 0u) { entry = e; origin = float2(tile.x * tileSize, (tile.y + side.y) * tileSize); }
+                            }
+                        }
                         if (entry == 0u) continue;              // not in the cache: try the next coarser level
                         float2 first = float2(entry & 0xFFFFu, entry >> 16);
-                        float2 place = (first + t - float2(tile * min(CacheTile, CacheTextureSize >> k))) * CacheTexel.xy;
+                        float2 place = (first + t - origin) * CacheTexel.xy;
                         a += levelWeight * tex2Dlod(_CacheA, float4(place, 0.0, 0.0));
                         b += levelWeight * tex2Dlod(_CacheB, float4(place, 0.0, 0.0));
                         if (k != wanted) coarser = 1.0;

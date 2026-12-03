@@ -4,45 +4,64 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 // The texel cache: codec A at run time with no decoded texture on the GPU.
-// The GPU holds the latents, the weights and one cache texture of fixed size. Every frame:
-//   feedback   the wall is drawn at 1/8 resolution with CacheFeedback.shader; each pixel says which tiles it wants
+// The GPU holds the latents and the weights of every material and ONE cache texture of fixed size, which all
+// materials share. Every frame:
+//   feedback   the surfaces are drawn at 1/8 resolution with CacheFeedback.shader; each pixel says which tiles it wants
 //   delay      that small picture is read back; the tiles it names are decoded in a later frame
 //   budget     at most Budget tiles are decoded per frame, coarser levels first (TexelCache.compute)
-//   fixed size Capacity slots; when all are taken, the tile that was seen longest ago gives up its slot
+//   fixed size `capacity` slots; when all are taken, the tile that was seen longest ago gives up its slot
 //   fallback   a pixel whose tile is missing samples the next coarser level that is there (Wall.shader)
-// Levels 5 and up (7 small tiles) are decoded once at the start and never leave.
+// Levels 5 and up of every material (7 small tiles each) are decoded once at the start and never leave.
 // The same loop as shader/cache_demo.swift and phone/GreybrickBench.swiftpm/Core/CacheBench.swift.
 public class TexelCache
 {
     public const int Tile = 64;            // texels per side of a tile
     public const int Stored = Tile + 2;    // a tile is stored with a 1-texel border
     public const int SlotsPerRow = 38;     // slots per row of the cache texture
-    public const int Capacity = 628;       // slots for tiles that come and go
-    public const int Budget = 32;          // tiles decoded per frame, at most
+    public const int Capacity = 628;       // slots for tiles that come and go, unless another number is given
+    public const int Budget = 32;          // tiles decoded per frame, at most, over all materials
     public const int Always = 5;           // levels from this one up are always in the cache
     public const int FeedbackScale = 8;    // screen pixels per feedback pixel
+    public const int MaxMaterials = 8;     // the feedback picture has 3 bits for the material
 
+    // One surface that shows one of the materials: what the feedback pass draws.
+    public struct Surface
+    {
+        public Mesh mesh;
+        public Matrix4x4 localToWorld;
+        public float uvScale;
+        public int material;
+    }
+
+    public readonly int capacity;          // slots for tiles that come and go
+    public readonly int materials;         // materials that share the cache
     public RenderTexture cacheA, cacheB;   // the cache texture: 8 channels in two RGBA8 textures
-    public ComputeBuffer cells, weights;   // the latents and the MLP weights, as the per-pixel mode holds them
-    public ComputeBuffer pageBuffer;       // one uint per tile: where it is in the cache, or 0
+    public ComputeBuffer[] cells, weights; // per material: the latents and the MLP weights, as the per-pixel mode holds them
+    public ComputeBuffer pageBuffer;       // one uint per tile of every material: where it is in the cache, or 0
 
     // What the last Step did, for the labels and the checks.
     public int decodedLast, evictedLast, waitingLast, feedbackImagesLast;
-    public int wantedLast;                 // tiles the latest feedback picture named (the 7 always-present ones not counted)
+    public int wantedLast;                 // tiles the latest feedback picture named (the always-present ones not counted)
     public long decodedTotal, evictedTotal;
-    public int Used { get { return fixedTiles + Capacity - free.Count; } }
+    public double stepCpuMs;               // CPU time of the last Step: readback, tile manager, queueing the decode and the feedback draw
+    public int Used { get { return fixedTiles + capacity - free.Count; } }
+    public int Slots { get { return fixedTiles + capacity; } }
 
-    readonly CodecFile file;
+    readonly CodecFile[] files;
     readonly ComputeShader shader;
     readonly int kernel;
     readonly Material feedbackMaterial;
     readonly CommandBuffer commands = new CommandBuffer { name = "texel cache feedback" };
+    readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
     readonly ComputeBuffer tileBuffer;
-    readonly int[] tileData = new int[5 * 64];
+    readonly int[] tileData;
+    readonly Surface[] one = new Surface[1];
+    readonly System.Diagnostics.Stopwatch clock = new System.Diagnostics.Stopwatch();
     RenderTexture feedback;
 
-    // The tiles of the whole mip chain, numbered row by row of the page table.
-    readonly int pageWidth, pageRows, tileCount, fixedTiles;
+    // The tiles of one material's mip chain, numbered row by row of its page table. Tile t of material m has
+    // the number m * tileCount + t in every array below.
+    readonly int size, levels, pageWidth, pageRows, tileCount, fixedTiles;
     readonly int[] pageRow, levelOf, txOf, tyOf;
 
     // The state of the loop.
@@ -57,59 +76,72 @@ public class TexelCache
     int seen;                              // feedback pictures processed so far
     int drawn;                             // feedback pictures drawn so far
 
+    // One material and the usual capacity: mode 6 of the demo.
     public TexelCache(CodecFile file, ComputeShader shader, Shader feedbackShader)
+        : this(new[] { file }, shader, feedbackShader, Capacity) { }
+
+    // Several materials of the same size that share one cache of `capacity` tiles.
+    public TexelCache(CodecFile[] files, ComputeShader shader, Shader feedbackShader, int capacity)
     {
-        this.file = file;
+        if (files.Length < 1 || files.Length > MaxMaterials) throw new System.ArgumentException("1 to 8 materials");
+        foreach (CodecFile f in files)
+            if (f.size != files[0].size || f.levels != files[0].levels) throw new System.ArgumentException("the materials must have one size");
+        this.files = files;
         this.shader = shader;
+        this.capacity = capacity;
+        materials = files.Length;
+        size = files[0].size;
+        levels = files[0].levels;
         kernel = shader.FindKernel("DecodeTiles");
         feedbackMaterial = new Material(feedbackShader);
-        CodecDecoder.Upload(file, out cells, out weights);
+        cells = new ComputeBuffer[materials];
+        weights = new ComputeBuffer[materials];
+        for (int m = 0; m < materials; m++) CodecDecoder.Upload(files[m], out cells[m], out weights[m]);
 
-        // Tiles per side of each level, and where each level starts in the page table.
-        pageRow = new int[file.levels];
-        pageWidth = file.size / Tile;
-        for (int k = 0; k < file.levels; k++)
+        // Tiles per side of each level, and where each level starts in a material's page table.
+        pageRow = new int[levels];
+        pageWidth = size / Tile;
+        for (int k = 0; k < levels; k++)
         {
             pageRow[k] = pageRows;
             pageRows += TilesPerSide(k);
         }
         tileCount = pageWidth * pageRows;
-        levelOf = new int[tileCount];
-        txOf = new int[tileCount];
-        tyOf = new int[tileCount];
-        var always = new List<int>();
-        for (int i = 0; i < tileCount; i++) levelOf[i] = -1;          // entries to the right of a small level are unused
-        for (int k = 0; k < file.levels; k++)
-            for (int ty = 0; ty < TilesPerSide(k); ty++)
-                for (int tx = 0; tx < TilesPerSide(k); tx++)
-                {
-                    int t = (pageRow[k] + ty) * pageWidth + tx;
-                    levelOf[t] = k; txOf[t] = tx; tyOf[t] = ty;
-                    if (k >= Always) always.Add(t);
-                }
-        fixedTiles = always.Count;
+        int all = materials * tileCount;
+        levelOf = new int[all];
+        txOf = new int[all];
+        tyOf = new int[all];
+        for (int i = 0; i < all; i++) levelOf[i] = -1;                // entries to the right of a small level are unused
+        for (int m = 0; m < materials; m++)
+            for (int k = 0; k < levels; k++)
+                for (int ty = 0; ty < TilesPerSide(k); ty++)
+                    for (int tx = 0; tx < TilesPerSide(k); tx++)
+                    {
+                        int t = m * tileCount + (pageRow[k] + ty) * pageWidth + tx;
+                        levelOf[t] = k; txOf[t] = tx; tyOf[t] = ty;
+                        if (k >= Always) fixedTiles++;
+                    }
 
-        int slots = Capacity + fixedTiles;
+        int slots = capacity + fixedTiles;
         int rows = (slots + SlotsPerRow - 1) / SlotsPerRow;
         cacheA = NewCacheTexture(SlotsPerRow * Stored, rows * Stored);
         cacheB = NewCacheTexture(SlotsPerRow * Stored, rows * Stored);
-        pageTable = new uint[tileCount];
-        pageBuffer = new ComputeBuffer(tileCount, 4);
+        pageTable = new uint[all];
+        pageBuffer = new ComputeBuffer(all, 4);
+        tileData = new int[5 * Mathf.Max(Budget, fixedTiles)];
         tileBuffer = new ComputeBuffer(tileData.Length, 4);
-        slotOf = new int[tileCount];
-        lastSeen = new int[tileCount];
-        waiting = new bool[tileCount];
+        slotOf = new int[all];
+        lastSeen = new int[all];
+        waiting = new bool[all];
         owner = new int[slots];
 
-        shader.SetBuffer(kernel, "Cells", cells);
-        shader.SetBuffer(kernel, "Weights", weights);
         shader.SetBuffer(kernel, "Tiles", tileBuffer);
         shader.SetTexture(kernel, "CacheA", cacheA);
         shader.SetTexture(kernel, "CacheB", cacheB);
-        Reset(always);
+        Reset();
     }
 
-    int TilesPerSide(int level) { return Mathf.Max(1, (file.size >> level) / Tile); }
+    int TilesPerSide(int level) { return Mathf.Max(1, (size >> level) / Tile); }
 
     // An RGBA8 texture that a compute shader may write to and the wall shader filters. No mip chain:
     // the two mip levels of a lookup are two separate reads.
@@ -125,12 +157,13 @@ public class TexelCache
     }
 
     // GPU memory this mode needs, computed from the formats.
-    public long LatentBytes { get { return (file.cells.Length + file.weights.Length) * 4L; } }
+    public long LatentBytes { get { long sum = 0; foreach (CodecFile f in files) sum += f.GpuBytes; return sum; } }
     public long CacheBytes { get { return 2L * cacheA.width * cacheA.height * 4; } }
-    public long PageBytes { get { return tileCount * 4L; } }
+    public long PageBytes { get { return materials * tileCount * 4L; } }
+    // The feedback picture: RGBA8 and a 16-bit depth buffer, at 1/8 of the screen.
     public long FeedbackBytes(int screenWidth, int screenHeight)
     {
-        return (long)(screenWidth / FeedbackScale) * (screenHeight / FeedbackScale) * 4;
+        return (long)(screenWidth / FeedbackScale) * (screenHeight / FeedbackScale) * (4 + 2);
     }
     public long GpuBytes(int screenWidth, int screenHeight)
     {
@@ -138,18 +171,11 @@ public class TexelCache
     }
 
     // An empty cache that holds only the always-present small levels.
-    public void Reset() { Reset(null); }
-
-    void Reset(List<int> always)
+    public void Reset()
     {
-        if (always == null)
-        {
-            always = new List<int>();
-            for (int t = 0; t < tileCount; t++) if (levelOf[t] >= Always) always.Add(t);
-        }
         foreach (AsyncGPUReadbackRequest r in requests) r.WaitForCompletion();
         requests.Clear();
-        for (int t = 0; t < tileCount; t++) { pageTable[t] = 0; slotOf[t] = -1; lastSeen[t] = -1000; waiting[t] = false; }
+        for (int t = 0; t < pageTable.Length; t++) { pageTable[t] = 0; slotOf[t] = -1; lastSeen[t] = -1000; waiting[t] = false; }
         for (int s = 0; s < owner.Length; s++) owner[s] = -1;
         pending.Clear();
         free.Clear();
@@ -157,8 +183,10 @@ public class TexelCache
         seen = 0;
         drawn = 0;
         decodedTotal = evictedTotal = 0;
+        decodedLast = evictedLast = waitingLast = wantedLast = feedbackImagesLast = 0;
         var list = new List<int>();
-        for (int j = 0; j < always.Count; j++) { Place(always[j], j); list.Add(always[j]); }
+        for (int t = 0; t < pageTable.Length; t++)
+            if (levelOf[t] >= Always) { Place(t, list.Count); list.Add(t); }
         Decode(list);
         pageBuffer.SetData(pageTable);
     }
@@ -173,10 +201,12 @@ public class TexelCache
         pageTable[t] = x | (y << 16);
     }
 
-    // Decodes the listed tiles into their slots: one dispatch, one slice of thread groups per tile.
+    // Decodes the listed tiles into their slots: one dispatch per material that has tiles in the list, one slice
+    // of thread groups per tile. The tiles of one material follow each other in the tile buffer.
     void Decode(List<int> tiles)
     {
         if (tiles.Count == 0) return;
+        tiles.Sort((a, b) => a.CompareTo(b));                      // by material, then by tile
         for (int j = 0; j < tiles.Count; j++)
         {
             int t = tiles[j], slot = slotOf[t];
@@ -187,39 +217,58 @@ public class TexelCache
             tileData[5 * j + 4] = (slot / SlotsPerRow) * Stored;
         }
         tileBuffer.SetData(tileData, 0, 0, 5 * tiles.Count);
-        shader.SetInt("TextureSize", file.size);
-        shader.SetInt("Bits", file.bits);
-        shader.SetInt("LowBits", file.lowBits);
         shader.SetInt("CacheTile", Tile);
         int groups = (Stored + 7) / 8;                             // thread groups of 8x8 texels
-        shader.Dispatch(kernel, groups, groups, tiles.Count);
+        int first = 0;
+        while (first < tiles.Count)
+        {
+            int m = tiles[first] / tileCount, last = first;
+            while (last < tiles.Count && tiles[last] / tileCount == m) last++;
+            shader.SetBuffer(kernel, "Cells", cells[m]);
+            shader.SetBuffer(kernel, "Weights", weights[m]);
+            shader.SetInt("TextureSize", files[m].size);
+            shader.SetInt("Bits", files[m].bits);
+            shader.SetInt("LowBits", files[m].lowBits);
+            shader.SetInt("TileBase", first);
+            shader.Dispatch(kernel, groups, groups, last - first);
+            first = last;
+        }
     }
 
-    // Gives the wall material what the picture pass reads.
-    public void Bind(Material material)
+    // Gives a surface's material what the picture pass reads. materialIndex: which of the cache's materials it shows.
+    public void Bind(Material material, int materialIndex = 0)
     {
         material.SetBuffer("PageTable", pageBuffer);
         material.SetTexture("_CacheA", cacheA);
         material.SetTexture("_CacheB", cacheB);
         material.SetVector("CacheTexel", new Vector4(1f / cacheA.width, 1f / cacheA.height, 0f, 0f));
+        material.SetInt("CachePageBase", materialIndex * tileCount);
         SetShape(material);
     }
 
     void SetShape(Material material)
     {
-        material.SetInt("CacheTextureSize", file.size);
-        material.SetInt("CacheLevels", file.levels);
+        material.SetInt("CacheTextureSize", size);
+        material.SetInt("CacheLevels", levels);
         material.SetInt("CacheTile", Tile);
         material.SetInt("CachePageWidth", pageWidth);
         material.SetInt("CacheAlways", Always);
+    }
+
+    // One frame of the loop for one surface that shows material 0 (mode 6 of the demo).
+    public void Step(Camera camera, Mesh mesh, Matrix4x4 localToWorld, float uvScale, bool wait)
+    {
+        one[0] = new Surface { mesh = mesh, localToWorld = localToWorld, uvScale = uvScale, material = 0 };
+        Step(camera, one, wait);
     }
 
     // One frame of the loop, before the picture is drawn.
     // wait = true: the feedback picture of the last Step is waited for, so it takes effect exactly one frame
     // later (the checks use this; the result is then the same on every run).
     // wait = false: feedback pictures are used when the GPU hands them over, usually a few frames later.
-    public void Step(Camera camera, Mesh mesh, Matrix4x4 localToWorld, float uvScale, bool wait)
+    public void Step(Camera camera, IList<Surface> surfaces, bool wait)
     {
+        clock.Restart();
         // 1. What earlier frames asked for.
         feedbackImagesLast = 0;
         while (requests.Count > 0)
@@ -237,7 +286,9 @@ public class TexelCache
             {
                 int code = bytes[i] | (bytes[i + 1] << 8);
                 if (code == 0xFFFF) continue;
-                int t = (pageRow[(code >> 10) & 7] + ((code >> 5) & 31)) * pageWidth + (code & 31);
+                int m = code >> 13;
+                if (m >= materials) continue;
+                int t = m * tileCount + (pageRow[(code >> 10) & 7] + ((code >> 5) & 31)) * pageWidth + (code & 31);
                 if (lastSeen[t] != seen) wantedLast++;
                 lastSeen[t] = seen;
                 if (slotOf[t] < 0 && !waiting[t]) { waiting[t] = true; pending.Add(t); }
@@ -249,19 +300,20 @@ public class TexelCache
         var list = new List<int>();
         var keep = new List<int>();
         evictedLast = 0;
+        bool noVictim = false;                 // set when every tile in the cache is in use: the search need not be repeated
         foreach (int t in pending)
         {
             if (lastSeen[t] < seen - 7) { waiting[t] = false; continue; }
-            if (list.Count >= Budget) { keep.Add(t); continue; }
+            if (list.Count >= Budget || (noVictim && free.Count == 0)) { keep.Add(t); continue; }
             int slot = free.Count > 0 ? free.Pop() : -1;
             if (slot < 0)
             {
-                // The cache is full: take the slot of the tile seen longest ago, but never one that the
-                // latest feedback picture named.
+                // The cache is full: take the slot of the tile seen longest ago, of any material, but never one
+                // that the latest feedback picture named.
                 int victim = -1;
                 for (int s = fixedTiles; s < owner.Length; s++)
                     if (lastSeen[owner[s]] < seen && (victim < 0 || lastSeen[owner[s]] < lastSeen[owner[victim]])) victim = s;
-                if (victim < 0) { keep.Add(t); continue; }      // every tile is in use: this one waits
+                if (victim < 0) { noVictim = true; keep.Add(t); continue; }      // every tile is in use: this one waits
                 int old = owner[victim];
                 slotOf[old] = -1;
                 pageTable[old] = 0;
@@ -281,16 +333,18 @@ public class TexelCache
         evictedTotal += evictedLast;
 
         // 3. The feedback picture of this frame, for a later frame.
-        DrawFeedback(camera, mesh, localToWorld, uvScale);
+        DrawFeedback(camera, surfaces);
+        stepCpuMs = clock.Elapsed.TotalMilliseconds;
     }
 
-    void DrawFeedback(Camera camera, Mesh mesh, Matrix4x4 localToWorld, float uvScale)
+    void DrawFeedback(Camera camera, IList<Surface> surfaces)
     {
         int width = Mathf.Max(1, camera.pixelWidth / FeedbackScale), height = Mathf.Max(1, camera.pixelHeight / FeedbackScale);
         if (feedback == null || feedback.width != width || feedback.height != height)
         {
             if (feedback != null) feedback.Release();
-            feedback = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            // A depth buffer, so that a surface behind another one asks for nothing.
+            feedback = new RenderTexture(width, height, 16, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
             feedback.filterMode = FilterMode.Point;
             feedback.Create();
         }
@@ -303,14 +357,18 @@ public class TexelCache
         projection.m12 += 2f * shiftY / camera.pixelHeight;
 
         SetShape(feedbackMaterial);
-        feedbackMaterial.SetFloat("_UvScale", uvScale);
         feedbackMaterial.SetFloat("FeedbackScale", FeedbackScale);
         feedbackMaterial.SetInt("FeedbackParity", drawn & 1);
         commands.Clear();
         commands.SetRenderTarget(feedback);
-        commands.ClearRenderTarget(false, true, Color.white);       // white = 0xFFFF twice = nothing wanted
+        commands.ClearRenderTarget(true, true, Color.white);        // white = 0xFFFF twice = nothing wanted
         commands.SetViewProjectionMatrices(camera.worldToCameraMatrix, projection);
-        commands.DrawMesh(mesh, localToWorld, feedbackMaterial, 0, 0);
+        for (int i = 0; i < surfaces.Count; i++)
+        {
+            block.SetFloat("_UvScale", surfaces[i].uvScale);
+            block.SetFloat("CacheMaterial", surfaces[i].material);
+            commands.DrawMesh(surfaces[i].mesh, surfaces[i].localToWorld, feedbackMaterial, 0, 0, block);
+        }
         Graphics.ExecuteCommandBuffer(commands);
         requests.Enqueue(AsyncGPUReadback.Request(feedback, 0, TextureFormat.RGBA32));
         drawn++;
@@ -320,13 +378,15 @@ public class TexelCache
     {
         foreach (AsyncGPUReadbackRequest r in requests) r.WaitForCompletion();
         requests.Clear();
-        cells.Release();
-        weights.Release();
+        for (int m = 0; m < materials; m++) { cells[m].Release(); weights[m].Release(); }
         pageBuffer.Release();
         tileBuffer.Release();
         commands.Release();
         cacheA.Release();
         cacheB.Release();
-        if (feedback != null) feedback.Release();
+        Object.DestroyImmediate(cacheA);
+        Object.DestroyImmediate(cacheB);
+        Object.DestroyImmediate(feedbackMaterial);
+        if (feedback != null) { feedback.Release(); Object.DestroyImmediate(feedback); }
     }
 }

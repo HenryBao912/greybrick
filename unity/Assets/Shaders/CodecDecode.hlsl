@@ -14,7 +14,9 @@
 #define CODEC_OUT 8      // colour 3, normal 3, roughness 1, AO 1
 #define CODEC_LEVELS 12  // mip levels of a 2048 texture
 
-// One packed grid cell per uint, all grids one after another. A buffer and not a texture:
+// The packed grid cells, all grids one after another, as CodecFile.cs lays them out: grid 0 with two cells
+// per uint (a cell is 8 latents x 2 bits = 16 bits; the even cell in the high half), then the smaller grids
+// with one cell per uint (8 x 4 bits). That is the size of the file. A buffer and not a texture:
 // codec A never needs the hardware to filter the latents (the decoder reads the 4 neighbours
 // itself), and a buffer is simpler. (Unity also refuses integer textures for sampling here.)
 StructuredBuffer<uint> Cells;
@@ -36,6 +38,18 @@ int GridStart(int j)
     int start = 0;
     for (int i = 0; i < j; i++) start += GridSide(i) * GridSide(i);
     return start;
+}
+
+// Cell `index` of grid j. start = GridStart(j), the number of cells in the grids before it.
+uint ReadCell(int j, int start, int index)
+{
+    if (j == 0)
+    {
+        uint word = Cells[index >> 1];
+        return (index & 1) == 0 ? word >> 16 : word & 0xFFFFu;
+    }
+    int cells0 = GridSide(0) * GridSide(0);
+    return Cells[(cells0 + 1) / 2 + start - cells0 + index];
 }
 
 // Triangle wave with period 1 and range [-1, 1]. Stands in for sin: no trigonometry in the shader.
@@ -72,7 +86,7 @@ void DecodeTexel(int2 t, int level, out float result[CODEC_OUT])
     uint top = (1u << bits) - 1u;                         // largest code: 3 or 15. Also the bit mask.
     for (int c = 0; c < 4; c++)
     {
-        uint code = Cells[start + corner[c].y * side + corner[c].x];
+        uint code = ReadCell(j, start, corner[c].y * side + corner[c].x);
         for (int n = 0; n < 8; n++)
         {
             uint q = (code >> (bits * (7 - n))) & top;    // latent 0 sits in the highest bits

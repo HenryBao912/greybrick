@@ -42,3 +42,8 @@ crashlytics-build.properties
 
 # The repo ignores *.astc; the demo's ASTC baseline (8 MB) is kept so the scene runs from a fresh clone.
 !/Assets/StreamingAssets/**/*.astc
+
+# The many-material scene's data (about 60 MB: eight codec A files and their ASTC chains).
+# Rebuild with scripts/unity_export.py materials.
+/Assets/StreamingAssets/materials/
+/Assets/StreamingAssets/materials.meta

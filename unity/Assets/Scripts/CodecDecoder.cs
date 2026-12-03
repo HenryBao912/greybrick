@@ -53,11 +53,12 @@ public static class CodecDecoder
         return targets;
     }
 
-    // Uploads the packed latent cells and the weights. Also used by the per-pixel mode, which keeps them.
+    // Uploads the packed latent cells and the weights. Also used by the per-pixel mode and the texel cache, which keep them.
+    // The weights go up as 32-bit floats (33 kB; the file stores them as FP16, 17 kB).
     public static void Upload(CodecFile file, out ComputeBuffer cells, out ComputeBuffer weights)
     {
-        cells = new ComputeBuffer(file.cells.Length, 4);        // 4 bytes per cell
-        cells.SetData(file.cells);
+        cells = new ComputeBuffer(file.packed.Length, 4);       // two cells of grid 0, or one of a smaller grid, per uint
+        cells.SetData(file.packed);
         weights = new ComputeBuffer(file.weights.Length, 4);    // 4 bytes per weight
         weights.SetData(file.weights);
     }

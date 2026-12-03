@@ -48,7 +48,7 @@ public static class MaterialSets
         perPixel.file = file;
         CodecDecoder.Upload(file, out perPixel.cells, out perPixel.weights);
         perPixel.fileBytes = codec.fileBytes;
-        perPixel.gpuBytes = (file.cells.Length + file.weights.Length) * 4L;
+        perPixel.gpuBytes = file.GpuBytes;
         perPixel.gpuNote = "latents + weights";
         sets.Add(perPixel);
 

@@ -1,13 +1,15 @@
-// The texel cache, feedback pass: the wall drawn at 1/8 resolution. Each pixel reports which tiles a trilinear
+// The texel cache, feedback pass: every surface drawn at 1/8 resolution. Each pixel reports which tiles a trilinear
 // lookup at that place wants, as two 16-bit numbers in the four bytes of an RGBA8 pixel:
-//   level << 10 | tile y << 5 | tile x        0xFFFF = nothing wanted
+//   material << 13 | level << 10 | tile y << 5 | tile x        0xFFFF = nothing wanted
+// The material is which of the cache's materials the surface shows (at most 8). The pass has a depth buffer,
+// so a surface behind another one asks for nothing.
 // (An RGBA8 target and not an integer one: integer textures were refused on this GPU, see docs/unity-demo.md.)
 // TexelCache.cs reads the picture back and decodes the tiles that are not in the cache yet.
 Shader "Hidden/CacheFeedback"
 {
     SubShader
     {
-        Cull Off ZWrite Off ZTest Always
+        Cull Off ZWrite On ZTest LEqual
         Pass
         {
             CGPROGRAM
@@ -20,6 +22,7 @@ Shader "Hidden/CacheFeedback"
             float _UvScale;
             float FeedbackScale;     // screen pixels per feedback pixel (8)
             int FeedbackParity;      // changes every frame
+            float CacheMaterial;     // which material of the cache this surface shows, 0 to 7
 
             struct v2f
             {
@@ -38,7 +41,7 @@ Shader "Hidden/CacheFeedback"
             // One wanted tile as two bytes (low, high), each as a value an RGBA8 target stores exactly.
             float2 Pack(int level, int2 tile)
             {
-                int code = level << 10 | tile.y << 5 | tile.x;
+                int code = (int)(CacheMaterial + 0.5) << 13 | level << 10 | tile.y << 5 | tile.x;
                 return float2(code & 255, code >> 8) / 255.0;
             }
 

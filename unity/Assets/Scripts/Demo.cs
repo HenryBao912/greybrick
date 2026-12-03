@@ -199,7 +199,7 @@ public class Demo : MonoBehaviour
                 + "The cache has the same size for any number of materials: the saving starts only when many are loaded, "
                 + "and this demo cannot show that.</color>", text);
             if (sets[current].cache != null)
-                GUILayout.Label("cache: " + cache.Used + " of " + (TexelCache.Capacity + 7) + " slots in use, "
+                GUILayout.Label("cache: " + cache.Used + " of " + cache.Slots + " slots in use, "
                     + cache.decodedLast + " tiles decoded this frame, " + cache.waitingLast + " waiting", text);
         }
         GUILayout.Label("view: " + ViewNames[view] + "      frame: " + frameMs.ToString("F2") + " ms, vsync "

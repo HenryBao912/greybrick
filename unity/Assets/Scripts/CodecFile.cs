@@ -17,11 +17,14 @@ public class CodecFile
     public int inputs;          // values the MLP reads per texel (56)
     public int[] gridSize;      // cells per side of each grid
     public int[] gridOffset;    // index of each grid's first cell in `cells`
-    public uint[] cells;        // one packed grid cell per uint, all grids one after another
+    public uint[] cells;        // one packed grid cell per uint, all grids one after another (the loader check hashes this)
+    public uint[] packed;       // what the GPU holds: grid 0 with two cells per uint, then the smaller grids, one cell per uint
     public float[] weights;     // every weight and bias, in file order
     public long latentBytes, weightBytes;   // file sizes: the bytes the bpp counts
 
     public double Bpp { get { return (latentBytes + weightBytes) * 8.0 / ((double)size * size); } }
+    // GPU memory of the latents and the weights as uploaded: 4 bytes per uint of `packed` and per weight.
+    public long GpuBytes { get { return (packed.Length + weights.Length) * 4L; } }
 
     // The two parts of header.json this loader needs. Other fields are ignored.
     [Serializable] class Header { public Config cfg; public int size; public string weight_mode; public bool mip_chain; }
@@ -75,6 +78,18 @@ public class CodecFile
             }
         }
         if (pos != data.Length) throw new InvalidDataException("latents.bin has an unexpected size");
+
+        // The GPU copy. A cell of grid 0 is 8 x 2 = 16 bits, so two of them fit in one uint: the even cell in the
+        // high half, the odd cell in the low half. A cell of a smaller grid is 8 x 4 = 32 bits and keeps its uint.
+        // That is the file's own size, rounded up to whole uints (CodecDecode.hlsl, ReadCell, reads it back).
+        if (f.channels * f.bits != 16 || f.channels * f.lowBits != 32)
+            throw new InvalidDataException("expected 16 bits per cell in grid 0 and 32 in the smaller grids");
+        int cells0 = f.gridSize[0] * f.gridSize[0];
+        int words0 = (cells0 + 1) / 2;
+        f.packed = new uint[words0 + total - cells0];
+        for (int i = 0; i < cells0; i++)
+            f.packed[i >> 1] |= (i & 1) == 0 ? f.cells[i] << 16 : f.cells[i];
+        for (int i = cells0; i < total; i++) f.packed[words0 + i - cells0] = f.cells[i];
 
         // Weights. FP16, low byte first. Every FP16 value is exact as a 32-bit float.
         byte[] raw = File.ReadAllBytes(Path.Combine(folder, "weights.bin"));

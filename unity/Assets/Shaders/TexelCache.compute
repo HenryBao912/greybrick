@@ -1,5 +1,6 @@
 // The texel cache, fill step: decode the tiles that came into view and write them into the cache texture.
-// TexelCache.cs runs this kernel once per frame, with one slice of thread groups per new tile.
+// TexelCache.cs runs this kernel once per frame for every material that has new tiles, with one slice of
+// thread groups per tile. Cells and Weights are that material's.
 // A tile is stored with a border of one texel on every side, so that the hardware can filter across tile edges.
 #pragma kernel DecodeTiles
 #include "CodecDecode.hlsl"
@@ -9,11 +10,12 @@ StructuredBuffer<int> Tiles;
 RWTexture2D<float4> CacheA;      // rgb = colour (stored in sRGB), a = normal x
 RWTexture2D<float4> CacheB;      // r = normal y, g = normal z, b = roughness, a = AO
 int CacheTile;                   // texels per side of a tile (64)
+int TileBase;                    // index in Tiles of this dispatch's first tile
 
 [numthreads(8, 8, 1)]
 void DecodeTiles(uint3 id : SV_DispatchThreadID)
 {
-    int n = (int)id.z;
+    int n = TileBase + (int)id.z;
     int level = Tiles[5 * n];
     int size = TextureSize >> level;
     int tile = min(CacheTile, size);             // a level smaller than a tile is one tile
