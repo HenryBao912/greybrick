@@ -1,7 +1,8 @@
 """RTXNTC against ASTC -exhaustive and against codec A, from the records of scripts/rtxntc_compare.py.
 
 Usage: scripts/rtxntc_report.py
-Reads results/rtxntc_runs.jsonl (RTXNTC), results/astc_exhaustive_mixes.json (all 216 ASTC block-size mixes, P13.5),
+Reads results/rtxntc_runs.jsonl (RTXNTC), results/astc_layout_mixes.json (every ASTC mix of the five texture layouts of P18;
+results/astc_exhaustive_mixes.json, the 216 mixes of the three-texture layout of P13.5, when the first file does not exist),
 results/headline_report.json and results/runs.jsonl (codec A, the headline runs, three seeds).
 All three are full mip chains at 2048, scored by ntc.metrics.evaluate against the same reference chain.
 Chain bpp = all bits of all levels / texels of level 0.
@@ -16,6 +17,10 @@ RTXNTC against codec A, at codec A's one headline rate. RTXNTC has only a few ra
                         (above 1: RTXNTC needs more memory; below 1: RTXNTC needs less)
 The winner of a row is named from the interpolated level-0 difference. Under 0.2 dB it is called level: the
 largest seed spread of codec A's level 0 is 0.19 dB.
+The two weight sets. A .ntc file holds INT8 and FP8 weights. The decodes that are scored (Vulkan and CUDA) use the FP8 set.
+ntc-cli prints its own level PSNR for both sets, and the records keep them (tool_reported.mip_psnr: INT8 first, then FP8).
+The INT8 reading adds the tool's own difference between the two sets at level 0 to the scored FP8 value of each run.
+It is an estimate: it is not a decode that this repo scored.
 Writes results/figures/rtxntc_table.md and results/rtxntc_report.json.
 """
 import json
@@ -46,13 +51,20 @@ def bpp_reaching(points, target):
     return points[-1]["bpp"], "over"         # not reached at the highest measured rate
 
 
+def int8_more(record):
+    """Level 0 with the INT8 weights minus level 0 with the FP8 weights, dB, by ntc-cli's own report of this run."""
+    levels = record["tool_reported"]["mip_psnr"]
+    return levels[0] - levels[len(levels) // 2]
+
+
 def main():
     if not os.path.exists("results/rtxntc_runs.jsonl"):
         sys.exit("results/rtxntc_runs.jsonl does not exist. Run scripts/rtxntc_compare.py on a PC with an NVIDIA GPU first.")
     ntc = [json.loads(line) for line in open("results/rtxntc_runs.jsonl") if line.strip()]
     ntc = [r for r in ntc if r["training_steps"] == 100000 and "genmips" not in r["name"]]   # the default recipe only
     runs = {r["run_id"]: r for r in (json.loads(line) for line in open("results/runs.jsonl"))}
-    mixes = json.load(open("results/astc_exhaustive_mixes.json"))
+    best_layout = os.path.exists("results/astc_layout_mixes.json")
+    mixes = json.load(open("results/astc_layout_mixes.json" if best_layout else "results/astc_exhaustive_mixes.json"))
     headline = json.load(open("results/headline_report.json"))
     out_rows, rate_rows = [], []
     for h in headline["rows"]:
@@ -64,29 +76,31 @@ def main():
         points = []
         for rate in sorted({r["requested_bpp"] for r in mine}):
             same = [r for r in mine if r["requested_bpp"] == rate]
-            points.append({"rate": rate, "bpp": mean([r["bpp"] for r in same]), "seeds": len(same), "runs": [r["run_id"] for r in same],
+            points.append({"rate": rate, "bpp": mean([r["bpp"] for r in same]), "seeds": len(same), "runs": [r["run_id"] for r in same], "int8_more": mean([int8_more(r) for r in same]),
                            "level": [mean([r["mips"][k]["psnr_all"] for r in same]) for k in range(6)]})
         points.sort(key=lambda p: p["bpp"])
         for p in points:
             under = [m for m in mixes[material] if m["bpp"] <= p["bpp"] * 1.01 * 0.75]
             reach = [m for m in mixes[material] if m["psnr"][0] >= p["level"][0]]
             eq = max(under, key=lambda m: m["psnr"][0]) if under else None
-            enough = min(reach, key=lambda m: m["bpp"]) if reach else None
+            enough = min(reach, key=lambda m: m["chain_bpp"]) if reach else None
             rate_rows.append({"material": material, **p, "gain_e": p["level"][0] - eq["psnr"][0] if eq else None,
                               "above_e": sum(a > b for a, b in zip(p["level"], eq["psnr"])) if eq else None,
                               "ratio_e": enough["chain_bpp"] / p["bpp"] if enough else None})
         # Codec A: the headline runs, seed means.
         a_bpp, a_level = h["bpp"], [mean([runs[i]["mips"][k]["psnr_all"] for i in h["runs"]]) for k in range(6)]
-        astc_at_a = a_level[0] - mean(h["gain_e"])
+        astc_at_a = a_level[0] - mean(h["gain_b"] if best_layout and h.get("gain_b") else h["gain_e"])
         fit = [p for p in points if p["bpp"] <= a_bpp * 1.01]
         best = max(fit, key=lambda p: p["level"][0]) if fit else None
         line = [interp(points, a_bpp, lambda p, k=k: p["level"][k]) for k in range(6)]
         need, note = bpp_reaching(points, a_level[0])
         diff = a_level[0] - line[0] if line[0] is not None else (a_level[0] - best["level"][0] if best else None)
+        line_int8 = interp(points, a_bpp, lambda p: p["level"][0] + p["int8_more"])
         winner = "not covered" if diff is None else "level" if abs(diff) < LEVEL else "codec A" if diff > 0 else "RTXNTC"
         out_rows.append({"material": material, "a_bpp": a_bpp, "a_level": a_level, "a_runs": h["runs"], "astc_level0": astc_at_a,
                          "best": best, "line": line, "diff": diff, "diff_measured": a_level[0] - best["level"][0] if best else None,
                          "a_above_line": sum(a > b for a, b in zip(a_level, line)) if line[0] is not None else None,
+                         "diff_int8": a_level[0] - line_int8 if line_int8 is not None else None,
                          "need_bpp": need, "need_note": note, "ratio": need / a_bpp, "winner": winner})
     if not out_rows:
         sys.exit("no RTXNTC record of the default recipe (100,000 steps, our mip chain) in results/rtxntc_runs.jsonl")
@@ -97,6 +111,8 @@ def main():
                "; ".join(sorted({r["decode"] for r in ntc}))),
            "Mip levels: %s." % "; ".join(sorted({r["mip_source"] for r in ntc})),
            "All three methods are scored by `ntc.metrics.evaluate` against the same reference chain. All-channel PSNR. Chain bpp = all bits of all levels / texels of level 0.",
+           "ASTC: astcenc -exhaustive, %s." % ("the best mix of the five texture layouts of P18 (`results/figures/astc_layouts_table.md`)" if best_layout
+                                               else "the best of the 216 mixes of the three-texture layout (P13.5)"),
            "Runs: `results/rtxntc_runs.jsonl` (%d records, %d materials). Rules: the docstring of `scripts/rtxntc_report.py`." % (len(ntc), len(out_rows)), "",
            "## At codec A's memory", "",
            "| material | chain bpp | ASTC -exhaustive level 0 | RTXNTC level 0, interpolated | codec A level 0, mean of %d seeds | codec A minus RTXNTC | the same against the best measured RTXNTC run at or under this memory | levels 0 to 5 where codec A is above RTXNTC | RTXNTC memory for codec A's level-0 quality | better |" % len(headline["seeds"]),
@@ -116,9 +132,17 @@ def main():
                 len(out_rows), wins["codec A"], wins["RTXNTC"], LEVEL, wins["level"],
                 ", outside the rates that were run on %d" % wins["not covered"] if wins["not covered"] else "")]
     if diffs:
-        out.append("Codec A minus RTXNTC: %+.2f to %+.2f dB, median %+.2f." % (min(diffs), max(diffs), med(diffs)))
-        out.append("RTXNTC memory for codec A's level-0 quality: %.2fx to %.2fx, median %.2fx (above 1 means RTXNTC needs more)." % (
-            min(r["ratio"] for r in out_rows), max(r["ratio"] for r in out_rows), med([r["ratio"] for r in out_rows])))
+        out.append("Codec A minus RTXNTC: %+.2f to %+.2f dB, median %+.2f, mean %+.2f." % (min(diffs), max(diffs), med(diffs), mean(diffs)))
+        d8 = [r["diff_int8"] for r in out_rows if r["diff_int8"] is not None]
+        more = [p["int8_more"] for p in rate_rows]
+        if d8:
+            out.append("The scored RTXNTC decodes use its FP8 weights. By ntc-cli's own numbers its INT8 weights are %+.2f to %+.2f dB better at level 0 "
+                       "(mean %+.2f, %d runs). With that added (an estimate, not a scored decode): codec A minus RTXNTC %+.2f to %+.2f dB, "
+                       "median %+.2f, mean %+.2f; codec A better on %d, RTXNTC better on %d, level on %d." % (
+                           min(more), max(more), mean(more), len(more), min(d8), max(d8), med(d8), mean(d8),
+                           sum(d >= LEVEL for d in d8), sum(d <= -LEVEL for d in d8), sum(abs(d) < LEVEL for d in d8)))
+        out.append("RTXNTC memory for codec A's level-0 quality: %.2fx to %.2fx, median %.2fx, mean %.2fx (above 1 means RTXNTC needs more)." % (
+            min(r["ratio"] for r in out_rows), max(r["ratio"] for r in out_rows), med([r["ratio"] for r in out_rows]), mean([r["ratio"] for r in out_rows])))
         if wins["RTXNTC"] > wins["codec A"]:
             out.append("**RTXNTC wins this comparison.**")
         elif wins["RTXNTC"]:
@@ -135,7 +159,7 @@ def main():
             "ASTC does not reach it" if r["ratio_e"] is None else "%.2fx" % r["ratio_e"], "" if r["above_e"] is None else "%d" % r["above_e"],
             "  ".join("%.2f" % v for v in r["level"][1:])))
     out += ["", "What is not equal between the methods: RTXNTC groups mip levels and samples them in training in its own way; its",
-            "training length is its default and was not tuned; codec A's recipe was tuned on the hutong wall. The interpolated",
+            "training length is its default and was not tuned; codec A's recipe was chosen with these materials in view. The interpolated",
             "column is a straight line between two measured rates, not a run."]
     open("results/figures/rtxntc_table.md", "w").write("\n".join(out) + "\n")
     json.dump({"rows": out_rows, "rates": rate_rows}, open("results/rtxntc_report.json", "w"), indent=1)

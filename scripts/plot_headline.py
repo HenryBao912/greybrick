@@ -4,8 +4,8 @@ Usage: scripts/plot_headline.py [--out results/figures/headline.png]
 Reads results/headline_report.json (scripts/headline_report.py) and results/rtxntc_report.json (scripts/rtxntc_report.py).
 It reads no run record itself, so the figure always agrees with the two tables.
 
-x = bits per pixel of the full mip chain. Codec A is a fixed 4.57. ASTC -exhaustive is the cheapest block-size mix that
-reaches codec A's level-0 PSNR (mean of the seeds). RTXNTC is the rate that reaches it on a straight line between two
+x = bits per pixel of the full mip chain. Codec A is a fixed 4.57. ASTC -exhaustive is the cheapest mix of block sizes, over
+the five texture layouts of P18, that reaches codec A's level-0 PSNR (mean of the seeds). RTXNTC is the rate that reaches it on a straight line between two
 measured rates (one seed). The number at the end of each row is ASTC memory / codec A memory.
 """
 import argparse
@@ -40,8 +40,9 @@ def rows():
     ntc = {r["material"]: r for r in json.load(open("results/rtxntc_report.json"))["rows"]}
     out = []
     for r in json.load(open("results/headline_report.json"))["rows"]:
-        out.append({"name": name_of(r["material"]), "ours": r["bpp"], "astc": mean(r["astc_bpp_e"]),
-                    "ratio": mean(r["ratio_e"]), "rtxntc": ntc[r["material"]]["need_bpp"] if r["material"] in ntc else None})
+        best = bool(r.get("ratio_b"))                       # the best of the five ASTC layouts, when the report has it
+        out.append({"name": name_of(r["material"]), "ours": r["bpp"], "astc": mean(r["astc_bpp_b" if best else "astc_bpp_e"]),
+                    "ratio": mean(r["ratio_b" if best else "ratio_e"]), "rtxntc": ntc[r["material"]]["need_bpp"] if r["material"] in ntc else None})
     return sorted(out, key=lambda r: r["ratio"])
 
 
@@ -79,8 +80,8 @@ def main():
     fig.text(0.02, 0.955, "Memory for the same quality: ASTC needs %.2fx to %.2fx the memory of Greybrick, median %.2fx"
              % (min(ratios), max(ratios), med(ratios)), fontsize=12.5, fontweight="bold", va="center")
     fig.text(0.02, 0.025, "%d PBR materials at 2048x2048 (color, normal, roughness, AO). The number in each row is ASTC memory / Greybrick memory. "
-             "RTXNTC: one seed,\nits rate for this quality is on a straight line between two measured rates. Tables: "
-             "results/figures/headline_table.md, rtxntc_table.md." % len(data), fontsize=8, color=INK2, va="bottom", linespacing=1.4)
+             "ASTC: the best of five texture layouts.\nRTXNTC: one seed, FP8 weights; its rate for this quality is on a straight line "
+             "between two measured rates. Tables: results/figures/headline_table.md, rtxntc_table.md." % len(data), fontsize=8, color=INK2, va="bottom", linespacing=1.4)
     fig.subplots_adjust(left=0.135, right=0.985, top=0.845, bottom=0.2)
     fig.savefig(args.out, facecolor="white")
     print("wrote %s: %d materials, ASTC ratio %.2fx to %.2fx, median %.2fx" % (args.out, len(data), min(ratios), max(ratios), med(ratios)))

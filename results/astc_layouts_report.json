@@ -1,0 +1,1306 @@
+[
+ {
+  "material": "hutong_wall",
+  "bpp": 4.565101623535156,
+  "level0": 33.95279499763199,
+  "by_layout": {
+   "three textures": {
+    "gain": 5.17254480480523,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.38377423511382,
+    "ratio_per_seed": [
+     2.345643152833509,
+     2.345643152833509,
+     2.4600363996744417
+    ],
+    "ratio_line": 2.335358467510116,
+    "over": 0.15572982639722,
+    "equal_memory": "three textures: 10x10 10x10 12x12",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 35.18491476892188,
+     "normal": 25.434134228147,
+     "roughness": 36.656182535540424,
+     "ao": 30.532228184181513
+    },
+    "enough": "three textures: 8x8 5x5 12x12"
+   },
+   "three textures, AO and roughness as L+A": {
+    "gain": 5.132881170700389,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.251946580385957,
+    "ratio_per_seed": [
+     2.251946580385957,
+     2.251946580385957,
+     2.251946580385957
+    ],
+    "ratio_line": 2.236814701786946,
+    "over": 0.05169866845790002,
+    "equal_memory": "three textures, AO and roughness as L+A: 10x10 10x10 12x12",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 35.18491476892188,
+     "normal": 25.434134228147,
+     "roughness": 37.04689932035393,
+     "ao": 30.931651089153313
+    },
+    "enough": "three textures, AO and roughness as L+A: 10x10 5x5 10x10"
+   },
+   "color+AO, normal XY+roughness": {
+    "gain": 4.578015740604704,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.5433779499529545,
+    "ratio_per_seed": [
+     2.5433779499529545,
+     2.5433779499529545,
+     2.5433779499529545
+    ],
+    "ratio_line": 2.4193620514302574,
+    "over": 0.2937282607391983,
+    "equal_memory": "color+AO, normal XY+roughness: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 32.75012762579806,
+     "normal": 26.732714163484935,
+     "roughness": 36.353933954463315,
+     "ao": 29.792926336498702
+    },
+    "enough": "color+AO, normal XY+roughness: 6x6 5x5"
+   },
+   "color+roughness, normal XY+AO": {
+    "gain": 5.390219014532504,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.7126481348091525,
+    "ratio_per_seed": [
+     2.7126481348091525,
+     2.7126481348091525,
+     2.7126481348091525
+    ],
+    "ratio_line": 2.699133072227269,
+    "over": 0.054934264733068026,
+    "equal_memory": "color+roughness, normal XY+AO: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 34.66741981373561,
+     "normal": 25.98959657368229,
+     "roughness": 40.208172484700256,
+     "ao": 26.0811146722259
+    },
+    "enough": "color+roughness, normal XY+AO: 10x10 4x4"
+   },
+   "color, normal XY+roughness+AO": {
+    "gain": 5.707130185222062,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 3.3801493088574213,
+    "ratio_per_seed": [
+     3.3801493088574213,
+     3.3801493088574213,
+     3.3801493088574213
+    ],
+    "ratio_line": 3.149990203141698,
+    "over": 0.23100288926882703,
+    "equal_memory": "color, normal XY+roughness+AO: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 35.18491476892188,
+     "normal": 25.64370194576846,
+     "roughness": 35.85833591175644,
+     "ao": 25.795117518248162
+    },
+    "enough": "color, normal XY+roughness+AO: 6x6 4x4"
+   },
+   "best of all layouts": {
+    "gain": 4.578015740604704,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.251946580385957,
+    "ratio_per_seed": [
+     2.251946580385957,
+     2.251946580385957,
+     2.251946580385957
+    ],
+    "ratio_line": 2.236814701786946,
+    "over": 0.05169866845790002,
+    "equal_memory": "color+AO, normal XY+roughness: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 32.75012762579806,
+     "normal": 26.732714163484935,
+     "roughness": 36.353933954463315,
+     "ao": 29.792926336498702
+    },
+    "enough": "three textures, AO and roughness as L+A: 10x10 5x5 10x10"
+   }
+  },
+  "maps_ours": {
+   "color": 34.94422967296257,
+   "normal": 32.429505552966894,
+   "roughness": 41.630267183929185,
+   "ao": 33.23105444010685
+  }
+ },
+ {
+  "material": "acg_tiles101",
+  "bpp": 4.565101623535156,
+  "level0": 39.95380956875916,
+  "by_layout": {
+   "three textures": {
+    "gain": 7.149489274343814,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.137553333545024,
+    "ratio_per_seed": [
+     2.137553333545024,
+     2.137553333545024,
+     2.137553333545024
+    ],
+    "ratio_line": 2.0903749798909246,
+    "over": 0.23219337929686645,
+    "equal_memory": "three textures: 10x10 10x10 12x12",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 29.130872825756562,
+     "normal": 39.518826918306644,
+     "roughness": 38.06543165833507,
+     "ao": 44.16190229691335
+    },
+    "enough": "three textures: 5x5 10x10 12x12"
+   },
+   "three textures, AO and roughness as L+A": {
+    "gain": 7.111491152583355,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.137553333545024,
+    "ratio_per_seed": [
+     2.137553333545024,
+     2.137553333545024,
+     2.137553333545024
+    ],
+    "ratio_line": 2.051310546384949,
+    "over": 0.4443199307965102,
+    "equal_memory": "three textures, AO and roughness as L+A: 10x10 10x10 12x12",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 29.130872825756562,
+     "normal": 39.518826918306644,
+     "roughness": 38.76529331731702,
+     "ao": 46.011479126885305
+    },
+    "enough": "three textures, AO and roughness as L+A: 5x5 10x10 12x12"
+   },
+   "color+AO, normal XY+roughness": {
+    "gain": 5.872647956048908,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.5433779499529545,
+    "ratio_per_seed": [
+     2.5433779499529545,
+     2.5433779499529545,
+     2.5433779499529545
+    ],
+    "ratio_line": 2.326815159380723,
+    "over": 0.8103379573490415,
+    "equal_memory": "color+AO, normal XY+roughness: 8x8 10x10",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 31.712695052932496,
+     "normal": 36.147427447218234,
+     "roughness": 36.00630254901864,
+     "ao": 39.054468005339594
+    },
+    "enough": "color+AO, normal XY+roughness: 5x5 6x6"
+   },
+   "color+roughness, normal XY+AO": {
+    "gain": 6.355485803156398,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.5433779499529545,
+    "ratio_per_seed": [
+     2.5433779499529545,
+     2.5433779499529545,
+     2.5433779499529545
+    ],
+    "ratio_line": 2.36721763314465,
+    "over": 0.32423080271730953,
+    "equal_memory": "color+roughness, normal XY+AO: 8x8 10x10",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 30.80367428040995,
+     "normal": 37.97048444912524,
+     "roughness": 33.2175385667555,
+     "ao": 43.479255672234956
+    },
+    "enough": "color+roughness, normal XY+AO: 5x5 6x6"
+   },
+   "color, normal XY+roughness+AO": {
+    "gain": 5.897642559405213,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.5433779499529545,
+    "ratio_per_seed": [
+     2.5433779499529545,
+     2.5433779499529545,
+     2.5433779499529545
+    ],
+    "ratio_line": 2.400632892486454,
+    "over": 0.5656041965159702,
+    "equal_memory": "color, normal XY+roughness+AO: 8x8 10x10",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 31.86406629908901,
+     "normal": 35.71092090825197,
+     "roughness": 35.37401256681581,
+     "ao": 40.20858145630555
+    },
+    "enough": "color, normal XY+roughness+AO: 5x5 6x6"
+   },
+   "best of all layouts": {
+    "gain": 5.872647956048908,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.137553333545024,
+    "ratio_per_seed": [
+     2.137553333545024,
+     2.137553333545024,
+     2.137553333545024
+    ],
+    "ratio_line": 2.051310546384949,
+    "over": 0.23219337929686645,
+    "equal_memory": "color+AO, normal XY+roughness: 8x8 10x10",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 31.712695052932496,
+     "normal": 36.147427447218234,
+     "roughness": 36.00630254901864,
+     "ao": 39.054468005339594
+    },
+    "enough": "three textures: 5x5 10x10 12x12"
+   }
+  },
+  "maps_ours": {
+   "color": 38.19343428616394,
+   "normal": 40.27326625131502,
+   "roughness": 42.21695424802448,
+   "ao": 49.19297619392822
+  }
+ },
+ {
+  "material": "acg_ground054",
+  "bpp": 4.565101623535156,
+  "level0": 31.608304475660926,
+  "by_layout": {
+   "three textures": {
+    "gain": 4.313608543981396,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.4600363996744417,
+    "ratio_per_seed": [
+     2.4600363996744417,
+     2.4600363996744417,
+     2.4600363996744417
+    ],
+    "ratio_line": 2.356111768492379,
+    "over": 0.16162691906119045,
+    "equal_memory": "three textures: 10x10 10x10 12x12",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 29.6000124390778,
+     "normal": 24.5579963919712,
+     "roughness": 31.136848092482,
+     "ao": 34.52732329650984
+    },
+    "enough": "three textures: 8x8 5x5 10x10"
+   },
+   "three textures, AO and roughness as L+A": {
+    "gain": 4.297073093788073,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.345643152833509,
+    "ratio_per_seed": [
+     2.345643152833509,
+     2.345643152833509,
+     2.345643152833509
+    ],
+    "ratio_line": 2.3416289280691944,
+    "over": 0.0283411224098226,
+    "equal_memory": "three textures, AO and roughness as L+A: 10x10 10x10 12x12",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 29.6000124390778,
+     "normal": 24.5579963919712,
+     "roughness": 31.32034207286779,
+     "ao": 34.84455443302075
+    },
+    "enough": "three textures, AO and roughness as L+A: 8x8 5x5 12x12"
+   },
+   "color+AO, normal XY+roughness": {
+    "gain": 4.1257822316803905,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.6691646180011817,
+    "ratio_per_seed": [
+     2.9207379540976373,
+     2.5433779499529545,
+     2.5433779499529545
+    ],
+    "ratio_line": 2.5416517939162273,
+    "over": 0.2474204191541188,
+    "equal_memory": "color+AO, normal XY+roughness: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 29.206378985175864,
+     "normal": 25.393856055901466,
+     "roughness": 27.932832143712673,
+     "ao": 33.891649142924734
+    },
+    "enough": "color+AO, normal XY+roughness: 8x8 4x4"
+   },
+   "color+roughness, normal XY+AO": {
+    "gain": 3.8277872738655865,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.5433779499529545,
+    "ratio_per_seed": [
+     2.5433779499529545,
+     2.5433779499529545,
+     2.5433779499529545
+    ],
+    "ratio_line": 2.1918058251719157,
+    "over": 0.9334279644591904,
+    "equal_memory": "color+roughness, normal XY+AO: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 29.178916538408032,
+     "normal": 25.40756726016304,
+     "roughness": 31.80040537944789,
+     "ao": 33.826012017880316
+    },
+    "enough": "color+roughness, normal XY+AO: 6x6 5x5"
+   },
+   "color, normal XY+roughness+AO": {
+    "gain": 4.220910867117234,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.9207379540976373,
+    "ratio_per_seed": [
+     2.9207379540976373,
+     2.9207379540976373,
+     2.9207379540976373
+    ],
+    "ratio_line": 2.7650726491748348,
+    "over": 0.695654385625892,
+    "equal_memory": "color, normal XY+roughness+AO: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 29.6000124390778,
+     "normal": 25.10997169209691,
+     "roughness": 27.860488678767123,
+     "ao": 33.723849220950555
+    },
+    "enough": "color, normal XY+roughness+AO: 8x8 4x4"
+   },
+   "best of all layouts": {
+    "gain": 3.8277872738655865,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.345643152833509,
+    "ratio_per_seed": [
+     2.345643152833509,
+     2.345643152833509,
+     2.345643152833509
+    ],
+    "ratio_line": 2.3220738606094113,
+    "over": 0.0283411224098226,
+    "equal_memory": "color+roughness, normal XY+AO: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 29.178916538408032,
+     "normal": 25.40756726016304,
+     "roughness": 31.80040537944789,
+     "ao": 33.826012017880316
+    },
+    "enough": "three textures, AO and roughness as L+A: 8x8 5x5 12x12"
+   }
+  },
+  "maps_ours": {
+   "color": 31.466902321817113,
+   "normal": 30.49400993440184,
+   "roughness": 33.44982382958687,
+   "ao": 35.94081146776376
+  }
+ },
+ {
+  "material": "acg_woodfloor051",
+  "bpp": 4.565101623535156,
+  "level0": 44.92176763045254,
+  "by_layout": {
+   "three textures": {
+    "gain": 1.222425241862145,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 1.221905985891366,
+    "ratio_per_seed": [
+     1.221905985891366,
+     1.221905985891366,
+     1.221905985891366
+    ],
+    "ratio_line": 1.1918120066506372,
+    "over": 0.02433479302023282,
+    "equal_memory": "three textures: 10x10 12x12 10x10",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 40.52915238159075,
+     "normal": 49.15135872014501,
+     "roughness": 45.08280999238469,
+     "ao": 50.84647745567977
+    },
+    "enough": "three textures: 8x8 12x12 10x10"
+   },
+   "three textures, AO and roughness as L+A": {
+    "gain": 1.1100046143760072,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 1.183774903611055,
+    "ratio_per_seed": [
+     1.221905985891366,
+     1.1075127390504331,
+     1.221905985891366
+    ],
+    "ratio_line": 1.1337435987535125,
+    "over": 0.05469979480570449,
+    "equal_memory": "three textures, AO and roughness as L+A: 10x10 12x12 10x10",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 40.52915238159075,
+     "normal": 49.15135872014501,
+     "roughness": 46.04754498371068,
+     "ao": 52.45086748274555
+    },
+    "enough": "three textures, AO and roughness as L+A: 8x8 10x10 12x12"
+   },
+   "color+AO, normal XY+roughness": {
+    "gain": 1.3621723510818573,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 1.4196407830108113,
+    "ratio_per_seed": [
+     1.4196407830108113,
+     1.4196407830108113,
+     1.4196407830108113
+    ],
+    "ratio_line": 1.35840225218877,
+    "over": 0.3860725544080476,
+    "equal_memory": "color+AO, normal XY+roughness: 8x8 10x10",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 41.2826880975353,
+     "normal": 46.940210394020305,
+     "roughness": 42.49949616834694,
+     "ao": 49.11258201816706
+    },
+    "enough": "color+AO, normal XY+roughness: 6x6 10x10"
+   },
+   "color+roughness, normal XY+AO": {
+    "gain": 2.4277314735204434,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 1.6723149112207818,
+    "ratio_per_seed": [
+     1.761483529063753,
+     1.6277306022992963,
+     1.6277306022992963
+    ],
+    "ratio_line": 1.5893557230494242,
+    "over": 0.25479462967743416,
+    "equal_memory": "color+roughness, normal XY+AO: 8x8 10x10",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 40.007745039925034,
+     "normal": 47.92055172038303,
+     "roughness": 40.38530850518143,
+     "ao": 49.550268028296635
+    },
+    "enough": "color+roughness, normal XY+AO: 5x5 12x12"
+   },
+   "color, normal XY+roughness+AO": {
+    "gain": 1.115954663096095,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 1.4196407830108113,
+    "ratio_per_seed": [
+     1.4196407830108113,
+     1.4196407830108113,
+     1.4196407830108113
+    ],
+    "ratio_line": 1.352952120280608,
+    "over": 0.15088410183103443,
+    "equal_memory": "color, normal XY+roughness+AO: 8x8 10x10",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 42.28793729886853,
+     "normal": 46.07201567327094,
+     "roughness": 41.906961727929,
+     "ao": 47.613101439866284
+    },
+    "enough": "color, normal XY+roughness+AO: 6x6 10x10"
+   },
+   "best of all layouts": {
+    "gain": 1.1100046143760072,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 1.183774903611055,
+    "ratio_per_seed": [
+     1.221905985891366,
+     1.1075127390504331,
+     1.221905985891366
+    ],
+    "ratio_line": 1.1337435987535125,
+    "over": 0.039812119477711384,
+    "equal_memory": "three textures, AO and roughness as L+A: 10x10 12x12 10x10",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 40.52915238159075,
+     "normal": 49.15135872014501,
+     "roughness": 46.04754498371068,
+     "ao": 52.45086748274555
+    },
+    "enough": "three textures: 8x8 12x12 10x10"
+   }
+  },
+  "maps_ours": {
+   "color": 42.65923289061391,
+   "normal": 47.95892429230987,
+   "roughness": 44.00866645423105,
+   "ao": 51.423852256198906
+  }
+ },
+ {
+  "material": "acg_fabric061",
+  "bpp": 4.565101623535156,
+  "level0": 33.92612894108919,
+  "by_layout": {
+   "three textures": {
+    "gain": 5.775302188932027,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.8356739092771264,
+    "ratio_per_seed": [
+     2.9194477544342257,
+     2.668126218962927,
+     2.9194477544342257
+    ],
+    "ratio_line": 2.6984202774402704,
+    "over": 0.15458934801484028,
+    "equal_memory": "three textures: 10x10 10x10 12x12",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 30.6432573558859,
+     "normal": 25.877854008928853,
+     "roughness": 33.10464139312241,
+     "ao": 28.47862011472971
+    },
+    "enough": "three textures: 6x6 5x5 10x10"
+   },
+   "three textures, AO and roughness as L+A": {
+    "gain": 5.727312207820894,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.668126218962927,
+    "ratio_per_seed": [
+     2.668126218962927,
+     2.668126218962927,
+     2.668126218962927
+    ],
+    "ratio_line": 2.6340202489422597,
+    "over": 0.10979441643311816,
+    "equal_memory": "three textures, AO and roughness as L+A: 10x10 10x10 12x12",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 30.6432573558859,
+     "normal": 25.877854008928853,
+     "roughness": 33.53046124527603,
+     "ao": 28.759446760944655
+    },
+    "enough": "three textures, AO and roughness as L+A: 8x8 5x5 8x8"
+   },
+   "color+AO, normal XY+roughness": {
+    "gain": 5.555281868217911,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.9996139428468287,
+    "ratio_per_seed": [
+     2.9996139428468287,
+     2.9996139428468287,
+     2.9996139428468287
+    ],
+    "ratio_line": 2.9315152614855147,
+    "over": 0.16219559182187027,
+    "equal_memory": "color+AO, normal XY+roughness: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 29.439850158352026,
+     "normal": 27.99873926013667,
+     "roughness": 30.599789087695765,
+     "ao": 25.84803503013324
+    },
+    "enough": "color+AO, normal XY+roughness: 5x5 5x5"
+   },
+   "color+roughness, normal XY+AO": {
+    "gain": 5.336378429237744,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 3.3801493088574213,
+    "ratio_per_seed": [
+     3.3801493088574213,
+     3.3801493088574213,
+     3.3801493088574213
+    ],
+    "ratio_line": 3.0783336726958788,
+    "over": 0.9718904891782856,
+    "equal_memory": "color+roughness, normal XY+AO: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 29.95818076817121,
+     "normal": 27.156215281716378,
+     "roughness": 33.17004131010806,
+     "ao": 27.486315969625117
+    },
+    "enough": "color+roughness, normal XY+AO: 6x6 4x4"
+   },
+   "color, normal XY+roughness+AO": {
+    "gain": 5.512388879258623,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 3.3801493088574213,
+    "ratio_per_seed": [
+     3.3801493088574213,
+     3.3801493088574213,
+     3.3801493088574213
+    ],
+    "ratio_line": 3.176996512599192,
+    "over": 0.4425813593509673,
+    "equal_memory": "color, normal XY+roughness+AO: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 30.6432573558859,
+     "normal": 26.674761336258946,
+     "roughness": 31.377073195096724,
+     "ao": 27.543742976374887
+    },
+    "enough": "color, normal XY+roughness+AO: 6x6 4x4"
+   },
+   "best of all layouts": {
+    "gain": 5.336378429237744,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.668126218962927,
+    "ratio_per_seed": [
+     2.668126218962927,
+     2.668126218962927,
+     2.668126218962927
+    ],
+    "ratio_line": 2.6340202489422597,
+    "over": 0.06288957801476869,
+    "equal_memory": "color+roughness, normal XY+AO: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 29.95818076817121,
+     "normal": 27.156215281716378,
+     "roughness": 33.17004131010806,
+     "ao": 27.486315969625117
+    },
+    "enough": "three textures, AO and roughness as L+A: 8x8 5x5 8x8"
+   }
+  },
+  "maps_ours": {
+   "color": 34.80039525415479,
+   "normal": 32.7051885089492,
+   "roughness": 38.65610511550216,
+   "ao": 33.006579191858506
+  }
+ },
+ {
+  "material": "acg_rock035",
+  "bpp": 4.565101623535156,
+  "level0": 30.908110319746765,
+  "by_layout": {
+   "three textures": {
+    "gain": 6.429948436531582,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.859931445608558,
+    "ratio_per_seed": [
+     2.859931445608558,
+     2.859931445608558,
+     2.859931445608558
+    ],
+    "ratio_line": 2.8094861341723214,
+    "over": 2.208469344452915,
+    "equal_memory": "three textures: 10x10 10x10 12x12",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 34.49003946308734,
+     "normal": 20.476905246896273,
+     "roughness": 34.31649201924324,
+     "ao": 36.75593171333422
+    },
+    "enough": "three textures: 12x12 4x4 12x12"
+   },
+   "three textures, AO and roughness as L+A": {
+    "gain": 6.422934105924536,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.859931445608558,
+    "ratio_per_seed": [
+     2.859931445608558,
+     2.859931445608558,
+     2.859931445608558
+    ],
+    "ratio_line": 2.808776891011514,
+    "over": 2.2599982881873686,
+    "equal_memory": "three textures, AO and roughness as L+A: 10x10 10x10 12x12",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 34.49003946308734,
+     "normal": 20.476905246896273,
+     "roughness": 34.61437217758599,
+     "ao": 37.222595676214404
+    },
+    "enough": "three textures, AO and roughness as L+A: 12x12 4x4 12x12"
+   },
+   "color+AO, normal XY+roughness": {
+    "gain": 5.642095825785969,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.5982548879682197,
+    "ratio_per_seed": [
+     2.5982548879682197,
+     2.5982548879682197,
+     2.5982548879682197
+    ],
+    "ratio_line": 2.5706735203004025,
+    "over": 1.0487338711765624,
+    "equal_memory": "color+AO, normal XY+roughness: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 33.71256234336136,
+     "normal": 21.552699720075545,
+     "roughness": 28.965474889364074,
+     "ao": 35.71983737963352
+    },
+    "enough": "color+AO, normal XY+roughness: 12x12 4x4"
+   },
+   "color+roughness, normal XY+AO": {
+    "gain": 5.614459954554306,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.5982548879682197,
+    "ratio_per_seed": [
+     2.5982548879682197,
+     2.5982548879682197,
+     2.5982548879682197
+    ],
+    "ratio_line": 2.571451821900219,
+    "over": 0.8851893391363639,
+    "equal_memory": "color+roughness, normal XY+AO: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 33.25173146932357,
+     "normal": 21.541649878952928,
+     "roughness": 32.65455286604614,
+     "ao": 31.89107364678359
+    },
+    "enough": "color+roughness, normal XY+AO: 12x12 4x4"
+   },
+   "color, normal XY+roughness+AO": {
+    "gain": 5.927982797537133,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.5982548879682197,
+    "ratio_per_seed": [
+     2.5982548879682197,
+     2.5982548879682197,
+     2.5982548879682197
+    ],
+    "ratio_line": 2.584917100655483,
+    "over": 0.5450970190248299,
+    "equal_memory": "color, normal XY+roughness+AO: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 34.49003946308734,
+     "normal": 21.285547599139246,
+     "roughness": 28.73537211694885,
+     "ao": 31.574511255958747
+    },
+    "enough": "color, normal XY+roughness+AO: 12x12 4x4"
+   },
+   "best of all layouts": {
+    "gain": 5.614459954554306,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.5982548879682197,
+    "ratio_per_seed": [
+     2.5982548879682197,
+     2.5982548879682197,
+     2.5982548879682197
+    ],
+    "ratio_line": 2.4909510459525808,
+    "over": 1.0487338711765624,
+    "equal_memory": "color+roughness, normal XY+AO: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 33.25173146932357,
+     "normal": 21.541649878952928,
+     "roughness": 32.65455286604614,
+     "ao": 31.89107364678359
+    },
+    "enough": "color+AO, normal XY+roughness: 12x12 4x4"
+   }
+  },
+  "maps_ours": {
+   "color": 33.9118028244921,
+   "normal": 28.086081922753973,
+   "roughness": 33.92351141380982,
+   "ao": 36.88343719157593
+  }
+ },
+ {
+  "material": "acg_bark012",
+  "bpp": 4.565101623535156,
+  "level0": 30.33434103581501,
+  "by_layout": {
+   "three textures": {
+    "gain": 3.8109868749150095,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.2118902260690523,
+    "ratio_per_seed": [
+     2.2118902260690523,
+     2.2118902260690523,
+     2.2118902260690523
+    ],
+    "ratio_line": 2.168824132295725,
+    "over": 0.055640472729184154,
+    "equal_memory": "three textures: 10x10 10x10 12x12",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 28.08122481227774,
+     "normal": 24.188564577917177,
+     "roughness": 31.409096582161276,
+     "ao": 30.05039441238695
+    },
+    "enough": "three textures: 8x8 6x6 8x8"
+   },
+   "three textures, AO and roughness as L+A": {
+    "gain": 3.767226187384882,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.2118902260690523,
+    "ratio_per_seed": [
+     2.2118902260690523,
+     2.2118902260690523,
+     2.2118902260690523
+    ],
+    "ratio_line": 2.113045350106496,
+    "over": 0.1191596138937534,
+    "equal_memory": "three textures, AO and roughness as L+A: 10x10 10x10 12x12",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 28.08122481227774,
+     "normal": 24.188564577917177,
+     "roughness": 31.740998341180955,
+     "ao": 30.639598635737244
+    },
+    "enough": "three textures, AO and roughness as L+A: 8x8 6x6 8x8"
+   },
+   "color+AO, normal XY+roughness": {
+    "gain": 4.126819452593683,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.5433779499529545,
+    "ratio_per_seed": [
+     2.5433779499529545,
+     2.5433779499529545,
+     2.5433779499529545
+    ],
+    "ratio_line": 2.4202580241571687,
+    "over": 0.32446473376635154,
+    "equal_memory": "color+AO, normal XY+roughness: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 26.69794309241277,
+     "normal": 25.316303748524817,
+     "roughness": 26.79991390997619,
+     "ao": 27.373731944487155
+    },
+    "enough": "color+AO, normal XY+roughness: 6x6 5x5"
+   },
+   "color+roughness, normal XY+AO": {
+    "gain": 4.1305352682253655,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.5433779499529545,
+    "ratio_per_seed": [
+     2.5433779499529545,
+     2.5433779499529545,
+     2.5433779499529545
+    ],
+    "ratio_line": 2.454037186987311,
+    "over": 0.240048324718785,
+    "equal_memory": "color+roughness, normal XY+AO: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 26.958433306279286,
+     "normal": 25.039418780305084,
+     "roughness": 27.702181239398872,
+     "ao": 26.920773425289646
+    },
+    "enough": "color+roughness, normal XY+AO: 6x6 5x5"
+   },
+   "color, normal XY+roughness+AO": {
+    "gain": 4.186117342391153,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.9207379540976373,
+    "ratio_per_seed": [
+     2.9207379540976373,
+     2.9207379540976373,
+     2.9207379540976373
+    ],
+    "ratio_line": 2.56534299090878,
+    "over": 0.5982246204874961,
+    "equal_memory": "color, normal XY+roughness+AO: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 28.08122481227774,
+     "normal": 24.41059612351939,
+     "roughness": 27.22690691235705,
+     "ao": 27.001111801665317
+    },
+    "enough": "color, normal XY+roughness+AO: 8x8 4x4"
+   },
+   "best of all layouts": {
+    "gain": 3.767226187384882,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 2.2118902260690523,
+    "ratio_per_seed": [
+     2.2118902260690523,
+     2.2118902260690523,
+     2.2118902260690523
+    ],
+    "ratio_line": 2.113045350106496,
+    "over": 0.055640472729184154,
+    "equal_memory": "three textures, AO and roughness as L+A: 10x10 10x10 12x12",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 28.08122481227774,
+     "normal": 24.188564577917177,
+     "roughness": 31.740998341180955,
+     "ao": 30.639598635737244
+    },
+    "enough": "three textures: 8x8 6x6 8x8"
+   }
+  },
+  "maps_ours": {
+   "color": 29.969652270595788,
+   "normal": 29.4695988479718,
+   "roughness": 34.08626659112585,
+   "ao": 32.17517032417084
+  }
+ },
+ {
+  "material": "standin_bricks",
+  "bpp": 4.565101623535156,
+  "level0": 33.31447304563027,
+  "by_layout": {
+   "three textures": {
+    "gain": 1.1865838019927182,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 1.429995805179851,
+    "ratio_per_seed": [
+     1.429995805179851,
+     1.429995805179851,
+     1.429995805179851
+    ],
+    "ratio_line": 1.391635536525661,
+    "over": 0.19081097214856868,
+    "equal_memory": "three textures: 10x10 10x10 12x12",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 32.59125941674857,
+     "normal": 30.574625498936992,
+     "roughness": 34.50185763006202,
+     "ao": 35.74502913253729
+    },
+    "enough": "three textures: 8x8 8x8 12x12"
+   },
+   "three textures, AO and roughness as L+A": {
+    "gain": 1.139743489977235,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 1.429995805179851,
+    "ratio_per_seed": [
+     1.429995805179851,
+     1.429995805179851,
+     1.429995805179851
+    ],
+    "ratio_line": 1.3803391782634655,
+    "over": 0.25526320572787853,
+    "equal_memory": "three textures, AO and roughness as L+A: 10x10 10x10 12x12",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 32.59125941674857,
+     "normal": 30.574625498936992,
+     "roughness": 34.83355296537947,
+     "ao": 36.20007639764772
+    },
+    "enough": "three textures, AO and roughness as L+A: 8x8 8x8 12x12"
+   },
+   "color+AO, normal XY+roughness": {
+    "gain": 1.4526102273357253,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 1.6277306022992963,
+    "ratio_per_seed": [
+     1.6277306022992963,
+     1.6277306022992963,
+     1.6277306022992963
+    ],
+    "ratio_line": 1.5286189102618468,
+    "over": 0.3833836319046142,
+    "equal_memory": "color+AO, normal XY+roughness: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 31.71510868563196,
+     "normal": 31.177853443636728,
+     "roughness": 32.70023373644705,
+     "ao": 34.374498473299084
+    },
+    "enough": "color+AO, normal XY+roughness: 8x8 6x6"
+   },
+   "color+roughness, normal XY+AO": {
+    "gain": 1.5748137058150675,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 1.6277306022992963,
+    "ratio_per_seed": [
+     1.6277306022992963,
+     1.6277306022992963,
+     1.6277306022992963
+    ],
+    "ratio_line": 1.5753622649781809,
+    "over": 0.2126235435335957,
+    "equal_memory": "color+roughness, normal XY+AO: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 31.357769384912547,
+     "normal": 31.345914500680145,
+     "roughness": 32.66416496785205,
+     "ao": 33.73732467063046
+    },
+    "enough": "color+roughness, normal XY+AO: 8x8 6x6"
+   },
+   "color, normal XY+roughness+AO": {
+    "gain": 1.595831242403694,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 1.6277306022992963,
+    "ratio_per_seed": [
+     1.6277306022992963,
+     1.6277306022992963,
+     1.6277306022992963
+    ],
+    "ratio_line": 1.5471684642351544,
+    "over": 0.24875604291027997,
+    "equal_memory": "color, normal XY+roughness+AO: 10x10 8x8",
+    "equal_memory_bpp": 4.383544921875,
+    "equal_memory_maps": {
+     "color": 32.59125941674857,
+     "normal": 30.441417297237265,
+     "roughness": 32.41302968440088,
+     "ao": 33.47006325658972
+    },
+    "enough": "color, normal XY+roughness+AO: 8x8 6x6"
+   },
+   "best of all layouts": {
+    "gain": 1.139743489977235,
+    "above": [
+     6,
+     6,
+     6
+    ],
+    "ratio": 1.429995805179851,
+    "ratio_per_seed": [
+     1.429995805179851,
+     1.429995805179851,
+     1.429995805179851
+    ],
+    "ratio_line": 1.3803391782634655,
+    "over": 0.19081097214856868,
+    "equal_memory": "three textures, AO and roughness as L+A: 10x10 10x10 12x12",
+    "equal_memory_bpp": 4.628173828125,
+    "equal_memory_maps": {
+     "color": 32.59125941674857,
+     "normal": 30.574625498936992,
+     "roughness": 34.83355296537947,
+     "ao": 36.20007639764772
+    },
+    "enough": "three textures: 8x8 8x8 12x12"
+   }
+  },
+  "maps_ours": {
+   "color": 32.87834784016173,
+   "normal": 33.07599022576866,
+   "roughness": 33.24303196471571,
+   "ao": 36.35031087398209
+  }
+ }
+]
