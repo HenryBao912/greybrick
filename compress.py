@@ -101,7 +101,8 @@ def main():
     if args.two_decoders:  # the same files, decoded with the cheap decoder
         loaded.use_aux = True
         small = loaded.decode_image()
-        rec2 = {**rec, "name": cfg["name"] + "_small", "decoder": "small", "mlp_madds": loaded.aux_madds(),
+        rec2 = {k: v for k, v in rec.items() if k != "run_id"}  # its own line and its own id (r0937 and r1039 were written with the first record's id)
+        rec2 = {**rec2, "name": cfg["name"] + "_small", "decoder": "small", "mlp_madds": loaded.aux_madds(),
                 **metrics.evaluate(ref, small), "filtered_4tap_psnr": filtered.four_tap(ref, small)}
         rec2["run_id"] = log_run(rec2)
         print(summary_line(rec2))

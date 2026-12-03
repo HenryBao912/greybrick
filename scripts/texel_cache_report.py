@@ -46,7 +46,7 @@ def main():
             scene, c["gpu_ms_per_frame"], c["run_id"], a["gpu_ms_per_frame"], a["run_id"], 100 * c["share_within_1_of_python"]))
     out += ["", "## 1b. The working prototype: fill pass and sampling pass every frame, from an empty cache, one second of each camera move", "",
             "`shader/cache_demo.swift`, 61 frames at 60 frames per second, the view repeating one 2048 material. GPU time of the whole frame, median of the repeats.",
-            "Which tiles a frame needs is computed on the CPU from the camera; a real engine would use a feedback pass (not built).", "",
+            "Which tiles a frame needs is computed on the CPU from the camera; a real engine would use a feedback pass (not in this section; section 1c has one).", "",
             "| move | decoder | first frame, empty cache (tiles) | frames while moving: mean, slowest | sampling alone | new tiles per frame: mean, most | cache used after one second | last frame within 1 step of the Python view (run) |",
             "|" + "---|" * 8]
     for move in sim["moves"]:

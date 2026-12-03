@@ -10,7 +10,7 @@ The code, the tables and the figures call the main design "codec A". "Codec B" i
 
 ## Result
 
-Eight materials at 2048x2048, full mip chain, three seeds. Codec A is 4.57 bits per pixel for the whole chain. ASTC is astcenc 5.7.1 at `-exhaustive`, with the best mix of block sizes for the three textures of each material.
+Eight materials at 2048x2048, full mip chain, three seeds. Codec A is 4.57 bits per pixel for the whole chain. ASTC is astcenc 5.7.1 at `-exhaustive`, with the best of 216 mixes of the six square block sizes for the three textures of each material.
 
 | | range over eight materials | median |
 |---|---|---|
@@ -29,16 +29,16 @@ I ran NVIDIA's RTXNTC SDK (v0.10.1 beta) on the same eight materials, on an RTX 
 | | |
 |---|---|
 | Codec A better | 5 materials, by +0.35 to +1.34 dB |
-| RTXNTC better | 3 materials (tiles, wood floor, brick wall), by +1.22 to +1.94 dB |
+| RTXNTC better | 3 materials (Tiles101, WoodFloor051, Bricks059), by +1.22 to +1.94 dB |
 | Codec A minus RTXNTC, all eight | -1.94 to +1.34 dB, median +0.44 dB |
 
-The two are level on quality per bit, and neither wins on every material. RTXNTC compresses a material in 13 to 20 s. Codec A takes minutes.
+Neither wins on every material. The median difference is small, but on one material it is up to 1.3 dB for codec A and up to 1.9 dB for RTXNTC. RTXNTC compresses a material in 13 to 20 s on the RTX 4080. Codec A takes about five minutes on an Apple M5 Pro.
 
-The limits of this test: RTXNTC had one seed and its default training length, and codec A's recipe was tuned on the hutong wall. RTXNTC has fixed rates, so its value at 4.57 bpp is a straight line between two measured runs. Full table, with RTXNTC against ASTC at every rate: [`results/figures/rtxntc_table.md`](results/figures/rtxntc_table.md).
+The limits of this test: RTXNTC had one seed and its default training length, and codec A's recipe was chosen with these eight materials in view (see "What is not here"). I ran six of RTXNTC's latent shapes, and none lands on 4.57 bpp, so its value there is a straight line between two measured runs. Full table, with RTXNTC against ASTC at every rate: [`results/figures/rtxntc_table.md`](results/figures/rtxntc_table.md).
 
 ### Where the gain is small
 
-The gain depends on the material. Two of the eight gain little: a wood floor (1.22x) and a brick wall (1.43x). I predicted which materials would gain most from how much their maps repeat each other, and the prediction failed (rank correlation 0.38).
+The gain depends on the material. Two of the eight gain little: the wood floor (WoodFloor051, 1.22x) and the Bricks059 wall (1.43x). I predicted which materials would gain most from how much their maps repeat each other, and the prediction failed (rank correlation 0.38).
 
 ## What it costs
 
@@ -51,36 +51,36 @@ ASTC is decoded and filtered by the GPU hardware. Codec A runs a network for eve
 | One decode per pixel, 2048x2048 | 10.4 ms | 4.2 ms | 1.4 ms | 0.074 ms |
 | Trilinear filtering, 1080p (8 decodes per pixel) | 54.5 ms | 18.6 ms | 7.4 ms | about 0.2 ms |
 
-One decode per pixel is 140, 56 and 19 times the cost of ASTC for the three decoders. The ASTC value needs care: the pass is so light that the GPU does not go to full clock for it. It reads 0.074 ms directly after a heavy pass and 0.35 ms after a pause (runs r1655 to r1734, five repeats). The table gives the full-clock value, because that is the state the decoders run in. `docs/astc-vs-ours.md` quotes 0.12 to 0.15 ms and "10 to 87 times" from earlier runs, where ASTC was between the two states; that ratio is too low.
+One decode per pixel is 140, 56 and 19 times the cost of ASTC for the three decoders. The ASTC value needs care: the pass is so light that the GPU does not go to full clock for it. It reads 0.074 ms directly after a heavy pass and 0.35 ms after a pause (runs r1655 to r1734, five repeats). The first row of the table gives the full-clock value, because that is the state the decoders run in. The ASTC value in the second row is from an earlier run (r1175), before this control, and was not measured again. `docs/astc-vs-ours.md` quotes 0.12 to 0.15 ms and "10 to 87 times" from earlier runs, where ASTC was between the two states; that ratio is too low.
 
-Compression is slow too: 213 s for one 2K material without mips, against about 5 s for ASTC `-thorough`.
+Compression is slow too. The headline runs take 272 to 335 s per material on the laptop, against 14 to 41 s for an ASTC chain at `-exhaustive`. Without mips it is 213 s, against about 5 s for ASTC `-thorough`.
 
 So a renderer cannot sample this codec per pixel the way it samples ASTC. Three ways around that are in the repo.
 
-**The texel cache (the one that works).** Decode each texel once when it comes into view, into an ordinary texture, and let the hardware filter that. The Metal prototype (`shader/cache_demo.swift`) has a feedback pass, a budget of 32 tiles per frame, a fixed cache with eviction and a fallback level. At 1080p it takes 0.21 to 0.22 ms per frame with a still camera and 0.36 to 0.56 ms with a moving one, plus 0.13 to 0.19 ms of CPU, on a view where ASTC samples in 0.15 ms. The image equals full trilinear filtering of the decoded chain; at most 0.6% of pixels are briefly on a coarser level. The price is a cache of about 21 MB at 1080p, whatever the number of materials. That size was enough for the ground-plane views of the prototype. It is not a general bound: in the Unity demo, a wall that faces the camera between two mip levels wants up to 1,344 tiles, and the cache holds 628. The coarser level then stands in, and the picture stays at 39 dB or better against the full decode (u0026). Runtime memory is then the compressed files plus the cache. The first estimate, arithmetic on measured sizes, was 1.9x less than ASTC with 64 materials loaded and no gain under about 8. The Unity test with one to eight materials (below) is less kind: no saving up to eight, and the cache that holds the picture in every view tried there is four times larger than the prototype's. There is also no gain against an engine that already streams only the visible ASTC tiles. Measured again in both GPU clock states, the cache costs 1.5 times ASTC's sampling with a still camera and 1.7 to 3.7 times with a moving one (r1655 to r1734). Table: [`results/figures/texel_cache_table.md`](results/figures/texel_cache_table.md).
+**The texel cache (the one that needs no TAA).** Decode each texel once when it comes into view, into an ordinary texture, and let the hardware filter that. The Metal prototype (`shader/cache_demo.swift`) has a feedback pass, a budget of 32 tiles per frame, a fixed cache with eviction and a fallback level. At 1080p it takes 0.21 to 0.22 ms per frame with a still camera and 0.36 to 0.56 ms with a moving one, plus 0.13 to 0.19 ms of CPU, on a view where ASTC samples in 0.15 ms. The image is full trilinear filtering of the decoded chain to within 2 of 255; at most 0.6% of pixels are briefly on a coarser level. The price is a cache limited to 628 tiles, about 22 MB at 1080p, whatever the number of materials. That size was enough for the ground-plane views of the prototype. It is not a general bound: in the Unity demo, a wall that faces the camera between two mip levels wants up to 1,344 tiles, and the cache holds 628. The coarser level then stands in, and the picture stays at 39 dB or better against the full decode (u0026). Runtime memory is then the compressed files plus the cache. The first estimate, arithmetic on measured sizes, was 1.9x less than ASTC with 64 materials loaded and no gain under about 8. The Unity test with one to eight materials (below) is less kind: no saving up to eight, and the cache that holds the picture in every view tried there is four times larger than the prototype's. There is also no gain against an engine that already streams only the visible ASTC tiles. Measured again in both GPU clock states, the cache costs 1.5 times ASTC's sampling with a still camera. With a moving camera it costs 2.2 to 3.5 times with the 64,64 decoder and 1.7 to 2.5 times with the 32,32 one (r1655 to r1734, both sides at full clock). Table: [`results/figures/texel_cache_table.md`](results/figures/texel_cache_table.md).
 
 **On a phone.** The same texel cache loop on an iPhone 17 Pro Max (A19 Pro), 1920x1080, hutong wall, two runs (r1735 to r1766):
 
 | GPU time per frame | 64,64 decoder | 32,32 decoder | ASTC on the same view |
 |---|---|---|---|
 | Still camera | 0.91 to 0.93 ms | 0.88 to 0.93 ms | 0.52 to 0.55 ms |
-| Moving camera: walk, run, turn | 1.2, 2.1, 1.5 ms | 1.0, 1.3, 1.1 ms | 0.52 to 0.55 ms |
+| Moving camera: walk, run, turn | 1.25, 2.1, 1.5 ms | 1.0, 1.3, 1.1 ms | 0.52 to 0.55 ms |
 
-That is 1.7 times ASTC's sampling cost with a still camera and 1.9 to 4.0 times with a moving one, plus 0.9 to 1.2 ms of CPU per frame for the tile bookkeeping. The image equals the Python view to the same level as on the laptop (largest difference 2 of 255). Decoding per pixel is out of reach on the phone: one decode per pixel at 2048x2048 takes 41, 18 and 6 ms for the three decoders, about 110, 50 and 16 times ASTC. Both sides of every ratio here were timed directly after a heavy pass, so that the GPU is at the clock of a busy frame; timed alone, ASTC on the phone reads 1.1 to 1.3 ms. The phone's ASTC value is less steady than the laptop's (0.28 to 0.57 ms at 2048x2048), so read the ratios as approximate. The thermal state was "nominal" in the first run and reached "fair" in the second, with the same times. App and method: [`phone/README.md`](phone/README.md).
+That is 1.7 times ASTC's sampling cost with a still camera. With a moving camera it is 2.3 to 4.0 times with the 64,64 decoder and 1.9 to 2.6 times with the 32,32 one. The CPU adds 0.9 to 1.2 ms per frame for the tile bookkeeping, which is as much as the GPU time and is not in these ratios. The image equals the Python view to the same level as on the laptop (largest difference 2 of 255). Decoding per pixel is out of reach on the phone: one decode per pixel at 2048x2048 takes 41, 18 and 6 ms for the three decoders, about 110, 50 and 16 times ASTC. Both sides of every ratio here were timed directly after a heavy pass, so that the GPU is at the clock of a busy frame; timed alone, ASTC on the phone reads 1.1 to 1.3 ms. The phone's ASTC value is less steady than the laptop's (0.28 to 0.57 ms at 2048x2048), so read the ratios as approximate. The thermal state was "nominal" in the first run and reached "fair" in the second, with the same times. App and method: [`phone/README.md`](phone/README.md).
 
-**Stochastic filtering.** One decode per pixel with a random texel choice. After 8 averaged frames it is above ASTC on all eight materials. One frame alone is 3 to 9 dB below ASTC, so it needs temporal anti-aliasing. Table: `results/figures/stochastic_table.md`.
+**Stochastic filtering.** One decode per pixel with a random texel choice. After 8 averaged frames with a still camera it is above ASTC (`-thorough`, equal memory) on all eight materials. One frame alone is 3 to 9 dB below ASTC, so it needs temporal anti-aliasing. Table: `results/figures/stochastic_table.md`.
 
 **Decode once at load.** This is mode 4 of the Unity demo. It saves download and file size. It saves no runtime memory, because the GPU then holds a full uncompressed texture.
 
 ## The Unity demo
 
-`unity/` is a Unity 6 project (6000.3.14f1, built-in pipeline). It loads the headline file of the hutong wall, decodes all 12 mip levels with an HLSL compute shader in 59 to 77 ms, and shows seven modes side by side: original, ASTC at the same size, ASTC at the same quality, codec A decoded at load, codec A decoded per pixel, codec A through the texel cache, and the same with the cache stored as ASTC.
+`unity/` is a Unity 6 project (6000.3.14f1, built-in pipeline). It loads the headline file of the hutong wall, decodes all 12 mip levels with an HLSL compute shader in 59 to 83 ms, and shows seven modes, switched with keys 1 to 7: original, ASTC at the same size, ASTC at the same quality, codec A decoded at load, codec A decoded per pixel, codec A through the texel cache, and the same with the cache stored as ASTC.
 
 ![Unity demo, mode 6: codec A through the texel cache](results/figures/unity/screen/mode_6.png)
 
 The compute decoder was checked against the PyTorch decode on every value of every level: 828 of 44,739,240 values differ, each by 1 of 255. The per-pixel mode takes 169 to 360 ms per frame, which is the reason the texel cache exists.
 
-Mode 6 is the texel cache in the engine: a feedback pass at 1/8 resolution, a compute shader that decodes the wanted tiles into a cache texture of fixed size, and hardware filtering of that texture. With a complete cache its picture differs from mode 4 by at most 1 of 255 (u0026). In the built player at 1080p it takes 0.23 to 0.33 ms per frame, against 0.11 to 0.24 ms for ASTC; this is wall-clock time with the CPU work included, and the spread between the three runs is large (u0027 to u0029). With one material mode 6 needs more GPU memory than ASTC: 25.1 MB against 5.6 MB, because the cache has a fixed size.
+Mode 6 is the texel cache in the engine: a feedback pass at 1/8 resolution, a compute shader that decodes the wanted tiles into a cache texture of fixed size, and hardware filtering of that texture. With a complete cache its picture differs from mode 4 by at most 1 of 255 on a wall that faces the camera (u0026), and by up to 10 of 255 on a slanted floor, where the mip-level formula of the cache and that of the hardware do not agree everywhere. In the built player at 1080p it takes 0.23 to 0.33 ms per frame, against 0.11 to 0.24 ms for ASTC; this is wall-clock time with the CPU work included, and the spread between the three runs is large (u0027 to u0029). With one material mode 6 needs more GPU memory than ASTC: 25.1 MB against 5.6 MB, because the cache has a fixed size.
 
 A second scene puts 1, 2, 4 and 8 materials on screen with one shared cache, against ASTC at the same quality (u0033 to u0048). The results go against the codec:
 
@@ -88,17 +88,17 @@ A second scene puts 1, 2, 4 and 8 materials on screen with one shared cache, aga
 |---|---|---|
 | GPU memory, 8 materials, cache of 628 tiles | 42.1 MB | 43.4 MB |
 | The same, cache of 2,512 tiles | 42.1 MB | 109.6 MB |
-| Frame time, still camera | 0.11 to 0.23 ms | 0.3 to 0.5 ms |
-| Frame time, walking past new materials | 0.11 to 0.23 ms | 1.0 to 1.5 ms |
+| Frame time, still camera | 0.11 to 0.23 ms | 0.3 to 0.5 ms (0.65 ms in one row, where the cache is exactly full) |
+| Frame time, walking past new materials | 0.11 to 0.23 ms | 0.9 to 1.5 ms |
 
 - **No memory saving up to eight materials.** The two are equal at eight with the smallest cache, and that cache does not hold the picture: with walls that face the camera, 92% of the pixels are on a coarser level.
 - **The cache that holds every view tried has 2,512 tiles, about 90 MB.** By arithmetic it breaks even with ASTC at 35 materials and is 1.3x smaller at 64. With the smallest cache the arithmetic gives 9 materials and 1.7x.
 - **New materials pop in.** At walking speed the worst frame is 30 to 32 dB, even with a large cache.
 - **No anisotropic filtering.** A game that uses it gets a softer floor from the cache than from ASTC.
 
-**A compressed cache helps, but not enough.** Mode 7 stores the cache tiles as ASTC 4x4, encoded on the GPU by a compute shader (u0051 to u0066). That is 3 bytes per texel where the plain cache has 8. The second compression costs 0.7 to 2.9 dB on level 0 (median 1.4), so the fair baseline is ASTC at that lower quality, 33.7 MB for the eight materials. With eight materials the cache mode then needs 30.7 MB with 628 tiles and 56.8 MB with 2,512 tiles. By arithmetic the break-even moves from 9, 18 and 35 materials to 7, 12 and 22 for the three cache sizes, and the saving at 64 materials with the large cache is 1.36x. The GPU encoder is 1 to 5 dB below astcenc `-fast` on the same tiles; an encoder as good as `-fast` would give 18 materials by arithmetic. Tested on Metal on a Mac only.
+**A compressed cache helps, but not enough.** Mode 7 stores the cache tiles as ASTC 4x4, encoded on the GPU by a compute shader (u0051 to u0066). That is 3 bytes per texel where the plain cache has 8. The second compression costs 0.7 to 2.9 dB on level 0 (median 1.4), so the fair baseline is ASTC at that lower quality, 33.7 MB for the eight materials. With eight materials the cache mode then needs 30.7 MB with 628 tiles and 56.8 MB with 2,512 tiles. By arithmetic the break-even moves from 9, 18 and 35 materials to 7, 12 and 22 for the three cache sizes, and the saving at 64 materials with the large cache is 1.36x. The GPU encoder is about 1 dB below astcenc `-fast` on the normal and on AO and roughness, and 4.8 dB below it on colour (means of eight materials, same tiles); an encoder as good as `-fast` would give 18 materials by arithmetic. Tested on Metal on a Mac only.
 
-The memory sizes are computed from the formats; Metal's own counter agrees to about 8 MB. The reason for all of this is that a decoded tile in the cache is uncompressed, 8 bytes per texel, about eight times ASTC at the same quality. The cache pays only when a small part of the loaded texels is in view. Write-up with every check and timing: [`docs/unity-demo.md`](docs/unity-demo.md).
+The memory sizes are computed from the formats; Metal's own counter agrees to about 14 MB. One MB is 10^6 bytes in this document. The reason for all of this is that a decoded tile in the cache is uncompressed, 8 bytes per texel, about eight times ASTC at the same quality. The cache pays only when a small part of the loaded texels is in view. Write-up with every check and timing: [`docs/unity-demo.md`](docs/unity-demo.md).
 
 ## How the codec works
 
@@ -112,20 +112,20 @@ Part of the gain is that ASTC compresses each texture alone, while one set of la
 
 ## What is not here
 
-- One phone, the fastest iPhone of its year, in two runs of about four minutes at 1080p off screen. No Android device, no mid-range phone, no long session, no power draw. Every other runtime number is from one laptop GPU.
+- One phone, a high-end one, in two runs of about two minutes at 1080p off screen. No Android device, no mid-range phone, no long session, no power draw. Every other runtime number is from one laptop GPU.
 - The texel cache in Unity is measured with up to eight materials. More than eight, a better encoder for the compressed cache, a rule against pop-in, anisotropic filtering and a Unity build on a phone are not done.
 - Quality is PSNR and normal angle, with an SSIM check at one rate. No perceptual metric.
-- Eight materials from two sources. The design was tuned on the hutong wall; the other seven saw the frozen recipe once. It is not a benchmark.
+- Eight materials from two sources. It is not a benchmark, and the eight are not a held-out test. The grid and the decoder were tuned on the hutong wall. The later choices (the mip chain, the second decoder, decay 2 against decay 4) were compared on all eight before the headline recipe was fixed: about 12 training runs on each ambientCG material and more on the stand-in bricks.
 - Codec B (latents stored as ASTC so the hardware can filter them) only ties ASTC. It is kept as a negative result, with two other side results, at the end of `docs/astc-vs-ours.md`.
 
 ## Run it
 
-Measured with Python 3.15, PyTorch 2.15 and astcenc 5.7.1 on macOS (Apple silicon). Training uses MPS when it is there and the CPU when it is not. The shader programs need macOS and Metal.
+Measured with Python 3.15, PyTorch 2.15 and astcenc 5.7.1 on macOS (Apple silicon). Training uses MPS when it is there, then CUDA, then the CPU. The shader programs need macOS and Metal.
 
 ```
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python scripts/fetch_assets.py        # astcenc (2 MB) and six CC0 materials (about 420 MB download)
+.venv/bin/python scripts/fetch_assets.py        # astcenc (2 MB) and six CC0 materials (about 360 MB download)
 
 for t in tests/test_*.py; do .venv/bin/python $t; done
 ```
@@ -139,7 +139,7 @@ Compress one material with a full mip chain, then decode it from the files and s
 
 For a first try in a few seconds, add `--size 512 --steps 3000`.
 
-The headline runs are `.venv/bin/python experiments/p12_6_chain_decay.py 2 hutong2k` and the same for the other seven keys in that script (run it from the repo root; seeds through the `SEED` variable), and `scripts/headline_report.py` builds the table from the run records. `scripts/plot_headline.py` draws the figure of the Result section from that table and the RTXNTC one. Every run appends one line to `results/runs.jsonl`; the 1,766 lines in the repo are the runs behind every number here, and the tables name them by id.
+The headline runs are `.venv/bin/python experiments/p12_6_chain_decay.py 2 hutong2k` and the same for the other seven keys in that script (run it from the repo root; seeds through the `SEED` variable), and `scripts/headline_report.py` builds the table from the run records. `scripts/plot_headline.py` draws the figure of the Result section from that table and the RTXNTC one. Every run appends one line to `results/runs.jsonl` (the RTXNTC runs to `results/rtxntc_runs.jsonl`, the Unity runs to `results/unity_runs.jsonl`). These three files hold the runs behind every number here, and the tables name them by id.
 
 For the Unity demo, run `.venv/bin/python scripts/unity_export.py` once (it writes the uncompressed reference chain, which is not in the repo), then open `unity/` in Unity and press Play in `Assets/Scenes/Demo.unity`.
 
@@ -149,7 +149,7 @@ For the Unity demo, run `.venv/bin/python scripts/unity_export.py` once (it writ
 |---|---|
 | `ntc/` | The codec: model, training, mip chain, file format, ASTC wrapper, metrics |
 | `compress.py`, `evaluate.py` | Command line: train and write a file; decode a file and score it |
-| `experiments/` | One script per experiment (`p0` to `p16`) |
+| `experiments/` | One script per experiment (`p0` to `p16`, with gaps) |
 | `scripts/` | Reports, figures, plane renders, the cache simulation, shader drivers, the RTXNTC comparison |
 | `phone/` | The Metal measurements as an iPhone app |
 | `shader/` | Metal programs: decode timing, the mip chain with filtering, the texel cache prototype |
@@ -172,11 +172,11 @@ Read on 2 Dec 2026, from each project's own pages. The table gives what each one
 
 What this repo adds to that list:
 
-- ASTC as the baseline, at its strongest: `-exhaustive`, the best mix of block sizes, a full mip chain, three seeds. None of the pages above compares with ASTC.
-- A way to run with no TAA and no denoiser, measured in Metal on a laptop and on a phone: the texel cache.
+- ASTC as the baseline, with a strong encode: `-exhaustive`, the best of 216 mixes of the six square block sizes, a full mip chain. Three seeds of codec A. None of the pages above compares with ASTC.
+- Decode on feedback with an uncompressed cache (the texel cache), built in Metal on a laptop and a phone and in Unity, with its costs measured. It needs no TAA and no denoiser.
 - A run record for every number, tables per material, and the results that went against the codec.
 
-What the others have and this repo does not: fast compression (RTXNTC took 13 to 20 s per material on an RTX 4080; this takes minutes), BCn output, latents the hardware can filter (Intel, nntc), and a maintained SDK.
+What the others have and this repo does not: fast compression (RTXNTC took 13 to 20 s per material on an RTX 4080; this takes about five minutes on an Apple M5 Pro), BCn output, latents the hardware can filter (Intel, nntc), and a maintained SDK.
 
 ## Prior work
 

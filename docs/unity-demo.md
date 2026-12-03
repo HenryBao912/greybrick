@@ -5,7 +5,7 @@ Built Sun 15 Nov 2026; mode 6 (the texel cache) added 2 Dec 2026; the latents pa
 ## What this is, and what it is not
 
 - **It is** proof that codec A runs in a real engine: Unity loads the headline file (r1049), an HLSL compute shader (计算着色器) decodes it, and the result matches the PyTorch decode within GPU rounding.
-- **It is not** a new research result. The quality and memory numbers stay the Python ones. The per-frame numbers to quote stay the Metal ones.
+- **It is not** a new research result. The quality and file-size numbers stay the Python ones. For one material the per-frame numbers to quote stay the Metal ones. The sections on many materials and on the compressed cache give the engine's own memory and frame-time results.
 - **The honest limit of mode 4:** decode at load (加载时解码) leaves a full uncompressed texture on the GPU. It saves download and file size, not runtime memory. The scene says this on screen.
 - **Mode 6 is the texel cache (纹素缓存) in the engine**, ported from the Metal prototype (`shader/cache_demo.swift`): the GPU holds the latents, the weights and one cache texture of fixed size; each texel is decoded once when it comes into view; the hardware filters the cache. Its section is at the end: "Mode 6: the texel cache".
 - **The honest limit of mode 6:** this demo has one material. With one material the cache needs more GPU memory than ASTC (25.13 MB against 5.61 MB). The cache does not grow with the number of materials, so the saving can only start when many are loaded. The second scene measures that: see "Many materials, one cache". It also found a view that wants more tiles than the cache holds (see "The cache is too small for a wall between two mip levels").

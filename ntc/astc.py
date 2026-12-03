@@ -46,7 +46,7 @@ def astc_bits(astc_path):
 def roundtrip(img_u8, block, mode, workdir, tag, quality="-thorough"):
     """Compress and decompress one uint8 image (H, W, 3 or 4). Returns (decoded uint8, bits).
 
-    quality: astcenc's search effort. Every table uses -thorough; -exhaustive is only for the baseline check (P13.1).
+    quality: astcenc's search effort. The early tables use -thorough; the headline and the RTXNTC tables use -exhaustive (P13.1, P13.5).
     """
     os.makedirs(workdir, exist_ok=True)
     src = os.path.join(workdir, tag + "_src.png")

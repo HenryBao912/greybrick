@@ -85,18 +85,18 @@ What the two states show on the Mac:
 
 - The 2048x2048 ASTC pass is 4.7 times slower alone than loaded. After a pause, its 10 warm-up frames do not bring the GPU to the full clock.
 - The 1920x1080 passes are not faster when loaded. Their alone state starts with 300 frames of the same pass, and that is enough here to reach the full clock. Loaded they are 0.01 to 0.03 ms slower. A load pass of only 0.05 ms already adds 0.01 ms to the ASTC pass, and one of 8 ms adds 0.01 to 0.02 ms, so this is the cost of another pass between two frames, not the clock.
-- The texel cache against ASTC is therefore about the same in both states: 1.5 times while still, 1.7 to 3.7 times while moving.
+- The texel cache against ASTC is therefore about the same in both states: 1.5 times while still; while moving, 1.7 to 3.5 times in the loaded state and 1.7 to 3.8 times alone.
 
 A phone can behave differently in each of these three points. That is why its records carry both states.
 
 - Lookups against the Python export, all 61 frames of all three moves: the same pixels hit, the same mip level, and u and v within 0.125 level-0 texels, which is at most 0.00025 texel of the pixel's own level.
 - Last frame of each move against the full Python view (`scripts/phone_export.py check`, on the fifth run): 99.9993% to 99.9999% of values within 1 step, largest difference 2, the same as the prototype's recorded checks (r1582 to r1591).
 
-These Mac runs are not in `results/runs.jsonl`.
+These Mac runs are r1655 to r1734 in `results/runs.jsonl`.
 
 ## How long a run takes
 
-On the Mac "Both" takes about 1 minute: 17 s for the decode stage and 41 s for the texel cache stage, both states included. The loaded state adds about 12 s of load passes (5,835 of them), and that part is the same on every device, because the load is sized to 2 ms there. The rest of the decode stage is GPU time of the decoders (about 10 s on the Mac). With a phone GPU 5 to 10 times slower than the M5 Pro, and a CPU that is somewhat slower for the image checks, the estimate for "Both" on a phone is 3 to 5 minutes. The loaded state uses the same number of timed frames as the alone state. No phone has run it, so this is an estimate.
+On the Mac "Both" takes about 1 minute: 17 s for the decode stage and 41 s for the texel cache stage, both states included. The loaded state adds about 12 s of load passes (5,835 of them), and that part is the same on every device, because the load is sized to 2 ms there. The rest of the decode stage is GPU time of the decoders (about 10 s on the Mac). With a phone GPU 5 to 10 times slower than the M5 Pro, and a CPU that is somewhat slower for the image checks, the estimate for "Both" on a phone is 3 to 5 minutes. The loaded state uses the same number of timed frames as the alone state. That was the estimate before the first phone run. The iPhone 17 Pro Max took about 2 minutes (r1735 to r1750 and r1751 to r1766, 1 min 55 s each).
 
 ## On the phone (iPhone 17 Pro Max, A19 Pro, iOS 27.2.1, 2 Dec 2026)
 
@@ -140,7 +140,7 @@ On the phone:
 
 1. Open `phone/GreybrickBench.swiftpm` in Xcode. Pick your team in the tab Signing & Capabilities. Xcode writes the team into `Package.swift`; keep that change out of git.
 2. Connect the phone, turn on Developer Mode, select it as the run destination, press Run.
-3. Low Power Mode off, other apps closed, the phone cool. Press "Both" and keep the app in front. The estimate is 3 to 5 minutes. Each line on the screen gives the alone state first and the loaded state after the bar.
+3. Low Power Mode off, other apps closed, the phone cool. Press "Both" and keep the app in front. The iPhone 17 Pro Max took about 2 minutes. Each line on the screen gives the alone state first and the loaded state after the bar.
 4. Press "Share results" and send `phone_runs.jsonl` to the Mac.
 5. `scripts/phone_export.py add phone_runs.jsonl` puts the lines in the run record.
 

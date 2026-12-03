@@ -67,7 +67,7 @@ def mix_level(enc, k, mix):
 
 
 out = ["# ASTC's full -exhaustive frontier, and the headline rules applied to it, 2048, eight materials", "",
-       "Every published table uses astcenc -thorough. Here all 216 block-size mixes are scored from -exhaustive encodes.",
+       "The tables made before this one use astcenc -thorough. Here all 216 block-size mixes (the six square block sizes) are scored from -exhaustive encodes. The decay-2 columns are seed 0; the headline table has three seeds.",
        "Hutong wall: downsampled from an 8K source. All others: ambientCG 2K files as shipped. All-channel PSNR. Our runs are the published ones.", "",
        "| material | mip 0 only: ASTC best with at most 4.2 bpp, thorough, exhaustive dB (mix) | our 64,64, 32,32 cheap, 16,16 over the exhaustive one | memory ratio, mip 0 only: thorough, exhaustive | chain, decay 4: level 0 over ASTC at equal chain memory: thorough, exhaustive | levels 0 to 5 above exhaustive ASTC: decay 4, decay 2 | memory ratio, full chain, decay 4: thorough, exhaustive | memory ratio, full chain, decay 2: thorough, exhaustive |",
        "|" + "---|" * 8]
