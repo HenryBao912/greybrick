@@ -44,5 +44,11 @@
   "experiments/p17_bench30.py (new): the driver. Codec A with the configuration of experiments/p12_6_chain_decay.py (the d2 row), ASTC with the method of experiments/p13_5_exhaustive_frontier.py, RTXNTC through scripts/rtxntc_compare.py. A step that has its record is not made again.",
   "scripts/bench30_report.py (new): the table and results/bench30_report.json. It imports LEVEL, interp and bpp_reaching from scripts/rtxntc_report.py.",
   "No change to scripts/rtxntc_compare.py, scripts/headline_report.py, scripts/rtxntc_report.py, ntc/astc.py or ntc/mip_run.py."
+ ],
+ "later_changes": [
+  "2026-12-03, after the first commit of this benchmark: scripts/bench30_report.py takes the ASTC side from the best of the five texture layouts of P18 (540 mixes per material, computed with mixes_of of scripts/astc_layouts_report.py from results/astc_layout_runs.jsonl, which the Mac encoded). The numbers with the three-texture layout only (results/bench30_astc_mixes.json) stay in the table next to them and are equal to the first version of the table (largest difference 0). Check of the two encodes of the three-texture layout, 30 materials, 216 mixes, six levels: the mip-0 bpp is equal, and the largest difference of a level PSNR is 0.000001 dB.",
+  "Each summary line of the table gives the mean next to the median.",
+  "Codec A against RTXNTC is given three times: with the first RTXNTC runs (FP8 weights), and with the FP8 and the INT8 score of the new runs of results/rtxntc_int8_runs.jsonl (see results/rtxntc_int8_environment.json).",
+  "No record of results/runs.jsonl, results/rtxntc_runs.jsonl or results/astc_layout_runs.jsonl was changed."
  ]
 }
