@@ -13,6 +13,7 @@ from ntc import metrics, mip_container, quant
 from ntc.astc import astc_material
 from ntc.data import material_tag
 from ntc.lazy_adam import LazyRowAdam
+from ntc.mip_layers import LayeredMipCodec
 from ntc.mips import MipCodec, build_mips
 from ntc.run import DEFAULTS, device, get_material, log_run
 
@@ -89,7 +90,9 @@ def run_mip(cfg):
     mips = build_mips(ref)
     t_start = time.time()
     torch.manual_seed(cfg["seed"])
-    model = MipCodec(cfg, h).to(device())
+    if cfg.get("layers") and cfg.get("save_folder"):
+        raise ValueError("a codec with cfg['layers'] (P19) has no file format yet: run it without save_folder")
+    model = (LayeredMipCodec if cfg.get("layers") else MipCodec)(cfg, h).to(device())   # layers: ntc/mip_layers.py
     seconds = train_mips(model, mips, cfg)
     quant.quantize_mlp_(model.mlp, cfg["weight_mode"])
     mlp_bits = quant.mlp_bits(model.mlp, cfg["weight_mode"])

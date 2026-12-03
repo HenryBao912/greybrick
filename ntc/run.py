@@ -20,7 +20,10 @@ except ImportError:  # Windows has no fcntl; msvcrt locks the file there
     fcntl = None
     import msvcrt
 
-RUNS = "results/runs.jsonl"
+# NTC_RUNS and NTC_RUN_PREFIX: a second machine writes its records to its own file with its own ids, so that two
+# machines never add lines to the same file at the same time.
+RUNS = os.environ.get("NTC_RUNS", "results/runs.jsonl")
+PREFIX = os.environ.get("NTC_RUN_PREFIX", "r")
 DEFAULTS = {
     "material": "textures/hutong_wall/material.json", "size": 1024,
     "posenc": False, "act": "relu", "normal_xy": False, "noise": False, "finetune_frac": 0.0,
@@ -56,7 +59,7 @@ def log_run(record):
             f.seek(0)
             msvcrt.locking(f.fileno(), msvcrt.LK_LOCK, 1)  # waits for the first byte; released when the file closes
         f.seek(0)
-        run_id = "r%04d" % (sum(1 for _ in f) + 1)
+        run_id = "%s%04d" % (PREFIX, sum(1 for _ in f) + 1)
         record = {"run_id": run_id, "time": time.strftime("%Y-%m-%d %H:%M:%S"), **record}
         f.write(json.dumps(record) + "\n")
     return run_id
