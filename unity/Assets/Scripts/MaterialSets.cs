@@ -2,11 +2,14 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-// Builds the five versions of the wall that the demo switches between.
+// Builds the versions of the wall that the demo switches between: five, or six with the texel cache.
 // In every texture, row 0 is the top of the image (the order of the files and of the decoder).
 public static class MaterialSets
 {
-    public static List<MaterialSet> LoadAll(string folder, ComputeShader decodeShader)
+    // cacheShader and feedbackShader: TexelCache.compute and CacheFeedback.shader. Without them there is no sixth mode
+    // (the quality check reads textures back and has no use for it).
+    public static List<MaterialSet> LoadAll(string folder, ComputeShader decodeShader,
+                                            ComputeShader cacheShader = null, Shader feedbackShader = null)
     {
         var sets = new List<MaterialSet>();
         var file = CodecFile.Load(folder);
@@ -48,6 +51,21 @@ public static class MaterialSets
         perPixel.gpuBytes = (file.cells.Length + file.weights.Length) * 4L;
         perPixel.gpuNote = "latents + weights";
         sets.Add(perPixel);
+
+        // 6. Codec A with the texel cache: the latents, the weights and a cache texture of fixed size. Each texel is
+        // decoded once when it comes into view; the hardware filters the cache. GPU memory is set when the screen
+        // size is known (the feedback picture depends on it); 1920x1080 here.
+        if (cacheShader != null && feedbackShader != null)
+        {
+            var cached = new MaterialSet();
+            cached.name = "Codec A, texel cache";
+            cached.file = file;
+            cached.cache = new TexelCache(file, cacheShader, feedbackShader);
+            cached.fileBytes = codec.fileBytes;
+            cached.gpuBytes = cached.cache.GpuBytes(1920, 1080);
+            cached.gpuNote = "latents + weights + cache";
+            sets.Add(cached);
+        }
         foreach (MaterialSet set in sets) set.size = file.size;
         return sets;
     }

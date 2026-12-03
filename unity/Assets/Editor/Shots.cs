@@ -34,6 +34,10 @@ public static class Shots
             for (int s = 0; s < demo.sets.Count; s++)
             {
                 demo.Show(s);
+                // The texel cache starts empty: run its loop until the view is complete (a feedback picture
+                // names the tiles, the next step decodes them).
+                if (demo.sets[s].cache != null)
+                    for (int i = 0; i < 100; i++) demo.StepCache(camera, true);
                 camera.Render();
                 RenderTexture.active = target;
                 picture.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
@@ -64,6 +68,7 @@ public static class Shots
         {
             if (set.cells != null) set.cells.Release();
             if (set.weights != null) set.weights.Release();
+            if (set.cache != null) set.cache.Release();
         }
         Debug.Log("Shots saved to " + folder);
     }

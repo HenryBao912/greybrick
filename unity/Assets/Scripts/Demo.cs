@@ -3,13 +3,15 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-// The demo scene: one wall, five versions of its material, labels with their sizes.
-// Keys: 1 to 5 choose the version, V changes the view (lit, colour, normal, roughness, AO),
+// The demo scene: one wall, six versions of its material, labels with their sizes.
+// Keys: 1 to 6 choose the version, V changes the view (lit, colour, normal, roughness, AO),
 // F switches vsync, arrows or WASD move the camera, Q and E zoom.
 public class Demo : MonoBehaviour
 {
     public ComputeShader decodeShader;   // Assets/Shaders/CodecDecode.compute
     public Shader wallShader;            // Assets/Shaders/Wall.shader
+    public ComputeShader cacheShader;    // Assets/Shaders/TexelCache.compute
+    public Shader feedbackShader;        // Assets/Shaders/CacheFeedback.shader
 
     // The level-0 scores written by the quality check (Assets/Editor/QualityCheck.cs).
     [System.Serializable] public class Quality { public string run_id; public double[] psnr_level0; }
@@ -21,9 +23,13 @@ public class Demo : MonoBehaviour
     string folder;
     Material material;
     int current, view;
+    MaterialSet shown;                   // the version on the wall now
     Quality quality;
     bool showLabels = true;
     double frameMs;                      // wall-clock time per frame, smoothed, for the label
+    float uvScale = 1f;                  // repeats of the texture across the wall
+    int pathFrame = -1;                  // timing run only: the frame of the camera path, or -1 for no path
+    long feedbackImages;                 // texel cache: feedback pictures used so far
 
     void Start()
     {
@@ -33,11 +39,11 @@ public class Demo : MonoBehaviour
         if (RunLog.HasFlag("-timing") || RunLog.Argument("-shots") != null) StartCoroutine(TimingRun());
     }
 
-    // Loads the five versions (this is where codec A is decoded) and builds the wall.
+    // Loads the six versions (this is where codec A is decoded) and builds the wall.
     public void Load()
     {
         folder = Path.Combine(Application.streamingAssetsPath, "hutong_wall");
-        sets = MaterialSets.LoadAll(folder, decodeShader);
+        sets = MaterialSets.LoadAll(folder, decodeShader, cacheShader, feedbackShader);
         material = new Material(wallShader);
         GetComponent<MeshFilter>().sharedMesh = WallMesh();
         GetComponent<MeshRenderer>().sharedMaterial = material;
@@ -54,6 +60,9 @@ public class Demo : MonoBehaviour
 
     void Show(MaterialSet set)
     {
+        shown = set;
+        material.DisableKeyword("PER_PIXEL_DECODE");
+        material.DisableKeyword("TEXEL_CACHE");
         if (set.perPixel)
         {
             // No textures: the shader gets the latents and weights and decodes in every pixel.
@@ -64,14 +73,39 @@ public class Demo : MonoBehaviour
             material.SetInt("Bits", set.file.bits);
             material.SetInt("LowBits", set.file.lowBits);
         }
+        else if (set.cache != null)
+        {
+            // No decoded texture: the shader reads the page table and the cache texture.
+            material.EnableKeyword("TEXEL_CACHE");
+            set.cache.Bind(material);
+        }
         else
         {
-            material.DisableKeyword("PER_PIXEL_DECODE");
             material.SetTexture("_ColorMap", set.color);
             material.SetTexture("_NormalMap", set.normal);
             material.SetTexture("_MaskMap", set.mask);
             material.SetFloat("_NormalInRA", set.normalInRA ? 1f : 0f);
         }
+    }
+
+    // The texel cache's work for one frame: decode what earlier frames asked for, then ask for this frame.
+    // Nothing happens in the other modes. wait: see TexelCache.Step.
+    public void StepCache(Camera camera, bool wait)
+    {
+        if (shown == null || shown.cache == null) return;
+        shown.cache.Step(camera, GetComponent<MeshFilter>().sharedMesh, transform.localToWorldMatrix, uvScale, wait);
+    }
+
+    // For the checks: the view (0 to 4 as the V key, 5 = texel cache pixels on a coarser level) and the repeats.
+    public void SetView(int index) { material.SetFloat("_View", index); }
+    public void SetUvScale(float scale) { uvScale = scale; material.SetFloat("_UvScale", scale); }
+
+    // The camera path of the timing run and of the cache check: the camera stays 0.6 m from the wall, where the
+    // wall fills the screen and one texel is wider than one pixel, and wanders over the whole wall.
+    // At most about 7 texels per frame. The cache holds 628 of the 1,024 level-0 tiles, so tiles come and go.
+    public static Vector3 PathPosition(int frame)
+    {
+        return new Vector3(0.38f * Mathf.Sin(0.012f * frame), 0.65f * Mathf.Sin(0.0085f * frame), -0.6f);
     }
 
     // A 2 m x 2 m quad facing the camera. Row 0 of every texture is the top of the image,
@@ -112,6 +146,11 @@ public class Demo : MonoBehaviour
         if (Input.GetKey(KeyCode.Q)) distance *= 1f + Time.unscaledDeltaTime;
         p.z = -Mathf.Clamp(distance, 0.05f, 6f);
         cam.position = p;
+        if (pathFrame >= 0) cam.position = PathPosition(pathFrame++);
+
+        // The texel cache works before the picture is drawn. Feedback is used when the GPU hands it over.
+        StepCache(Camera.main, false);
+        if (shown != null && shown.cache != null) feedbackImages += shown.cache.feedbackImagesLast;
 
         // Time since the last frame, smoothed so the label can be read.
         frameMs += (Time.unscaledDeltaTime * 1000.0 - frameMs) * 0.05;
@@ -128,7 +167,7 @@ public class Demo : MonoBehaviour
         var text = new GUIStyle(GUI.skin.label) { fontSize = 18, richText = true, wordWrap = true };
         double texels = (double)sets[0].size * sets[0].size;
 
-        GUILayout.BeginArea(new Rect(12, 12, 1010, 385), GUI.skin.box);
+        GUILayout.BeginArea(new Rect(12, 12, 1010, 560), GUI.skin.box);
         Row(text, "<b>key  mode</b>", "<b>file, full mip chain</b>", "<b>level-0 PSNR</b>", "<b>GPU memory this mode needs</b>");
         for (int i = 0; i < sets.Count; i++)
         {
@@ -136,8 +175,9 @@ public class Demo : MonoBehaviour
             string size = (set.fileBytes * 8.0 / texels).ToString("F2") + " bpp,  " + Megabytes(set.fileBytes);
             string score = "not measured";
             if (i == 0) score = "reference";
-            else if (set.perPixel) score = "as mode 4";       // the same decoder and the same texels
+            else if (set.perPixel || set.cache != null) score = "as mode 4";   // the same decoder and the same texels
             else if (quality != null && i < quality.psnr_level0.Length) score = quality.psnr_level0[i].ToString("F2") + " dB";
+            if (set.cache != null) set.gpuBytes = set.cache.GpuBytes(Screen.width, Screen.height);
             string gpu = Megabytes(set.gpuBytes) + "  (" + set.gpuNote + ")";
             GUI.contentColor = i == current ? Color.yellow : Color.white;
             Row(text, (i + 1) + "    " + set.name, size, score, gpu);
@@ -149,11 +189,23 @@ public class Demo : MonoBehaviour
         GUILayout.Label("<color=#ffb060>Decode at load saves download and file size, not runtime memory: "
             + "the GPU then holds a full uncompressed texture.</color>", text);
         GUILayout.Label("<color=#ffb060>Mode 5 keeps only the latents on the GPU, but runs the decoder up to 8 times per pixel "
-            + "in every frame. The texel cache (Metal prototype, not in this demo) is the way to get the memory saving without that cost.</color>", text);
+            + "in every frame.</color>", text);
+        TexelCache cache = sets[sets.Count - 1].cache;
+        if (cache != null)
+        {
+            GUILayout.Label("Mode 6: the texel cache. A texel is decoded once, when it comes into view, into a cache texture of fixed size ("
+                + Megabytes(cache.CacheBytes) + "). The hardware filters that texture. No decoder runs per pixel and no TAA is needed.", text);
+            GUILayout.Label("<color=#ffb060>This demo has one material, so mode 6 needs more GPU memory than ASTC (modes 2 and 3). "
+                + "The cache has the same size for any number of materials: the saving starts only when many are loaded, "
+                + "and this demo cannot show that.</color>", text);
+            if (sets[current].cache != null)
+                GUILayout.Label("cache: " + cache.Used + " of " + (TexelCache.Capacity + 7) + " slots in use, "
+                    + cache.decodedLast + " tiles decoded this frame, " + cache.waitingLast + " waiting", text);
+        }
         GUILayout.Label("view: " + ViewNames[view] + "      frame: " + frameMs.ToString("F2") + " ms, vsync "
             + (QualitySettings.vSyncCount == 0 ? "off" : "on") + ", labels included"
             + (quality != null ? "      PSNR from run " + quality.run_id : ""), text);
-        GUILayout.Label("keys: 1 to 5 mode, V view, F vsync, arrows move, Q and E zoom      (all five modes stay loaded, so switching is instant)", text);
+        GUILayout.Label("keys: 1 to " + sets.Count + " mode, V view, F vsync, arrows move, Q and E zoom      (all modes stay loaded, so switching is instant)", text);
         GUILayout.EndArea();
     }
 
@@ -183,7 +235,7 @@ public class Demo : MonoBehaviour
             for (int s = 0; s < sets.Count; s++)
             {
                 Show(s);
-                for (int i = 0; i < 30; i++) yield return null;
+                for (int i = 0; i < (sets[s].cache != null ? 150 : 30); i++) yield return null;   // the cache needs frames to fill
                 ScreenCapture.CaptureScreenshot(Path.Combine(shots, "mode_" + (s + 1) + ".png"));
                 for (int i = 0; i < 5; i++) yield return null;
             }
@@ -194,17 +246,24 @@ public class Demo : MonoBehaviour
         // Frame time of every mode on the same view: the wall fills the whole screen, no labels.
         // Measured as wall-clock time per frame: seconds until the GPU has finished N frames / N.
         // Waiting for the GPU matters: with vsync off the CPU can queue frames faster than the GPU draws them.
-        // One extra row: the per-pixel mode with the texture repeated 1.4 times, which puts every pixel
-        // between two mip levels (8 decodes per pixel instead of 4).
+        // Rows:
+        //   every mode with the camera still, 0.9 m from the wall
+        //   the per-pixel mode with the texture repeated 1.4 times, which puts every pixel between two mip levels
+        //   (8 decodes per pixel instead of 4)
+        //   every mode but the per-pixel one with the camera on the path of PathPosition: the texel cache then
+        //   decodes and drops tiles all the time, and the other modes are timed on the same frames
+        // Every row is timed the same way: frames follow each other with no pause, so the GPU is busy in every row.
         showLabels = false;
-        Camera.main.transform.position = new Vector3(0f, 0f, -0.9f);
+        var still = new Vector3(0f, 0f, -0.9f);
         var names = new List<string>();
         var scales = new List<float>();
         var which = new List<MaterialSet>();
-        foreach (MaterialSet set in sets) { names.Add(set.name); scales.Add(1f); which.Add(set); }
-        names.Add("Codec A, per pixel, between two mip levels");
-        scales.Add(1.4f);
-        which.Add(sets[sets.Count - 1]);
+        var moving = new List<bool>();
+        foreach (MaterialSet set in sets) { names.Add(set.name); scales.Add(1f); which.Add(set); moving.Add(false); }
+        foreach (MaterialSet set in sets)
+            if (set.perPixel) { names.Add(set.name + ", between two mip levels"); scales.Add(1.4f); which.Add(set); moving.Add(false); }
+        foreach (MaterialSet set in sets)
+            if (!set.perPixel) { names.Add(set.name + ", moving camera"); scales.Add(1f); which.Add(set); moving.Add(true); }
 
         var sync = new RenderTexture(1, 1, 0, RenderTextureFormat.ARGB32);
         sync.Create();
@@ -212,33 +271,59 @@ public class Demo : MonoBehaviour
         // Several rounds over all rows, so that a slow moment of the machine does not land on one mode only.
         const int Rounds = 5;
         var wall = new List<double>[which.Count];
-        for (int r = 0; r < which.Count; r++) wall[r] = new List<double>();
+        var decodedPerFrame = new List<double>[which.Count];      // texel cache rows only
+        var evictedPerFrame = new List<double>[which.Count];
+        var feedbackPerFrame = new List<double>[which.Count];
+        for (int r = 0; r < which.Count; r++)
+        {
+            wall[r] = new List<double>();
+            decodedPerFrame[r] = new List<double>();
+            evictedPerFrame[r] = new List<double>();
+            feedbackPerFrame[r] = new List<double>();
+        }
         for (int round = 0; round < Rounds; round++)
         {
             for (int r = 0; r < which.Count; r++)
             {
                 Show(which[r]);
-                material.SetFloat("_UvScale", scales[r]);
+                SetUvScale(scales[r]);
+                Camera.main.transform.position = still;
+                pathFrame = moving[r] ? 0 : -1;                               // every moving row sees the same path from its start
                 int settle = which[r].perPixel ? 10 : 200;                    // frames to let the frame time settle
                 int window = which[r].perPixel ? 30 : 600;                    // frames measured (per-pixel frames are slow)
                 for (int i = 0; i < settle; i++) yield return null;
                 WaitForGpu(sync);                                             // start with an empty queue
+                TexelCache cache = which[r].cache;
+                long decodedBefore = cache != null ? cache.decodedTotal : 0, evictedBefore = cache != null ? cache.evictedTotal : 0;
+                long feedbackBefore = feedbackImages;
                 double start = Time.realtimeSinceStartupAsDouble;
                 for (int i = 0; i < window; i++) yield return null;
                 WaitForGpu(sync);                                             // a frame counts once the GPU has drawn it
                 wall[r].Add((Time.realtimeSinceStartupAsDouble - start) * 1000.0 / window);
+                if (cache != null)
+                {
+                    decodedPerFrame[r].Add((cache.decodedTotal - decodedBefore) / (double)window);
+                    evictedPerFrame[r].Add((cache.evictedTotal - evictedBefore) / (double)window);
+                    feedbackPerFrame[r].Add((feedbackImages - feedbackBefore) / (double)window);
+                }
+                pathFrame = -1;
             }
         }
-        material.SetFloat("_UvScale", 1f);
+        SetUvScale(1f);
+        Camera.main.transform.position = still;
         var frameRows = new List<string>();
         for (int r = 0; r < which.Count; r++)
         {
             var rounds = new List<string>();
             foreach (double w in wall[r]) rounds.Add(RunLog.Num(w));
             wall[r].Sort();
-            frameRows.Add("{\"mode\": \"" + names[r] + "\", \"ms_per_frame_median\": " + RunLog.Num(wall[r][Rounds / 2])
+            string row = "{\"mode\": \"" + names[r] + "\", \"ms_per_frame_median\": " + RunLog.Num(wall[r][Rounds / 2])
                 + ", \"ms_per_frame_min\": " + RunLog.Num(wall[r][0]) + ", \"ms_per_frame_max\": " + RunLog.Num(wall[r][Rounds - 1])
-                + ", \"ms_per_frame_rounds\": [" + string.Join(", ", rounds) + "]}");
+                + ", \"ms_per_frame_rounds\": [" + string.Join(", ", rounds) + "]";
+            if (which[r].cache != null)
+                row += ", \"tiles_decoded_per_frame_rounds\": [" + Join(decodedPerFrame[r]) + "], \"tiles_evicted_per_frame_rounds\": ["
+                    + Join(evictedPerFrame[r]) + "], \"feedback_pictures_used_per_frame_rounds\": [" + Join(feedbackPerFrame[r]) + "]";
+            frameRows.Add(row + "}");
         }
 
         // Decode at load. The first decode (done in Load) can include compiling the shader for the GPU;
@@ -260,8 +345,11 @@ public class Demo : MonoBehaviour
         }
 
         string id = RunLog.Append("timing",
-            "\"how\": \"built player, vsync off, wall fills the screen, labels off, 5 rounds over all modes; "
+            "\"how\": \"built player, vsync off, wall fills the screen, labels off, 5 rounds over all rows; "
             + "ms_per_frame = wall clock until the GPU has finished N frames / N (N = 600 per round, 30 for the per-pixel rows); "
+            + "still rows: camera 0.9 m from the wall; moving rows: the camera path of Demo.PathPosition, 0.6 m from the wall, "
+            + "from its first frame in every row; frames follow each other with no pause in every row; "
+            + "the texel cache uses feedback when the GPU hands it over (no waiting); "
             + "decode = wall clock of upload + 12 dispatches + wait for the GPU\", "
             + "\"device\": \"" + SystemInfo.graphicsDeviceName + "\", \"unity\": \"" + Application.unityVersion + "\", "
             + "\"screen\": [" + Screen.width + ", " + Screen.height + "], "
@@ -271,6 +359,13 @@ public class Demo : MonoBehaviour
             + "\"file_read_and_unpack_ms\": " + RunLog.Num(readMs, "F2"));
         Debug.Log("timing logged as " + id);
         Application.Quit();
+    }
+
+    static string Join(List<double> values)
+    {
+        var parts = new List<string>();
+        foreach (double v in values) parts.Add(RunLog.Num(v));
+        return string.Join(", ", parts);
     }
 
     // Waits until the GPU has finished everything queued so far: reads one texel back and waits for it.
@@ -288,6 +383,7 @@ public class Demo : MonoBehaviour
         {
             if (set.cells != null) set.cells.Release();
             if (set.weights != null) set.weights.Release();
+            if (set.cache != null) set.cache.Release();
         }
     }
 }

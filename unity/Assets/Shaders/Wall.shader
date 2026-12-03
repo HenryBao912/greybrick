@@ -1,6 +1,8 @@
 // The wall's material. The same shader for every mode:
 //   Original, ASTC, Codec A (decoded at load): three texture reads.
 //   Codec A per pixel (keyword PER_PIXEL_DECODE): no textures; the decoder runs here, in every pixel.
+//   Codec A, texel cache (keyword TEXEL_CACHE): a page table read and two filtered reads of the cache texture
+//   per mip level; no decoder runs here.
 // Then simple lighting, so all 8 channels show in the picture.
 Shader "Demo/Wall"
 {
@@ -10,7 +12,7 @@ Shader "Demo/Wall"
         _NormalMap ("Normal", 2D) = "bump" {}
         _MaskMap ("Mask: R = AO, G = roughness", 2D) = "white" {}
         _NormalInRA ("Normal X in R and Y in A (ASTC normal mode)", Float) = 0
-        _View ("0 lit, 1 colour, 2 normal, 3 roughness, 4 AO", Float) = 0
+        _View ("0 lit, 1 colour, 2 normal, 3 roughness, 4 AO, 5 texel cache: pixels on a coarser level", Float) = 0
         _UvScale ("Repeats of the texture across the wall", Float) = 1
     }
     SubShader
@@ -23,11 +25,20 @@ Shader "Demo/Wall"
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
-            #pragma multi_compile _ PER_PIXEL_DECODE
+            #pragma multi_compile _ PER_PIXEL_DECODE TEXEL_CACHE
             #include "UnityCG.cginc"
             #include "UnityLightingCommon.cginc"
             #if PER_PIXEL_DECODE
             #include "CodecDecode.hlsl"
+            #endif
+            #if TEXEL_CACHE
+            #include "TexelCacheCommon.hlsl"
+            // One entry per tile: the tile's first texel in the cache texture, x in the low 16 bits and y in the
+            // high 16 bits. 0 = the tile is not in the cache. A buffer, for the same reason as the latents.
+            StructuredBuffer<uint> PageTable;
+            sampler2D _CacheA;       // rgb = colour (stored in sRGB), a = normal x
+            sampler2D _CacheB;       // r = normal y, g = normal z, b = roughness, a = AO
+            float4 CacheTexel;       // 1 / width and 1 / height of the cache texture
             #endif
 
             sampler2D _ColorMap, _NormalMap, _MaskMap;
@@ -108,6 +119,42 @@ Shader "Demo/Wall"
             }
             #endif
 
+            #if TEXEL_CACHE
+            // What a trilinear texture sampler does, from the cache: on each of the two nearest mip levels, find
+            // the tile in the page table and take one bilinear sample of the cache texture (the hardware filters;
+            // the tile's border makes that correct at tile edges). Then blend the two levels.
+            // If a tile is not in the cache, the next coarser level that is there stands in for it. The smallest
+            // levels are always in the cache, so the search always ends.
+            // coarser: set to 1 if a stand-in level was used.
+            void SampleCache(float2 uv, out float4 a, out float4 b, out float coarser)
+            {
+                a = 0.0; b = 0.0; coarser = 0.0;
+                float2 p = uv * CacheTextureSize;
+                float lod = clamp(MipLevel(ddx(p), ddy(p)), 0.0, CacheLevels - 1.0);
+                int lower = (int)floor(lod);
+                float between = lod - lower;                    // 0 = exactly on the lower level
+                for (int s = 0; s < 2; s++)
+                {
+                    float levelWeight = (s == 0) ? 1.0 - between : between;
+                    if (levelWeight == 0.0) continue;
+                    int wanted = min(lower + s, CacheLevels - 1);
+                    for (int k = wanted; k < CacheLevels; k++)
+                    {
+                        float2 t = TexelOfLevel(p, k);
+                        int2 tile = TileOf(t, k);
+                        uint entry = PageTable[(PageRowOf(k) + tile.y) * CachePageWidth + tile.x];
+                        if (entry == 0u) continue;              // not in the cache: try the next coarser level
+                        float2 first = float2(entry & 0xFFFFu, entry >> 16);
+                        float2 place = (first + t - float2(tile * min(CacheTile, CacheTextureSize >> k))) * CacheTexel.xy;
+                        a += levelWeight * tex2Dlod(_CacheA, float4(place, 0.0, 0.0));
+                        b += levelWeight * tex2Dlod(_CacheB, float4(place, 0.0, 0.0));
+                        if (k != wanted) coarser = 1.0;
+                        break;
+                    }
+                }
+            }
+            #endif
+
             float4 frag(v2f i) : SV_Target
             {
                 float3 stored;      // colour as stored (sRGB)
@@ -120,6 +167,16 @@ Shader "Demo/Wall"
                 tn = float3(v[3], v[4], v[5]) * 2.0 - 1.0;
                 roughness = v[6];
                 ao = v[7];
+            #elif TEXEL_CACHE
+                float4 ca, cb;
+                float coarser;
+                SampleCache(i.uv, ca, cb, coarser);
+                stored = ca.rgb;
+                tn = float3(ca.a, cb.r, cb.g) * 2.0 - 1.0;
+                roughness = cb.b;
+                ao = cb.a;
+                // Check view: red where a coarser level stood in for a missing tile, green where none did.
+                if (_View > 4.5) return float4(coarser, 1.0 - coarser, 0.0, 1.0);
             #else
                 stored = tex2D(_ColorMap, i.uv).rgb;
                 float4 n = tex2D(_NormalMap, i.uv);

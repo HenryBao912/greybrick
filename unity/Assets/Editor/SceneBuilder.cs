@@ -37,6 +37,8 @@ public static class SceneBuilder
         var demo = wall.AddComponent<Demo>();
         demo.decodeShader = AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/Shaders/CodecDecode.compute");
         demo.wallShader = Shader.Find("Demo/Wall");
+        demo.cacheShader = AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/Shaders/TexelCache.compute");
+        demo.feedbackShader = AssetDatabase.LoadAssetAtPath<Shader>("Assets/Shaders/CacheFeedback.shader");
 
         Directory.CreateDirectory("Assets/Scenes");
         EditorSceneManager.SaveScene(scene, ScenePath);

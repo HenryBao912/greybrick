@@ -1,0 +1,31 @@
+// The texel cache, fill step: decode the tiles that came into view and write them into the cache texture.
+// TexelCache.cs runs this kernel once per frame, with one slice of thread groups per new tile.
+// A tile is stored with a border of one texel on every side, so that the hardware can filter across tile edges.
+#pragma kernel DecodeTiles
+#include "CodecDecode.hlsl"
+
+// Five ints per tile: mip level, tile x, tile y, then the top-left pixel of its slot in the cache texture.
+StructuredBuffer<int> Tiles;
+RWTexture2D<float4> CacheA;      // rgb = colour (stored in sRGB), a = normal x
+RWTexture2D<float4> CacheB;      // r = normal y, g = normal z, b = roughness, a = AO
+int CacheTile;                   // texels per side of a tile (64)
+
+[numthreads(8, 8, 1)]
+void DecodeTiles(uint3 id : SV_DispatchThreadID)
+{
+    int n = (int)id.z;
+    int level = Tiles[5 * n];
+    int size = TextureSize >> level;
+    int tile = min(CacheTile, size);             // a level smaller than a tile is one tile
+    // Thread groups are 8x8, so there are threads outside the tile and its border.
+    if ((int)id.x >= tile + 2 || (int)id.y >= tile + 2) return;
+
+    // The slot's top-left pixel holds the texel one before the tile. The texture repeats, so the border wraps.
+    int2 t = int2(Tiles[5 * n + 1], Tiles[5 * n + 2]) * tile - 1 + int2(id.xy);
+    t = ((t % size) + size) % size;
+    float v[CODEC_OUT];
+    DecodeTexel(t, level, v);
+    int2 pixel = int2(Tiles[5 * n + 3], Tiles[5 * n + 4]) + int2(id.xy);
+    CacheA[pixel] = float4(v[0], v[1], v[2], v[3]);
+    CacheB[pixel] = float4(v[4], v[5], v[6], v[7]);
+}

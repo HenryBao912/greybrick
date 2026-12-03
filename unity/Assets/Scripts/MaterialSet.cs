@@ -19,6 +19,9 @@ public class MaterialSet
     public CodecFile file;
     public ComputeBuffer cells, weights;
 
+    // Texel cache mode only: no decoded texture; the latents, the weights and a cache of fixed size.
+    public TexelCache cache;
+
     // Every texture is sampled the same way, so the modes differ only in their data.
     public static void SetSampling(Texture t)
     {
