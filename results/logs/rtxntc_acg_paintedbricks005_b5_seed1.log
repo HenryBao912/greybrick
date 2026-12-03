@@ -1,0 +1,299 @@
+> C:/RTXNTC/bin/windows-x64/ntc-cli.exe --loadManifest C:\greybrick\out\rtxntc\acg_paintedbricks005\input\manifest.json --compress --bitsPerPixel 5 --trainingSteps 100000 --randomSeed 1 --gdeflate none --decompress --saveCompressed C:\greybrick\out\rtxntc\acg_paintedbricks005\rtxntc_acg_paintedbricks005_b5_seed1.ntc
+exit code 0, 20.4 s
+Using NVIDIA GeForce RTX 4080 with CUDA API. Compute capability 8.9
+Selected latent shape for 5.000 bpp: --gridSizeScale 4 --numFeatures 16
+Loaded image 'ao_00.png': 2048x2048 pixels, 1 channels.
+Loaded image 'roughness_00.png': 2048x2048 pixels, 1 channels.
+Loaded image 'color_00.png': 2048x2048 pixels, 3 channels.
+Loaded image 'normal_00.png': 2048x2048 pixels, 3 channels.
+Loaded image 'roughness_06.png': 32x32 pixels.
+Loaded image 'roughness_05.png': 64x64 pixels.
+Loaded image 'normal_06.png': 32x32 pixels.
+Loaded image 'ao_06.png': 32x32 pixels.
+Loaded image 'roughness_04.png': 128x128 pixels.
+Loaded image 'color_04.png': 128x128 pixels.
+Loaded image 'color_06.png': 32x32 pixels.
+Loaded image 'color_07.png': 16x16 pixels.
+Loaded image 'normal_05.png': 64x64 pixels.
+Loaded image 'normal_07.png': 16x16 pixels.
+Loaded image 'normal_04.png': 128x128 pixels.
+Loaded image 'normal_08.png': 8x8 pixels.
+Loaded image 'roughness_07.png': 16x16 pixels.
+Loaded image 'roughness_08.png': 8x8 pixels.
+Loaded image 'ao_07.png': 16x16 pixels.
+Loaded image 'ao_04.png': 128x128 pixels.
+Loaded image 'ao_08.png': 8x8 pixels.
+Loaded image 'color_09.png': 4x4 pixels.
+Loaded image 'ao_05.png': 64x64 pixels.
+Loaded image 'color_05.png': 64x64 pixels.
+Loaded image 'color_08.png': 8x8 pixels.
+Loaded image 'normal_09.png': 4x4 pixels.
+Loaded image 'roughness_03.png': 256x256 pixels.
+Loaded image 'ao_09.png': 4x4 pixels.
+Loaded image 'roughness_09.png': 4x4 pixels.
+Loaded image 'ao_03.png': 256x256 pixels.
+Loaded image 'color_10.png': 2x2 pixels.
+Loaded image 'ao_10.png': 2x2 pixels.
+Loaded image 'normal_10.png': 2x2 pixels.
+Loaded image 'roughness_11.png': 1x1 pixels.
+Loaded image 'normal_11.png': 1x1 pixels.
+Loaded image 'color_11.png': 1x1 pixels.
+Loaded image 'roughness_10.png': 2x2 pixels.
+Loaded image 'ao_11.png': 1x1 pixels.
+Loaded image 'normal_03.png': 256x256 pixels.
+Loaded image 'color_03.png': 256x256 pixels.
+Loaded image 'ao_02.png': 512x512 pixels.
+Loaded image 'roughness_02.png': 512x512 pixels.
+Loaded image 'color_02.png': 512x512 pixels.
+Loaded image 'normal_02.png': 512x512 pixels.
+Loaded image 'roughness_01.png': 1024x1024 pixels.
+Loaded image 'ao_01.png': 1024x1024 pixels.
+Loaded image 'color_01.png': 1024x1024 pixels.
+Loaded image 'normal_01.png': 1024x1024 pixels.
+Training: 1000 steps, 0.2077 ms/step, intermediate PSNR: 27.33 dB
+Training: 2000 steps, 0.2018 ms/step, intermediate PSNR: 28.10 dB
+Training: 3000 steps, 0.1991 ms/step, intermediate PSNR: 28.70 dB
+Training: 4000 steps, 0.2014 ms/step, intermediate PSNR: 29.02 dB
+Training: 5000 steps, 0.2014 ms/step, intermediate PSNR: 29.41 dB
+Training: 6000 steps, 0.2004 ms/step, intermediate PSNR: 29.59 dB
+Training: 7000 steps, 0.2022 ms/step, intermediate PSNR: 29.78 dB
+Training: 8000 steps, 0.2005 ms/step, intermediate PSNR: 29.94 dB
+Training: 9000 steps, 0.2011 ms/step, intermediate PSNR: 29.90 dB
+Training: 10000 steps, 0.2018 ms/step, intermediate PSNR: 30.09 dB
+Training: 11000 steps, 0.2010 ms/step, intermediate PSNR: 30.05 dB
+Training: 12000 steps, 0.2023 ms/step, intermediate PSNR: 30.53 dB
+Training: 13000 steps, 0.2013 ms/step, intermediate PSNR: 30.51 dB
+Training: 14000 steps, 0.2022 ms/step, intermediate PSNR: 30.51 dB
+Training: 15000 steps, 0.2034 ms/step, intermediate PSNR: 30.60 dB
+Training: 16000 steps, 0.2016 ms/step, intermediate PSNR: 30.63 dB
+Training: 17000 steps, 0.2024 ms/step, intermediate PSNR: 30.64 dB
+Training: 18000 steps, 0.2016 ms/step, intermediate PSNR: 30.86 dB
+Training: 19000 steps, 0.2030 ms/step, intermediate PSNR: 30.56 dB
+Training: 20000 steps, 0.2049 ms/step, intermediate PSNR: 31.02 dB
+Training: 21000 steps, 0.2028 ms/step, intermediate PSNR: 30.71 dB
+Training: 22000 steps, 0.2037 ms/step, intermediate PSNR: 30.88 dB
+Training: 23000 steps, 0.2021 ms/step, intermediate PSNR: 31.06 dB
+Training: 24000 steps, 0.2022 ms/step, intermediate PSNR: 31.09 dB
+Training: 25000 steps, 0.2050 ms/step, intermediate PSNR: 31.09 dB
+Training: 26000 steps, 0.2038 ms/step, intermediate PSNR: 31.03 dB
+Training: 27000 steps, 0.2045 ms/step, intermediate PSNR: 31.21 dB
+Training: 28000 steps, 0.2030 ms/step, intermediate PSNR: 31.18 dB
+Training: 29000 steps, 0.2038 ms/step, intermediate PSNR: 31.33 dB
+Training: 30000 steps, 0.2044 ms/step, intermediate PSNR: 31.30 dB
+Training: 31000 steps, 0.2042 ms/step, intermediate PSNR: 31.33 dB
+Training: 32000 steps, 0.2047 ms/step, intermediate PSNR: 31.28 dB
+Training: 33000 steps, 0.2037 ms/step, intermediate PSNR: 31.45 dB
+Training: 34000 steps, 0.2045 ms/step, intermediate PSNR: 31.42 dB
+Training: 35000 steps, 0.2038 ms/step, intermediate PSNR: 31.56 dB
+Training: 36000 steps, 0.2072 ms/step, intermediate PSNR: 31.67 dB
+Training: 37000 steps, 0.2057 ms/step, intermediate PSNR: 31.77 dB
+Training: 38000 steps, 0.2076 ms/step, intermediate PSNR: 31.74 dB
+Training: 39000 steps, 0.2073 ms/step, intermediate PSNR: 31.67 dB
+Training: 40000 steps, 0.2070 ms/step, intermediate PSNR: 31.76 dB
+Training: 41000 steps, 0.2078 ms/step, intermediate PSNR: 31.72 dB
+Training: 42000 steps, 0.2067 ms/step, intermediate PSNR: 31.86 dB
+Training: 43000 steps, 0.2045 ms/step, intermediate PSNR: 31.92 dB
+Training: 44000 steps, 0.2054 ms/step, intermediate PSNR: 31.93 dB
+Training: 45000 steps, 0.2048 ms/step, intermediate PSNR: 31.89 dB
+Training: 46000 steps, 0.2067 ms/step, intermediate PSNR: 32.29 dB
+Training: 47000 steps, 0.2065 ms/step, intermediate PSNR: 32.13 dB
+Training: 48000 steps, 0.2053 ms/step, intermediate PSNR: 32.19 dB
+Training: 49000 steps, 0.2057 ms/step, intermediate PSNR: 32.06 dB
+Training: 50000 steps, 0.2071 ms/step, intermediate PSNR: 32.26 dB
+Training: 51000 steps, 0.2058 ms/step, intermediate PSNR: 32.35 dB
+Training: 52000 steps, 0.2051 ms/step, intermediate PSNR: 32.41 dB
+Training: 53000 steps, 0.2051 ms/step, intermediate PSNR: 32.64 dB
+Training: 54000 steps, 0.2045 ms/step, intermediate PSNR: 32.59 dB
+Training: 55000 steps, 0.2055 ms/step, intermediate PSNR: 32.41 dB
+Training: 56000 steps, 0.2070 ms/step, intermediate PSNR: 32.81 dB
+Training: 57000 steps, 0.2044 ms/step, intermediate PSNR: 32.68 dB
+Training: 58000 steps, 0.2044 ms/step, intermediate PSNR: 32.85 dB
+Training: 59000 steps, 0.2054 ms/step, intermediate PSNR: 32.96 dB
+Training: 60000 steps, 0.2051 ms/step, intermediate PSNR: 32.90 dB
+Training: 61000 steps, 0.2062 ms/step, intermediate PSNR: 32.97 dB
+Training: 62000 steps, 0.2052 ms/step, intermediate PSNR: 33.03 dB
+Training: 63000 steps, 0.2051 ms/step, intermediate PSNR: 33.30 dB
+Training: 64000 steps, 0.2047 ms/step, intermediate PSNR: 33.29 dB
+Training: 65000 steps, 0.2046 ms/step, intermediate PSNR: 33.31 dB
+Training: 66000 steps, 0.2065 ms/step, intermediate PSNR: 33.41 dB
+Training: 67000 steps, 0.2034 ms/step, intermediate PSNR: 33.43 dB
+Training: 68000 steps, 0.2048 ms/step, intermediate PSNR: 33.59 dB
+Training: 69000 steps, 0.2059 ms/step, intermediate PSNR: 33.43 dB
+Training: 70000 steps, 0.2049 ms/step, intermediate PSNR: 33.63 dB
+Training: 71000 steps, 0.2065 ms/step, intermediate PSNR: 33.69 dB
+Training: 72000 steps, 0.2038 ms/step, intermediate PSNR: 33.74 dB
+Training: 73000 steps, 0.2045 ms/step, intermediate PSNR: 33.71 dB
+Training: 74000 steps, 0.2064 ms/step, intermediate PSNR: 33.87 dB
+Training: 75000 steps, 0.2050 ms/step, intermediate PSNR: 34.20 dB
+Training: 76000 steps, 0.2052 ms/step, intermediate PSNR: 34.11 dB
+Training: 77000 steps, 0.2049 ms/step, intermediate PSNR: 34.08 dB
+Training: 78000 steps, 0.2048 ms/step, intermediate PSNR: 34.09 dB
+Training: 79000 steps, 0.2060 ms/step, intermediate PSNR: 34.16 dB
+Training: 80000 steps, 0.2068 ms/step, intermediate PSNR: 34.08 dB
+Training: 81000 steps, 0.2056 ms/step, intermediate PSNR: 34.46 dB
+Training: 82000 steps, 0.2050 ms/step, intermediate PSNR: 34.40 dB
+Training: 83000 steps, 0.2041 ms/step, intermediate PSNR: 34.22 dB
+Training: 84000 steps, 0.2057 ms/step, intermediate PSNR: 34.60 dB
+Training: 85000 steps, 0.2042 ms/step, intermediate PSNR: 34.52 dB
+Training: 86000 steps, 0.2055 ms/step, intermediate PSNR: 34.61 dB
+Training: 87000 steps, 0.2051 ms/step, intermediate PSNR: 34.59 dB
+Training: 88000 steps, 0.2056 ms/step, intermediate PSNR: 34.80 dB
+Training: 89000 steps, 0.2048 ms/step, intermediate PSNR: 34.78 dB
+Training: 90000 steps, 0.2047 ms/step, intermediate PSNR: 34.68 dB
+Training: 91000 steps, 0.2042 ms/step, intermediate PSNR: 35.00 dB
+Training: 92000 steps, 0.2054 ms/step, intermediate PSNR: 34.73 dB
+Training: 93000 steps, 0.2062 ms/step, intermediate PSNR: 34.68 dB
+Training: 94000 steps, 0.2041 ms/step, intermediate PSNR: 34.75 dB
+Training: 95000 steps, 0.2068 ms/step, intermediate PSNR: 34.93 dB
+Training: 96000 steps, 0.1442 ms/step, intermediate PSNR: 34.82 dB
+Training: 97000 steps, 0.1491 ms/step, intermediate PSNR: 34.67 dB
+Training: 98000 steps, 0.1496 ms/step, intermediate PSNR: 34.51 dB
+Training: 99000 steps, 0.1506 ms/step, intermediate PSNR: 34.77 dB
+Training: 100000 steps, 0.1502 ms/step, intermediate PSNR: 34.93 dB
+
+CUDA decompression time: 3.462 ms
+Overall PSNR (INT8 weights): 34.79 dB
+MIP  0  PSNR: 34.17 dB
+MIP  1  PSNR: 37.46 dB
+MIP  2  PSNR: 36.59 dB
+MIP  3  PSNR: 41.85 dB
+MIP  4  PSNR: 43.73 dB
+MIP  5  PSNR: 41.11 dB
+MIP  6  PSNR: 42.76 dB
+MIP  7  PSNR: 36.77 dB
+MIP  8  PSNR: 42.35 dB
+MIP  9  PSNR: 44.17 dB
+MIP 10  PSNR: 45.45 dB
+MIP 11  PSNR: 42.89 dB
+CUDA decompression time: 2.985 ms
+Overall PSNR (FP8 weights): 34.67 dB
+Per-texture PSNR:
+  color     : 38.91 dB [ 38.90 39.07 38.77 ]
+  normal    : 32.48 dB [ 31.11 30.94 39.30 ]
+  roughness : 33.51 dB [ 33.51 ]
+  ao        : 36.90 dB [ 36.90 ]
+MIP  0  PSNR: 34.06 dB
+MIP  1  PSNR: 37.28 dB
+MIP  2  PSNR: 36.35 dB
+MIP  3  PSNR: 41.27 dB
+MIP  4  PSNR: 42.85 dB
+MIP  5  PSNR: 40.67 dB
+MIP  6  PSNR: 42.10 dB
+MIP  7  PSNR: 36.40 dB
+MIP  8  PSNR: 41.81 dB
+MIP  9  PSNR: 40.05 dB
+MIP 10  PSNR: 41.97 dB
+MIP 11  PSNR: 41.44 dB
+Saved 'C:\greybrick\out\rtxntc\acg_paintedbricks005\rtxntc_acg_paintedbricks005_b5_seed1.ntc'
+File size: 2819336 bytes, 4.03 bits per pixel.
+
+
+
+> C:/RTXNTC/bin/windows-x64/ntc-cli.exe --vk --loadCompressed C:\greybrick\out\rtxntc\acg_paintedbricks005\rtxntc_acg_paintedbricks005_b5_seed1.ntc --saveImages C:\greybrick\out\rtxntc\acg_paintedbricks005\rtxntc_acg_paintedbricks005_b5_seed1_vk --saveMips --imageFormat png --bcFormat none --no-dithering
+exit code 0, 0.8 s
+Using NVIDIA GeForce RTX 4080 with Vulkan API. CoopVec [Y], GDeflate [N]
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/color.11.png': 1x1 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/color.09.png': 4x4 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/color.10.png': 2x2 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/color.08.png': 8x8 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/color.07.png': 16x16 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/color.06.png': 32x32 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/color.05.png': 64x64 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/color.04.png': 128x128 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/normal.10.png': 2x2 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/normal.09.png': 4x4 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/normal.11.png': 1x1 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/normal.08.png': 8x8 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/normal.06.png': 32x32 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/normal.07.png': 16x16 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/normal.05.png': 64x64 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/normal.04.png': 128x128 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/roughness.06.png': 32x32 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/roughness.05.png': 64x64 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/roughness.08.png': 8x8 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/roughness.07.png': 16x16 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/roughness.10.png': 2x2 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/roughness.09.png': 4x4 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/roughness.11.png': 1x1 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/roughness.04.png': 128x128 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/color.03.png': 256x256 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/ao.05.png': 64x64 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/roughness.03.png': 256x256 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/ao.06.png': 32x32 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/ao.07.png': 16x16 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/ao.04.png': 128x128 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/ao.10.png': 2x2 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/ao.09.png': 4x4 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/ao.08.png': 8x8 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/ao.11.png': 1x1 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/normal.03.png': 256x256 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/ao.03.png': 256x256 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/roughness.02.png': 512x512 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/ao.02.png': 512x512 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/normal.02.png': 512x512 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/color.02.png': 512x512 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/roughness.01.png': 1024x1024 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/ao.01.png': 1024x1024 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/normal.01.png': 1024x1024 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/mips/color.01.png': 1024x1024 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/roughness.png': 2048x2048 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/ao.png': 2048x2048 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/normal.png': 2048x2048 pixels, 4 channels.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_vk/color.png': 2048x2048 pixels, 4 channels.
+
+
+
+> C:/RTXNTC/bin/windows-x64/ntc-cli.exe --loadCompressed C:\greybrick\out\rtxntc\acg_paintedbricks005\rtxntc_acg_paintedbricks005_b5_seed1.ntc --decompress --saveImages C:\greybrick\out\rtxntc\acg_paintedbricks005\rtxntc_acg_paintedbricks005_b5_seed1_cuda --saveMips --imageFormat png --bcFormat none
+exit code 0, 0.7 s
+Using NVIDIA GeForce RTX 4080 with CUDA API. Compute capability 8.9
+CUDA decompression time: 3.316 ms
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/color.09.png': 4x4 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/color.10.png': 2x2 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/color.11.png': 1x1 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/color.08.png': 8x8 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/color.06.png': 32x32 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/color.07.png': 16x16 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/color.05.png': 64x64 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/color.04.png': 128x128 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/normal.10.png': 2x2 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/normal.11.png': 1x1 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/normal.09.png': 4x4 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/normal.08.png': 8x8 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/normal.06.png': 32x32 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/normal.05.png': 64x64 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/normal.07.png': 16x16 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/roughness.10.png': 2x2 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/roughness.09.png': 4x4 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/roughness.08.png': 8x8 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/normal.04.png': 128x128 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/roughness.11.png': 1x1 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/roughness.05.png': 64x64 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/roughness.04.png': 128x128 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/roughness.07.png': 16x16 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/roughness.06.png': 32x32 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/ao.06.png': 32x32 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/ao.08.png': 8x8 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/ao.07.png': 16x16 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/ao.05.png': 64x64 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/color.03.png': 256x256 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/ao.04.png': 128x128 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/ao.09.png': 4x4 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/roughness.03.png': 256x256 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/ao.03.png': 256x256 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/ao.10.png': 2x2 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/ao.11.png': 1x1 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/normal.03.png': 256x256 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/roughness.02.png': 512x512 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/ao.02.png': 512x512 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/color.02.png': 512x512 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/normal.02.png': 512x512 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/ao.01.png': 1024x1024 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/roughness.01.png': 1024x1024 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/normal.01.png': 1024x1024 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/mips/color.01.png': 1024x1024 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/roughness.png': 2048x2048 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/ao.png': 2048x2048 pixels, 1 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/normal.png': 2048x2048 pixels, 3 channels, UNORM8.
+Saved image 'C:/greybrick/out/rtxntc/acg_paintedbricks005/rtxntc_acg_paintedbricks005_b5_seed1_cuda/color.png': 2048x2048 pixels, 3 channels, UNORM8.
+
+

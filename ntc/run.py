@@ -2,7 +2,6 @@
 
 Every number in the docs must be traceable to a line in that file.
 """
-import fcntl
 import json
 import os
 import time
@@ -14,6 +13,12 @@ from ntc import filtered, metrics, quant
 from ntc.data import load_material, material_tag
 from ntc.model import Codec
 from ntc.train import train
+
+try:
+    import fcntl
+except ImportError:  # Windows has no fcntl; msvcrt locks the file there
+    fcntl = None
+    import msvcrt
 
 RUNS = "results/runs.jsonl"
 DEFAULTS = {
@@ -43,8 +48,13 @@ def get_material(manifest, size):
 def log_run(record):
     """Append one result line. Returns the run id (the line number in the file)."""
     os.makedirs("results", exist_ok=True)
-    with open(RUNS, "a+") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)  # two jobs may log at once; the lock keeps ids unique
+    with open(RUNS, "a+", newline="\n") as f:  # newline: the same line ends on Windows as on the Mac
+        # Two jobs may log at once; the lock keeps ids unique.
+        if fcntl is not None:
+            fcntl.flock(f, fcntl.LOCK_EX)
+        else:
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_LOCK, 1)  # waits for the first byte; released when the file closes
         f.seek(0)
         run_id = "r%04d" % (sum(1 for _ in f) + 1)
         record = {"run_id": run_id, "time": time.strftime("%Y-%m-%d %H:%M:%S"), **record}

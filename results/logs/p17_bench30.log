@@ -1,0 +1,378 @@
+device: {'torch': '2.15.0+cu132', 'gpu': 'NVIDIA GeForce RTX 4080'}
+=== 1 of 30: Leather034D  (2026-12-02 20:31:36)
+r1774 p17_bench30_leather034d_d2     acg_leather034d 2048  chain bpp  4.565  PSNR by level: 40.48  44.49  44.54  49.73  48.09  52.49    308s
+r1775 p17_bench30_leather034d_d2_seed1 acg_leather034d 2048  chain bpp  4.565  PSNR by level: 40.44  44.40  44.50  49.32  48.08  52.28    353s
+r1776 p17_bench30_leather034d_d2_seed2 acg_leather034d 2048  chain bpp  4.565  PSNR by level: 40.49  44.38  44.68  49.63  48.24  52.74    309s
+skip ASTC of acg_leather034d (already in results/bench30_astc_mixes.json)
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+skip rtxntc_acg_leather034d_b1.67_seed1 (already in results/rtxntc_runs.jsonl)
+skip rtxntc_acg_leather034d_b2.5_seed1 (already in results/rtxntc_runs.jsonl)
+skip rtxntc_acg_leather034d_b3.75_seed1 (already in results/rtxntc_runs.jsonl)
+skip rtxntc_acg_leather034d_b5_seed1 (already in results/rtxntc_runs.jsonl)
+skip rtxntc_acg_leather034d_b6.67_seed1 (already in results/rtxntc_runs.jsonl)
+skip rtxntc_acg_leather034d_b10_seed1 (already in results/rtxntc_runs.jsonl)
+=== 2 of 30: PavingStones035  (2026-12-02 20:47:54)
+r1777 p17_bench30_pavingstones035_d2 acg_pavingstones035 2048  chain bpp  4.565  PSNR by level: 35.41  38.76  39.82  43.69  42.81  46.29    303s
+r1778 p17_bench30_pavingstones035_d2_seed1 acg_pavingstones035 2048  chain bpp  4.565  PSNR by level: 35.41  38.73  40.01  43.70  43.01  46.25    314s
+r1779 p17_bench30_pavingstones035_d2_seed2 acg_pavingstones035 2048  chain bpp  4.565  PSNR by level: 35.39  38.73  39.77  43.81  42.95  46.36    318s
+ASTC -exhaustive: 216 mixes written for acg_pavingstones035, 125 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0055 rtxntc_acg_pavingstones035_b1.67_seed1       chain bpp  1.805  PSNR by level: 32.62  35.99  36.07  35.80  40.98  41.88     16s  (Vulkan, no dithering)
+n0056 rtxntc_acg_pavingstones035_b2.5_seed1        chain bpp  2.701  PSNR by level: 33.72  37.32  37.10  40.18  41.30  36.13     14s  (Vulkan, no dithering)
+n0057 rtxntc_acg_pavingstones035_b3.75_seed1       chain bpp  4.034  PSNR by level: 34.95  38.55  38.00  42.11  42.91  36.06     16s  (Vulkan, no dithering)
+n0058 rtxntc_acg_pavingstones035_b5_seed1          chain bpp  5.368  PSNR by level: 36.03  39.12  38.72  42.69  43.77  41.19     20s  (Vulkan, no dithering)
+n0059 rtxntc_acg_pavingstones035_b6.67_seed1       chain bpp  7.128  PSNR by level: 37.18  39.62  39.22  44.44  45.12  42.30     20s  (Vulkan, no dithering)
+n0060 rtxntc_acg_pavingstones035_b10_seed1         chain bpp 10.701  PSNR by level: 39.76  41.99  41.98  47.31  47.15  45.72     18s  (Vulkan, no dithering)
+=== 3 of 30: Bricks113B  (2026-12-02 21:07:51)
+r1786 p17_bench30_bricks113b_d2      acg_bricks113b 2048  chain bpp  4.565  PSNR by level: 35.27  38.40  37.93  43.71  37.64  42.53    316s
+r1787 p17_bench30_bricks113b_d2_seed1 acg_bricks113b 2048  chain bpp  4.565  PSNR by level: 35.24  38.36  37.86  43.62  37.46  42.67    323s
+r1788 p17_bench30_bricks113b_d2_seed2 acg_bricks113b 2048  chain bpp  4.565  PSNR by level: 35.26  38.39  38.00  43.67  37.65  42.59    302s
+ASTC -exhaustive: 216 mixes written for acg_bricks113b, 137 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0061 rtxntc_acg_bricks113b_b1.67_seed1            chain bpp  1.805  PSNR by level: 32.92  36.47  38.08  36.86  43.73  44.71     16s  (Vulkan, no dithering)
+n0062 rtxntc_acg_bricks113b_b2.5_seed1             chain bpp  2.701  PSNR by level: 34.08  38.04  37.74  38.87  40.62  36.20     14s  (Vulkan, no dithering)
+n0063 rtxntc_acg_bricks113b_b3.75_seed1            chain bpp  4.034  PSNR by level: 35.43  39.30  38.55  41.15  42.85  38.50     16s  (Vulkan, no dithering)
+n0064 rtxntc_acg_bricks113b_b5_seed1               chain bpp  5.368  PSNR by level: 36.41  40.15  39.04  42.78  44.41  40.23     20s  (Vulkan, no dithering)
+n0065 rtxntc_acg_bricks113b_b6.67_seed1            chain bpp  7.128  PSNR by level: 37.61  40.94  40.11  45.10  46.22  42.31     20s  (Vulkan, no dithering)
+n0066 rtxntc_acg_bricks113b_b10_seed1              chain bpp 10.701  PSNR by level: 39.90  42.41  41.38  47.74  47.69  45.53     18s  (Vulkan, no dithering)
+=== 4 of 30: Rock061  (2026-12-02 21:28:07)
+r1795 p17_bench30_rock061_d2         acg_rock061    2048  chain bpp  4.565  PSNR by level: 37.36  39.56  38.98  44.41  38.21  44.40    315s
+r1796 p17_bench30_rock061_d2_seed1   acg_rock061    2048  chain bpp  4.565  PSNR by level: 37.34  39.56  38.97  44.37  38.24  44.35    313s
+r1797 p17_bench30_rock061_d2_seed2   acg_rock061    2048  chain bpp  4.565  PSNR by level: 37.36  39.50  38.98  44.41  38.30  44.40    409s
+ASTC -exhaustive: 216 mixes written for acg_rock061, 147 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0067 rtxntc_acg_rock061_b1.67_seed1               chain bpp  1.805  PSNR by level: 34.98  37.91  38.61  37.28  44.79  45.91     44s  (Vulkan, no dithering)
+n0068 rtxntc_acg_rock061_b2.5_seed1                chain bpp  2.701  PSNR by level: 36.52  39.91  38.70  39.15  41.35  38.29     40s  (Vulkan, no dithering)
+n0069 rtxntc_acg_rock061_b3.75_seed1               chain bpp  4.034  PSNR by level: 38.00  41.40  39.55  41.69  43.62  40.84     47s  (Vulkan, no dithering)
+n0070 rtxntc_acg_rock061_b5_seed1                  chain bpp  5.368  PSNR by level: 39.12  42.23  40.17  43.44  45.10  42.59     57s  (Vulkan, no dithering)
+n0071 rtxntc_acg_rock061_b6.67_seed1               chain bpp  7.128  PSNR by level: 40.41  43.22  41.51  46.14  47.37  45.08     26s  (Vulkan, no dithering)
+n0072 rtxntc_acg_rock061_b10_seed1                 chain bpp 10.701  PSNR by level: 42.61  44.40  42.97  48.89  48.89  48.58     18s  (Vulkan, no dithering)
+=== 5 of 30: RoofingTiles011B  (2026-12-02 21:52:18)
+r1804 p17_bench30_roofingtiles011b_d2 acg_roofingtiles011b 2048  chain bpp  4.565  PSNR by level: 38.32  40.05  40.71  44.59  38.59  42.45    401s
+r1805 p17_bench30_roofingtiles011b_d2_seed1 acg_roofingtiles011b 2048  chain bpp  4.565  PSNR by level: 38.25  39.97  40.54  44.37  38.33  42.33    345s
+r1806 p17_bench30_roofingtiles011b_d2_seed2 acg_roofingtiles011b 2048  chain bpp  4.565  PSNR by level: 38.28  39.98  40.56  44.45  38.41  42.39    325s
+ASTC -exhaustive: 216 mixes written for acg_roofingtiles011b, 143 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0073 rtxntc_acg_roofingtiles011b_b1.67_seed1      chain bpp  1.805  PSNR by level: 38.14  40.86  41.40  39.32  42.97  43.07     16s  (Vulkan, no dithering)
+n0074 rtxntc_acg_roofingtiles011b_b2.5_seed1       chain bpp  2.701  PSNR by level: 39.14  42.08  40.78  40.46  41.42  34.36     14s  (Vulkan, no dithering)
+n0075 rtxntc_acg_roofingtiles011b_b3.75_seed1      chain bpp  4.034  PSNR by level: 40.66  43.68  41.85  42.95  43.60  37.04     16s  (Vulkan, no dithering)
+n0076 rtxntc_acg_roofingtiles011b_b5_seed1         chain bpp  5.368  PSNR by level: 41.61  44.67  42.52  44.56  45.03  38.99     20s  (Vulkan, no dithering)
+n0077 rtxntc_acg_roofingtiles011b_b6.67_seed1      chain bpp  7.128  PSNR by level: 42.37  45.00  43.35  46.46  46.72  40.84     20s  (Vulkan, no dithering)
+n0078 rtxntc_acg_roofingtiles011b_b10_seed1        chain bpp 10.701  PSNR by level: 43.89  45.63  44.28  48.83  47.96  44.87     18s  (Vulkan, no dithering)
+=== 6 of 30: Snow010C  (2026-12-02 22:14:52)
+r1813 p17_bench30_snow010c_d2        acg_snow010c   2048  chain bpp  4.565  PSNR by level: 36.77  40.21  41.74  46.32  42.24  47.03    322s
+r1814 p17_bench30_snow010c_d2_seed1  acg_snow010c   2048  chain bpp  4.565  PSNR by level: 36.78  40.20  41.76  45.94  42.19  46.70    325s
+r1815 p17_bench30_snow010c_d2_seed2  acg_snow010c   2048  chain bpp  4.565  PSNR by level: 36.81  40.27  41.87  46.30  42.11  47.07    323s
+ASTC -exhaustive: 216 mixes written for acg_snow010c, 124 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0079 rtxntc_acg_snow010c_b1.67_seed1              chain bpp  1.805  PSNR by level: 32.53  36.37  37.70  39.39  43.07  45.03     16s  (Vulkan, no dithering)
+n0080 rtxntc_acg_snow010c_b2.5_seed1               chain bpp  2.701  PSNR by level: 34.02  37.56  38.50  39.86  42.32  37.69     14s  (Vulkan, no dithering)
+n0081 rtxntc_acg_snow010c_b3.75_seed1              chain bpp  4.034  PSNR by level: 36.04  38.82  39.16  41.60  44.10  38.90     16s  (Vulkan, no dithering)
+n0082 rtxntc_acg_snow010c_b5_seed1                 chain bpp  5.368  PSNR by level: 37.48  40.24  39.76  43.03  45.05  40.00     20s  (Vulkan, no dithering)
+n0083 rtxntc_acg_snow010c_b6.67_seed1              chain bpp  7.128  PSNR by level: 38.87  41.43  41.41  45.12  46.62  41.22     20s  (Vulkan, no dithering)
+n0084 rtxntc_acg_snow010c_b10_seed1                chain bpp 10.701  PSNR by level: 41.79  44.07  42.93  49.16  49.11  47.12     18s  (Vulkan, no dithering)
+=== 7 of 30: Tiles099  (2026-12-02 22:35:24)
+r1822 p17_bench30_tiles099_d2        acg_tiles099   2048  chain bpp  4.565  PSNR by level: 38.94  41.13  43.00  45.46  45.21  47.31    324s
+r1823 p17_bench30_tiles099_d2_seed1  acg_tiles099   2048  chain bpp  4.565  PSNR by level: 39.16  41.02  43.19  45.57  45.28  47.12    338s
+r1824 p17_bench30_tiles099_d2_seed2  acg_tiles099   2048  chain bpp  4.565  PSNR by level: 38.98  41.06  42.93  45.00  45.18  47.14    332s
+ASTC -exhaustive: 216 mixes written for acg_tiles099, 104 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0085 rtxntc_acg_tiles099_b1.67_seed1              chain bpp  1.805  PSNR by level: 34.36  35.70  34.06  32.98  37.14  38.49     16s  (Vulkan, no dithering)
+n0086 rtxntc_acg_tiles099_b2.5_seed1               chain bpp  2.701  PSNR by level: 38.46  39.99  39.38  39.09  38.67  38.21     15s  (Vulkan, no dithering)
+  CHECK: ntc-cli reports 39.06 dB for level 0, this script measures 38.46 dB
+n0087 rtxntc_acg_tiles099_b3.75_seed1              chain bpp  4.034  PSNR by level: 40.12  41.73  41.10  40.39  38.22  34.61     17s  (Vulkan, no dithering)
+  CHECK: ntc-cli reports 40.77 dB for level 0, this script measures 40.12 dB
+n0088 rtxntc_acg_tiles099_b5_seed1                 chain bpp  5.368  PSNR by level: 41.25  43.10  42.17  41.15  41.13  38.14     21s  (Vulkan, no dithering)
+  CHECK: ntc-cli reports 42.03 dB for level 0, this script measures 41.25 dB
+n0089 rtxntc_acg_tiles099_b6.67_seed1              chain bpp  7.128  PSNR by level: 41.82  43.02  42.78  43.55  42.33  41.90     21s  (Vulkan, no dithering)
+n0090 rtxntc_acg_tiles099_b10_seed1                chain bpp 10.701  PSNR by level: 45.35  46.83  46.27  46.87  46.70  46.06     19s  (Vulkan, no dithering)
+  CHECK: ntc-cli reports 45.88 dB for level 0, this script measures 45.35 dB
+=== 8 of 30: PavingStones036  (2026-12-02 22:56:05)
+r1831 p17_bench30_pavingstones036_d2 acg_pavingstones036 2048  chain bpp  4.565  PSNR by level: 29.71  33.58  33.61  39.26  35.56  40.09    334s
+r1832 p17_bench30_pavingstones036_d2_seed1 acg_pavingstones036 2048  chain bpp  4.565  PSNR by level: 29.60  33.49  33.43  39.10  35.52  40.09    348s
+r1833 p17_bench30_pavingstones036_d2_seed2 acg_pavingstones036 2048  chain bpp  4.565  PSNR by level: 29.64  33.53  33.53  39.21  35.57  39.89    323s
+ASTC -exhaustive: 216 mixes written for acg_pavingstones036, 131 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0091 rtxntc_acg_pavingstones036_b1.67_seed1       chain bpp  1.805  PSNR by level: 25.71  29.74  31.54  31.56  38.05  38.78     16s  (Vulkan, no dithering)
+n0092 rtxntc_acg_pavingstones036_b2.5_seed1        chain bpp  2.701  PSNR by level: 26.81  30.89  31.81  33.86  35.74  30.78     14s  (Vulkan, no dithering)
+n0093 rtxntc_acg_pavingstones036_b3.75_seed1       chain bpp  4.034  PSNR by level: 28.21  32.33  32.39  35.65  37.10  32.88     17s  (Vulkan, no dithering)
+n0094 rtxntc_acg_pavingstones036_b5_seed1          chain bpp  5.368  PSNR by level: 29.60  33.64  32.89  37.19  38.56  33.80     21s  (Vulkan, no dithering)
+n0095 rtxntc_acg_pavingstones036_b6.67_seed1       chain bpp  7.128  PSNR by level: 30.50  33.28  33.36  38.88  40.61  35.36     21s  (Vulkan, no dithering)
+n0096 rtxntc_acg_pavingstones036_b10_seed1         chain bpp 10.701  PSNR by level: 32.81  35.52  35.85  42.96  42.69  40.46     19s  (Vulkan, no dithering)
+=== 9 of 30: PaintedMetal009  (2026-12-02 23:17:21)
+r1840 p17_bench30_paintedmetal009_d2 acg_paintedmetal009 2048  chain bpp  4.565  PSNR by level: 30.64  34.31  34.28  39.65  36.49  40.90    319s
+r1841 p17_bench30_paintedmetal009_d2_seed1 acg_paintedmetal009 2048  chain bpp  4.565  PSNR by level: 30.59  34.23  34.38  39.67  36.69  40.76    317s
+r1842 p17_bench30_paintedmetal009_d2_seed2 acg_paintedmetal009 2048  chain bpp  4.565  PSNR by level: 30.64  34.11  34.39  39.77  36.54  40.85    328s
+ASTC -exhaustive: 216 mixes written for acg_paintedmetal009, 143 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0097 rtxntc_acg_paintedmetal009_b1.67_seed1       chain bpp  1.805  PSNR by level: 26.05  30.12  31.45  31.78  40.27  41.28     43s  (Vulkan, no dithering)
+n0098 rtxntc_acg_paintedmetal009_b2.5_seed1        chain bpp  2.701  PSNR by level: 27.50  31.48  32.73  34.68  36.83  34.27     39s  (Vulkan, no dithering)
+n0099 rtxntc_acg_paintedmetal009_b3.75_seed1       chain bpp  4.034  PSNR by level: 29.31  33.34  33.69  36.89  38.40  35.94     46s  (Vulkan, no dithering)
+n0100 rtxntc_acg_paintedmetal009_b5_seed1          chain bpp  5.368  PSNR by level: 30.75  34.53  34.55  38.57  39.93  37.21     55s  (Vulkan, no dithering)
+n0101 rtxntc_acg_paintedmetal009_b6.67_seed1       chain bpp  7.128  PSNR by level: 31.78  34.44  33.53  39.37  40.58  38.18     46s  (Vulkan, no dithering)
+n0102 rtxntc_acg_paintedmetal009_b10_seed1         chain bpp 10.701  PSNR by level: 35.19  36.68  36.17  43.23  43.34  42.66     46s  (Vulkan, no dithering)
+=== 10 of 30: Concrete044D  (2026-12-02 23:40:59)
+r1849 p17_bench30_concrete044d_d2    acg_concrete044d 2048  chain bpp  4.565  PSNR by level: 36.34  40.99  40.77  47.23  43.08  49.13    364s
+r1850 p17_bench30_concrete044d_d2_seed1 acg_concrete044d 2048  chain bpp  4.565  PSNR by level: 36.32  41.07  40.65  47.33  43.10  49.12    367s
+r1851 p17_bench30_concrete044d_d2_seed2 acg_concrete044d 2048  chain bpp  4.565  PSNR by level: 36.32  40.94  40.83  47.01  43.27  48.94    365s
+ASTC -exhaustive: 216 mixes written for acg_concrete044d, 139 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0103 rtxntc_acg_concrete044d_b1.67_seed1          chain bpp  1.805  PSNR by level: 32.80  37.09  39.74  39.49  48.88  49.65     44s  (Vulkan, no dithering)
+n0104 rtxntc_acg_concrete044d_b2.5_seed1           chain bpp  2.701  PSNR by level: 33.75  38.51  39.35  42.12  45.09  43.74     39s  (Vulkan, no dithering)
+n0105 rtxntc_acg_concrete044d_b3.75_seed1          chain bpp  4.034  PSNR by level: 35.12  39.92  39.68  44.81  46.42  46.15     46s  (Vulkan, no dithering)
+n0106 rtxntc_acg_concrete044d_b5_seed1             chain bpp  5.368  PSNR by level: 36.17  40.70  39.77  46.57  48.24  47.67     56s  (Vulkan, no dithering)
+n0107 rtxntc_acg_concrete044d_b6.67_seed1          chain bpp  7.128  PSNR by level: 37.23  40.83  40.92  48.44  49.82  49.28     54s  (Vulkan, no dithering)
+n0108 rtxntc_acg_concrete044d_b10_seed1            chain bpp 10.701  PSNR by level: 39.65  42.62  43.28  51.07  51.76  51.58     47s  (Vulkan, no dithering)
+=== 11 of 30: PavingStones020  (2026-12-03 00:06:54)
+r1858 p17_bench30_pavingstones020_d2 acg_pavingstones020 2048  chain bpp  4.565  PSNR by level: 37.76  40.00  39.74  44.11  39.34  44.05    367s
+r1859 p17_bench30_pavingstones020_d2_seed1 acg_pavingstones020 2048  chain bpp  4.565  PSNR by level: 37.71  39.94  39.81  44.22  39.36  44.19    366s
+r1860 p17_bench30_pavingstones020_d2_seed2 acg_pavingstones020 2048  chain bpp  4.565  PSNR by level: 37.74  40.02  39.44  43.90  39.16  43.73    362s
+ASTC -exhaustive: 216 mixes written for acg_pavingstones020, 143 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0109 rtxntc_acg_pavingstones020_b1.67_seed1       chain bpp  1.805  PSNR by level: 35.08  38.10  38.36  36.38  44.50  45.93     43s  (Vulkan, no dithering)
+n0110 rtxntc_acg_pavingstones020_b2.5_seed1        chain bpp  2.701  PSNR by level: 36.56  39.91  37.89  39.16  41.20  38.47     38s  (Vulkan, no dithering)
+n0111 rtxntc_acg_pavingstones020_b3.75_seed1       chain bpp  4.034  PSNR by level: 38.08  41.57  39.47  41.51  43.55  40.13     45s  (Vulkan, no dithering)
+n0112 rtxntc_acg_pavingstones020_b5_seed1          chain bpp  5.368  PSNR by level: 39.29  42.68  40.54  43.58  45.06  41.99     48s  (Vulkan, no dithering)
+n0113 rtxntc_acg_pavingstones020_b6.67_seed1       chain bpp  7.128  PSNR by level: 40.44  43.13  41.03  45.32  46.80  43.10     20s  (Vulkan, no dithering)
+n0114 rtxntc_acg_pavingstones020_b10_seed1         chain bpp 10.701  PSNR by level: 42.97  44.76  44.03  47.96  48.24  45.38     18s  (Vulkan, no dithering)
+=== 12 of 30: PaintedBricks005  (2026-12-03 00:31:42)
+r1867 p17_bench30_paintedbricks005_d2 acg_paintedbricks005 2048  chain bpp  4.565  PSNR by level: 33.59  36.59  36.42  41.65  37.87  42.12    290s
+r1868 p17_bench30_paintedbricks005_d2_seed1 acg_paintedbricks005 2048  chain bpp  4.565  PSNR by level: 33.56  36.56  36.12  41.61  37.19  41.99    288s
+r1869 p17_bench30_paintedbricks005_d2_seed2 acg_paintedbricks005 2048  chain bpp  4.565  PSNR by level: 33.55  36.43  36.19  41.58  37.24  41.89    288s
+ASTC -exhaustive: 216 mixes written for acg_paintedbricks005, 121 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0115 rtxntc_acg_paintedbricks005_b1.67_seed1      chain bpp  1.805  PSNR by level: 29.44  33.01  34.22  33.52  42.73  43.58     16s  (Vulkan, no dithering)
+n0116 rtxntc_acg_paintedbricks005_b2.5_seed1       chain bpp  2.701  PSNR by level: 30.79  34.68  34.56  36.98  38.84  35.82     14s  (Vulkan, no dithering)
+n0117 rtxntc_acg_paintedbricks005_b3.75_seed1      chain bpp  4.034  PSNR by level: 32.64  36.19  35.36  38.79  40.63  37.98     16s  (Vulkan, no dithering)
+n0118 rtxntc_acg_paintedbricks005_b5_seed1         chain bpp  5.368  PSNR by level: 34.05  37.26  36.34  41.21  42.77  40.63     20s  (Vulkan, no dithering)
+n0119 rtxntc_acg_paintedbricks005_b6.67_seed1      chain bpp  7.128  PSNR by level: 35.09  37.56  36.83  43.28  44.38  42.94     21s  (Vulkan, no dithering)
+n0120 rtxntc_acg_paintedbricks005_b10_seed1        chain bpp 10.701  PSNR by level: 38.14  40.00  39.78  47.14  47.62  46.86     19s  (Vulkan, no dithering)
+=== 13 of 30: Planks022  (2026-12-03 00:50:31)
+r1876 p17_bench30_planks022_d2       acg_planks022  2048  chain bpp  4.565  PSNR by level: 32.64  36.06  38.19  42.03  40.51  43.40    322s
+r1877 p17_bench30_planks022_d2_seed1 acg_planks022  2048  chain bpp  4.565  PSNR by level: 32.55  35.90  37.98  41.97  40.61  43.49    322s
+r1878 p17_bench30_planks022_d2_seed2 acg_planks022  2048  chain bpp  4.565  PSNR by level: 32.56  35.92  38.08  41.91  40.38  43.34    311s
+ASTC -exhaustive: 216 mixes written for acg_planks022, 130 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0121 rtxntc_acg_planks022_b1.67_seed1             chain bpp  1.805  PSNR by level: 28.29  32.69  34.84  34.21  41.76  40.77     16s  (Vulkan, no dithering)
+n0122 rtxntc_acg_planks022_b2.5_seed1              chain bpp  2.701  PSNR by level: 29.52  33.82  34.25  38.32  38.90  34.68     14s  (Vulkan, no dithering)
+n0123 rtxntc_acg_planks022_b3.75_seed1             chain bpp  4.034  PSNR by level: 31.44  35.49  35.41  40.34  40.41  36.48     16s  (Vulkan, no dithering)
+n0124 rtxntc_acg_planks022_b5_seed1                chain bpp  5.368  PSNR by level: 32.61  35.99  35.67  40.93  41.41  39.54     20s  (Vulkan, no dithering)
+n0125 rtxntc_acg_planks022_b6.67_seed1             chain bpp  7.128  PSNR by level: 33.82  35.74  36.19  42.57  42.85  40.72     21s  (Vulkan, no dithering)
+n0126 rtxntc_acg_planks022_b10_seed1               chain bpp 10.701  PSNR by level: 36.91  38.81  39.28  44.39  44.53  43.19     19s  (Vulkan, no dithering)
+=== 14 of 30: PavingStones148  (2026-12-03 01:11:06)
+r1885 p17_bench30_pavingstones148_d2 acg_pavingstones148 2048  chain bpp  4.565  PSNR by level: 32.00  35.23  34.20  39.58  33.45  38.62    313s
+r1886 p17_bench30_pavingstones148_d2_seed1 acg_pavingstones148 2048  chain bpp  4.565  PSNR by level: 32.02  35.26  34.16  39.60  33.37  38.50    313s
+r1887 p17_bench30_pavingstones148_d2_seed2 acg_pavingstones148 2048  chain bpp  4.565  PSNR by level: 32.00  35.19  34.23  39.57  33.78  38.66    308s
+ASTC -exhaustive: 216 mixes written for acg_pavingstones148, 138 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0127 rtxntc_acg_pavingstones148_b1.67_seed1       chain bpp  1.805  PSNR by level: 28.71  32.18  33.46  32.09  38.72  39.78     16s  (Vulkan, no dithering)
+n0128 rtxntc_acg_pavingstones148_b2.5_seed1        chain bpp  2.701  PSNR by level: 29.92  33.73  33.12  34.24  35.98  30.71     14s  (Vulkan, no dithering)
+n0129 rtxntc_acg_pavingstones148_b3.75_seed1       chain bpp  4.034  PSNR by level: 31.31  35.01  33.85  37.01  38.36  33.26     17s  (Vulkan, no dithering)
+n0130 rtxntc_acg_pavingstones148_b5_seed1          chain bpp  5.368  PSNR by level: 32.46  36.17  34.51  38.44  39.65  35.42     21s  (Vulkan, no dithering)
+n0131 rtxntc_acg_pavingstones148_b6.67_seed1       chain bpp  7.128  PSNR by level: 33.68  36.78  35.66  40.84  42.00  37.95     21s  (Vulkan, no dithering)
+n0132 rtxntc_acg_pavingstones148_b10_seed1         chain bpp 10.701  PSNR by level: 36.14  38.42  37.60  43.24  43.59  41.37     19s  (Vulkan, no dithering)
+=== 15 of 30: PavingStones107  (2026-12-03 01:31:19)
+r1894 p17_bench30_pavingstones107_d2 acg_pavingstones107 2048  chain bpp  4.565  PSNR by level: 32.01  36.16  37.80  42.57  41.44  44.64    319s
+r1895 p17_bench30_pavingstones107_d2_seed1 acg_pavingstones107 2048  chain bpp  4.565  PSNR by level: 31.98  35.98  37.76  42.28  41.22  44.15    313s
+r1896 p17_bench30_pavingstones107_d2_seed2 acg_pavingstones107 2048  chain bpp  4.565  PSNR by level: 32.02  36.13  37.76  42.41  41.34  44.54    313s
+ASTC -exhaustive: 216 mixes written for acg_pavingstones107, 131 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0133 rtxntc_acg_pavingstones107_b1.67_seed1       chain bpp  1.805  PSNR by level: 27.16  31.54  33.45  34.43  43.80  44.68     16s  (Vulkan, no dithering)
+n0134 rtxntc_acg_pavingstones107_b2.5_seed1        chain bpp  2.701  PSNR by level: 28.31  32.61  33.69  38.74  40.11  39.06     13s  (Vulkan, no dithering)
+n0135 rtxntc_acg_pavingstones107_b3.75_seed1       chain bpp  4.034  PSNR by level: 29.83  34.34  34.58  40.64  41.95  40.07     15s  (Vulkan, no dithering)
+n0136 rtxntc_acg_pavingstones107_b5_seed1          chain bpp  5.368  PSNR by level: 31.21  35.46  35.32  42.13  43.69  41.30     19s  (Vulkan, no dithering)
+n0137 rtxntc_acg_pavingstones107_b6.67_seed1       chain bpp  7.128  PSNR by level: 32.22  34.49  35.11  43.27  44.58  42.22     20s  (Vulkan, no dithering)
+n0138 rtxntc_acg_pavingstones107_b10_seed1         chain bpp 10.701  PSNR by level: 35.88  37.72  37.33  45.82  46.29  44.47     18s  (Vulkan, no dithering)
+=== 16 of 30: Bricks016  (2026-12-03 01:51:27)
+r1903 p17_bench30_bricks016_d2       acg_bricks016  2048  chain bpp  4.565  PSNR by level: 37.06  38.83  37.81  42.18  37.69  42.34    288s
+r1904 p17_bench30_bricks016_d2_seed1 acg_bricks016  2048  chain bpp  4.565  PSNR by level: 37.06  38.78  37.84  42.29  37.71  42.46    288s
+r1905 p17_bench30_bricks016_d2_seed2 acg_bricks016  2048  chain bpp  4.565  PSNR by level: 36.98  38.87  37.74  42.10  37.73  42.30    289s
+ASTC -exhaustive: 216 mixes written for acg_bricks016, 128 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0139 rtxntc_acg_bricks016_b1.67_seed1             chain bpp  1.805  PSNR by level: 35.01  37.62  37.52  34.28  41.74  41.76     15s  (Vulkan, no dithering)
+n0140 rtxntc_acg_bricks016_b2.5_seed1              chain bpp  2.701  PSNR by level: 36.67  39.61  37.04  36.76  38.55  33.92     13s  (Vulkan, no dithering)
+n0141 rtxntc_acg_bricks016_b3.75_seed1             chain bpp  4.034  PSNR by level: 38.38  41.29  38.48  38.95  40.46  37.24     15s  (Vulkan, no dithering)
+n0142 rtxntc_acg_bricks016_b5_seed1                chain bpp  5.368  PSNR by level: 39.57  42.16  39.69  40.83  42.19  37.69     19s  (Vulkan, no dithering)
+n0143 rtxntc_acg_bricks016_b6.67_seed1             chain bpp  7.128  PSNR by level: 40.89  43.00  40.74  43.28  43.97  40.44     19s  (Vulkan, no dithering)
+n0144 rtxntc_acg_bricks016_b10_seed1               chain bpp 10.701  PSNR by level: 43.21  44.13  43.05  46.79  46.60  42.72     18s  (Vulkan, no dithering)
+=== 17 of 30: Rust008  (2026-12-03 02:10:12)
+r1912 p17_bench30_rust008_d2         acg_rust008    2048  chain bpp  4.565  PSNR by level: 38.24  41.98  42.41  47.91  43.59  48.68    287s
+r1913 p17_bench30_rust008_d2_seed1   acg_rust008    2048  chain bpp  4.565  PSNR by level: 38.29  42.03  42.28  47.82  43.50  48.50    288s
+r1914 p17_bench30_rust008_d2_seed2   acg_rust008    2048  chain bpp  4.565  PSNR by level: 38.29  42.05  42.39  48.18  43.61  49.04    293s
+ASTC -exhaustive: 216 mixes written for acg_rust008, 135 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0145 rtxntc_acg_rust008_b1.67_seed1               chain bpp  1.805  PSNR by level: 35.00  39.20  42.03  41.93  48.23  49.41     15s  (Vulkan, no dithering)
+n0146 rtxntc_acg_rust008_b2.5_seed1                chain bpp  2.701  PSNR by level: 36.11  40.57  41.86  42.57  44.58  41.85     13s  (Vulkan, no dithering)
+n0147 rtxntc_acg_rust008_b3.75_seed1               chain bpp  4.034  PSNR by level: 37.46  41.94  42.52  44.61  46.39  43.81     15s  (Vulkan, no dithering)
+n0148 rtxntc_acg_rust008_b5_seed1                  chain bpp  5.368  PSNR by level: 38.64  42.79  42.36  46.07  47.88  45.08     19s  (Vulkan, no dithering)
+n0149 rtxntc_acg_rust008_b6.67_seed1               chain bpp  7.128  PSNR by level: 39.73  42.97  43.18  48.22  49.63  47.30     19s  (Vulkan, no dithering)
+n0150 rtxntc_acg_rust008_b10_seed1                 chain bpp 10.701  PSNR by level: 42.15  44.61  44.57  51.45  51.78  50.92     18s  (Vulkan, no dithering)
+=== 18 of 30: Asphalt026B  (2026-12-03 02:29:08)
+r1921 p17_bench30_asphalt026b_d2     acg_asphalt026b 2048  chain bpp  4.565  PSNR by level: 33.27  37.61  37.70  44.35  44.17  50.04    292s
+r1922 p17_bench30_asphalt026b_d2_seed1 acg_asphalt026b 2048  chain bpp  4.565  PSNR by level: 33.27  37.65  37.70  44.78  44.35  50.11    290s
+r1923 p17_bench30_asphalt026b_d2_seed2 acg_asphalt026b 2048  chain bpp  4.565  PSNR by level: 33.30  37.58  37.77  44.57  44.32  50.06    292s
+ASTC -exhaustive: 216 mixes written for acg_asphalt026b, 125 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0151 rtxntc_acg_asphalt026b_b1.67_seed1           chain bpp  1.805  PSNR by level: 27.32  31.87  33.76  36.33  46.45  47.64     15s  (Vulkan, no dithering)
+n0152 rtxntc_acg_asphalt026b_b2.5_seed1            chain bpp  2.701  PSNR by level: 28.71  33.36  35.10  40.01  42.06  41.83     13s  (Vulkan, no dithering)
+n0153 rtxntc_acg_asphalt026b_b3.75_seed1           chain bpp  4.034  PSNR by level: 30.43  35.37  35.62  42.05  43.48  42.68     15s  (Vulkan, no dithering)
+n0154 rtxntc_acg_asphalt026b_b5_seed1              chain bpp  5.368  PSNR by level: 31.88  36.29  36.25  43.25  44.27  43.83     19s  (Vulkan, no dithering)
+n0155 rtxntc_acg_asphalt026b_b6.67_seed1           chain bpp  7.128  PSNR by level: 33.10  36.49  34.56  44.19  45.68  44.49     20s  (Vulkan, no dithering)
+n0156 rtxntc_acg_asphalt026b_b10_seed1             chain bpp 10.701  PSNR by level: 37.05  38.79  39.47  48.22  49.80  48.97     18s  (Vulkan, no dithering)
+=== 19 of 30: Tiles135B  (2026-12-03 02:48:00)
+r1930 p17_bench30_tiles135b_d2       acg_tiles135b  2048  chain bpp  4.565  PSNR by level: 39.05  41.15  41.62  45.03  41.47  44.08    292s
+r1931 p17_bench30_tiles135b_d2_seed1 acg_tiles135b  2048  chain bpp  4.565  PSNR by level: 38.95  41.09  41.27  44.93  40.91  44.08    291s
+r1932 p17_bench30_tiles135b_d2_seed2 acg_tiles135b  2048  chain bpp  4.565  PSNR by level: 39.02  41.19  41.44  45.17  41.24  44.20    291s
+ASTC -exhaustive: 216 mixes written for acg_tiles135b, 108 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0157 rtxntc_acg_tiles135b_b1.67_seed1             chain bpp  1.805  PSNR by level: 36.91  39.68  39.47  38.24  43.02  42.40     15s  (Vulkan, no dithering)
+n0158 rtxntc_acg_tiles135b_b2.5_seed1              chain bpp  2.701  PSNR by level: 38.06  40.83  39.92  40.51  41.52  36.08     13s  (Vulkan, no dithering)
+n0159 rtxntc_acg_tiles135b_b3.75_seed1             chain bpp  4.034  PSNR by level: 40.00  42.67  41.28  43.22  43.89  38.74     15s  (Vulkan, no dithering)
+n0160 rtxntc_acg_tiles135b_b5_seed1                chain bpp  5.368  PSNR by level: 41.30  43.69  42.19  44.45  45.19  40.44     18s  (Vulkan, no dithering)
+n0161 rtxntc_acg_tiles135b_b6.67_seed1             chain bpp  7.128  PSNR by level: 42.50  44.47  43.12  46.26  46.23  42.10     19s  (Vulkan, no dithering)
+n0162 rtxntc_acg_tiles135b_b10_seed1               chain bpp 10.701  PSNR by level: 44.78  46.23  45.69  48.61  48.08  45.34     17s  (Vulkan, no dithering)
+=== 20 of 30: WoodFloor024  (2026-12-03 03:06:34)
+r1939 p17_bench30_woodfloor024_d2    acg_woodfloor024 2048  chain bpp  4.565  PSNR by level: 41.59  43.59  45.59  48.62  45.27  48.27    298s
+r1940 p17_bench30_woodfloor024_d2_seed1 acg_woodfloor024 2048  chain bpp  4.565  PSNR by level: 41.72  43.84  45.63  48.64  45.40  48.36    298s
+r1941 p17_bench30_woodfloor024_d2_seed2 acg_woodfloor024 2048  chain bpp  4.565  PSNR by level: 41.46  43.56  45.59  48.59  45.31  48.26    298s
+ASTC -exhaustive: 216 mixes written for acg_woodfloor024, 122 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0163 rtxntc_acg_woodfloor024_b1.67_seed1          chain bpp  1.805  PSNR by level: 40.14  42.32  41.99  41.23  46.20  47.17     15s  (Vulkan, no dithering)
+n0164 rtxntc_acg_woodfloor024_b2.5_seed1           chain bpp  2.701  PSNR by level: 41.76  44.11  43.10  45.27  46.13  42.53     13s  (Vulkan, no dithering)
+n0165 rtxntc_acg_woodfloor024_b3.75_seed1          chain bpp  4.034  PSNR by level: 43.75  46.00  44.85  47.21  48.08  44.46     15s  (Vulkan, no dithering)
+n0166 rtxntc_acg_woodfloor024_b5_seed1             chain bpp  5.368  PSNR by level: 44.98  46.97  45.87  48.91  49.28  46.12     18s  (Vulkan, no dithering)
+n0167 rtxntc_acg_woodfloor024_b6.67_seed1          chain bpp  7.128  PSNR by level: 45.68  46.73  46.21  49.99  50.26  48.39     19s  (Vulkan, no dithering)
+n0168 rtxntc_acg_woodfloor024_b10_seed1            chain bpp 10.701  PSNR by level: 47.77  48.88  48.35  52.15  51.97  49.93     17s  (Vulkan, no dithering)
+  CHECK: ntc-cli reports 48.33 dB for level 0, this script measures 47.77 dB
+=== 21 of 30: Ground094B  (2026-12-03 03:25:44)
+r1948 p17_bench30_ground094b_d2      acg_ground094b 2048  chain bpp  4.565  PSNR by level: 41.05  43.99  45.73  49.20  43.51  47.08    298s
+r1949 p17_bench30_ground094b_d2_seed1 acg_ground094b 2048  chain bpp  4.565  PSNR by level: 41.03  43.91  45.87  49.29  43.39  47.10    298s
+r1950 p17_bench30_ground094b_d2_seed2 acg_ground094b 2048  chain bpp  4.565  PSNR by level: 40.99  43.88  45.76  49.17  43.32  46.87    299s
+ASTC -exhaustive: 216 mixes written for acg_ground094b, 114 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0169 rtxntc_acg_ground094b_b1.67_seed1            chain bpp  1.805  PSNR by level: 39.57  43.56  44.59  43.96  46.60  45.92     15s  (Vulkan, no dithering)
+n0170 rtxntc_acg_ground094b_b2.5_seed1             chain bpp  2.701  PSNR by level: 40.86  44.89  44.93  44.94  45.89  37.22     13s  (Vulkan, no dithering)
+n0171 rtxntc_acg_ground094b_b3.75_seed1            chain bpp  4.034  PSNR by level: 42.52  45.95  45.80  46.83  47.77  39.69     15s  (Vulkan, no dithering)
+n0172 rtxntc_acg_ground094b_b5_seed1               chain bpp  5.368  PSNR by level: 43.68  46.65  46.34  48.04  48.87  40.94     18s  (Vulkan, no dithering)
+n0173 rtxntc_acg_ground094b_b6.67_seed1            chain bpp  7.128  PSNR by level: 44.72  47.11  47.14  49.99  50.37  42.50     19s  (Vulkan, no dithering)
+n0174 rtxntc_acg_ground094b_b10_seed1              chain bpp 10.701  PSNR by level: 47.00  48.97  48.14  52.29  51.40  47.61     17s  (Vulkan, no dithering)
+  CHECK: ntc-cli reports 47.53 dB for level 0, this script measures 47.00 dB
+=== 22 of 30: Tiles108  (2026-12-03 03:44:45)
+r1957 p17_bench30_tiles108_d2        acg_tiles108   2048  chain bpp  4.565  PSNR by level: 46.09  49.47  52.15  55.20  52.55  54.44    298s
+r1958 p17_bench30_tiles108_d2_seed1  acg_tiles108   2048  chain bpp  4.565  PSNR by level: 45.77  48.99  51.85  54.69  52.76  54.42    298s
+r1959 p17_bench30_tiles108_d2_seed2  acg_tiles108   2048  chain bpp  4.565  PSNR by level: 46.07  49.19  52.03  55.07  52.57  54.02    298s
+ASTC -exhaustive: 216 mixes written for acg_tiles108, 47 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0175 rtxntc_acg_tiles108_b1.67_seed1              chain bpp  1.805  PSNR by level: 44.28  47.47  47.68  47.10  47.39  47.97     15s  (Vulkan, no dithering)
+n0176 rtxntc_acg_tiles108_b2.5_seed1               chain bpp  2.701  PSNR by level: 45.82  49.94  49.10  50.18  50.05  47.40     13s  (Vulkan, no dithering)
+n0177 rtxntc_acg_tiles108_b3.75_seed1              chain bpp  4.034  PSNR by level: 47.21  50.98  49.39  50.84  50.82  47.05     15s  (Vulkan, no dithering)
+n0178 rtxntc_acg_tiles108_b5_seed1                 chain bpp  5.368  PSNR by level: 48.41  51.23  49.72  51.71  51.58  47.71     18s  (Vulkan, no dithering)
+n0179 rtxntc_acg_tiles108_b6.67_seed1              chain bpp  7.128  PSNR by level: 48.84  51.19  50.35  52.71  52.19  46.85     19s  (Vulkan, no dithering)
+n0180 rtxntc_acg_tiles108_b10_seed1                chain bpp 10.701  PSNR by level: 51.19  53.16  51.72  54.17  52.56  48.70     17s  (Vulkan, no dithering)
+=== 23 of 30: Fabric081A  (2026-12-03 04:02:35)
+r1966 p17_bench30_fabric081a_d2      acg_fabric081a 2048  chain bpp  4.565  PSNR by level: 41.69  45.20  47.82  51.76  50.96  53.94    298s
+r1967 p17_bench30_fabric081a_d2_seed1 acg_fabric081a 2048  chain bpp  4.565  PSNR by level: 41.64  45.14  47.39  51.44  50.86  53.92    298s
+r1968 p17_bench30_fabric081a_d2_seed2 acg_fabric081a 2048  chain bpp  4.565  PSNR by level: 41.78  45.21  47.71  51.50  50.84  54.01    299s
+ASTC -exhaustive: 216 mixes written for acg_fabric081a, 130 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0181 rtxntc_acg_fabric081a_b1.67_seed1            chain bpp  1.805  PSNR by level: 38.85  41.04  42.13  43.96  47.27  47.84     15s  (Vulkan, no dithering)
+n0182 rtxntc_acg_fabric081a_b2.5_seed1             chain bpp  2.701  PSNR by level: 41.62  44.14  44.67  45.70  47.34  47.96     13s  (Vulkan, no dithering)
+n0183 rtxntc_acg_fabric081a_b3.75_seed1            chain bpp  4.034  PSNR by level: 42.51  44.49  44.58  47.98  47.83  49.07     15s  (Vulkan, no dithering)
+  CHECK: ntc-cli reports 43.05 dB for level 0, this script measures 42.51 dB
+n0184 rtxntc_acg_fabric081a_b5_seed1               chain bpp  5.368  PSNR by level: 43.50  45.62  45.33  49.35  49.08  50.74     19s  (Vulkan, no dithering)
+  CHECK: ntc-cli reports 44.07 dB for level 0, this script measures 43.50 dB
+n0185 rtxntc_acg_fabric081a_b6.67_seed1            chain bpp  7.128  PSNR by level: 44.26  45.54  45.52  50.43  50.13  51.50     19s  (Vulkan, no dithering)
+n0186 rtxntc_acg_fabric081a_b10_seed1              chain bpp 10.701  PSNR by level: 46.93  48.33  47.41  52.29  52.44  52.51     17s  (Vulkan, no dithering)
+  CHECK: ntc-cli reports 47.85 dB for level 0, this script measures 46.93 dB
+=== 24 of 30: WoodChips001  (2026-12-03 04:21:52)
+r1975 p17_bench30_woodchips001_d2    acg_woodchips001 2048  chain bpp  4.565  PSNR by level: 33.49  35.08  33.74  37.64  32.84  37.88    298s
+r1976 p17_bench30_woodchips001_d2_seed1 acg_woodchips001 2048  chain bpp  4.565  PSNR by level: 33.37  35.04  33.49  37.43  32.40  37.81    299s
+r1977 p17_bench30_woodchips001_d2_seed2 acg_woodchips001 2048  chain bpp  4.565  PSNR by level: 33.45  35.05  33.58  37.37  32.43  37.86    300s
+ASTC -exhaustive: 216 mixes written for acg_woodchips001, 134 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0187 rtxntc_acg_woodchips001_b1.67_seed1          chain bpp  1.805  PSNR by level: 30.36  32.95  32.25  30.06  37.58  38.81     15s  (Vulkan, no dithering)
+n0188 rtxntc_acg_woodchips001_b2.5_seed1           chain bpp  2.701  PSNR by level: 32.45  34.96  32.92  29.06  32.69  31.10     13s  (Vulkan, no dithering)
+n0189 rtxntc_acg_woodchips001_b3.75_seed1          chain bpp  4.034  PSNR by level: 34.54  36.72  34.47  32.58  34.89  34.04     15s  (Vulkan, no dithering)
+n0190 rtxntc_acg_woodchips001_b5_seed1             chain bpp  5.368  PSNR by level: 35.59  37.66  35.64  34.09  36.56  35.40     19s  (Vulkan, no dithering)
+n0191 rtxntc_acg_woodchips001_b6.67_seed1          chain bpp  7.128  PSNR by level: 37.11  39.14  36.95  37.96  39.43  38.95     19s  (Vulkan, no dithering)
+n0192 rtxntc_acg_woodchips001_b10_seed1            chain bpp 10.701  PSNR by level: 39.92  41.09  39.84  42.74  42.97  43.05     17s  (Vulkan, no dithering)
+=== 25 of 30: PaintedBricks003  (2026-12-03 04:41:13)
+r1984 p17_bench30_paintedbricks003_d2 acg_paintedbricks003 2048  chain bpp  4.565  PSNR by level: 40.66  43.60  43.84  49.79  45.97  51.86    298s
+r1985 p17_bench30_paintedbricks003_d2_seed1 acg_paintedbricks003 2048  chain bpp  4.565  PSNR by level: 40.56  43.55  43.76  49.37  46.08  51.43    298s
+r1986 p17_bench30_paintedbricks003_d2_seed2 acg_paintedbricks003 2048  chain bpp  4.565  PSNR by level: 40.55  43.57  43.70  49.41  45.80  51.53    301s
+ASTC -exhaustive: 216 mixes written for acg_paintedbricks003, 95 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0193 rtxntc_acg_paintedbricks003_b1.67_seed1      chain bpp  1.805  PSNR by level: 35.06  38.93  39.99  39.72  50.26  51.07     15s  (Vulkan, no dithering)
+n0194 rtxntc_acg_paintedbricks003_b2.5_seed1       chain bpp  2.701  PSNR by level: 36.73  40.64  40.57  45.02  46.59  46.31     13s  (Vulkan, no dithering)
+n0195 rtxntc_acg_paintedbricks003_b3.75_seed1      chain bpp  4.034  PSNR by level: 38.91  42.44  41.60  47.68  48.98  48.43     15s  (Vulkan, no dithering)
+n0196 rtxntc_acg_paintedbricks003_b5_seed1         chain bpp  5.368  PSNR by level: 40.50  43.38  42.33  49.28  50.32  50.27     18s  (Vulkan, no dithering)
+n0197 rtxntc_acg_paintedbricks003_b6.67_seed1      chain bpp  7.128  PSNR by level: 41.77  43.56  42.96  51.09  52.38  51.82     19s  (Vulkan, no dithering)
+n0198 rtxntc_acg_paintedbricks003_b10_seed1        chain bpp 10.701  PSNR by level: 46.31  46.84  46.34  54.12  54.84  55.17     17s  (Vulkan, no dithering)
+  CHECK: ntc-cli reports 46.90 dB for level 0, this script measures 46.31 dB
+=== 26 of 30: Tiles114  (2026-12-03 04:59:55)
+r1993 p17_bench30_tiles114_d2        acg_tiles114   2048  chain bpp  4.565  PSNR by level: 39.59  41.85  42.54  45.74  40.48  44.06    298s
+r1994 p17_bench30_tiles114_d2_seed1  acg_tiles114   2048  chain bpp  4.565  PSNR by level: 39.42  41.40  42.46  45.30  40.36  43.63    298s
+r1995 p17_bench30_tiles114_d2_seed2  acg_tiles114   2048  chain bpp  4.565  PSNR by level: 39.32  41.53  42.28  45.51  40.41  43.22    298s
+ASTC -exhaustive: 216 mixes written for acg_tiles114, 115 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0199 rtxntc_acg_tiles114_b1.67_seed1              chain bpp  1.805  PSNR by level: 40.53  42.67  42.56  40.18  43.34  43.25     15s  (Vulkan, no dithering)
+n0200 rtxntc_acg_tiles114_b2.5_seed1               chain bpp  2.701  PSNR by level: 41.59  43.90  42.66  40.98  41.88  36.24     13s  (Vulkan, no dithering)
+n0201 rtxntc_acg_tiles114_b3.75_seed1              chain bpp  4.034  PSNR by level: 42.68  44.92  43.46  43.44  43.51  37.05     15s  (Vulkan, no dithering)
+n0202 rtxntc_acg_tiles114_b5_seed1                 chain bpp  5.368  PSNR by level: 43.63  45.72  44.11  44.76  44.21  39.54     18s  (Vulkan, no dithering)
+  CHECK: ntc-cli reports 44.14 dB for level 0, this script measures 43.63 dB
+n0203 rtxntc_acg_tiles114_b6.67_seed1              chain bpp  7.128  PSNR by level: 44.57  46.56  45.16  45.84  45.39  42.23     19s  (Vulkan, no dithering)
+n0204 rtxntc_acg_tiles114_b10_seed1                chain bpp 10.701  PSNR by level: 45.69  46.96  45.76  48.39  48.26  46.02     17s  (Vulkan, no dithering)
+  CHECK: ntc-cli reports 46.51 dB for level 0, this script measures 45.69 dB
+=== 27 of 30: Rocks020  (2026-12-03 05:18:56)
+r2002 p17_bench30_rocks020_d2        acg_rocks020   2048  chain bpp  4.565  PSNR by level: 31.23  34.10  32.87  38.40  31.75  37.51    297s
+r2003 p17_bench30_rocks020_d2_seed1  acg_rocks020   2048  chain bpp  4.565  PSNR by level: 31.15  33.96  32.81  38.56  31.66  37.84    298s
+r2004 p17_bench30_rocks020_d2_seed2  acg_rocks020   2048  chain bpp  4.565  PSNR by level: 31.10  33.98  32.83  38.45  31.78  37.62    298s
+ASTC -exhaustive: 216 mixes written for acg_rocks020, 123 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0205 rtxntc_acg_rocks020_b1.67_seed1              chain bpp  1.805  PSNR by level: 28.25  31.50  32.14  30.34  38.52  38.65     15s  (Vulkan, no dithering)
+n0206 rtxntc_acg_rocks020_b2.5_seed1               chain bpp  2.701  PSNR by level: 29.70  33.58  32.32  33.01  35.23  29.76     13s  (Vulkan, no dithering)
+n0207 rtxntc_acg_rocks020_b3.75_seed1              chain bpp  4.034  PSNR by level: 31.24  34.96  33.36  35.60  37.09  32.56     15s  (Vulkan, no dithering)
+n0208 rtxntc_acg_rocks020_b5_seed1                 chain bpp  5.368  PSNR by level: 32.42  36.01  33.93  37.95  38.88  34.91     19s  (Vulkan, no dithering)
+n0209 rtxntc_acg_rocks020_b6.67_seed1              chain bpp  7.128  PSNR by level: 33.79  36.91  35.07  40.39  41.25  37.15     19s  (Vulkan, no dithering)
+n0210 rtxntc_acg_rocks020_b10_seed1                chain bpp 10.701  PSNR by level: 36.27  38.26  37.32  43.08  43.00  40.58     17s  (Vulkan, no dithering)
+=== 28 of 30: DiamondPlate006A  (2026-12-03 05:38:03)
+r2011 p17_bench30_diamondplate006a_d2 acg_diamondplate006a 2048  chain bpp  4.565  PSNR by level: 44.31  45.58  45.91  49.66  43.20  47.52    298s
+r2012 p17_bench30_diamondplate006a_d2_seed1 acg_diamondplate006a 2048  chain bpp  4.565  PSNR by level: 44.29  45.59  45.77  49.45  43.23  47.61    297s
+r2013 p17_bench30_diamondplate006a_d2_seed2 acg_diamondplate006a 2048  chain bpp  4.565  PSNR by level: 44.26  45.58  45.95  49.59  43.64  47.59    299s
+ASTC -exhaustive: 216 mixes written for acg_diamondplate006a, 111 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0211 rtxntc_acg_diamondplate006a_b1.67_seed1      chain bpp  1.805  PSNR by level: 44.53  46.30  45.39  43.21  46.81  47.59     15s  (Vulkan, no dithering)
+n0212 rtxntc_acg_diamondplate006a_b2.5_seed1       chain bpp  2.701  PSNR by level: 46.17  48.03  46.12  43.45  44.78  40.69     13s  (Vulkan, no dithering)
+n0213 rtxntc_acg_diamondplate006a_b3.75_seed1      chain bpp  4.034  PSNR by level: 48.09  49.68  47.49  45.97  47.05  45.57     15s  (Vulkan, no dithering)
+  CHECK: ntc-cli reports 48.70 dB for level 0, this script measures 48.09 dB
+n0214 rtxntc_acg_diamondplate006a_b5_seed1         chain bpp  5.368  PSNR by level: 49.18  50.57  48.53  47.50  49.09  47.00     18s  (Vulkan, no dithering)
+  CHECK: ntc-cli reports 49.79 dB for level 0, this script measures 49.18 dB
+n0215 rtxntc_acg_diamondplate006a_b6.67_seed1      chain bpp  7.128  PSNR by level: 49.85  50.90  48.96  49.69  50.25  49.52     19s  (Vulkan, no dithering)
+  CHECK: ntc-cli reports 50.60 dB for level 0, this script measures 49.85 dB
+n0216 rtxntc_acg_diamondplate006a_b10_seed1        chain bpp 10.701  PSNR by level: 51.43  51.82  50.65  53.84  53.30  54.83     17s  (Vulkan, no dithering)
+  CHECK: ntc-cli reports 52.43 dB for level 0, this script measures 51.43 dB
+=== 29 of 30: Tiles136C  (2026-12-03 05:57:00)
+r2020 p17_bench30_tiles136c_d2       acg_tiles136c  2048  chain bpp  4.565  PSNR by level: 37.94  40.10  40.73  44.85  40.29  43.50    298s
+r2021 p17_bench30_tiles136c_d2_seed1 acg_tiles136c  2048  chain bpp  4.565  PSNR by level: 37.88  40.03  40.64  44.70  39.96  43.07    298s
+r2022 p17_bench30_tiles136c_d2_seed2 acg_tiles136c  2048  chain bpp  4.565  PSNR by level: 37.77  40.00  40.57  44.66  40.07  43.46    298s
+ASTC -exhaustive: 216 mixes written for acg_tiles136c, 116 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0217 rtxntc_acg_tiles136c_b1.67_seed1             chain bpp  1.805  PSNR by level: 36.35  38.72  39.31  37.68  44.44  44.60     15s  (Vulkan, no dithering)
+n0218 rtxntc_acg_tiles136c_b2.5_seed1              chain bpp  2.701  PSNR by level: 37.56  40.28  39.09  41.02  41.97  35.28     13s  (Vulkan, no dithering)
+n0219 rtxntc_acg_tiles136c_b3.75_seed1             chain bpp  4.034  PSNR by level: 39.21  42.08  40.53  43.40  44.38  38.27     15s  (Vulkan, no dithering)
+n0220 rtxntc_acg_tiles136c_b5_seed1                chain bpp  5.368  PSNR by level: 40.35  43.11  41.27  44.89  45.57  40.09     18s  (Vulkan, no dithering)
+n0221 rtxntc_acg_tiles136c_b6.67_seed1             chain bpp  7.128  PSNR by level: 41.42  43.48  42.36  46.79  46.92  42.74     19s  (Vulkan, no dithering)
+n0222 rtxntc_acg_tiles136c_b10_seed1               chain bpp 10.701  PSNR by level: 43.50  45.08  44.50  48.89  48.66  46.89     17s  (Vulkan, no dithering)
+=== 30 of 30: Tiles135C  (2026-12-03 06:16:04)
+r2029 p17_bench30_tiles135c_d2       acg_tiles135c  2048  chain bpp  4.565  PSNR by level: 37.03  39.32  39.63  43.56  38.86  42.54    298s
+r2030 p17_bench30_tiles135c_d2_seed1 acg_tiles135c  2048  chain bpp  4.565  PSNR by level: 36.86  39.20  39.28  43.29  38.80  42.12    298s
+r2031 p17_bench30_tiles135c_d2_seed2 acg_tiles135c  2048  chain bpp  4.565  PSNR by level: 36.92  39.28  39.46  43.40  38.84  42.35    298s
+ASTC -exhaustive: 216 mixes written for acg_tiles135c, 113 s
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+n0223 rtxntc_acg_tiles135c_b1.67_seed1             chain bpp  1.805  PSNR by level: 35.29  37.90  38.09  36.68  43.19  43.72     15s  (Vulkan, no dithering)
+n0224 rtxntc_acg_tiles135c_b2.5_seed1              chain bpp  2.701  PSNR by level: 36.60  39.37  37.93  39.86  40.91  35.88     13s  (Vulkan, no dithering)
+n0225 rtxntc_acg_tiles135c_b3.75_seed1             chain bpp  4.034  PSNR by level: 38.30  41.04  39.42  42.47  43.27  38.74     15s  (Vulkan, no dithering)
+n0226 rtxntc_acg_tiles135c_b5_seed1                chain bpp  5.368  PSNR by level: 39.57  42.14  40.32  44.00  45.11  40.39     18s  (Vulkan, no dithering)
+n0227 rtxntc_acg_tiles135c_b6.67_seed1             chain bpp  7.128  PSNR by level: 40.72  42.69  41.25  45.64  46.08  41.45     19s  (Vulkan, no dithering)
+n0228 rtxntc_acg_tiles135c_b10_seed1               chain bpp 10.701  PSNR by level: 42.88  44.43  43.99  48.48  48.08  44.37     17s  (Vulkan, no dithering)
+=== end (2026-12-03 06:35:04). Failed steps: none

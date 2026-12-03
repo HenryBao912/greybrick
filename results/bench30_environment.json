@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-02 to 2026-12-03",
+ "what": "The PC on which experiments/p17_bench30.py made the 30-material benchmark: records r1767 to r2037 of results/runs.jsonl, records n0049 to n0228 of results/rtxntc_runs.jsonl, and results/bench30_astc_mixes.json.",
+ "gpu": "NVIDIA GeForce RTX 4080, 16376 MiB",
+ "gpu_driver": "621.40",
+ "cpu": "AMD Ryzen 9 7900X 12-Core Processor",
+ "memory_gb": 63.1,
+ "os": "Microsoft Windows 11 Pro 10.0.26200",
+ "python": "3.12.10",
+ "torch": "2.15.0+cu132 (the CUDA 13.2 wheel; device cuda:0 in each codec A record)",
+ "numpy": "2.5.4",
+ "pillow": "13.0.0",
+ "matplotlib": "3.11.2",
+ "astcenc": "astcenc v5.7.1, 64-bit avx2+popcnt+f16c; astcenc-avx2.exe from astcenc-5.7.1-windows-x64.zip of the ARM-software/astc-encoder release, zip SHA-256 117ed7cc2b0cc4f3d5774eaa1bde3a2ba75695c2f490e84e4a08d1726c963db8, copied to tools/astcenc/bin/astcenc.exe",
+ "ntc_cli_version": "LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54 (the build of results/rtxntc_environment.json, not built again)",
+ "parity_checks_before_the_benchmark": {
+  "codec_a": "r1767 p17_parity_hutong2k_d2, the headline recipe on the hutong wall with seed 0, against the Mac record r1049: the same 2,393,428 bytes; level 0 33.9244 dB against 33.9441 dB (-0.020 dB); levels 1 to 5 differ by -0.028, +0.002, -0.135, +0.069 and -0.093 dB; 303.1 s against 275.4 s on the Mac.",
+  "astc": "The mix 10x10 10x10 12x12 of the hutong wall, encoded on this PC: the same 14,501,248 bits and +0.0000 dB on each of the six levels against results/astc_exhaustive_mixes.json. Command: python experiments/p17_bench30.py astc-parity. It writes no record.",
+  "reports": "scripts/headline_report.py and scripts/rtxntc_report.py made their committed tables again with no difference (git diff empty after the line ends were set back to LF).",
+  "report_rules": "The function against_astc of scripts/bench30_report.py gives the numbers of results/headline_report.json (24 rows) and results/rtxntc_report.json (48 rows) with a largest difference of 0.00."
+ },
+ "run": {
+  "command": "NTC_CLI=C:/RTXNTC/bin/windows-x64/ntc-cli.exe .venv/Scripts/python -u experiments/p17_bench30.py >> results/logs/p17_bench30.log",
+  "order": "Material by material in the order of textures/bench30/selection.json; for each material ASTC, then codec A seeds 0, 1, 2, then RTXNTC.",
+  "test_run_before": "A run with SKIP=a on Leather034D only (2026-12-02 20:27:00 to 20:31:24) made the ASTC records r1768 to r1773 and the RTXNTC records n0049 to n0054. The full run found them and did not make them again. The output of that test run is not in results/logs/p17_bench30.log.",
+  "wall_time": "10 h 3 min for the full run (2026-12-02 20:31:36 to 2026-12-03 06:35:04), plus 4 min for the test run.",
+  "codec_a_seconds_per_run": "training time in each record: 286.8 smallest, 299.1 median, 409.4 largest; 28,107 s (7.8 h) for the 90 runs. The two longest are r1797 (409.4 s) and r1804 (401.3 s).",
+  "astc_seconds_per_material": "all encodes of one material, 12 threads: 46.6 smallest (Tiles108), 126.2 median, 147.1 largest; 3,702 s (1.0 h) for the 30 materials.",
+  "rtxntc_seconds_per_run": "the field seconds of each record: 13.0 smallest, 17.5 median, 56.7 largest; 3,637 s (1.0 h) for the 180 runs.",
+  "failures": 0,
+  "restarts": 0
+ },
+ "selection": "The download (scripts/fetch_assets.py) gave no new replacement. textures/bench30/selection.json was not changed. Its one replacement, Tiles130 to Rust008, was committed before this benchmark.",
+ "notes": [
+  "The 16 CHECK lines in results/logs/p17_bench30.log compare the measured level 0 of an RTXNTC run with the number that ntc-cli prints for INT8 weights. The scored decode (Vulkan, no dithering) uses the FP8 weights. Against the FP8 number of ntc-cli the measured level 0 of the 180 runs differs by 0.02 dB in the median and by 0.38 dB at most (DiamondPlate006A at the 10 rate, 51.4 dB, where the rounding to 8 bits counts). No score uses the INT8 number.",
+  "Codec A on CUDA is not bit-equal to codec A on MPS: see the parity check. The stored size is equal.",
+  "The selection file has no category for Rust008. scripts/bench30_report.py uses Rust, the displayCategory that ambientcg.com lists for it.",
+  "results/runs.jsonl has two run ids that occur two times (r0937 and r1039). They are from the Mac records and were there before this benchmark. The ids r1767 to r2037 are equal to their line numbers.",
+  "The driver calls SetThreadExecutionState to keep the PC awake during the run (the PC sleeps after 2 hours with no input). No power setting was changed.",
+  "RTXNTC has one seed per rate. Codec A has three seeds."
+ ],
+ "code_changes": [
+  "ntc/run.py (the one change to existing code): log_run locks results/runs.jsonl with msvcrt.locking when the module fcntl is not there (Windows), and opens the file with newline=\"\\n\" so that a record has the same line end on Windows as on the Mac. On the Mac the code path is the same as before (fcntl.flock).",
+  "experiments/p17_bench30.py (new): the driver. Codec A with the configuration of experiments/p12_6_chain_decay.py (the d2 row), ASTC with the method of experiments/p13_5_exhaustive_frontier.py, RTXNTC through scripts/rtxntc_compare.py. A step that has its record is not made again.",
+  "scripts/bench30_report.py (new): the table and results/bench30_report.json. It imports LEVEL, interp and bpp_reaching from scripts/rtxntc_report.py.",
+  "No change to scripts/rtxntc_compare.py, scripts/headline_report.py, scripts/rtxntc_report.py, ntc/astc.py or ntc/mip_run.py."
+ ]
+}
