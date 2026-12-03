@@ -1,8 +1,15 @@
 # Greybrick: a small neural texture codec, measured against ASTC
 
-A PBR material (color, normal, roughness, AO) is stored as one grid of 2-bit numbers plus a tiny neural network that turns them back into all eight channels. This repo trains that codec in PyTorch, measures it against ASTC on memory, quality and decode cost, and runs it in Metal shaders on a laptop and on an iPhone, and in a Unity scene.
+I built a photoreal Unreal environment, Hutong After Rain, and its textures were many and large. That is why I started to look at texture compression. This repo is a small rebuild of NVIDIA's neural texture compression, done to find out what the idea costs and where it stops paying. I had no machine learning experience before it, so it is also a learning project. The brick wall from that scene is the first material here.
 
-It is a scaled-down rebuild of the design in NVIDIA's neural texture compression paper, done to find out what the idea costs and where it stops paying. The numbers below include the ones that go against it.
+How it works: a PBR material (color, normal, roughness, AO) is stored as one grid of 2-bit numbers plus a tiny neural network that turns them back into all eight channels. The repo trains that codec in PyTorch, measures it against ASTC on memory, quality and decode cost and against NVIDIA's RTXNTC on quality per bit, and runs it in Metal shaders on a laptop and on an iPhone, and in a Unity scene. The numbers below include the ones that go against it.
+
+Two things surprised me:
+
+- My own test set flattered me. On the eight materials I developed on, the codec looked level with RTXNTC. On 30 materials it had never seen, it lost.
+- Less data on disk is not less GPU memory. The files are half the size of ASTC, but in the Unity scene the texel cache takes the saving back with up to eight materials.
+
+Next: beat RTXNTC. On the 30-material benchmark it is 0.8 dB ahead of this codec at the same memory, and the loss is on the easy materials. That is the current work.
 
 The code, the tables and the figures call the main design "codec A". "Codec B" is a second design, kept as a negative result.
 
