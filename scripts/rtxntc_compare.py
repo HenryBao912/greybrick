@@ -62,6 +62,12 @@ Other modes:
                                    roughness.png, ao.png, and mips/<map>.01.png ...) and print the rows
   --generate-mips        let ntc-cli make levels 1 and above from level 0 with its own filter. The levels are still
                          scored against our reference chain, so this is a harder test for it. Off by default.
+  --int8                 score each .ntc file two times through the same Vulkan path: with CoopVec (the tool prints
+                         "CoopVec [Y]" and decodes with the FP8 network weights of the file) and with --no-coopVec
+                         ("CoopVec [N]", the INT8 weights). A .ntc file holds both sets of weights. The records go to
+                         results/rtxntc_int8_runs.jsonl (ids i0001, ...), not to results/rtxntc_runs.jsonl, and the
+                         logs to results/logs/<name>_int8.log. The top-level numbers of a record are the FP8 score, in
+                         the form of the other file; the INT8 score is under "int8". Work folder: out/rtxntc_int8.
 """
 import argparse
 import glob
@@ -84,6 +90,7 @@ from ntc.data import SLICES, load_material, renormalize_u8  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, "results", "rtxntc_runs.jsonl")
+LOG_INT8 = os.path.join(ROOT, "results", "rtxntc_int8_runs.jsonl")
 LOG_DIR = os.path.join(ROOT, "results", "logs")
 MATERIALS = ["hutong_wall", "acg_tiles101", "acg_ground054", "acg_woodfloor051", "acg_fabric061", "acg_rock035",
              "acg_bark012", "standin_bricks"]
@@ -220,20 +227,22 @@ def commands_for(tool, manifest, ntc_file, folder, bpp, seed, steps, generate_mi
     save = ["--saveImages", None, "--saveMips", "--imageFormat", "png", "--bcFormat", "none"]
     vk = [tool, "--vk", "--loadCompressed", ntc_file] + save + ["--no-dithering"]
     cuda = [tool, "--loadCompressed", ntc_file, "--decompress"] + save
+    vk_int8 = vk + ["--no-coopVec"]  # without CoopVec the Vulkan path decodes with the INT8 weights
     vk[vk.index(None)] = folder + "_vk"
+    vk_int8[vk_int8.index(None)] = folder + "_vk_int8"
     cuda[cuda.index(None)] = folder + "_cuda"
-    return compress, vk, cuda
+    return compress, vk, cuda, vk_int8
 
 
-def next_id():
-    count = sum(1 for _ in open(LOG)) if os.path.exists(LOG) else 0
-    return "n%04d" % (count + 1)
+def next_id(log=LOG):
+    count = sum(1 for _ in open(log)) if os.path.exists(log) else 0
+    return ("i%04d" if log == LOG_INT8 else "n%04d") % (count + 1)
 
 
-def done_names():
-    if not os.path.exists(LOG):
+def done_names(log=LOG):
+    if not os.path.exists(log):
         return set()
-    return {json.loads(line)["name"] for line in open(LOG) if line.strip()}
+    return {json.loads(line)["name"] for line in open(log) if line.strip()}
 
 
 def run_name(args, material, bpp, seed):
@@ -246,19 +255,23 @@ def one_run(args, material, mips, manifest, bpp, seed, version):
     name = run_name(args, material, bpp, seed)
     work = os.path.join(args.work, material)
     ntc_file = os.path.join(work, name + ".ntc")
-    compress, vk, cuda = commands_for(args.tool, manifest, ntc_file, os.path.join(work, name), bpp, seed, args.steps, args.generate_mips)
+    compress, vk, cuda, vk_int8 = commands_for(args.tool, manifest, ntc_file, os.path.join(work, name), bpp, seed, args.steps,
+                                               args.generate_mips)
+    decodes = (("vk", vk), ("cuda", cuda)) + ((("vk_int8", vk_int8),) if args.int8 else ())
+    log = LOG_INT8 if args.int8 else LOG
     if args.dry_run:
-        for c in (compress, vk, cuda):
+        for c in (compress,) + tuple(c for _, c in decodes):
             print(" ".join(c))
         return
     log_lines = []
     code, out, seconds = run_tool(compress, log_lines)
-    rows, decode_seconds = {}, {}
+    rows, decode_seconds, coopvec = {}, {}, {}
     if code == 0 and os.path.exists(ntc_file):
-        for kind, command in (("vk", vk), ("cuda", cuda)):
+        for kind, command in decodes:
             folder = command[command.index("--saveImages") + 1]
             shutil.rmtree(folder, ignore_errors=True)
-            c2, _, s2 = run_tool(command, log_lines)
+            c2, out2, s2 = run_tool(command, log_lines)
+            coopvec[kind] = find(r"CoopVec \[(\w)\]", out2)
             decoded = load_decoded(folder, len(mips)) if c2 == 0 else []
             if len(decoded) >= min(REPORT_LEVELS, len(mips)) and all(d.shape == m.shape for d, m in zip(decoded, mips)):
                 rows[kind] = level_rows(mips, decoded)
@@ -266,17 +279,22 @@ def one_run(args, material, mips, manifest, bpp, seed, version):
             if not args.keep_images:
                 shutil.rmtree(folder, ignore_errors=True)
     os.makedirs(LOG_DIR, exist_ok=True)
-    with open(os.path.join(LOG_DIR, name + ".log"), "w") as f:
+    log_name = name + ("_int8" if args.int8 else "")
+    with open(os.path.join(LOG_DIR, log_name + ".log"), "w") as f:
         f.write("\n".join(log_lines))
     if not rows:
-        print("FAILED %s: see results/logs/%s.log" % (name, name))
+        print("FAILED %s: see results/logs/%s.log" % (name, log_name))
+        return
+    if args.int8 and not ("vk" in rows and "vk_int8" in rows and coopvec.get("vk") == "Y" and coopvec.get("vk_int8") == "N"):
+        # Both scores must come from the Vulkan path, one with CoopVec and one without. No record otherwise.
+        print("FAILED %s: no pair of Vulkan decodes (CoopVec printed: %s): see results/logs/%s.log" % (name, coopvec, log_name))
         return
     kind = "vk" if "vk" in rows else "cuda"
     sizes = container_sizes(ntc_file)
     counted = sizes["data_bytes"] if sizes["data_bytes"] else sizes["file_bytes"]
     report = parse_report(out)
     rec = {
-        "run_id": next_id(), "time": time.strftime("%Y-%m-%d %H:%M:%S"), "method": "rtxntc", "name": name, "material": material,
+        "run_id": next_id(log), "time": time.strftime("%Y-%m-%d %H:%M:%S"), "method": "rtxntc", "name": name, "material": material,
         "resolution": size, "mip": "full chain; top-level metrics are level 0",
         "mip_source": "made by ntc-cli (--generateMips), scored against our reference chain" if args.generate_mips
                       else "our reference chain (the rule of ntc.mips.build_mips), all %d levels given to ntc-cli" % len(mips),
@@ -286,14 +304,22 @@ def one_run(args, material, mips, manifest, bpp, seed, version):
         **sizes, "bpp_whole_file": metrics.bpp(sizes["file_bytes"] * 8, size, size), "seconds": round(seconds, 1),
         "decode": "Vulkan, no dithering" if kind == "vk" else "CUDA, dithered 8-bit output",
         **{key: val for key, val in rows[kind][0].items() if key not in ("level", "size")}, "mips": rows[kind],
-        "mips_other_decode": {k: v for k, v in rows.items() if k != kind}, "decode_seconds": decode_seconds,
+        "mips_other_decode": {k: v for k, v in rows.items() if k not in (kind, "vk_int8")}, "decode_seconds": decode_seconds,
         "tool_reported": report, "tool_version": version, "gpu": report["gpu"],
         "commands": [" ".join(c) for c in (compress, vk, cuda)],
     }
-    with open(LOG, "a") as f:
+    if args.int8:
+        rec["weights"] = "FP8 (the Vulkan decode with CoopVec)"
+        rec["coopvec_printed"] = coopvec
+        rec["int8"] = {"decode": "Vulkan, no CoopVec, no dithering", "weights": "INT8",
+                       **{key: val for key, val in rows["vk_int8"][0].items() if key not in ("level", "size")}, "mips": rows["vk_int8"]}
+        rec["commands"].append(" ".join(vk_int8))
+    with open(log, "a", newline="\n") as f:
         f.write(json.dumps(rec) + "\n")
     per = "  ".join("%.2f" % r["psnr_all"] for r in rec["mips"])
     print("%s %-44s chain bpp %6.3f  PSNR by level: %s  %5.0fs  (%s)" % (rec["run_id"], name, rec["bpp"], per, seconds, rec["decode"]))
+    if args.int8:
+        print("%s %-44s                   INT8 weights:  %s" % ("", "", "  ".join("%.2f" % r["psnr_all"] for r in rec["int8"]["mips"])))
     # A large gap to the tool's own level-0 score points at a layout error (channel order, flip), not at quality.
     own = report["mip_psnr"][0] if report["mip_psnr"] else None
     if own is not None and abs(own - rec["psnr_all"]) > 0.5:
@@ -352,7 +378,8 @@ def main():
     p.add_argument("--bpp", nargs="+", type=float, default=DEFAULT_BPP, help="rates to ask ntc-cli for (--bitsPerPixel)")
     p.add_argument("--seeds", nargs="+", type=int, default=[1])
     p.add_argument("--steps", type=int, default=100000, help="training steps (the library default is 100000)")
-    p.add_argument("--work", default=os.path.join(ROOT, "out", "rtxntc"), help="folder for inputs, .ntc files and decoded images")
+    p.add_argument("--work", help="folder for inputs, .ntc files and decoded images (default out/rtxntc, or out/rtxntc_int8 with --int8)")
+    p.add_argument("--int8", action="store_true", help="score the FP8 and the INT8 weights of each file; records go to results/rtxntc_int8_runs.jsonl")
     p.add_argument("--generate-mips", action="store_true", help="let ntc-cli make the mip levels from level 0")
     p.add_argument("--keep-images", action="store_true", help="keep the decoded PNG files")
     p.add_argument("--keep-files", action="store_true", help="keep the .ntc files")
@@ -361,6 +388,7 @@ def main():
     p.add_argument("--score", help="score this folder of decoded images, with --material")
     p.add_argument("--material", help="material for --score")
     args = p.parse_args()
+    args.work = args.work or os.path.join(ROOT, "out", "rtxntc_int8" if args.int8 else "rtxntc")
     if args.selftest:
         return selftest()
     if args.score:
@@ -378,7 +406,8 @@ def main():
             raise SystemExit("could not run %s --version" % args.tool)
         version = " | ".join(line.strip() for line in out.splitlines() if line.strip())
         print("ntc-cli:", version)
-    done = done_names()
+    log = LOG_INT8 if args.int8 else LOG
+    done = done_names(log)
     for material in args.materials:
         mips = reference_chain(material)
         manifest = os.path.join(args.work, material, "input", "manifest.json")
@@ -388,7 +417,7 @@ def main():
             for bpp in args.bpp:
                 name = run_name(args, material, bpp, seed)
                 if name in done:
-                    print("skip", name, "(already in results/rtxntc_runs.jsonl)")
+                    print("skip", name, "(already in results/%s)" % os.path.basename(log))
                     continue
                 one_run(args, material, mips, manifest, bpp, seed, version)
         if not args.dry_run and not args.keep_images:
