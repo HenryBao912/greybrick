@@ -156,8 +156,11 @@ def load_decoded(folder, n_levels):
             path = find_level_file(folder, name, k)
             if path is None:
                 return levels
-            a = np.asarray(Image.open(path).convert("RGB" if len(swizzle) == 3 else "L"), dtype=np.uint8)
-            parts.append(a.reshape(a.shape[0], a.shape[1], len(swizzle)))
+            # A one-channel map is read from the red channel. The Vulkan path of ntc-cli saves it as a palette PNG
+            # with the colours (value, 0, 0), which a conversion to "L" would scale by 0.299. The CUDA path saves
+            # a grayscale PNG, where red equals the value.
+            a = np.asarray(Image.open(path).convert("RGB"), dtype=np.uint8)
+            parts.append(a[..., :len(swizzle)])
         levels.append(np.concatenate(parts, axis=-1))
     return levels
 

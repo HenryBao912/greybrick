@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-02",
+ "what": "The PC on which scripts/rtxntc_compare.py made results/rtxntc_runs.jsonl (records n0001 to n0048).",
+ "gpu": "NVIDIA GeForce RTX 4080, 16376 MiB",
+ "gpu_driver": "621.40",
+ "cpu": "AMD Ryzen 9 7900X 12-Core Processor",
+ "memory_gb": 63.1,
+ "os": "Microsoft Windows 11 Pro 10.0.26200",
+ "ntc_cli_version": "LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54",
+ "rtxntc_source": "github.com/NVIDIA-RTX/RTXNTC, tag v0.10.1-beta, commit 8311b54b4ae6ff54e488799f18ffd12b40e7742d; submodule libraries/RTXNTC-Library at a8dca629c51708273560c08e9df771a496e49011",
+ "rtxntc_build": "cmake .. then cmake --build . --config Release, from the x64 environment of Visual Studio (vcvars64.bat), no CMake option changed",
+ "cmake": "4.3.1-msvc1 (the copy that Visual Studio includes), generator Visual Studio 18 2026",
+ "compiler": "MSVC 19.51.36260.0 (Visual Studio Community 2026 18.10.3), Windows SDK 10.0.26100.0",
+ "cuda_sdk": "13.3.1 (nvcc 13.3.73)",
+ "differences_from_the_rtxntc_readme": "The README names Visual Studio 2022 and CMake 3.31 as tested. This build used Visual Studio 2026 and CMake 4.3.1. The build had no error.",
+ "python": "3.12.10",
+ "numpy": "2.5.4",
+ "pillow": "13.0.0",
+ "run": {
+  "command": ".venv\\Scripts\\python scripts/rtxntc_compare.py --tool C:/RTXNTC/bin/windows-x64/ntc-cli.exe",
+  "first_record": "n0001 (standin_bricks at 3.75) came from the single test run, same settings, with --keep-files. The full run skipped it.",
+  "wall_time": "16 min 34 s for the 47 other runs; about 21 s for one run (compression 13 to 20 s for 100,000 steps)",
+  "failures": 0
+ },
+ "notes": [
+  "Decode weights: a .ntc file holds INT8 and FP8 network weights. The two decodes that are scored (Vulkan with CoopVec, and CUDA from the file) use the FP8 weights; the Vulkan path takes the type that the library reports as the best supported one. The compress step of ntc-cli also prints a PSNR for INT8 weights: at level 0 it is 0.13 dB higher in the median of the 48 runs (largest 0.54 dB). No score here uses the INT8 number.",
+  "The CHECK lines that scripts/rtxntc_compare.py printed on 6 runs compare the measured level 0 with that INT8 number. Against the FP8 number of ntc-cli the measured level 0 differs by 0.01 dB in the median and by 0.49 dB at most (at 51 dB, where the rounding to 8 bits counts).",
+  "Training is not exactly repeatable: two runs of standin_bricks at 3.75 with seed 1 gave 34.12 dB and 34.07 dB at level 0. The first of the two is not in the records (see script_changes).",
+  "One seed per rate. Codec A has three seeds."
+ ],
+ "script_changes": [
+  "scripts/rtxntc_compare.py, load_decoded: a one-channel map (roughness, AO) is now read from the red channel of the decoded PNG. The Vulkan path of ntc-cli saves such a map as a palette PNG with the colours (value, 0, 0); the old read converted it to grayscale, which scaled the values by 0.299 and gave 7.4 dB for roughness and 3.8 dB for AO. The CUDA path saves a grayscale PNG, for which the two reads are equal. The scoring functions were not changed.",
+  "The record that the first test run wrote with the old read (all-channel 11.25 dB) was deleted with its log, and the run was made again."
+ ]
+}
