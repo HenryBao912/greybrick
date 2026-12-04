@@ -1,0 +1,62 @@
+{
+ "what": "The reserves of textures/bench30/selection.json, in its order, after the download checks of scripts/fetch_reserves.py. A dropped reserve is not replaced.",
+ "checks": "the 2K-PNG pack holds Color, NormalGL, Roughness and AmbientOcclusion, and each is 2048x2048",
+ "reserves": [
+  {
+   "asset": "Rock043S",
+   "status": "ok"
+  },
+  {
+   "asset": "Ground042",
+   "status": "ok"
+  },
+  {
+   "asset": "Bricks043",
+   "status": "ok"
+  },
+  {
+   "asset": "CorrugatedSteel008C",
+   "status": "ok"
+  },
+  {
+   "asset": "Ground079S",
+   "status": "ok"
+  },
+  {
+   "asset": "Tiles134A",
+   "status": "ok"
+  },
+  {
+   "asset": "Gravel041",
+   "status": "ok"
+  },
+  {
+   "asset": "PavingStones075",
+   "status": "ok"
+  },
+  {
+   "asset": "Tiles110",
+   "status": "ok"
+  },
+  {
+   "asset": "Road008C",
+   "status": "ok"
+  },
+  {
+   "asset": "PavingStones085",
+   "status": "ok"
+  },
+  {
+   "asset": "Gravel025",
+   "status": "ok"
+  },
+  {
+   "asset": "WoodFloor036",
+   "status": "ok"
+  },
+  {
+   "asset": "Ground060",
+   "status": "ok"
+  }
+ ]
+}
