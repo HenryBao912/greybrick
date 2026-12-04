@@ -1,6 +1,13 @@
 """The test on the reserve materials (P20): codec A v2 and the headline recipe against RTXNTC and against ASTC -exhaustive.
 
 Usage: scripts/reserves_report.py          the table, from the records of experiments/p20_reserves.py
+       scripts/reserves_report.py bench30  the same table for the 30 benchmark materials (P21): v2 from the records of
+                                           experiments/p21_bench30_v2.py (names p21_<id>_v2[_seed<N>]), the headline recipe
+                                           from experiments/p17_bench30.py (names p17_bench30_<id>_d2[_seed<N>]). This is
+                                           NOT a clean test: the benchmark results of the headline recipe were known when
+                                           v2 was designed. Env SEEDS (default "0 1 2") names the seeds that both codecs
+                                           use, for example SEEDS=0 after the first pass of P21. Writes
+                                           results/figures/bench30_v2_table.md and results/bench30_v2_report.json.
        scripts/reserves_report.py check    the same rules on Tiles101 and Rock035 of the development set (the P19 records of
                                            the candidate recipe and the headline runs). Printed only; it writes no file.
                                            It is a test of this script, not a result.
@@ -43,7 +50,8 @@ from bench30_report import BEST, astc_fields, mean, med, rate_points, stats, ver
 from rtxntc_report import LEVEL  # noqa: E402
 
 RUN_FILES = ["results/runs.jsonl", "results/runs_pc.jsonl"]
-SEEDS = (0, 1, 2)
+SEEDS = tuple(int(x) for x in os.environ.get("SEEDS", "0 1 2").split())
+SEED_TEXT = "three seeds" if len(SEEDS) == 3 else "seed%s %s" % ("" if len(SEEDS) == 1 else "s", ", ".join(str(x) for x in SEEDS))
 MAPS = ("psnr_color", "psnr_normal", "psnr_roughness", "psnr_ao")
 CODECS = ("v2", "headline")
 LABEL = {"v2": "codec A v2", "headline": "codec A, headline recipe"}
@@ -55,6 +63,7 @@ TEST_NAMES = {"v2": lambda key, s: "p20_%s_v2%s" % (key, seed_part(s)), "headlin
 CHECK_NAMES = {"v2": lambda key, s: "p19_%s_mix62%s_h64-48-32_far2_hd0.6-0.15" % (key, seed_part(s)),
                "headline": lambda key, s: "p12_6_chain_%s_d2%s" % (key, seed_part(s))}
 CHECK_ASSETS = ["Tiles101", "Rock035"]
+BENCH_NAMES = {"v2": lambda key, s: "p21_%s_v2%s" % (key, seed_part(s)), "headline": lambda key, s: "p17_bench30_%s_d2%s" % (key, seed_part(s))}
 
 
 def lines_of(path):
@@ -219,12 +228,12 @@ def build(assets, names, title):
         if not first[c]:
             continue
         out += ["## Per material: %s (%.3f chain bpp) against RTXNTC at the same chain memory" % (LABEL[c], first[c]["bpp"]), "",
-                "| material | kind (from the id) | level 0, mean of three seeds (runs) | seed spread | RTXNTC INT8 level 0 on the line | minus RTXNTC INT8 | minus RTXNTC FP8 | minus RTXNTC INT8 on levels 0 to 5 | levels above | RTXNTC INT8 memory for this quality | better |",
+                "| material | kind (from the id) | level 0, mean of " + SEED_TEXT + " (runs) | seed spread | RTXNTC INT8 level 0 on the line | minus RTXNTC INT8 | minus RTXNTC FP8 | minus RTXNTC INT8 on levels 0 to 5 | levels above | RTXNTC INT8 memory for this quality | better |",
                 "|" + "---|" * 11]
         for r in rows:
             a = r[c]
             if not a:
-                out.append("| %s | %s | no three seeds yet |" % (r["asset"], r["kind"]) + " |" * 8)
+                out.append("| %s | %s | not all runs yet |" % (r["asset"], r["kind"]) + " |" * 8)
                 continue
             i, f = a["int8"], a["fp8"]
             head = "| %s | %s | %.2f (%s) | %.2f |" % (r["asset"], r["kind"], a["level"][0], ", ".join(a["runs"]), max(a["level0_per_seed"]) - min(a["level0_per_seed"]))
@@ -271,7 +280,7 @@ def build(assets, names, title):
             out.append("| %s | %s | %s |" % (r["asset"], " | ".join("%.2f (%.2f)" % (p["level"][0], q["level"][0]) for p, q in zip(r["ntc_int8"], r["ntc_fp8"])),
                                           "%s to %s" % (r["ntc_int8"][0]["runs"][0], r["ntc_int8"][-1]["runs"][0])))
         out.append("")
-    out += ["What is not equal between the methods: codec A has three seeds and RTXNTC has one; RTXNTC's training is its default;",
+    out += ["What is not equal between the methods: codec A has " + SEED_TEXT + " and RTXNTC has one; RTXNTC's training is its default;",
             "the RTXNTC value at codec A's memory is a straight line between two measured rates, not a run."]
     return out, {"order_of_stats": "min, max, median, mean", "materials": assets, "summary": summary, "rows": rows}
 
@@ -280,6 +289,18 @@ def main():
     if sys.argv[1:] == ["check"]:
         out, _ = build(CHECK_ASSETS, CHECK_NAMES, "CHECK of scripts/reserves_report.py on two development materials. Not a result of the test.")
         print("\n".join(out))
+        return
+    if sys.argv[1:] == ["bench30"]:
+        picks = json.load(open("textures/bench30/selection.json"))["picks"]
+        out, report = build(picks, BENCH_NAMES, "codec A v2 on the 30 benchmark materials: v2 and the headline recipe, RTXNTC and ASTC -exhaustive, full mip chain, 2048")
+        out[2:2] = ["Materials: the 30 picks of `textures/bench30/selection.json`. Codec A: %s. This is NOT a clean test: the benchmark results of the "
+                    "headline recipe on these materials were known when v2 was designed. The settings of v2 were chosen on the eight development "
+                    "materials only, and no setting was changed after the first v2 run on these materials. The clean test is "
+                    "`results/figures/reserves_table.md`." % SEED_TEXT, ""]
+        report["seeds"] = list(SEEDS)
+        open("results/figures/bench30_v2_table.md", "w", newline="\n").write("\n".join(out) + "\n")
+        json.dump(report, open("results/bench30_v2_report.json", "w", newline="\n"), indent=1)
+        print("\n".join(out[:40]))
         return
     reserves = json.load(open("textures/bench30/selection.json"))["reserves"]
     rows = json.load(open("textures/bench30/reserves_download.json"))["reserves"]
