@@ -15,7 +15,7 @@ For each material, in this order, so that a stopped run leaves complete rows:
   v2        codec A v2, the candidate recipe of P19 (experiments/p19_grid_layouts.py with HIDDEN=64,48,32 FAR=2 HEAD=0.6,0.15
             and layout mix62): two latent layers, a 64,48,32 decoder, a second decoder for mip levels 2 and smaller, shares
             0.6 and 0.15 of a step for levels 0 and 1, 96,000 steps. Seeds 0, 1, 2. Names p20_<id>_v2[_seed<N>].
-            The batch size is V2_BATCH below. The driver does not run v2 while V2_BATCH is None.
+            65,536 texels per step (V2_BATCH below). Files in out/<name>/, scored from the files.
   headline  codec A, the headline recipe, exactly codec_a of experiments/p17_bench30.py (the function is imported).
             Seeds 0, 1, 2. Files in out/<name>/, scored from the files. Names p20_<id>_d2[_seed<N>].
   astc      experiments/p18_astc_layouts.py for the material: the nine textures of the five layouts, -exhaustive.
@@ -49,11 +49,13 @@ RUN_FILES = ["results/runs.jsonl", "results/runs_pc.jsonl"]   # read only, to fi
 STEPS_OF_A_MATERIAL = ("v2", "headline", "astc", "rtxntc")
 
 # The batch size of v2 (texels per step). None = not fixed yet: the driver refuses to run v2.
-# It is fixed one time, before the first run on a reserve, and not changed after it.
-V2_BATCH = None
-# The layered codec has no file format yet (ntc/mip_run.py refuses save_folder with cfg["layers"]). When it has one,
-# set this to True: v2 is then written to out/<name>/ and scored from its files, as the headline recipe is.
-SAVE_V2_FILES = False
+# Fixed on 3 Dec 2026, before the first run on a reserve, and not changed after it: 65,536, the value RTXNTC uses.
+# The probes on Tiles101 and Rock035 (c0037 to c0040) gave +0.77 and +0.23 dB at level 0 against 16,384, for 2% more
+# time on the RTX 4080.
+V2_BATCH = 65536
+# v2 is written to out/<name>/ and scored from its files (ntc/mip_layers_container.py), as the headline recipe is.
+# Set before the first run on a reserve, so that every v2 record of the test is scored in the same way.
+SAVE_V2_FILES = True
 
 # The candidate recipe, written out in full. `check` compares it with the config of a P19 record.
 V2_LAYERS = [{"shift": 1, "ch": 6, "bits": 2, "low_bits": 4, "blend": False},     # layout mix62 of P19
