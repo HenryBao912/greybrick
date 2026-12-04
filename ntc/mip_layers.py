@@ -13,6 +13,11 @@ blend      False: the decoder reads the 4 nearest latent vectors side by side (4
 
 With the one layer {"shift": 1, "ch": 8, "bits": 2, "low_bits": 4} this class computes the same thing as MipCodec
 (tests/test_mip_layers.py). Square power-of-two textures only.
+
+Two more switches, both off by default. RTXNTC does both (its source, src/RegressionKernels.h):
+  cfg["center"]    the decoder reads the latents as -1..1 and not as 0..1
+  cfg["out_norm"]  the decoder's output 0..1 means "from the smallest to the largest value of this channel in the
+                   material", not "from 0 to 255". The 16 numbers are stored with the weights (set_range, extra_bits).
 """
 import numpy as np
 import torch
@@ -37,7 +42,11 @@ class LayeredMipCodec(nn.Module):
             goff = np.concatenate([[0], np.cumsum([g * g for g in gsize])])
             self.register_buffer("gsize%d" % i, torch.tensor(gsize))
             self.register_buffer("goff%d" % i, torch.tensor(goff[:-1]))
-            self.tables.append(nn.Parameter(0.5 + 0.1 * (torch.rand(int(goff[-1]), layer["ch"]) - 0.5)))
+            if cfg.get("latent_init") == "normal":                  # RTXNTC's start: mean 0.5, standard deviation 0.25, kept in 0..1
+                start = (0.5 + 0.25 * torch.randn(int(goff[-1]), layer["ch"])).clamp(0.0, 1.0)
+            else:                                                   # the start of ntc/mips.py: near the middle
+                start = 0.5 + 0.1 * (torch.rand(int(goff[-1]), layer["ch"]) - 0.5)
+            self.tables.append(nn.Parameter(start))
             steps = torch.full((int(goff[-1]), 1), float(2 ** (layer.get("low_bits") or layer["bits"]) - 1))
             steps[:gsize[0] * gsize[0]] = float(2 ** layer["bits"] - 1)
             self.register_buffer("steps%d" % i, steps)              # quantization steps between 0 and 1, per row
@@ -46,15 +55,39 @@ class LayeredMipCodec(nn.Module):
         self.register_buffer("msize", torch.tensor([size >> k for k in range(self.n_levels)]))
         self.grids = list(self.tables)                              # the name LazyRowAdam expects
         self.frozen, self.touched = False, []
+        self.ste = False                                            # True: train on the rounded latents (see ntc/mip_run.py, ste_from)
         self.mlp = make_mlp(in_dim + 12 + self.n_levels, cfg["hidden"])
+        if cfg.get("he_init"):                                      # RTXNTC's start for the weights: normal, sqrt(2 / inputs), bias 0
+            for m in self.mlp:
+                if isinstance(m, nn.Linear):
+                    nn.init.normal_(m.weight, std=(2.0 / m.in_features) ** 0.5)
+                    nn.init.zeros_(m.bias)
+        self.center = bool(cfg.get("center"))
+        self.out_norm = bool(cfg.get("out_norm"))
+        self.register_buffer("out_scale", torch.ones(8))            # out_norm: largest - smallest value of each channel, 0..1
+        self.register_buffer("out_bias", torch.zeros(8))            # out_norm: smallest value of each channel
         self.aux, self.use_aux = None, False                        # no second decoder here; ntc/mip_run.py asks
 
     @property
     def table(self):
         return self.tables[0]                                       # ntc/mip_run.py reads the device from it
 
+    def set_range(self, mips):
+        """out_norm: take each channel's smallest and largest value over the whole reference chain (uint8 levels)."""
+        lo = torch.tensor([min(int(m[..., c].min()) for m in mips) for c in range(8)], dtype=torch.float32) / 255.0
+        hi = torch.tensor([max(int(m[..., c].max()) for m in mips) for c in range(8)], dtype=torch.float32) / 255.0
+        self.out_bias.copy_(lo)
+        self.out_scale.copy_((hi - lo).clamp(min=1.0 / 255.0))      # a constant channel keeps a small range, so its bias alone gives the value
+
+    def extra_bits(self):
+        return 16 * 16 if self.out_norm else 0                      # the two numbers per channel, as FP16
+
+    def decode_feats(self, feats):
+        out = self.mlp(feats)
+        return out * self.out_scale + self.out_bias if self.out_norm else out
+
     def forward(self, x, y, k):
-        return self.mlp(self.features(x, y, k))
+        return self.decode_feats(self.features(x, y, k))
 
     def features(self, x, y, k):
         """What the decoder reads for these texels: the latents of every layer, positional encoding, one-hot level."""
@@ -74,9 +107,15 @@ class LayeredMipCodec(nn.Module):
             if self.training and not self.frozen:
                 rows = table.detach()[flat].requires_grad_(True)    # leaf rows for ntc/lazy_adam.py
                 self.touched.append((i, flat, rows))
-                rows = rows + (torch.rand_like(rows) - 0.5) / getattr(self, "steps%d" % i)[flat]  # noise of one quantization step
+                st = getattr(self, "steps%d" % i)[flat]
+                if self.ste:
+                    rows = rows + (torch.round(rows * st) / st - rows).detach()    # the decoder sees the rounded value, the gradient goes to the latent
+                else:
+                    rows = rows + (torch.rand_like(rows) - 0.5) / st               # noise of one quantization step
             else:
                 rows = table[flat]
+            if self.center:
+                rows = rows * 2.0 - 1.0
             if layer.get("blend"):
                 fx = ((2 * x + 1 - c) - x0 * 2 * c).float().div(2 * c).unsqueeze(-1)   # where the texel centre is between the cells
                 fy = ((2 * y + 1 - c) - y0 * 2 * c).float().div(2 * c).unsqueeze(-1)

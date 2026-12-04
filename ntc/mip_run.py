@@ -45,16 +45,26 @@ def train_mips(model, mips, cfg):
     aux = list(model.aux.parameters()) if model.aux is not None else []
     opt = torch.optim.Adam(list(model.mlp.parameters()) + aux, lr=cfg["lr_mlp"])
     steps = cfg["steps"]
+    decode = getattr(model, "decode_feats", model.mlp)   # ntc/mip_layers.py may map the output to each channel's range
+    # P19. freeze_at 0.9: at 90% of the steps the latents are rounded and fixed, and only the decoder trains on, on the
+    # exact stored values and without noise (RTXNTC does this at 95%). ste_from 0.5: from 50% the decoder sees the
+    # rounded latents and the latents still train (straight-through), in place of the noise.
+    freeze_step = int(steps * cfg["freeze_at"]) if cfg.get("freeze_at") else -1
+    ste_step = int(steps * cfg["ste_from"]) if cfg.get("ste_from") else -1
     t0 = time.time()
     model.train()
     for step in range(steps):
         scale = 0.5 * (1.0 + math.cos(math.pi * step / steps))
+        if step == freeze_step:
+            model.freeze()
+        if step == ste_step:
+            model.ste = True
         opt.param_groups[0]["lr"] = cfg["lr_mlp"] * scale
         # A random texel inside each query's own level.
         x = torch.minimum((torch.rand(k.shape[0], device=dev) * m_size).long(), m_size - 1)
         y = torch.minimum((torch.rand(k.shape[0], device=dev) * m_size).long(), m_size - 1)
         feats, goal = model.features(x, y, k), target[t_off + y * m_size + x]
-        loss = (w_big * ((model.mlp(feats) - goal) ** 2).mean(1)).mean()
+        loss = (w_big * ((decode(feats) - goal) ** 2).mean(1)).mean()
         if aux:
             # P11: the cheap decoder learns from the same latents. Its weight only sets how much the latents listen to it.
             loss = loss + (w_aux * ((model.aux(feats) - goal) ** 2).mean(1)).mean()
@@ -93,6 +103,8 @@ def run_mip(cfg):
     if cfg.get("layers") and cfg.get("save_folder"):
         raise ValueError("a codec with cfg['layers'] (P19) has no file format yet: run it without save_folder")
     model = (LayeredMipCodec if cfg.get("layers") else MipCodec)(cfg, h).to(device())   # layers: ntc/mip_layers.py
+    if cfg.get("out_norm"):
+        model.set_range(mips)
     seconds = train_mips(model, mips, cfg)
     quant.quantize_mlp_(model.mlp, cfg["weight_mode"])
     mlp_bits = quant.mlp_bits(model.mlp, cfg["weight_mode"])
@@ -100,7 +112,7 @@ def run_mip(cfg):
     if model.aux is not None:
         quant.quantize_mlp_(model.aux, cfg["weight_mode"])
         aux_bits = quant.mlp_bits(model.aux, cfg["weight_mode"])  # the file holds both MLPs
-    bits = model.latent_bits() + mlp_bits + aux_bits
+    bits = model.latent_bits() + mlp_bits + aux_bits + (model.extra_bits() if hasattr(model, "extra_bits") else 0)
     extra = {}
     if cfg.get("save_folder"):
         # Command-line path: write the files, then decode from the files alone and count their real size.
