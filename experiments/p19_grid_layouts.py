@@ -10,6 +10,8 @@ Env: SEED (default 0), STEPS (default 96000). Other values add _seed<N> and _s<N
      FREEZE (for example 0.9): round and fix the latents at this part of the steps, the decoder trains on. Adds _fz0.9.
      LRGRID (default 0.06): learning rate of the latents. Adds _lg<N>.  RTXINIT=1: RTXNTC's start values for the latents
      (normal around 0.5) and for the weights (normal, sqrt(2 / inputs)). Adds _ri.
+     FAR (for example 2): mip levels from this one on have their own decoder. Adds _far2.
+     HEAD (for example 0.6,0.15): the shares of the first levels in a step, given directly. Adds _hd0.6-0.15.
      STE (for example 0.5): from this part of the steps the decoder sees the rounded latents (straight-through). Adds _ste0.5.
 
 Why. The layout of the headline codec (one grid at half resolution, 8 channels, 2 bits) was chosen on the hutong wall
@@ -81,6 +83,8 @@ def main():
     more += ("" if decay == 2 else "_d%g" % decay) + ("_ctr" if center else "") + ("_on" if out_norm else "")
     freeze, ste = float(os.environ.get("FREEZE", "0")), float(os.environ.get("STE", "0"))
     more += ("_fz%g" % freeze if freeze else "") + ("_ste%g" % ste if ste else "")
+    far, head = int(os.environ.get("FAR", "0")), [float(v) for v in os.environ.get("HEAD", "").split(",") if v]
+    more += ("_far%d" % far if far else "") + ("_hd" + "-".join("%g" % v for v in head) if head else "")
     lr_grid, rtx_init = float(os.environ.get("LRGRID", "0.06")), os.environ.get("RTXINIT") == "1"
     more += ("" if lr_grid == 0.06 else "_lg%g" % lr_grid) + ("_ri" if rtx_init else "")
     done = {json.loads(line)["name"] for line in open(RUNS)} if os.path.exists(RUNS) else set()
@@ -91,7 +95,7 @@ def main():
                 continue
             run_mip({"name": name, "layers": LAYOUTS[layout], "layout": layout, "batch": batch, "steps": steps, "lr_grid": lr_grid, "lr_mlp": 0.005,
                      "latent_init": "normal" if rtx_init else None, "he_init": rtx_init,
-                     "mip_decay": decay, "center": center, "out_norm": out_norm, "freeze_at": freeze, "ste_from": ste, "seed": seed, **QUALITY, "hidden": hidden, **material(key)})
+                     "mip_decay": decay, "center": center, "out_norm": out_norm, "freeze_at": freeze, "ste_from": ste, "far_from": far, "mip_head": head or None, "seed": seed, **QUALITY, "hidden": hidden, **material(key)})
 
 
 if __name__ == "__main__":

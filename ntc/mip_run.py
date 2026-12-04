@@ -20,13 +20,18 @@ from ntc.run import DEFAULTS, device, get_material, log_run
 REPORT_LEVELS = 6  # levels 0..5 go into the tables (2048 down to 64); smaller ones have too few texels for PSNR
 
 
-def level_batch(model, batch, decay):
+def level_batch(model, batch, decay, head=None):
     """How many queries each level gets per step, as one fixed tensor of level numbers.
 
     Share of level k is proportional to decay^-k. decay 4 = every texel of the chain equally
     often (mip 0 gets 75%). decay 2 gives the small levels more passes per texel.
+    head (P19), for example [0.6, 0.15]: the shares of the first levels, given directly. The other levels divide
+    what is left among them by decay^-k.
     """
     share = torch.tensor([decay ** -k for k in range(model.n_levels)])
+    if head:
+        rest = share[len(head):]
+        share = torch.cat([torch.tensor(head), rest / rest.sum() * (1.0 - sum(head))])
     counts = torch.clamp(torch.round(batch * share / share.sum()), min=1).long()
     return torch.repeat_interleave(torch.arange(model.n_levels), counts)
 
@@ -35,7 +40,7 @@ def train_mips(model, mips, cfg):
     dev = model.table.device
     target = torch.cat([torch.from_numpy(m.reshape(-1, 8)) for m in mips]).to(dev).float() / 255.0
     toff = torch.tensor([0] + [m.shape[0] * m.shape[1] for m in mips[:-1]]).cumsum(0).to(dev)
-    k = level_batch(model, cfg["batch"], cfg.get("mip_decay", 2.0)).to(dev)
+    k = level_batch(model, cfg["batch"], cfg.get("mip_decay", 2.0), cfg.get("mip_head")).to(dev)
     m_size, t_off = model.msize[k], toff[k]
     # Loss weight per query. level_weights (P11.9): {"big": [level 0, other levels], "aux": [...]}, to train each
     # decoder mostly for the levels it will be used on. Default: 1 for the big decoder, aux_weight for the cheap one.
@@ -43,7 +48,8 @@ def train_mips(model, mips, cfg):
     w_big, w_aux = [torch.where(k == 0, lw[name][0], lw[name][1]).float() for name in ("big", "aux")]
     lazy = LazyRowAdam(model.grids)
     aux = list(model.aux.parameters()) if model.aux is not None else []
-    opt = torch.optim.Adam(list(model.mlp.parameters()) + aux, lr=cfg["lr_mlp"])
+    far = list(model.mlp_far.parameters()) if getattr(model, "mlp_far", None) is not None else []   # P19: the decoder of the small levels
+    opt = torch.optim.Adam(list(model.mlp.parameters()) + aux + far, lr=cfg["lr_mlp"])
     steps = cfg["steps"]
     decode = getattr(model, "decode_feats", model.mlp)   # ntc/mip_layers.py may map the output to each channel's range
     # P19. freeze_at 0.9: at 90% of the steps the latents are rounded and fixed, and only the decoder trains on, on the
@@ -108,6 +114,9 @@ def run_mip(cfg):
     seconds = train_mips(model, mips, cfg)
     quant.quantize_mlp_(model.mlp, cfg["weight_mode"])
     mlp_bits = quant.mlp_bits(model.mlp, cfg["weight_mode"])
+    if getattr(model, "mlp_far", None) is not None:      # P19: the file holds the second decoder too
+        quant.quantize_mlp_(model.mlp_far, cfg["weight_mode"])
+        mlp_bits += quant.mlp_bits(model.mlp_far, cfg["weight_mode"])
     aux_bits = 0
     if model.aux is not None:
         quant.quantize_mlp_(model.aux, cfg["weight_mode"])

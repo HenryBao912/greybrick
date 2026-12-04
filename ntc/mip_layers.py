@@ -16,6 +16,9 @@ With the one layer {"shift": 1, "ch": 8, "bits": 2, "low_bits": 4} this class co
 
 Two more switches, both off by default. RTXNTC does both (its source, src/RegressionKernels.h):
   cfg["center"]    the decoder reads the latents as -1..1 and not as 0..1
+  cfg["far_from"]  for example 2: mip levels 2 and smaller have their own decoder of the same size (mlp_far). The
+                   pairs of levels have separate grids already, so the small levels then share nothing with levels
+                   0 and 1, and their training cannot take quality from level 0. It costs one more set of weights.
   cfg["out_norm"]  the decoder's output 0..1 means "from the smallest to the largest value of this channel in the
                    material", not "from 0 to 255". The 16 numbers are stored with the weights (set_range, extra_bits).
 """
@@ -62,6 +65,8 @@ class LayeredMipCodec(nn.Module):
                 if isinstance(m, nn.Linear):
                     nn.init.normal_(m.weight, std=(2.0 / m.in_features) ** 0.5)
                     nn.init.zeros_(m.bias)
+        self.far_from = int(cfg.get("far_from") or 0)
+        self.mlp_far = make_mlp(in_dim + 12 + self.n_levels, cfg["hidden"]) if self.far_from else None
         self.center = bool(cfg.get("center"))
         self.out_norm = bool(cfg.get("out_norm"))
         self.register_buffer("out_scale", torch.ones(8))            # out_norm: largest - smallest value of each channel, 0..1
@@ -83,7 +88,17 @@ class LayeredMipCodec(nn.Module):
         return 16 * 16 if self.out_norm else 0                      # the two numbers per channel, as FP16
 
     def decode_feats(self, feats):
-        out = self.mlp(feats)
+        if self.mlp_far is None:
+            out = self.mlp(feats)
+        else:
+            # The level is in the one-hot at the end of the inputs: the first far_from entries are the near levels.
+            # Each texel goes through one decoder only: its own.
+            near = feats[:, -self.n_levels:][:, :self.far_from].sum(1) > 0.5
+            out = torch.empty(feats.shape[0], 8, device=feats.device, dtype=feats.dtype)
+            if bool(near.any()):
+                out[near] = self.mlp(feats[near])
+            if not bool(near.all()):
+                out[~near] = self.mlp_far(feats[~near])
         return out * self.out_scale + self.out_bias if self.out_norm else out
 
     def forward(self, x, y, k):
@@ -149,7 +164,7 @@ class LayeredMipCodec(nn.Module):
         return total
 
     def mlp_params(self):
-        return sum(p.numel() for p in self.mlp.parameters())
+        return sum(p.numel() for p in self.mlp.parameters()) + (sum(p.numel() for p in self.mlp_far.parameters()) if self.mlp_far is not None else 0)
 
     def mlp_madds(self, mlp=None):
         """Per texel. The one-hot level input is a bias lookup in a shader, so it is not counted. A blend is not counted."""
