@@ -9,7 +9,7 @@ import time
 
 import torch
 
-from ntc import metrics, mip_container, quant
+from ntc import metrics, mip_container, mip_layers_container, quant
 from ntc.astc import astc_material
 from ntc.data import material_tag
 from ntc.lazy_adam import LazyRowAdam
@@ -106,8 +106,7 @@ def run_mip(cfg):
     mips = build_mips(ref)
     t_start = time.time()
     torch.manual_seed(cfg["seed"])
-    if cfg.get("layers") and cfg.get("save_folder"):
-        raise ValueError("a codec with cfg['layers'] (P19) has no file format yet: run it without save_folder")
+    files = mip_layers_container if cfg.get("layers") else mip_container   # the file format of the codec class
     model = (LayeredMipCodec if cfg.get("layers") else MipCodec)(cfg, h).to(device())   # layers: ntc/mip_layers.py
     if cfg.get("out_norm"):
         model.set_range(mips)
@@ -125,9 +124,9 @@ def run_mip(cfg):
     extra = {}
     if cfg.get("save_folder"):
         # Command-line path: write the files, then decode from the files alone and count their real size.
-        file_bits = mip_container.save(model, cfg["save_folder"], cfg["weight_mode"])
+        file_bits = files.save(model, cfg["save_folder"], cfg["weight_mode"])
         seconds = time.time() - t_start
-        model = mip_container.load(cfg["save_folder"], device=str(model.table.device))
+        model = files.load(cfg["save_folder"], device=str(model.table.device))
         extra = {"measured_from": "files in " + cfg["save_folder"], "computed_bits": bits}
         bits = file_bits
     decoded = [model.decode_level(k) for k in range(len(mips))]

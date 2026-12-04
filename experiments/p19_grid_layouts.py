@@ -12,6 +12,7 @@ Env: SEED (default 0), STEPS (default 96000). Other values add _seed<N> and _s<N
      (normal around 0.5) and for the weights (normal, sqrt(2 / inputs)). Adds _ri.
      FAR (for example 2): mip levels from this one on have their own decoder. Adds _far2.
      HEAD (for example 0.6,0.15): the shares of the first levels in a step, given directly. Adds _hd0.6-0.15.
+     SAVE=1: write the files to out/<name>/ and score the decode of those files (ntc/mip_layers_container.py).
      STE (for example 0.5): from this part of the steps the decoder sees the rounded latents (straight-through). Adds _ste0.5.
 
 Why. The layout of the headline codec (one grid at half resolution, 8 channels, 2 bits) was chosen on the hutong wall
@@ -26,7 +27,7 @@ later pairs): shift 1 is half the resolution of the even level, shift 2 a quarte
 give the decoder the bilinear blend of 4 cells; the other layers give it the 4 cells side by side.
 
 Records go to results/runs.jsonl, names p19_<material>_<layout>. A name that is in the file is not run again.
-The memory is computed from the grids and the FP16 weights; these layouts have no file format yet.
+Without SAVE=1 the memory is computed from the grids and the FP16 weights. With SAVE=1 it is the size of the files.
 """
 import json
 import os
@@ -95,7 +96,8 @@ def main():
                 continue
             run_mip({"name": name, "layers": LAYOUTS[layout], "layout": layout, "batch": batch, "steps": steps, "lr_grid": lr_grid, "lr_mlp": 0.005,
                      "latent_init": "normal" if rtx_init else None, "he_init": rtx_init,
-                     "mip_decay": decay, "center": center, "out_norm": out_norm, "freeze_at": freeze, "ste_from": ste, "far_from": far, "mip_head": head or None, "seed": seed, **QUALITY, "hidden": hidden, **material(key)})
+                     "mip_decay": decay, "center": center, "out_norm": out_norm, "freeze_at": freeze, "ste_from": ste, "far_from": far, "mip_head": head or None, "seed": seed,
+                     **({"save_folder": "out/" + name} if os.environ.get("SAVE") == "1" else {}), **QUALITY, "hidden": hidden, **material(key)})
 
 
 if __name__ == "__main__":

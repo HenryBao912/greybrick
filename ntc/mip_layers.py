@@ -81,8 +81,9 @@ class LayeredMipCodec(nn.Module):
         """out_norm: take each channel's smallest and largest value over the whole reference chain (uint8 levels)."""
         lo = torch.tensor([min(int(m[..., c].min()) for m in mips) for c in range(8)], dtype=torch.float32) / 255.0
         hi = torch.tensor([max(int(m[..., c].max()) for m in mips) for c in range(8)], dtype=torch.float32) / 255.0
-        self.out_bias.copy_(lo)
-        self.out_scale.copy_((hi - lo).clamp(min=1.0 / 255.0))      # a constant channel keeps a small range, so its bias alone gives the value
+        # Rounded to FP16 here, because that is how the file stores them: training and decoding use the same numbers.
+        self.out_bias.copy_(lo.half().float())
+        self.out_scale.copy_((hi - lo).clamp(min=1.0 / 255.0).half().float())   # a constant channel keeps a small range
 
     def extra_bits(self):
         return 16 * 16 if self.out_norm else 0                      # the two numbers per channel, as FP16
