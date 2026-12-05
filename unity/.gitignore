@@ -35,6 +35,7 @@ crashlytics-build.properties
 
 # The PyTorch reference decode (33.5 MB). Rebuild with scripts/unity_export.py.
 /Reference/*.u8
+/Reference/v2/*.u8
 
 # The uncompressed reference mip chain (45 MB of raw bytes). Rebuild with scripts/unity_export.py.
 /Assets/StreamingAssets/hutong_wall/original/

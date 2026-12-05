@@ -1,6 +1,7 @@
 // Decode at load: every texel of one mip level, written into three ordinary RGBA8 textures.
 // CodecDecoder.cs runs this kernel once per mip level.
 #pragma kernel Decode
+#pragma multi_compile __ CODEC_V2
 #include "CodecDecode.hlsl"
 
 RWTexture2D<float4> OutColor;    // rgb = colour (stored in sRGB, like the source PNG)

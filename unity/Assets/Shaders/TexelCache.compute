@@ -5,6 +5,7 @@
 #pragma kernel DecodeTiles
 #pragma kernel DecodeScratch
 #pragma kernel EncodeTiles
+#pragma multi_compile __ CODEC_V2
 #include "CodecDecode.hlsl"
 #include "AstcEncode.hlsl"
 

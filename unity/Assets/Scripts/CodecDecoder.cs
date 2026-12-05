@@ -11,9 +11,7 @@ public static class CodecDecoder
     public static RenderTexture[] Decode(CodecFile file, ComputeShader shader, out double milliseconds)
     {
         // The shader has the network shape written into it (CodecDecode.hlsl).
-        if (file.inputs != 56 || file.levels != 12 || file.channels != 8
-            || file.hidden.Length != 2 || file.hidden[0] != 64 || file.hidden[1] != 64)
-            throw new System.InvalidOperationException("the file does not match the network shape in CodecDecode.hlsl");
+        CheckShape(file);
 
         var clock = Stopwatch.StartNew();
 
@@ -26,9 +24,7 @@ public static class CodecDecoder
         int kernel = shader.FindKernel("Decode");
         shader.SetBuffer(kernel, "Cells", cells);
         shader.SetBuffer(kernel, "Weights", weights);
-        shader.SetInt("TextureSize", file.size);
-        shader.SetInt("Bits", file.bits);
-        shader.SetInt("LowBits", file.lowBits);
+        Bind(shader, file);
 
         // One dispatch per mip level. Every level is decoded by the network, none is made by downsampling.
         for (int level = 0; level < file.levels; level++)
@@ -51,6 +47,38 @@ public static class CodecDecoder
         cells.Release();
         weights.Release();
         return targets;
+    }
+
+    // The shaders have the network shape written into them: CodecDecode.hlsl the first recipe, CodecDecodeV2.hlsl v2.
+    public static void CheckShape(CodecFile file)
+    {
+        bool first = !file.layered && file.inputs == 56 && file.levels == 12 && file.channels == 8
+            && file.hidden.Length == 2 && file.hidden[0] == 64 && file.hidden[1] == 64;
+        if (!first && !file.IsFrozenV2())
+            throw new System.InvalidOperationException("the file does not match a network shape in CodecDecode.hlsl or CodecDecodeV2.hlsl");
+    }
+
+    // The values of one file that the decoder reads, and the keyword that picks its decoder. Call it before every
+    // dispatch of a compute shader that decodes this file (the buffers Cells and Weights are set by the caller).
+    public static void Bind(ComputeShader shader, CodecFile file)
+    {
+        shader.SetInt("TextureSize", file.size);
+        shader.SetInt("Bits", file.bits);
+        shader.SetInt("LowBits", file.lowBits);
+        shader.SetInt("Layer1Start", file.layer1Start);
+        shader.SetInt("WeightsFar", file.weightsFar);
+        if (file.layered) shader.EnableKeyword("CODEC_V2"); else shader.DisableKeyword("CODEC_V2");
+    }
+
+    // The same for a material whose shader decodes in every pixel (Wall.shader, PER_PIXEL_DECODE).
+    public static void Bind(Material material, CodecFile file)
+    {
+        material.SetInt("TextureSize", file.size);
+        material.SetInt("Bits", file.bits);
+        material.SetInt("LowBits", file.lowBits);
+        material.SetInt("Layer1Start", file.layer1Start);
+        material.SetInt("WeightsFar", file.weightsFar);
+        if (file.layered) material.EnableKeyword("CODEC_V2"); else material.DisableKeyword("CODEC_V2");
     }
 
     // Uploads the packed latent cells and the weights. Also used by the per-pixel mode and the texel cache, which keep them.

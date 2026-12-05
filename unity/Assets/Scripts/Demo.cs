@@ -70,9 +70,7 @@ public class Demo : MonoBehaviour
             material.EnableKeyword("PER_PIXEL_DECODE");
             material.SetBuffer("Cells", set.cells);
             material.SetBuffer("Weights", set.weights);
-            material.SetInt("TextureSize", set.file.size);
-            material.SetInt("Bits", set.file.bits);
-            material.SetInt("LowBits", set.file.lowBits);
+            CodecDecoder.Bind(material, set.file);
         }
         else if (set.cache != null)
         {

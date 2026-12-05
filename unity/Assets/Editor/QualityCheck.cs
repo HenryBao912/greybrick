@@ -78,7 +78,7 @@ public static class QualityCheck
 
     // The 8 channels of one mip level as bytes, in the order of the Python code:
     // colour 3, normal 3, roughness, AO. Row 0 is the top of the image.
-    static byte[] ReadLevel(MaterialSet set, int level, int size, Material copy)
+    public static byte[] ReadLevel(MaterialSet set, int level, int size, Material copy)
     {
         byte[] color = ReadTexture(set.color, level, size, copy);
         byte[] normal = ReadTexture(set.normal, level, size, copy);
@@ -123,7 +123,7 @@ public static class QualityCheck
         return bytes;
     }
 
-    struct Difference
+    public struct Difference
     {
         public long differ;       // values that are not equal
         public int maxAbs;        // largest difference, in 8-bit steps
@@ -133,7 +133,7 @@ public static class QualityCheck
         public double Psnr { get { return squares == 0 ? 999.0 : 10.0 * Math.Log10(255.0 * 255.0 * count / squares); } }
     }
 
-    static Difference Compare(byte[] a, byte[] b)
+    public static Difference Compare(byte[] a, byte[] b)
     {
         if (a.Length != b.Length) throw new Exception("size mismatch: " + a.Length + " against " + b.Length);
         var d = new Difference { count = a.Length };

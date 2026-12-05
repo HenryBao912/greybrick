@@ -109,6 +109,7 @@ public class TexelCache
         if (files.Length < 1 || files.Length > MaxMaterials) throw new System.ArgumentException("1 to 8 materials");
         foreach (CodecFile f in files)
             if (f.size != files[0].size || f.levels != files[0].levels) throw new System.ArgumentException("the materials must have one size");
+        foreach (CodecFile f in files) CodecDecoder.CheckShape(f);
         this.files = files;
         this.shader = shader;
         this.capacity = capacity;
@@ -317,9 +318,7 @@ public class TexelCache
             while (last < tiles.Count && tiles[last] / tileCount == m) last++;
             shader.SetBuffer(kernel, "Cells", cells[m]);
             shader.SetBuffer(kernel, "Weights", weights[m]);
-            shader.SetInt("TextureSize", files[m].size);
-            shader.SetInt("Bits", files[m].bits);
-            shader.SetInt("LowBits", files[m].lowBits);
+            CodecDecoder.Bind(shader, files[m]);
             shader.SetInt("TileBase", first);
             shader.Dispatch(kernel, groups, groups, last - first);
             first = last;
@@ -361,9 +360,7 @@ public class TexelCache
                 while (last < count && tiles[start + last] / tileCount == m) last++;
                 shader.SetBuffer(scratchKernel, "Cells", cells[m]);
                 shader.SetBuffer(scratchKernel, "Weights", weights[m]);
-                shader.SetInt("TextureSize", files[m].size);
-                shader.SetInt("Bits", files[m].bits);
-                shader.SetInt("LowBits", files[m].lowBits);
+                CodecDecoder.Bind(shader, files[m]);
                 shader.SetInt("TileBase", first);
                 shader.Dispatch(scratchKernel, texelGroups, texelGroups, last - first);
                 first = last;

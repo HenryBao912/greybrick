@@ -1,0 +1,63 @@
+{
+ "cfg": {
+  "material": "textures/hutong_wall/material.json",
+  "size": null,
+  "posenc": false,
+  "act": "hardgelu",
+  "normal_xy": false,
+  "noise": false,
+  "finetune_frac": 0.0,
+  "steps": 96000,
+  "batch": 65536,
+  "lr_grid": 0.06,
+  "lr_mlp": 0.005,
+  "schedule": "cosine",
+  "map_weights": null,
+  "seed": 0,
+  "weight_mode": "fp16",
+  "name": "p22_hutong2k_v2",
+  "layers": [
+   {
+    "shift": 1,
+    "ch": 6,
+    "bits": 2,
+    "low_bits": 4,
+    "blend": false
+   },
+   {
+    "shift": 2,
+    "ch": 4,
+    "bits": 4,
+    "low_bits": 8,
+    "blend": true
+   }
+  ],
+  "layout": "mix62",
+  "hidden": [
+   64,
+   48,
+   32
+  ],
+  "far_from": 2,
+  "mip_head": [
+   0.6,
+   0.15
+  ],
+  "mip_decay": 2.0,
+  "latent_init": null,
+  "he_init": false,
+  "center": false,
+  "out_norm": false,
+  "freeze_at": 0.0,
+  "ste_from": 0.0,
+  "save_folder": "out/p22_hutong2k_v2",
+  "env": {
+   "torch": "2.15.0",
+   "gpu": null
+  }
+ },
+ "size": 2048,
+ "weight_mode": "fp16",
+ "mip_chain": true,
+ "layered": true
+}

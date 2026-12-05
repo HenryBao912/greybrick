@@ -19,6 +19,11 @@ The run is logged in results/unity_runs.jsonl.
 
     .venv/bin/python scripts/unity_export.py materials [SOURCE]
 
+    .venv/bin/python scripts/unity_export.py v2 [FOLDER]     default: out/p22_hutong2k_v2 (r2116)
+
+The second recipe, v2, of the hutong wall: its file into unity/Assets/StreamingAssets/hutong_wall_v2/ and the PyTorch
+decode into unity/Reference/v2/, for the check Assets/Editor/V2Check.cs.
+
 The second scene (Assets/Scenes/Materials.unity) shows up to eight materials at once. This mode writes what it loads
 into unity/Assets/StreamingAssets/materials/<material>/ (about 60 MB, not in git): the codec A file of each of the
 eight headline materials (out/p12_6_chain_<key>_d2, seed 0) and its ASTC baseline of the same quality, astc_same_quality/
@@ -136,6 +141,57 @@ def main(folder):
             name, a["blocks"], a["bytes"], a["bytes"] * 8 / model.size ** 2, a["recorded_chain_bpp"], a["recorded_psnr_levels"][0]))
 
 
+def export_v2(folder):
+    """A v2 file (ntc/mip_layers_container.py) of the hutong wall for the Unity project, and what its check compares with.
+
+    Into unity/Assets/StreamingAssets/hutong_wall_v2/: header.json, latents.bin, weights.bin, weights_far.bin, byte for byte.
+    Into unity/Reference/v2/: export_check.json and the PyTorch decode of every level (decode_level{k}.u8, not in git).
+    The original mip chain is the one of hutong_wall/original (the main export writes it)."""
+    from ntc import mip_layers_container
+    dest, ref = STREAMING + "_v2", os.path.join(REFERENCE, "v2")
+    os.makedirs(dest, exist_ok=True)
+    os.makedirs(ref, exist_ok=True)
+    files = ["header.json", "latents.bin", "weights.bin", "weights_far.bin"]
+    for name in files:
+        shutil.copyfile(os.path.join(folder, name), os.path.join(dest, name))
+    sizes = {name: os.path.getsize(os.path.join(dest, name)) for name in files}
+    model = mip_layers_container.load(folder)
+    assert "hutong_wall" in model.cfg["material"], "the Unity scene shows the hutong wall"
+    # What Unity must hold after loading, computed from the model and not from the file's bytes: the stream of bits
+    # (for each layer the first grid, then the smaller grids; a cell is its latents, highest bit first), cut into
+    # uints with the first bit highest, and one more uint of zeros at the end.
+    bits = []
+    for i, (layer, table, first) in enumerate(zip(model.layers, model.tables, model.first_rows)):
+        codes = np.round((table.detach() * getattr(model, "steps%d" % i)).numpy()).astype(np.uint64).reshape(-1, layer["ch"])
+        for part, width in ((codes[:first], layer["bits"]), (codes[first:], layer.get("low_bits") or layer["bits"])):
+            flat = part.reshape(-1)
+            bits.append(((flat[:, None] >> np.arange(width - 1, -1, -1, dtype=np.uint64)) & np.uint64(1)).astype(np.uint8).reshape(-1))
+    stream = np.packbits(np.concatenate(bits))
+    padded = np.concatenate([stream, np.zeros(-len(stream) % 4 + 4, np.uint8)])
+    words = padded.view(">u4").astype("<u4")
+    weights = np.concatenate([p.detach().numpy().ravel() for mlp in (model.mlp, model.mlp_far) for p in mlp.parameters()]).astype("<f4")
+    mips = build_mips(load_material(model.cfg["material"], model.cfg.get("size"))[0])
+    psnr_levels = []
+    for k, mip in enumerate(mips):
+        decoded = model.decode_level(k)
+        decoded.tofile(os.path.join(ref, "decode_level%d.u8" % k))
+        psnr_levels.append(metrics.psnr(mip, decoded))
+    runs = [json.loads(line) for line in open("results/runs.jsonl")]
+    source = [r for r in runs if r.get("name") == model.cfg["name"]][-1]
+    counted = sum(sizes[name] for name in files[1:])                                  # header.json is not counted
+    check = {"words": int(words.size), "words_sha256": sha(words), "weights": int(weights.size), "weights_sha256": sha(weights),
+             "counted_bytes": counted, "bpp": counted * 8 / model.size ** 2, "levels": len(mips),
+             "decode_psnr_levels": psnr_levels, "source_run": source["run_id"],
+             "source_run_psnr_levels": [m["psnr_all"] for m in source["mips"]]}
+    with open(os.path.join(ref, "export_check.json"), "w") as f:
+        json.dump(check, f, indent=1)
+    run_id = log_unity_run({"name": "export_v2", "source_folder": folder, "file_bytes": sizes, "check": check,
+                            "reference_decode": "PyTorch CPU, LayeredMipCodec.decode_level(k) for every level"})
+    print(run_id, "copied to", dest)
+    print("  codec A v2: %d bytes = %.4f bpp; level 0 PSNR %.4f dB (%s: %.4f)" % (
+        counted, check["bpp"], psnr_levels[0], source["run_id"], source["psnr_all"]))
+
+
 # The eight materials of the headline table, in its order: key of the trained file, name of the material.
 MATERIALS = [("hutong2k", "hutong_wall"), ("tiles101", "acg_tiles101"), ("ground054", "acg_ground054"),
              ("woodfloor051", "acg_woodfloor051"), ("fabric061", "acg_fabric061"), ("rock035", "acg_rock035"),
@@ -208,6 +264,9 @@ def export_materials(source):
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
         print(__doc__)
+        sys.exit(0)
+    if len(sys.argv) > 1 and sys.argv[1] == "v2":
+        export_v2(sys.argv[2] if len(sys.argv) > 2 else "out/p22_hutong2k_v2")
         sys.exit(0)
     if len(sys.argv) > 1 and sys.argv[1] == "materials":
         export_materials(sys.argv[2] if len(sys.argv) > 2 else ".")

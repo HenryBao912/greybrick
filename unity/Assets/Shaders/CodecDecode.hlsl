@@ -8,6 +8,12 @@
 #ifndef CODEC_DECODE_INCLUDED
 #define CODEC_DECODE_INCLUDED
 
+// The second recipe (v2, ntc/mip_layers.py) has its own decoder with the same interface: DecodeTexel, Cells, Weights,
+// TextureSize, CODEC_OUT, CODEC_LEVELS. CodecDecoder.cs turns the keyword on for a v2 file.
+#if defined(CODEC_V2)
+#include "CodecDecodeV2.hlsl"
+#else
+
 // Network shape. CodecDecoder.cs refuses a file that does not match.
 #define CODEC_IN 56      // 4 cells x 8 latents + 12 position values + 12 mip levels
 #define CODEC_HID 64     // neurons in each of the two hidden layers
@@ -138,5 +144,7 @@ void DecodeTexel(int2 t, int level, out float result[CODEC_OUT])
         result[o] = floor(saturate(sum) * 255.0 + 0.5) / 255.0;
     }
 }
+
+#endif   // CODEC_V2
 
 #endif

@@ -27,6 +27,7 @@ Shader "Demo/Wall"
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile _ PER_PIXEL_DECODE TEXEL_CACHE TEXEL_CACHE_ASTC
+            #pragma multi_compile __ CODEC_V2
             #include "UnityCG.cginc"
             #include "UnityLightingCommon.cginc"
             #if PER_PIXEL_DECODE
