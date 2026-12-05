@@ -37,6 +37,23 @@ public static class CacheCheck
         Check("Codec A, texel cache, ASTC", "texel_cache_astc_check", "mode 7 (texel cache with ASTC 4x4 tiles)", false);
     }
 
+    // The two checks with the v2 file of the wall (scripts/unity_export.py v2).
+    //   Unity -batchmode -projectPath unity -executeMethod CacheCheck.RunV2 -quit
+    //   Unity -batchmode -projectPath unity -executeMethod CacheCheck.RunCompressedV2 -quit
+    [MenuItem("Demo/Cache Check, v2")]
+    public static void RunV2()
+    {
+        Demo.Codec = "hutong_wall_v2";
+        Check("Codec A, texel cache", "texel_cache_check_v2", "mode 6 (texel cache) with the v2 file", true);
+    }
+
+    [MenuItem("Demo/Cache Check, ASTC cache, v2")]
+    public static void RunCompressedV2()
+    {
+        Demo.Codec = "hutong_wall_v2";
+        Check("Codec A, texel cache, ASTC", "texel_cache_astc_check_v2", "mode 7 (texel cache with ASTC 4x4 tiles) with the v2 file", false);
+    }
+
     static void Check(string modeName, string recordName, string what, bool exact)
     {
         EditorSceneManager.OpenScene(SceneBuilder.ScenePath);
@@ -103,7 +120,7 @@ public static class CacheCheck
             "straight towards the wall, from 2.6 m (levels 1 and 2) to 0.9 m (level 0); in between the whole wall is in view between levels 0 and 1, which is more tiles than the cache holds"));
 
         string id = RunLog.Append(recordName,
-            "\"what\": \"" + what + " in the editor, 1920x1080 pictures, 8-bit RGB values, against codec A decoded at load; psnr 999 = identical\", "
+            "\"codec_file\": \"" + Demo.Codec + "\", \"what\": \"" + what + " in the editor, 1920x1080 pictures, 8-bit RGB values, against codec A decoded at load; psnr 999 = identical\", "
             + "\"cache_is_astc\": " + (cache.compressed ? "true" : "false") + ", "
             + "\"device\": \"" + SystemInfo.graphicsDeviceName + "\", \"unity\": \"" + Application.unityVersion + "\", "
             + "\"cache\": {\"tile\": " + TexelCache.Tile + ", \"capacity_tiles\": " + cache.capacity + ", \"always_present_tiles\": 7"

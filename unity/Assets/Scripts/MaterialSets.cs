@@ -8,11 +8,12 @@ public static class MaterialSets
 {
     // cacheShader and feedbackShader: TexelCache.compute and CacheFeedback.shader. Without them there is no sixth mode
     // (the quality check reads textures back and has no use for it).
+    // codecFolder: the folder of the codec A file, if it is not `folder` (the v2 file of the same wall).
     public static List<MaterialSet> LoadAll(string folder, ComputeShader decodeShader,
-                                            ComputeShader cacheShader = null, Shader feedbackShader = null)
+                                            ComputeShader cacheShader = null, Shader feedbackShader = null, string codecFolder = null)
     {
         var sets = new List<MaterialSet>();
-        var file = CodecFile.Load(folder);
+        var file = CodecFile.Load(codecFolder ?? folder);
         long rgba8Chain = MaterialSet.ChainTexels(file.size) * 4;   // bytes of one RGBA8 texture with mips
 
         // 1. Original: the uncompressed mip chain that ASTC and codec A were given to compress.

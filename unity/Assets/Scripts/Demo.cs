@@ -25,6 +25,8 @@ public class Demo : MonoBehaviour
     int current, view;
     MaterialSet shown;                   // the version on the wall now
     Quality quality;
+    public static string Codec = "hutong_wall";   // the folder of the codec A file, in StreamingAssets
+    string codecFolder;
     bool showLabels = true;
     double frameMs;                      // wall-clock time per frame, smoothed, for the label
     float uvScale = 1f;                  // repeats of the texture across the wall
@@ -43,11 +45,16 @@ public class Demo : MonoBehaviour
     public void Load()
     {
         folder = Path.Combine(Application.streamingAssetsPath, "hutong_wall");
-        sets = MaterialSets.LoadAll(folder, decodeShader, cacheShader, feedbackShader);
+        // The codec A file of the wall. "hutong_wall" is the first recipe; "hutong_wall_v2" the second (v2).
+        // A built player takes it from the command line (-codec hutong_wall_v2), a check from the field Codec.
+        string given = RunLog.Argument("-codec");
+        if (given != null) Codec = given;
+        codecFolder = Path.Combine(Application.streamingAssetsPath, Codec);
+        sets = MaterialSets.LoadAll(folder, decodeShader, cacheShader, feedbackShader, codecFolder);
         material = new Material(wallShader);
         GetComponent<MeshFilter>().sharedMesh = WallMesh();
         GetComponent<MeshRenderer>().sharedMaterial = material;
-        string scores = Path.Combine(folder, "quality.json");
+        string scores = Path.Combine(codecFolder, "quality.json");
         if (File.Exists(scores)) quality = JsonUtility.FromJson<Quality>(File.ReadAllText(scores));
     }
 
@@ -353,7 +360,7 @@ public class Demo : MonoBehaviour
         }
 
         string id = RunLog.Append("timing",
-            "\"how\": \"built player, vsync off, wall fills the screen, labels off, 5 rounds over all rows; "
+            "\"codec_file\": \"" + Codec + "\", \"how\": \"built player, vsync off, wall fills the screen, labels off, 5 rounds over all rows; "
             + "ms_per_frame = wall clock until the GPU has finished N frames / N (N = 600 per round, 30 for the per-pixel rows); "
             + "still rows: camera 0.9 m from the wall; moving rows: the camera path of Demo.PathPosition, 0.6 m from the wall, "
             + "from its first frame in every row; frames follow each other with no pause in every row; "

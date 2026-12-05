@@ -19,12 +19,26 @@ public static class QualityCheck
     [MenuItem("Demo/Quality Check")]
     public static void Run()
     {
+        Check("hutong_wall", "../Reference", "quality_check");
+    }
+
+    // The same check with the v2 file of the wall (scripts/unity_export.py v2). Its scores go to hutong_wall_v2/quality.json.
+    //   Unity -batchmode -projectPath unity -executeMethod QualityCheck.RunV2 -quit
+    [MenuItem("Demo/Quality Check, v2")]
+    public static void RunV2()
+    {
+        Check("hutong_wall_v2", "../Reference/v2", "quality_check_v2");
+    }
+
+    static void Check(string codec, string referenceFolder, string recordName)
+    {
         string folder = Path.Combine(Application.streamingAssetsPath, "hutong_wall");
-        string reference = Path.Combine(Application.dataPath, "../Reference");
+        string codecFolder = Path.Combine(Application.streamingAssetsPath, codec);
+        string reference = Path.Combine(Application.dataPath, referenceFolder);
         var decodeShader = AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/Shaders/CodecDecode.compute");
         var copy = new Material(Shader.Find("Hidden/CopyLevel"));
-        var file = CodecFile.Load(folder);
-        List<MaterialSet> sets = MaterialSets.LoadAll(folder, decodeShader);
+        var file = CodecFile.Load(codecFolder);
+        List<MaterialSet> sets = MaterialSets.LoadAll(folder, decodeShader, null, null, codecFolder);
 
         var perSet = new List<string>();
         var level0 = new double[sets.Count - 1];        // every mode with textures
@@ -62,11 +76,11 @@ public static class QualityCheck
             perSet.Add(line + "}");
         }
 
-        string id = RunLog.Append("quality_check", "\"psnr\": \"all 8 channels against the reference mip chain (original/level*.u8); 999 = identical\", "
+        string id = RunLog.Append(recordName, "\"codec_file\": \"" + codec + "\", \"psnr\": \"all 8 channels against the reference mip chain (original/level*.u8); 999 = identical\", "
             + "\"device\": \"" + SystemInfo.graphicsDeviceName + "\", \"sets\": [" + string.Join(", ", perSet) + "]");
         // The level-0 scores shown on screen, with the run they come from.
         var quality = new Demo.Quality { run_id = id, psnr_level0 = level0 };
-        File.WriteAllText(Path.Combine(folder, "quality.json"), JsonUtility.ToJson(quality, true));
+        File.WriteAllText(Path.Combine(codecFolder, "quality.json"), JsonUtility.ToJson(quality, true));
         foreach (MaterialSet set in sets)
         {
             if (set.cells != null) set.cells.Release();
