@@ -52,7 +52,7 @@ final class Runner: ObservableObject {
         return String(format: "%@: %.3f ms | loaded %.3f ms", name, ms, loaded)
     }
 
-    func start(decode: Bool, cache: Bool) {
+    func start(decode: Bool, cache: Bool, chain: Bool = false) {
         guard !running else { return }
         running = true
         summary = []
@@ -70,6 +70,7 @@ final class Runner: ObservableObject {
                 let gpu = try Gpu()
                 if decode { add(try DecodeBench(gpu: gpu, folder: data.appendingPathComponent("decode")).run(progress: say)) }
                 if cache { add(try CacheBench(gpu: gpu, folder: data.appendingPathComponent("cache")).run(progress: say)) }
+                if chain { add(try ChainBench(gpu: gpu, folder: data.appendingPathComponent("chain")).run(progress: say)) }
                 say("Done. Thermal state: " + thermalName() + ".")
             } catch {
                 say("Failed: \(error)")
@@ -114,6 +115,11 @@ struct BenchScreen: View {
                 Button("Decode cost") { runner.start(decode: true, cache: false) }
                 Button("Texel cache") { runner.start(decode: false, cache: true) }
                 Button("Both") { runner.start(decode: true, cache: true) }
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(runner.running)
+            HStack {
+                Button("v2 decode") { runner.start(decode: false, cache: false, chain: true) }
             }
             .buttonStyle(.borderedProminent)
             .disabled(runner.running)

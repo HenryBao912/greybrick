@@ -4,6 +4,7 @@ Usage: scripts/v2_shader_bench.py export MODEL_FOLDER DATA_FOLDER   a folder of 
                                                                     ntc/mip_container.py (the headline recipe)
        scripts/v2_shader_bench.py run DATA_FOLDER LABEL [FRAMES]    LABEL goes into the record names
        scripts/v2_shader_bench.py astc OLD_DATA_FOLDER [FRAMES]     ASTC, hardware trilinear, in the same session
+       scripts/v2_shader_bench.py phone LABEL=DATA_FOLDER ...       the data of the phone app's v2 stage (Data/chain)
 The same shader code reads both recipes, so their times can be compared: run both in the same session, with the GPU idle.
 
 Scenes (all timed with REAL = half, the precision of the stored weights; `float` once more for the check):
@@ -155,9 +156,43 @@ def astc(old_data, frames):
         print("%s %-36s %8.3f ms" % (rec["run_id"], rec["name"], rec["gpu_ms_per_frame"]), flush=True)
 
 
+def phone(data_folders, out="phone/GreybrickBench.swiftpm/Data/chain", rows_step=8):
+    """The data of the phone app's v2 stage (phone/GreybrickBench.swiftpm/Core/ChainBench.swift): for each exported data
+    folder (LABEL=FOLDER), the latents, the half weights and the PyTorch results of full0, wall and wall12 on every
+    rows_step-th row. ASTC comes from the app's decode stage (Data/decode/astc), written by scripts/phone_export.py."""
+    import shutil
+    os.makedirs(out, exist_ok=True)
+    recipes, material = [], None
+    for item in data_folders:
+        label, data = item.split("=", 1)
+        meta = json.load(open(os.path.join(data, "meta.json")))
+        dest = os.path.join(out, label)
+        os.makedirs(dest, exist_ok=True)
+        for name in os.listdir(data):
+            if name.startswith("latents") or name in ("near.f16", "far.f16"):
+                shutil.copy(os.path.join(data, name), os.path.join(dest, name))
+        for scene in ("full0", "wall", "wall12"):
+            shape = (meta["size"], meta["size"]) if scene == "full0" else (H, W)
+            py = np.fromfile(os.path.join(data, "py_%s.u8" % scene), np.uint8).reshape(*shape, 8)
+            np.ascontiguousarray(py[::rows_step]).tofile(os.path.join(dest, "ref_%s.u8" % scene))
+        keep = ("size", "n_levels", "rest_width", "layers", "latent_inputs", "in_dim", "hidden", "far_from", "mlp_madds", "material", "model_folder")
+        json.dump({k: meta[k] for k in keep}, open(os.path.join(dest, "meta.json"), "w"), indent=1)
+        recipes.append({"label": label, "folder": label})
+        material = material_tag(meta["material"])
+    decode = json.load(open(os.path.join(os.path.dirname(out), "decode", "meta.json")))
+    assert decode["material"] == material, "the ASTC files of the decode stage are of another material"
+    json.dump({"recipes": recipes, "width": W, "height": H, "rows_step": rows_step, "material": material, "astc_size": decode["size"],
+               "astc": [{"block": e["block"], "file": "../decode/" + e["file"]} for e in decode["astc"]]},
+              open(os.path.join(out, "meta.json"), "w"), indent=1)
+    total = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(out) for f in fs)
+    print("wrote %s: %s, %.1f MB" % (out, ", ".join(r["label"] for r in recipes), total / 2 ** 20))
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "export":
         export(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "phone":
+        phone(sys.argv[2:])
     elif sys.argv[1] == "astc":
         astc(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 50)
     else:
