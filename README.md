@@ -9,7 +9,7 @@ Two things surprised me:
 - My own test set flattered me. On the eight materials I developed on, the codec looked level with RTXNTC. On 30 materials it had never seen, it lost.
 - Less data on disk is not less GPU memory. The files are half the size of ASTC, but in the Unity scene the texel cache takes the saving back with up to eight materials.
 
-Next: beat RTXNTC. On the 30-material benchmark it is 0.8 dB ahead of this codec at the same memory, and the loss is on the easy materials. That is the current work.
+The next goal was to beat RTXNTC. On the 30-material benchmark it is 0.8 dB ahead of this codec at the same memory, and the loss is on the easy materials. A second recipe, v2, came out of that work. In a clean test on 14 materials that no method had seen, v2 is above RTXNTC on 13 and level on one, by 1.3 dB at the median. On the 30 benchmark materials it is above on 25 of 30, by 1.1 dB at the median. No shader reads v2 yet, so every runtime number below is still the first recipe.
 
 The code, the tables and the figures call the main design "codec A". "Codec B" is a second design, kept as a negative result.
 
@@ -19,7 +19,7 @@ The code, the tables and the figures call the main design "codec A". "Codec B" i
 
 Two sets of materials, all at 2048x2048 with a full mip chain and three seeds. The first set is the eight materials the codec was developed on. The second is a benchmark of 30 materials that were drawn at random before any of them was compressed, with the recipe frozen. Codec A is 4.57 bits per pixel for the whole chain. ASTC is astcenc 5.7.1 at `-exhaustive`. For each material it gets the best of five texture layouts and of every mix of the six square block sizes (540 mixes).
 
-Against ASTC, codec A needs about half the memory for the same quality, and that holds on the benchmark. Against NVIDIA's RTXNTC, codec A loses on the benchmark by about 0.8 dB at the same memory.
+Against ASTC, codec A needs about half the memory for the same quality, and that holds on the benchmark. Against NVIDIA's RTXNTC, this recipe loses on the benchmark by about 0.8 dB at the same memory. A second recipe, v2, is above RTXNTC on both sets of new materials ([below](#a-second-recipe-v2-and-a-clean-test)).
 
 | Against ASTC | eight development materials | 30 benchmark materials |
 |---|---|---|
@@ -60,13 +60,56 @@ I ran NVIDIA's RTXNTC SDK (v0.10.1 beta) on all 38 materials, on an RTX 4080, wi
 | Codec A minus RTXNTC | -2.48 to +1.23 dB, median +0.32, mean -0.31 | -4.59 to +2.22 dB, median -0.83, mean -0.84 |
 | RTXNTC memory for codec A's quality | 0.60x to 1.30x, median 1.08x | 0.40x to 1.57x, median 0.81x |
 
-RTXNTC wins the benchmark. On the eight development materials the two looked level, and that was the view from materials the recipe had seen.
+RTXNTC wins the benchmark against this recipe. On the eight development materials the two looked level, and that was the view from materials the recipe had seen.
 
 Where codec A loses is not random. The easier a material is for ASTC, the more codec A loses to RTXNTC (rank correlation -0.71 over the 30). On the seven materials where ASTC is above 36 dB at this memory, RTXNTC is better on all seven, by 1.8 to 4.6 dB. On the other 23 the count is 9 for codec A, 10 for RTXNTC and 4 level. All six Tiles materials go to RTXNTC. This is a pattern in the rows, not a tested claim.
 
 RTXNTC also compresses much faster: 13 to 57 s per material on the RTX 4080, against about five minutes for codec A on the same card or on an Apple M5 Pro.
 
 The limits of this test: RTXNTC had one seed and its default training length. I ran six of its latent shapes, and none lands on 4.57 bpp, so its value there is a straight line between two measured runs. Tables: [`results/figures/rtxntc_table.md`](results/figures/rtxntc_table.md) for the eight, with RTXNTC against ASTC at every rate, and the benchmark table above for the 30.
+
+### A second recipe, v2, and a clean test
+
+After the benchmark I looked for what holds codec A back. The shape of the grid mattered little. The training mattered more. One decoder served every mip level, so more training for level 0 cost quality on the small levels, and the other way round. A deeper decoder and more texels in each step helped too. The v2 recipe changes four things:
+
+- Two grids for each pair of mip levels in place of one: 6 channels at half resolution with 2 bits, and 4 channels at quarter resolution with 4 bits. The decoder reads the 4 nearest vectors of the first grid side by side, as before, and a bilinear blend of the second.
+- A 64,48,32 decoder for levels 0 and 1, and a second decoder of the same size for the smaller levels.
+- Level 0 gets 60% of each training step and level 1 gets 15%. Before, they got 50% and 25%.
+- 65,536 texels per step in place of 16,384.
+
+The file is 4.60 bits per pixel for the whole chain, against 4.57 for the headline recipe. The decoder has the same multiply count per texel (7,424), plus one bilinear blend of 4 values.
+
+I chose these settings on the eight development materials only. Then I tested them one time on 14 new materials: the reserve list of the benchmark draw, which no method had compressed before. Before the first run I froze the recipe, fixed the measure and committed both. The measure is v2 minus RTXNTC (INT8) at level 0 at the same memory. I ran the report once.
+
+| 14 reserve materials, level 0, three seeds | v2 | headline recipe |
+|---|---|---|
+| Minus RTXNTC at the same memory | +0.15 to +1.81 dB, median +1.28, mean +1.10 | -1.94 to +1.57 dB, median -0.04, mean -0.19 |
+| Codec A better / RTXNTC better / level | 13 / 0 / 1 | 6 / 6 / 2 |
+| RTXNTC memory for the same quality | 1.04x to 1.76x, median 1.27x | 0.58x to 1.35x, median 0.99x |
+| Over ASTC at the same memory | +3.83 to +6.11 dB, median +4.97 | +1.81 to +4.57 dB, median +3.74 |
+| ASTC memory for the same quality | 2.07x to 3.62x, median 2.65x | 1.56x to 2.81x, median 2.21x |
+
+v2 is above RTXNTC on this test. But these 14 are kinder to codec A than the benchmark was: the headline recipe is level with RTXNTC here, and it lost by 0.8 dB on the 30. So I ran v2 on the 30 too, with no change. That is not a clean test, because I knew where the headline recipe lost on them when I looked for changes.
+
+| 30 benchmark materials, level 0, three seeds | v2 | headline recipe |
+|---|---|---|
+| Minus RTXNTC at the same memory | -0.90 to +2.38 dB, median +1.12, mean +0.99 | -4.59 to +2.22 dB, median -0.83, mean -0.84 |
+| Codec A better / RTXNTC better / level | 25 / 2 / 3 | 9 / 17 / 4 |
+| RTXNTC memory for the same quality | 0.75x to 1.61x, median 1.27x | 0.40x to 1.57x, median 0.81x |
+| Over ASTC at the same memory | +2.23 to +11.49 dB, median +4.92 | -0.74 to +10.06 dB, median +3.20 |
+| ASTC memory for the same quality | 1.59x to over 6.96x, median 2.64x | 0.90x to over 7.01x, median 2.04x |
+
+The easy materials were where the headline recipe lost. On the seven where ASTC is above 36 dB, RTXNTC was better on all seven. With v2 the count is 4 for v2, 1 for RTXNTC and 2 level. RTXNTC is still better on two materials: Tiles114 (-0.90 dB) and DiamondPlate006A (-0.80).
+
+The limits:
+
+- Mip level 4 (128x128) is still below RTXNTC, by 1.8 dB at the median on the 14 and by 2.0 dB on the 30. Over levels 0 to 5, v2 is above on 69 of 84 and on 142 of 180.
+- v2 takes about 11 minutes per material on the RTX 4080. RTXNTC took 13 to 20 s on the 14.
+- No shader reads v2. Every decode cost, phone number and Unity number in this README is the headline recipe.
+- RTXNTC had one seed and its default training, and its value at 4.60 bpp is a straight line between two measured runs. At level 0 the seeds of v2 differ by 0.01 to 0.25 dB on the 14, and by up to 0.57 dB (median 0.05) on the 30.
+- All 44 materials are from one source (ambientCG), at one resolution, with one set of four maps.
+
+Tables per material: [`results/figures/reserves_table.md`](results/figures/reserves_table.md) for the 14 and [`results/figures/bench30_v2_table.md`](results/figures/bench30_v2_table.md) for the 30. The drivers, with the frozen recipe: `experiments/p20_reserves.py` and `experiments/p21_bench30_v2.py`. The runs that led to v2 are the `p19_` records in `results/runs.jsonl` and `results/runs_pc.jsonl`.
 
 ### Where the gain is small
 
@@ -132,7 +175,8 @@ Part of the gain is that ASTC compresses each texture alone, while one set of la
 - Quality is PSNR and normal angle, with an SSIM check at one rate. No perceptual metric.
 - ASTC has the six square block sizes only (not the eight non-square ones), and the same block size on every mip level. RTXNTC has one seed and its default settings.
 - The eight development materials are not a held-out test. The grid and the decoder were tuned on the hutong wall. The later choices (the mip chain, the second decoder, decay 2 against decay 4) were compared on all eight before the headline recipe was fixed: about 12 training runs on each ambientCG material and more on the stand-in bricks. The 30 benchmark materials are held out, but they are from one source (ambientCG), at one resolution, with one set of four maps.
-- Nothing here explains why codec A loses to RTXNTC on the easy materials, and no change to the codec was tried after the benchmark.
+- The v2 recipe exists in PyTorch only: a codec class, a file format and tests. No Metal or Unity shader reads it, and its decode cost is not measured.
+- Why the headline recipe loses to RTXNTC on the easy materials is not proven. The changes of v2 were chosen in runs on two development materials and then checked on the other six, and that is the evidence.
 - Codec B (latents stored as ASTC so the hardware can filter them) only ties ASTC. It is kept as a negative result, with two other side results, at the end of `docs/astc-vs-ours.md`.
 
 ## Run it
