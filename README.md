@@ -9,7 +9,7 @@ Two things surprised me:
 - My own test set flattered me. On the eight materials I developed on, the codec looked level with RTXNTC. On 30 materials it had never seen, it lost.
 - Less data on disk is not less GPU memory. The files are half the size of ASTC, but in the Unity scene the texel cache takes the saving back with up to eight materials.
 
-The next goal was to beat RTXNTC. On the 30-material benchmark it is 0.8 dB ahead of this codec at the same memory, and the loss is on the easy materials. A second recipe, v2, came out of that work. In a clean test on 14 materials that no method had seen, v2 is above RTXNTC on 13 and level on one, by 1.3 dB at the median. On the 30 benchmark materials it is above on 25 of 30, by 1.1 dB at the median. No shader reads v2 yet, so every runtime number below is still the first recipe.
+The next goal was to beat RTXNTC. On the 30-material benchmark it is 0.8 dB ahead of this codec at the same memory, and the loss is on the easy materials. A second recipe, v2, came out of that work. In a clean test on 14 materials that no method had seen, v2 is above RTXNTC on 13 and level on one, by 1.3 dB at the median. On the 30 benchmark materials it is above on 25 of 30, by 1.1 dB at the median. v2 costs the same to decode on the laptop and the iPhone, but it is not in the Unity scene yet, so the engine numbers below are still the first recipe.
 
 The code, the tables and the figures call the main design "codec A". "Codec B" is a second design, kept as a negative result.
 
@@ -105,7 +105,7 @@ The limits:
 
 - Mip level 4 (128x128) is still below RTXNTC, by 1.8 dB at the median on the 14 and by 2.0 dB on the 30. Over levels 0 to 5, v2 is above on 69 of 84 and on 142 of 180.
 - v2 takes about 11 minutes per material on the RTX 4080. RTXNTC took 13 to 20 s on the 14.
-- No shader reads v2. Every decode cost, phone number and Unity number in this README is the headline recipe.
+- The Unity scene and the texel cache still use the headline recipe. v2 has a Metal shader for its decode cost only (below, under What it costs).
 - RTXNTC had one seed and its default training, and its value at 4.60 bpp is a straight line between two measured runs. At level 0 the seeds of v2 differ by 0.01 to 0.25 dB on the 14, and by up to 0.57 dB (median 0.05) on the 30.
 - All 44 materials are from one source (ambientCG), at one resolution, with one set of four maps.
 
@@ -127,6 +127,8 @@ ASTC is decoded and filtered by the GPU hardware. Codec A runs a network for eve
 | Trilinear filtering, 1080p (8 decodes per pixel) | 54.5 ms | 18.6 ms | 7.4 ms | about 0.2 ms |
 
 One decode per pixel is 140, 56 and 19 times the cost of ASTC for the three decoders. Compression is slow too: about five minutes per material, against 14 to 41 s for an ASTC chain at `-exhaustive`.
+
+The second recipe, v2, costs the same to decode. Its shader reads two grids and runs one of two decoders, but the multiply count per texel is the same. On the laptop it is within 3% of the first recipe in every scene. On the iPhone 17 Pro Max it is within 3% too, when the two run in both orders. The phone slows down by 10% to 15% within a minute or two of this work, so the order matters more than the recipe there. Records `r2116` to `r2148`; the shader is `shader/v2_bench.swift`, and on the phone it is the "v2 decode" stage of `phone/`.
 
 So a renderer cannot sample this codec per pixel the way it samples ASTC. The repo has three ways around that:
 
@@ -175,7 +177,7 @@ Part of the gain is that ASTC compresses each texture alone, while one set of la
 - Quality is PSNR and normal angle, with an SSIM check at one rate. No perceptual metric.
 - ASTC has the six square block sizes only (not the eight non-square ones), and the same block size on every mip level. RTXNTC has one seed and its default settings.
 - The eight development materials are not a held-out test. The grid and the decoder were tuned on the hutong wall. The later choices (the mip chain, the second decoder, decay 2 against decay 4) were compared on all eight before the headline recipe was fixed: about 12 training runs on each ambientCG material and more on the stand-in bricks. The 30 benchmark materials are held out, but they are from one source (ambientCG), at one resolution, with one set of four maps.
-- The v2 recipe exists in PyTorch only: a codec class, a file format and tests. No Metal or Unity shader reads it, and its decode cost is not measured.
+- v2 has a Metal shader for its decode cost (laptop and iPhone), but no Unity shader and no texel cache yet. The Unity numbers are the first recipe.
 - Why the headline recipe loses to RTXNTC on the easy materials is not proven. The changes of v2 were chosen in runs on two development materials and then checked on the other six, and that is the evidence.
 - Codec B (latents stored as ASTC so the hardware can filter them) only ties ASTC. It is kept as a negative result, with two other side results, at the end of `docs/astc-vs-ours.md`.
 
