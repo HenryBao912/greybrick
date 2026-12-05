@@ -1,0 +1,299 @@
+device: {'torch': '2.15.0+cu132', 'gpu': 'NVIDIA GeForce RTX 4080'}   records: results/runs_pc.jsonl   seeds: [0, 1, 2]   V2_BATCH = 65536, SAVE_V2_FILES = True
+=== seed 0, 1 of 30: Leather034D  (2026-12-04 09:18:32)
+c0083 p21_leather034d_v2             acg_leather034d 2048  chain bpp  4.597  PSNR by level: 41.04  44.18  45.15  49.27  48.59  52.56    653s
+=== seed 0, 2 of 30: PavingStones035  (2026-12-04 09:29:27)
+c0084 p21_pavingstones035_v2         acg_pavingstones035 2048  chain bpp  4.597  PSNR by level: 36.47  39.62  42.74  45.83  46.05  48.85    655s
+=== seed 0, 3 of 30: Bricks113B  (2026-12-04 09:40:24)
+c0085 p21_bricks113b_v2              acg_bricks113b 2048  chain bpp  4.597  PSNR by level: 36.85  40.02  38.83  44.08  38.95  43.32    656s
+=== seed 0, 4 of 30: Rock061  (2026-12-04 09:51:23)
+c0086 p21_rock061_v2                 acg_rock061    2048  chain bpp  4.597  PSNR by level: 40.07  42.32  40.20  45.26  39.26  44.50    652s
+=== seed 0, 5 of 30: RoofingTiles011B  (2026-12-04 10:02:17)
+c0087 p21_roofingtiles011b_v2        acg_roofingtiles011b 2048  chain bpp  4.597  PSNR by level: 41.32  43.23  42.21  46.53  40.66  44.70    653s
+=== seed 0, 6 of 30: Snow010C  (2026-12-04 10:13:13)
+c0088 p21_snow010c_v2                acg_snow010c   2048  chain bpp  4.597  PSNR by level: 37.96  41.27  42.71  45.91  43.77  47.92    653s
+=== seed 0, 7 of 30: Tiles099  (2026-12-04 10:24:08)
+c0089 p21_tiles099_v2                acg_tiles099   2048  chain bpp  4.597  PSNR by level: 41.42  42.57  46.10  49.18  48.99  51.04    653s
+=== seed 0, 8 of 30: PavingStones036  (2026-12-04 10:35:03)
+c0090 p21_pavingstones036_v2         acg_pavingstones036 2048  chain bpp  4.597  PSNR by level: 30.46  34.24  34.70  40.12  37.84  41.76    652s
+=== seed 0, 9 of 30: PaintedMetal009  (2026-12-04 10:45:58)
+c0091 p21_paintedmetal009_v2         acg_paintedmetal009 2048  chain bpp  4.597  PSNR by level: 31.88  35.61  35.29  40.77  38.21  42.61    652s
+=== seed 0, 10 of 30: Concrete044D  (2026-12-04 10:56:52)
+c0092 p21_concrete044d_v2            acg_concrete044d 2048  chain bpp  4.597  PSNR by level: 36.83  41.20  41.10  46.88  43.66  49.13    652s
+=== seed 0, 11 of 30: PavingStones020  (2026-12-04 11:07:47)
+c0093 p21_pavingstones020_v2         acg_pavingstones020 2048  chain bpp  4.597  PSNR by level: 40.13  42.20  41.43  45.94  41.43  45.56    652s
+=== seed 0, 12 of 30: PaintedBricks005  (2026-12-04 11:18:40)
+c0094 p21_paintedbricks005_v2        acg_paintedbricks005 2048  chain bpp  4.597  PSNR by level: 35.06  37.89  37.30  42.78  39.47  43.78    652s
+=== seed 0, 13 of 30: Planks022  (2026-12-04 11:29:35)
+c0095 p21_planks022_v2               acg_planks022  2048  chain bpp  4.597  PSNR by level: 34.04  37.23  39.86  44.53  43.12  46.48    652s
+=== seed 0, 14 of 30: PavingStones148  (2026-12-04 11:40:29)
+c0096 p21_pavingstones148_v2         acg_pavingstones148 2048  chain bpp  4.597  PSNR by level: 33.40  36.68  35.05  40.00  34.98  39.25    652s
+=== seed 0, 15 of 30: PavingStones107  (2026-12-04 11:51:23)
+c0097 p21_pavingstones107_v2         acg_pavingstones107 2048  chain bpp  4.597  PSNR by level: 32.46  36.29  38.92  43.79  43.92  47.22    651s
+=== seed 0, 16 of 30: Bricks016  (2026-12-04 12:02:16)
+c0098 p21_bricks016_v2               acg_bricks016  2048  chain bpp  4.597  PSNR by level: 39.91  41.60  39.74  43.72  39.96  43.92    651s
+=== seed 0, 17 of 30: Rust008  (2026-12-04 12:13:09)
+c0099 p21_rust008_v2                 acg_rust008    2048  chain bpp  4.597  PSNR by level: 39.23  42.81  42.66  47.45  44.11  48.59    652s
+=== seed 0, 18 of 30: Asphalt026B  (2026-12-04 12:24:03)
+c0100 p21_asphalt026b_v2             acg_asphalt026b 2048  chain bpp  4.597  PSNR by level: 33.47  37.49  38.55  43.91  45.48  49.69    652s
+=== seed 0, 19 of 30: Tiles135B  (2026-12-04 12:34:57)
+c0101 p21_tiles135b_v2               acg_tiles135b  2048  chain bpp  4.597  PSNR by level: 41.30  43.34  43.50  47.14  44.27  47.09    652s
+=== seed 0, 20 of 30: WoodFloor024  (2026-12-04 12:45:51)
+c0102 p21_woodfloor024_v2            acg_woodfloor024 2048  chain bpp  4.597  PSNR by level: 44.24  46.15  47.65  50.88  48.10  50.91    651s
+=== seed 0, 21 of 30: Ground094B  (2026-12-04 12:56:45)
+c0103 p21_ground094b_v2              acg_ground094b 2048  chain bpp  4.597  PSNR by level: 43.59  46.46  47.50  51.06  45.73  49.15    651s
+=== seed 0, 22 of 30: Tiles108  (2026-12-04 13:07:38)
+c0104 p21_tiles108_v2                acg_tiles108   2048  chain bpp  4.597  PSNR by level: 48.63  51.35  55.95  59.30  55.97  59.00    651s
+=== seed 0, 23 of 30: Fabric081A  (2026-12-04 13:18:31)
+c0105 p21_fabric081a_v2              acg_fabric081a 2048  chain bpp  4.597  PSNR by level: 43.13  45.02  49.72  53.19  53.48  55.95    652s
+=== seed 0, 24 of 30: WoodChips001  (2026-12-04 13:29:26)
+c0106 p21_woodchips001_v2            acg_woodchips001 2048  chain bpp  4.597  PSNR by level: 36.31  37.39  34.94  39.00  33.72  38.13    653s
+=== seed 0, 25 of 30: PaintedBricks003  (2026-12-04 13:40:21)
+c0107 p21_paintedbricks003_v2        acg_paintedbricks003 2048  chain bpp  4.597  PSNR by level: 41.81  44.38  44.58  49.60  46.82  51.87    652s
+=== seed 0, 26 of 30: Tiles114  (2026-12-04 13:51:16)
+c0108 p21_tiles114_v2                acg_tiles114   2048  chain bpp  4.597  PSNR by level: 42.25  43.71  45.67  48.73  44.23  47.32    652s
+=== seed 0, 27 of 30: Rocks020  (2026-12-04 14:02:10)
+c0109 p21_rocks020_v2                acg_rocks020   2048  chain bpp  4.597  PSNR by level: 33.35  36.32  33.84  39.48  33.02  38.52    660s
+=== seed 0, 28 of 30: DiamondPlate006A  (2026-12-04 14:13:13)
+c0110 p21_diamondplate006a_v2        acg_diamondplate006a 2048  chain bpp  4.597  PSNR by level: 48.10  49.09  47.49  51.07  45.47  49.62    655s
+=== seed 0, 29 of 30: Tiles136C  (2026-12-04 14:24:10)
+c0111 p21_tiles136c_v2               acg_tiles136c  2048  chain bpp  4.597  PSNR by level: 40.16  42.55  42.37  46.84  42.66  46.19    656s
+=== seed 0, 30 of 30: Tiles135C  (2026-12-04 14:35:09)
+c0112 p21_tiles135c_v2               acg_tiles135c  2048  chain bpp  4.597  PSNR by level: 39.39  41.58  41.13  45.40  41.37  44.72    652s
+=== seed 0: 30 of 30 have their record  (2026-12-04 14:46:04)
+=== seed 1, 1 of 30: Leather034D  (2026-12-04 14:46:04)
+c0113 p21_leather034d_v2_seed1       acg_leather034d 2048  chain bpp  4.597  PSNR by level: 41.08  44.82  45.12  49.18  48.58  52.57    650s
+=== seed 1, 2 of 30: PavingStones035  (2026-12-04 14:56:56)
+c0114 p21_pavingstones035_v2_seed1   acg_pavingstones035 2048  chain bpp  4.597  PSNR by level: 36.47  39.60  42.90  46.00  46.04  48.63    650s
+=== seed 1, 3 of 30: Bricks113B  (2026-12-04 15:07:48)
+c0115 p21_bricks113b_v2_seed1        acg_bricks113b 2048  chain bpp  4.597  PSNR by level: 36.94  40.25  38.73  44.18  38.92  43.61    650s
+=== seed 1, 4 of 30: Rock061  (2026-12-04 15:18:40)
+c0116 p21_rock061_v2_seed1           acg_rock061    2048  chain bpp  4.597  PSNR by level: 40.07  42.36  40.09  45.23  39.18  44.45    651s
+=== seed 1, 5 of 30: RoofingTiles011B  (2026-12-04 15:29:33)
+c0117 p21_roofingtiles011b_v2_seed1  acg_roofingtiles011b 2048  chain bpp  4.597  PSNR by level: 41.21  43.16  42.33  46.57  40.67  44.68    651s
+=== seed 1, 6 of 30: Snow010C  (2026-12-04 15:40:26)
+c0118 p21_snow010c_v2_seed1          acg_snow010c   2048  chain bpp  4.597  PSNR by level: 37.98  41.37  42.68  46.04  43.57  47.90    650s
+=== seed 1, 7 of 30: Tiles099  (2026-12-04 15:51:18)
+c0119 p21_tiles099_v2_seed1          acg_tiles099   2048  chain bpp  4.597  PSNR by level: 41.39  42.45  46.37  49.17  49.11  51.17    651s
+=== seed 1, 8 of 30: PavingStones036  (2026-12-04 16:02:11)
+c0120 p21_pavingstones036_v2_seed1   acg_pavingstones036 2048  chain bpp  4.597  PSNR by level: 30.50  34.35  34.68  40.21  37.85  41.90    652s
+=== seed 1, 9 of 30: PaintedMetal009  (2026-12-04 16:13:05)
+c0121 p21_paintedmetal009_v2_seed1   acg_paintedmetal009 2048  chain bpp  4.597  PSNR by level: 31.87  35.44  35.44  40.52  38.37  42.76    659s
+=== seed 1, 10 of 30: Concrete044D  (2026-12-04 16:24:06)
+c0122 p21_concrete044d_v2_seed1      acg_concrete044d 2048  chain bpp  4.597  PSNR by level: 36.85  41.29  41.19  47.03  43.75  49.37    655s
+=== seed 1, 11 of 30: PavingStones020  (2026-12-04 16:35:04)
+c0123 p21_pavingstones020_v2_seed1   acg_pavingstones020 2048  chain bpp  4.597  PSNR by level: 40.14  42.21  41.49  46.00  41.41  45.50    658s
+=== seed 1, 12 of 30: PaintedBricks005  (2026-12-04 16:46:04)
+c0124 p21_paintedbricks005_v2_seed1  acg_paintedbricks005 2048  chain bpp  4.597  PSNR by level: 35.08  38.10  37.29  42.87  39.49  43.79    654s
+=== seed 1, 13 of 30: Planks022  (2026-12-04 16:57:00)
+c0125 p21_planks022_v2_seed1         acg_planks022  2048  chain bpp  4.597  PSNR by level: 33.99  37.28  39.93  44.47  43.08  46.45    656s
+=== seed 1, 14 of 30: PavingStones148  (2026-12-04 17:07:58)
+c0126 p21_pavingstones148_v2_seed1   acg_pavingstones148 2048  chain bpp  4.597  PSNR by level: 33.42  36.64  35.09  40.01  35.04  39.32    652s
+=== seed 1, 15 of 30: PavingStones107  (2026-12-04 17:18:53)
+c0127 p21_pavingstones107_v2_seed1   acg_pavingstones107 2048  chain bpp  4.597  PSNR by level: 32.44  36.34  38.84  43.67  43.75  47.04    650s
+=== seed 1, 16 of 30: Bricks016  (2026-12-04 17:29:45)
+c0128 p21_bricks016_v2_seed1         acg_bricks016  2048  chain bpp  4.597  PSNR by level: 39.88  41.68  39.62  44.12  39.88  44.14    650s
+=== seed 1, 17 of 30: Rust008  (2026-12-04 17:40:37)
+c0129 p21_rust008_v2_seed1           acg_rust008    2048  chain bpp  4.597  PSNR by level: 39.27  42.97  42.71  47.75  43.99  48.80    650s
+=== seed 1, 18 of 30: Asphalt026B  (2026-12-04 17:51:29)
+c0130 p21_asphalt026b_v2_seed1       acg_asphalt026b 2048  chain bpp  4.597  PSNR by level: 33.46  36.84  38.34  43.49  45.26  49.35    650s
+=== seed 1, 19 of 30: Tiles135B  (2026-12-04 18:02:21)
+c0131 p21_tiles135b_v2_seed1         acg_tiles135b  2048  chain bpp  4.597  PSNR by level: 41.49  43.56  43.58  47.16  44.33  47.07    650s
+=== seed 1, 20 of 30: WoodFloor024  (2026-12-04 18:13:13)
+c0132 p21_woodfloor024_v2_seed1      acg_woodfloor024 2048  chain bpp  4.597  PSNR by level: 44.20  46.29  47.93  51.38  48.30  51.39    650s
+=== seed 1, 21 of 30: Ground094B  (2026-12-04 18:24:05)
+c0133 p21_ground094b_v2_seed1        acg_ground094b 2048  chain bpp  4.597  PSNR by level: 43.67  46.51  47.55  51.11  45.87  49.22    651s
+=== seed 1, 22 of 30: Tiles108  (2026-12-04 18:34:58)
+c0134 p21_tiles108_v2_seed1          acg_tiles108   2048  chain bpp  4.597  PSNR by level: 48.32  50.91  55.90  59.21  55.90  58.71    651s
+=== seed 1, 23 of 30: Fabric081A  (2026-12-04 18:45:51)
+c0135 p21_fabric081a_v2_seed1        acg_fabric081a 2048  chain bpp  4.597  PSNR by level: 43.13  45.11  50.14  53.81  53.81  56.40    651s
+=== seed 1, 24 of 30: WoodChips001  (2026-12-04 18:56:44)
+c0136 p21_woodchips001_v2_seed1      acg_woodchips001 2048  chain bpp  4.597  PSNR by level: 36.33  37.50  35.10  39.06  33.65  38.06    658s
+=== seed 1, 25 of 30: PaintedBricks003  (2026-12-04 19:07:44)
+c0137 p21_paintedbricks003_v2_seed1  acg_paintedbricks003 2048  chain bpp  4.597  PSNR by level: 41.84  44.28  44.52  49.60  46.56  51.80    669s
+=== seed 1, 26 of 30: Tiles114  (2026-12-04 19:18:55)
+=== resumed after a pause (2026-12-04 20:50:50)
+device: {'torch': '2.15.0+cu132', 'gpu': 'NVIDIA GeForce RTX 4080'}   records: results/runs_pc.jsonl   seeds: [0, 1, 2]   V2_BATCH = 65536, SAVE_V2_FILES = True
+=== seed 0, 1 of 30: Leather034D  (2026-12-04 20:50:51)
+skip p21_leather034d_v2 (it has its record)
+=== seed 0, 2 of 30: PavingStones035  (2026-12-04 20:50:51)
+skip p21_pavingstones035_v2 (it has its record)
+=== seed 0, 3 of 30: Bricks113B  (2026-12-04 20:50:51)
+skip p21_bricks113b_v2 (it has its record)
+=== seed 0, 4 of 30: Rock061  (2026-12-04 20:50:51)
+skip p21_rock061_v2 (it has its record)
+=== seed 0, 5 of 30: RoofingTiles011B  (2026-12-04 20:50:51)
+skip p21_roofingtiles011b_v2 (it has its record)
+=== seed 0, 6 of 30: Snow010C  (2026-12-04 20:50:51)
+skip p21_snow010c_v2 (it has its record)
+=== seed 0, 7 of 30: Tiles099  (2026-12-04 20:50:51)
+skip p21_tiles099_v2 (it has its record)
+=== seed 0, 8 of 30: PavingStones036  (2026-12-04 20:50:52)
+skip p21_pavingstones036_v2 (it has its record)
+=== seed 0, 9 of 30: PaintedMetal009  (2026-12-04 20:50:52)
+skip p21_paintedmetal009_v2 (it has its record)
+=== seed 0, 10 of 30: Concrete044D  (2026-12-04 20:50:52)
+skip p21_concrete044d_v2 (it has its record)
+=== seed 0, 11 of 30: PavingStones020  (2026-12-04 20:50:52)
+skip p21_pavingstones020_v2 (it has its record)
+=== seed 0, 12 of 30: PaintedBricks005  (2026-12-04 20:50:52)
+skip p21_paintedbricks005_v2 (it has its record)
+=== seed 0, 13 of 30: Planks022  (2026-12-04 20:50:52)
+skip p21_planks022_v2 (it has its record)
+=== seed 0, 14 of 30: PavingStones148  (2026-12-04 20:50:52)
+skip p21_pavingstones148_v2 (it has its record)
+=== seed 0, 15 of 30: PavingStones107  (2026-12-04 20:50:52)
+skip p21_pavingstones107_v2 (it has its record)
+=== seed 0, 16 of 30: Bricks016  (2026-12-04 20:50:52)
+skip p21_bricks016_v2 (it has its record)
+=== seed 0, 17 of 30: Rust008  (2026-12-04 20:50:52)
+skip p21_rust008_v2 (it has its record)
+=== seed 0, 18 of 30: Asphalt026B  (2026-12-04 20:50:52)
+skip p21_asphalt026b_v2 (it has its record)
+=== seed 0, 19 of 30: Tiles135B  (2026-12-04 20:50:52)
+skip p21_tiles135b_v2 (it has its record)
+=== seed 0, 20 of 30: WoodFloor024  (2026-12-04 20:50:52)
+skip p21_woodfloor024_v2 (it has its record)
+=== seed 0, 21 of 30: Ground094B  (2026-12-04 20:50:52)
+skip p21_ground094b_v2 (it has its record)
+=== seed 0, 22 of 30: Tiles108  (2026-12-04 20:50:52)
+skip p21_tiles108_v2 (it has its record)
+=== seed 0, 23 of 30: Fabric081A  (2026-12-04 20:50:52)
+skip p21_fabric081a_v2 (it has its record)
+=== seed 0, 24 of 30: WoodChips001  (2026-12-04 20:50:52)
+skip p21_woodchips001_v2 (it has its record)
+=== seed 0, 25 of 30: PaintedBricks003  (2026-12-04 20:50:52)
+skip p21_paintedbricks003_v2 (it has its record)
+=== seed 0, 26 of 30: Tiles114  (2026-12-04 20:50:52)
+skip p21_tiles114_v2 (it has its record)
+=== seed 0, 27 of 30: Rocks020  (2026-12-04 20:50:52)
+skip p21_rocks020_v2 (it has its record)
+=== seed 0, 28 of 30: DiamondPlate006A  (2026-12-04 20:50:52)
+skip p21_diamondplate006a_v2 (it has its record)
+=== seed 0, 29 of 30: Tiles136C  (2026-12-04 20:50:52)
+skip p21_tiles136c_v2 (it has its record)
+=== seed 0, 30 of 30: Tiles135C  (2026-12-04 20:50:52)
+skip p21_tiles135c_v2 (it has its record)
+=== seed 0: 30 of 30 have their record  (2026-12-04 20:50:54)
+=== seed 1, 1 of 30: Leather034D  (2026-12-04 20:50:54)
+skip p21_leather034d_v2_seed1 (it has its record)
+=== seed 1, 2 of 30: PavingStones035  (2026-12-04 20:50:54)
+skip p21_pavingstones035_v2_seed1 (it has its record)
+=== seed 1, 3 of 30: Bricks113B  (2026-12-04 20:50:54)
+skip p21_bricks113b_v2_seed1 (it has its record)
+=== seed 1, 4 of 30: Rock061  (2026-12-04 20:50:54)
+skip p21_rock061_v2_seed1 (it has its record)
+=== seed 1, 5 of 30: RoofingTiles011B  (2026-12-04 20:50:54)
+skip p21_roofingtiles011b_v2_seed1 (it has its record)
+=== seed 1, 6 of 30: Snow010C  (2026-12-04 20:50:54)
+skip p21_snow010c_v2_seed1 (it has its record)
+=== seed 1, 7 of 30: Tiles099  (2026-12-04 20:50:54)
+skip p21_tiles099_v2_seed1 (it has its record)
+=== seed 1, 8 of 30: PavingStones036  (2026-12-04 20:50:54)
+skip p21_pavingstones036_v2_seed1 (it has its record)
+=== seed 1, 9 of 30: PaintedMetal009  (2026-12-04 20:50:54)
+skip p21_paintedmetal009_v2_seed1 (it has its record)
+=== seed 1, 10 of 30: Concrete044D  (2026-12-04 20:50:54)
+skip p21_concrete044d_v2_seed1 (it has its record)
+=== seed 1, 11 of 30: PavingStones020  (2026-12-04 20:50:54)
+skip p21_pavingstones020_v2_seed1 (it has its record)
+=== seed 1, 12 of 30: PaintedBricks005  (2026-12-04 20:50:54)
+skip p21_paintedbricks005_v2_seed1 (it has its record)
+=== seed 1, 13 of 30: Planks022  (2026-12-04 20:50:54)
+skip p21_planks022_v2_seed1 (it has its record)
+=== seed 1, 14 of 30: PavingStones148  (2026-12-04 20:50:54)
+skip p21_pavingstones148_v2_seed1 (it has its record)
+=== seed 1, 15 of 30: PavingStones107  (2026-12-04 20:50:54)
+skip p21_pavingstones107_v2_seed1 (it has its record)
+=== seed 1, 16 of 30: Bricks016  (2026-12-04 20:50:54)
+skip p21_bricks016_v2_seed1 (it has its record)
+=== seed 1, 17 of 30: Rust008  (2026-12-04 20:50:54)
+skip p21_rust008_v2_seed1 (it has its record)
+=== seed 1, 18 of 30: Asphalt026B  (2026-12-04 20:50:54)
+skip p21_asphalt026b_v2_seed1 (it has its record)
+=== seed 1, 19 of 30: Tiles135B  (2026-12-04 20:50:55)
+skip p21_tiles135b_v2_seed1 (it has its record)
+=== seed 1, 20 of 30: WoodFloor024  (2026-12-04 20:50:55)
+skip p21_woodfloor024_v2_seed1 (it has its record)
+=== seed 1, 21 of 30: Ground094B  (2026-12-04 20:50:55)
+skip p21_ground094b_v2_seed1 (it has its record)
+=== seed 1, 22 of 30: Tiles108  (2026-12-04 20:50:55)
+skip p21_tiles108_v2_seed1 (it has its record)
+=== seed 1, 23 of 30: Fabric081A  (2026-12-04 20:50:55)
+skip p21_fabric081a_v2_seed1 (it has its record)
+=== seed 1, 24 of 30: WoodChips001  (2026-12-04 20:50:55)
+skip p21_woodchips001_v2_seed1 (it has its record)
+=== seed 1, 25 of 30: PaintedBricks003  (2026-12-04 20:50:55)
+skip p21_paintedbricks003_v2_seed1 (it has its record)
+=== seed 1, 26 of 30: Tiles114  (2026-12-04 20:50:55)
+c0138 p21_tiles114_v2_seed1          acg_tiles114   2048  chain bpp  4.597  PSNR by level: 42.30  43.71  45.65  48.82  44.10  47.17    726s
+=== seed 1, 27 of 30: Rocks020  (2026-12-04 21:03:03)
+c0139 p21_rocks020_v2_seed1          acg_rocks020   2048  chain bpp  4.597  PSNR by level: 33.41  36.40  33.99  39.53  33.12  38.45    786s
+=== seed 1, 28 of 30: DiamondPlate006A  (2026-12-04 21:16:13)
+c0140 p21_diamondplate006a_v2_seed1  acg_diamondplate006a 2048  chain bpp  4.597  PSNR by level: 48.10  48.92  47.47  51.11  45.79  49.84    752s
+=== seed 1, 29 of 30: Tiles136C  (2026-12-04 21:28:48)
+c0141 p21_tiles136c_v2_seed1         acg_tiles136c  2048  chain bpp  4.597  PSNR by level: 40.16  42.43  42.15  46.47  42.44  45.76    780s
+=== seed 1, 30 of 30: Tiles135C  (2026-12-04 21:41:50)
+c0142 p21_tiles135c_v2_seed1         acg_tiles135c  2048  chain bpp  4.597  PSNR by level: 39.32  41.51  41.06  45.32  41.34  44.75    800s
+=== seed 1: 30 of 30 have their record  (2026-12-04 21:55:15)
+=== seed 2, 1 of 30: Leather034D  (2026-12-04 21:55:15)
+c0143 p21_leather034d_v2_seed2       acg_leather034d 2048  chain bpp  4.597  PSNR by level: 41.03  44.67  45.31  49.51  48.81  52.86    792s
+=== seed 2, 2 of 30: PavingStones035  (2026-12-04 22:08:30)
+c0144 p21_pavingstones035_v2_seed2   acg_pavingstones035 2048  chain bpp  4.597  PSNR by level: 36.53  39.61  42.89  46.06  46.10  48.82    729s
+=== seed 2, 3 of 30: Bricks113B  (2026-12-04 22:20:41)
+c0145 p21_bricks113b_v2_seed2        acg_bricks113b 2048  chain bpp  4.597  PSNR by level: 36.91  40.12  38.80  44.12  38.95  43.46    671s
+=== seed 2, 4 of 30: Rock061  (2026-12-04 22:31:54)
+c0146 p21_rock061_v2_seed2           acg_rock061    2048  chain bpp  4.597  PSNR by level: 40.12  42.41  40.15  45.14  39.30  44.58    675s
+=== seed 2, 5 of 30: RoofingTiles011B  (2026-12-04 22:43:12)
+c0147 p21_roofingtiles011b_v2_seed2  acg_roofingtiles011b 2048  chain bpp  4.597  PSNR by level: 41.24  43.24  42.18  46.48  40.62  44.53    669s
+=== seed 2, 6 of 30: Snow010C  (2026-12-04 22:54:23)
+c0148 p21_snow010c_v2_seed2          acg_snow010c   2048  chain bpp  4.597  PSNR by level: 38.06  41.50  42.58  45.83  43.62  47.98    669s
+=== seed 2, 7 of 30: Tiles099  (2026-12-04 23:05:35)
+c0149 p21_tiles099_v2_seed2          acg_tiles099   2048  chain bpp  4.597  PSNR by level: 41.51  42.70  46.13  49.11  48.87  50.80    660s
+=== seed 2, 8 of 30: PavingStones036  (2026-12-04 23:16:37)
+c0150 p21_pavingstones036_v2_seed2   acg_pavingstones036 2048  chain bpp  4.597  PSNR by level: 30.48  34.11  34.64  40.27  37.78  41.86    661s
+=== seed 2, 9 of 30: PaintedMetal009  (2026-12-04 23:27:41)
+c0151 p21_paintedmetal009_v2_seed2   acg_paintedmetal009 2048  chain bpp  4.597  PSNR by level: 31.90  35.23  35.44  40.61  38.25  42.43    661s
+=== seed 2, 10 of 30: Concrete044D  (2026-12-04 23:38:44)
+c0152 p21_concrete044d_v2_seed2      acg_concrete044d 2048  chain bpp  4.597  PSNR by level: 36.81  41.23  41.21  47.06  43.71  49.34    660s
+=== seed 2, 11 of 30: PavingStones020  (2026-12-04 23:49:47)
+c0153 p21_pavingstones020_v2_seed2   acg_pavingstones020 2048  chain bpp  4.597  PSNR by level: 40.13  42.16  41.45  46.19  41.40  45.80    662s
+=== seed 2, 12 of 30: PaintedBricks005  (2026-12-05 00:00:51)
+c0154 p21_paintedbricks005_v2_seed2  acg_paintedbricks005 2048  chain bpp  4.597  PSNR by level: 35.10  38.00  37.33  43.02  39.55  43.96    661s
+=== seed 2, 13 of 30: Planks022  (2026-12-05 00:11:55)
+c0155 p21_planks022_v2_seed2         acg_planks022  2048  chain bpp  4.597  PSNR by level: 34.03  37.10  39.94  44.61  43.04  46.60    661s
+=== seed 2, 14 of 30: PavingStones148  (2026-12-05 00:22:58)
+c0156 p21_pavingstones148_v2_seed2   acg_pavingstones148 2048  chain bpp  4.597  PSNR by level: 33.42  36.60  35.07  39.91  34.87  39.35    660s
+=== seed 2, 15 of 30: PavingStones107  (2026-12-05 00:34:00)
+c0157 p21_pavingstones107_v2_seed2   acg_pavingstones107 2048  chain bpp  4.597  PSNR by level: 32.47  36.21  38.85  43.80  43.79  47.22    662s
+=== seed 2, 16 of 30: Bricks016  (2026-12-05 00:45:05)
+c0158 p21_bricks016_v2_seed2         acg_bricks016  2048  chain bpp  4.597  PSNR by level: 39.87  41.58  39.63  44.22  39.83  44.21    662s
+=== seed 2, 17 of 30: Rust008  (2026-12-05 00:56:09)
+c0159 p21_rust008_v2_seed2           acg_rust008    2048  chain bpp  4.597  PSNR by level: 39.24  43.15  42.65  47.67  44.11  48.76    662s
+=== seed 2, 18 of 30: Asphalt026B  (2026-12-05 01:07:13)
+c0160 p21_asphalt026b_v2_seed2       acg_asphalt026b 2048  chain bpp  4.597  PSNR by level: 33.51  37.23  38.39  43.67  45.30  49.60    662s
+=== seed 2, 19 of 30: Tiles135B  (2026-12-05 01:18:18)
+c0161 p21_tiles135b_v2_seed2         acg_tiles135b  2048  chain bpp  4.597  PSNR by level: 41.37  43.40  43.50  47.19  44.19  47.05    661s
+=== seed 2, 20 of 30: WoodFloor024  (2026-12-05 01:29:22)
+c0162 p21_woodfloor024_v2_seed2      acg_woodfloor024 2048  chain bpp  4.597  PSNR by level: 44.34  46.32  47.73  51.13  47.86  50.90    668s
+=== seed 2, 21 of 30: Ground094B  (2026-12-05 01:40:33)
+c0163 p21_ground094b_v2_seed2        acg_ground094b 2048  chain bpp  4.597  PSNR by level: 43.66  46.41  47.61  51.14  45.70  49.27    661s
+=== seed 2, 22 of 30: Tiles108  (2026-12-05 01:51:36)
+c0164 p21_tiles108_v2_seed2          acg_tiles108   2048  chain bpp  4.597  PSNR by level: 48.89  51.78  55.81  59.23  55.88  58.79    660s
+=== seed 2, 23 of 30: Fabric081A  (2026-12-05 02:02:39)
+c0165 p21_fabric081a_v2_seed2        acg_fabric081a 2048  chain bpp  4.597  PSNR by level: 43.13  44.99  49.61  52.95  53.64  56.10    660s
+=== seed 2, 24 of 30: WoodChips001  (2026-12-05 02:13:42)
+c0166 p21_woodchips001_v2_seed2      acg_woodchips001 2048  chain bpp  4.597  PSNR by level: 36.35  37.62  35.01  39.12  33.59  38.02    661s
+=== seed 2, 25 of 30: PaintedBricks003  (2026-12-05 02:24:45)
+c0167 p21_paintedbricks003_v2_seed2  acg_paintedbricks003 2048  chain bpp  4.597  PSNR by level: 41.81  44.33  44.69  50.24  46.70  52.24    661s
+=== seed 2, 26 of 30: Tiles114  (2026-12-05 02:35:48)
+c0168 p21_tiles114_v2_seed2          acg_tiles114   2048  chain bpp  4.597  PSNR by level: 42.36  44.01  45.63  48.93  44.13  47.28    660s
+=== seed 2, 27 of 30: Rocks020  (2026-12-05 02:46:50)
+c0169 p21_rocks020_v2_seed2          acg_rocks020   2048  chain bpp  4.597  PSNR by level: 33.34  36.26  33.90  39.61  33.01  38.53    665s
+=== seed 2, 28 of 30: DiamondPlate006A  (2026-12-05 02:57:57)
+c0170 p21_diamondplate006a_v2_seed2  acg_diamondplate006a 2048  chain bpp  4.597  PSNR by level: 48.13  49.05  47.42  51.12  45.55  49.62    671s
+=== seed 2, 29 of 30: Tiles136C  (2026-12-05 03:09:10)
+c0171 p21_tiles136c_v2_seed2         acg_tiles136c  2048  chain bpp  4.597  PSNR by level: 40.26  42.61  42.19  46.83  42.53  46.09    668s
+=== seed 2, 30 of 30: Tiles135C  (2026-12-05 03:20:20)
+c0172 p21_tiles135c_v2_seed2         acg_tiles135c  2048  chain bpp  4.597  PSNR by level: 39.41  41.69  41.14  45.38  41.38  44.90    669s
+=== seed 2: 30 of 30 have their record  (2026-12-05 03:31:33)
+=== end (2026-12-05 03:31:33). Failed steps: none
