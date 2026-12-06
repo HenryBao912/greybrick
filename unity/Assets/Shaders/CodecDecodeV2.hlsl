@@ -67,7 +67,7 @@ void ReadLayer(int2 t, int level, int shift, int ch, int bits, int low, int star
     {
         int side0 = LayerSide(shift, 0);
         int before = 0;                                     // cells of the smaller grids before grid j
-        for (int i = 1; i < j; i++) before += LayerSide(shift, i) * LayerSide(shift, i);
+        [loop] for (int i = 1; i < j; i++) before += LayerSide(shift, i) * LayerSide(shift, i);
         first = start + side0 * side0 * ch * bits + before * ch * low;
         latentBits = low;
     }
@@ -108,13 +108,13 @@ void DecodeTexel(int2 t, int level, out float result[CODEC_OUT])
 
     // 1. Layer 0: 6 latents per cell, 2 bits (4 in the smaller grids). The 4 cells go in side by side.
     ReadLayer(t, level, 1, 6, 2, 4, 0, code, latentBits, frac);
-    for (c = 0; c < 4; c++)
-        for (n = 0; n < 6; n++) x[6 * c + n] = Latent(code[c], n, 6, latentBits);
+    [loop] for (c = 0; c < 4; c++)
+        [loop] for (n = 0; n < 6; n++) x[6 * c + n] = Latent(code[c], n, 6, latentBits);
 
     // 2. Layer 1: 4 latents per cell, 4 bits (8 in the smaller grids), half the resolution of layer 0.
     // The 4 cells are blended, as a bilinear texture read would do.
     ReadLayer(t, level, 2, 4, 4, 8, Layer1Start, code, latentBits, frac);
-    for (n = 0; n < 4; n++)
+    [loop] for (n = 0; n < 4; n++)
     {
         float top = Latent(code[0], n, 4, latentBits) * (1.0 - frac.x) + Latent(code[1], n, 4, latentBits) * frac.x;
         float bottom = Latent(code[2], n, 4, latentBits) * (1.0 - frac.x) + Latent(code[3], n, 4, latentBits) * frac.x;
@@ -123,7 +123,7 @@ void DecodeTexel(int2 t, int level, out float result[CODEC_OUT])
 
     // 3. Position: triangle waves over 8, 4 and 2 texels, in x and y, two phases each. Then the mip level, one-hot.
     float period = 8.0;
-    for (int s = 0; s < 3; s++)
+    [loop] for (int s = 0; s < 3; s++)
     {
         float tx = float(t.x) / period;
         float ty = float(t.y) / period;
@@ -133,7 +133,7 @@ void DecodeTexel(int2 t, int level, out float result[CODEC_OUT])
         x[28 + 4 * s + 3] = Triangle(ty + 0.25);
         period *= 0.5;
     }
-    for (int k = 0; k < CODEC_LEVELS; k++) x[40 + k] = (k == level) ? 1.0 : 0.0;
+    [loop] for (int k = 0; k < CODEC_LEVELS; k++) x[40 + k] = (k == level) ? 1.0 : 0.0;
 
     // 4. The MLP. The level picks the set of weights; the code is the same for both.
     float h1[CODEC_H1];
@@ -142,31 +142,31 @@ void DecodeTexel(int2 t, int level, out float result[CODEC_OUT])
     int w = level >= CODEC_FAR ? WeightsFar : 0;           // index of the current layer's first weight
     int i;
     float sum;
-    for (int a = 0; a < CODEC_H1; a++)
+    [loop] for (int a = 0; a < CODEC_H1; a++)
     {
         sum = 0.0;
-        for (i = 0; i < CODEC_IN; i++) sum += Weights[w + a * CODEC_IN + i] * x[i];
+        [loop] for (i = 0; i < CODEC_IN; i++) sum += Weights[w + a * CODEC_IN + i] * x[i];
         h1[a] = HardGelu(sum + Weights[w + CODEC_H1 * CODEC_IN + a]);
     }
     w += CODEC_H1 * CODEC_IN + CODEC_H1;
-    for (int b = 0; b < CODEC_H2; b++)
+    [loop] for (int b = 0; b < CODEC_H2; b++)
     {
         sum = 0.0;
-        for (i = 0; i < CODEC_H1; i++) sum += Weights[w + b * CODEC_H1 + i] * h1[i];
+        [loop] for (i = 0; i < CODEC_H1; i++) sum += Weights[w + b * CODEC_H1 + i] * h1[i];
         h2[b] = HardGelu(sum + Weights[w + CODEC_H2 * CODEC_H1 + b]);
     }
     w += CODEC_H2 * CODEC_H1 + CODEC_H2;
-    for (int d = 0; d < CODEC_H3; d++)
+    [loop] for (int d = 0; d < CODEC_H3; d++)
     {
         sum = 0.0;
-        for (i = 0; i < CODEC_H2; i++) sum += Weights[w + d * CODEC_H2 + i] * h2[i];
+        [loop] for (i = 0; i < CODEC_H2; i++) sum += Weights[w + d * CODEC_H2 + i] * h2[i];
         h3[d] = HardGelu(sum + Weights[w + CODEC_H3 * CODEC_H2 + d]);
     }
     w += CODEC_H3 * CODEC_H2 + CODEC_H3;
-    for (int o = 0; o < CODEC_OUT; o++)
+    [loop] for (int o = 0; o < CODEC_OUT; o++)
     {
         sum = 0.0;
-        for (i = 0; i < CODEC_H3; i++) sum += Weights[w + o * CODEC_H3 + i] * h3[i];
+        [loop] for (i = 0; i < CODEC_H3; i++) sum += Weights[w + o * CODEC_H3 + i] * h3[i];
         sum += Weights[w + CODEC_OUT * CODEC_H3 + o];
         // No activation on the output. Clamp to [0, 1] and round to the nearest 8-bit step.
         result[o] = floor(saturate(sum) * 255.0 + 0.5) / 255.0;
