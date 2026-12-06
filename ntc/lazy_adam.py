@@ -37,3 +37,33 @@ class LazyRowAdam:
             # Adam's start-up correction, counted per row because rows start at different times.
             step = lr * (m / (1 - self.b1 ** n)) / (torch.sqrt(v / (1 - self.b2 ** n)) + self.eps)
             self.rows[i][idx] = (self.rows[i][idx] - step).clamp(0.0, 1.0)  # stored values stay in [0, 1]
+
+
+class FastRowAdam:
+    """LazyRowAdam with fewer GPU calls per step (P23, cfg["fast_adam"]). The update rule is the same.
+
+    What is different: the mean, the mean of the square and the count of a row are in one tensor (one read and one
+    write per step), and the old value of a row is taken from the leaf rows, which are a copy of it, not read again.
+    lr may be a number or a tensor with one value (a CUDA graph needs a tensor, see ntc/mip_run.py).
+    """
+
+    def __init__(self, grids, betas=(0.9, 0.999), eps=1e-8):
+        self.b1, self.b2, self.eps = betas[0], betas[1], eps
+        self.rows = [g.data.view(-1, g.shape[-1]) for g in grids]
+        self.state = [torch.zeros(r.shape[0], 2 * r.shape[1] + 1, device=r.device) for r in self.rows]   # mean | mean of square | count
+        self.acc = [torch.zeros_like(r) for r in self.rows]
+
+    @torch.no_grad()
+    def step(self, touched, lr):
+        for i, idx, leaf in touched:
+            ch = leaf.shape[1]
+            self.acc[i].index_add_(0, idx, leaf.grad)               # as in LazyRowAdam: the sum per row, read back for every copy
+            g = self.acc[i][idx]
+            self.acc[i][idx] = 0.0
+            old = self.state[i][idx]
+            n = old[:, 2 * ch:] + 1.0
+            m = torch.lerp(g, old[:, :ch], self.b1)                 # b1 * m + (1 - b1) * g
+            v = torch.addcmul(old[:, ch:2 * ch] * self.b2, g, g, value=1 - self.b2)
+            self.state[i][idx] = torch.cat([m, v, n], dim=1)
+            step = (m / (1 - self.b1 ** n)).div_(torch.sqrt(v / (1 - self.b2 ** n)).add_(self.eps)).mul_(lr)
+            self.rows[i][idx] = (leaf - step).clamp_(0.0, 1.0)

@@ -142,6 +142,74 @@ class LayeredMipCodec(nn.Module):
         level = torch.nn.functional.one_hot(k, self.n_levels).float()
         return torch.cat(feats + [positional_encoding(x.float(), y.float()), level], dim=-1)
 
+    # ---- cfg["fast"] (P23): the same features and the same decoding for training, with fewer GPU calls per step. ----
+    # Training reads the same levels at every step (level_batch of ntc/mip_run.py), so all that depends only on the
+    # level is computed one time in fast_setup. features(), decode_feats() and the decoding of files do not change.
+
+    @torch.no_grad()
+    def fast_setup(self, k):
+        """k: the level of each query of a training step, sorted by level, the same at every step."""
+        if k.numel() > 1 and not bool((k[1:] >= k[:-1]).all()):
+            raise ValueError("fast_setup needs the queries sorted by level")
+        j, odd = k // 2, k % 2
+        per_layer = []
+        for i, layer in enumerate(self.layers):
+            gw = getattr(self, "gsize%d" % i)[j]
+            c = torch.where(odd == 1, 1 << (layer["shift"] - 1), 1 << layer["shift"])
+            # The quantization steps of a row: the rows of the first pair of levels have "bits", the others "low_bits".
+            st = torch.where(j == 0, float(2 ** layer["bits"] - 1), float(2 ** (layer.get("low_bits") or layer["bits"]) - 1))
+            per_layer.append({"c": c, "two_c": 2 * c, "inv_two_c": 1.0 / (2 * c).float(), "gw_max": gw - 1,
+                              "goff4": getattr(self, "goff%d" % i)[j].repeat(4), "gw4": gw.repeat(4),
+                              "st": st.repeat(4).unsqueeze(1)})
+        # The positional encoding has a period of 8 texels in x and in y: 64 rows hold every value it can take.
+        cell = torch.arange(64, device=k.device)
+        self._fast = {
+            "layers": per_layer, "zero": torch.zeros((), dtype=torch.long, device=k.device),
+            "posenc": positional_encoding((cell // 8).float(), (cell % 8).float()),
+            "level": torch.nn.functional.one_hot(k, self.n_levels).float(),
+            "n_near": int((k < self.far_from).sum()) if self.mlp_far is not None else k.numel(),   # queries of the first decoder
+        }
+
+    def fast_features(self, xy):
+        """features() for the queries of fast_setup. xy: (2, N) integers, row 0 is x and row 1 is y."""
+        fast = self._fast
+        num = 2 * xy + 1
+        feats = []
+        for i, (layer, f) in enumerate(zip(self.layers, fast["layers"])):
+            n = num - f["c"]
+            xy0 = torch.div(n, f["two_c"], rounding_mode="floor")   # top-left of the 4 cells, x and y in one call
+            (xa, ya), (xb, yb) = torch.clamp(xy0, fast["zero"], f["gw_max"]), torch.clamp(xy0 + 1, fast["zero"], f["gw_max"])
+            flat = f["goff4"] + torch.cat([ya, ya, yb, yb]) * f["gw4"] + torch.cat([xa, xb, xa, xb])
+            rows = self.tables[i].detach()[flat]
+            if not self.frozen:
+                rows.requires_grad_(True)                           # leaf rows for ntc/lazy_adam.py
+                self.touched.append((i, flat, rows))
+                if self.ste:
+                    rows = rows + (torch.round(rows * f["st"]) / f["st"] - rows).detach()
+                else:
+                    rows = torch.addcdiv(rows, torch.rand_like(rows) - 0.5, f["st"])   # noise of one quantization step
+            if self.center:
+                rows = rows * 2.0 - 1.0
+            if layer.get("blend"):
+                fx, fy = ((n - xy0 * f["two_c"]) * f["inv_two_c"]).unsqueeze(-1)
+                v00, v10, v01, v11 = rows.chunk(4)
+                feats.append(torch.lerp(torch.lerp(v00, v10, fx), torch.lerp(v01, v11, fx), fy))
+            else:
+                feats += list(rows.chunk(4))
+        x7, y7 = xy & 7
+        return torch.cat(feats + [fast["posenc"][x7 * 8 + y7], fast["level"]], dim=-1)
+
+    def fast_decode(self, feats):
+        """decode_feats() for the queries of fast_setup: the first n_near rows are the near levels. No masks, no sync."""
+        n = self._fast["n_near"]
+        if n == feats.shape[0]:
+            out = self.mlp(feats)
+        elif n == 0:
+            out = self.mlp_far(feats)
+        else:
+            out = torch.cat([self.mlp(feats[:n]), self.mlp_far(feats[n:])])
+        return out * self.out_scale + self.out_bias if self.out_norm else out
+
     @torch.no_grad()
     def freeze(self):
         for i, table in enumerate(self.tables):

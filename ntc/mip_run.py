@@ -12,7 +12,7 @@ import torch
 from ntc import metrics, mip_container, mip_layers_container, quant
 from ntc.astc import astc_material
 from ntc.data import material_tag
-from ntc.lazy_adam import LazyRowAdam
+from ntc.lazy_adam import FastRowAdam, LazyRowAdam
 from ntc.mip_layers import LayeredMipCodec
 from ntc.mips import MipCodec, build_mips
 from ntc.run import DEFAULTS, device, get_material, log_run
@@ -36,7 +36,96 @@ def level_batch(model, batch, decay, head=None):
     return torch.repeat_interleave(torch.arange(model.n_levels), counts)
 
 
+def train_mips_fast(model, mips, cfg):
+    """train_mips with less overhead per step (P23). The training is the same: the same samples per step, the same loss,
+    the same two Adam rules, the same schedule. Results differ from train_mips only as two runs of train_mips differ
+    (rounding, and the order of the sums on the GPU). Three keys, all off by default, each needs the one before it:
+
+      cfg["fast"]        the per-level constants are computed one time, the two decoders read two slices of the batch
+                         (the batch is sorted by level), so a step has no GPU-to-CPU sync (LayeredMipCodec.fast_*)
+      cfg["fast_adam"]   FastRowAdam for the latents and the fused Adam of PyTorch for the decoders (CUDA)
+      cfg["fast_graph"]  CUDA only: after 3 normal steps the whole step is recorded as one CUDA graph and replayed, so
+                         a step is one call from Python. The learning rates are then tensors, written before each step.
+
+    Only for LayeredMipCodec (cfg["layers"]) without the second, cheap decoder.
+    """
+    if not hasattr(model, "fast_setup") or model.aux is not None:
+        raise ValueError('cfg["fast"] needs cfg["layers"] and no cheap decoder')
+    if not cfg.get("fast") or (cfg.get("fast_graph") and not cfg.get("fast_adam")):
+        raise ValueError('cfg["fast_adam"] needs cfg["fast"], and cfg["fast_graph"] needs cfg["fast_adam"]')
+    dev = model.table.device
+    cuda = dev.type == "cuda"
+    target = torch.cat([torch.from_numpy(m.reshape(-1, 8)) for m in mips]).to(dev).float() / 255.0
+    toff = torch.tensor([0] + [m.shape[0] * m.shape[1] for m in mips[:-1]]).cumsum(0).to(dev)
+    k = level_batch(model, cfg["batch"], cfg.get("mip_decay", 2.0), cfg.get("mip_head")).to(dev)
+    m_size, t_off = model.msize[k], toff[k]
+    m_max = m_size - 1
+    lw = cfg.get("level_weights") or {"big": [1.0, 1.0]}
+    w_big = torch.where(k == 0, lw["big"][0], lw["big"][1]).float()
+    even = bool((w_big == 1.0).all())                              # every query weighs 1: the loss is the plain mean
+    model.fast_setup(k)
+    params = list(model.mlp.parameters()) + (list(model.mlp_far.parameters()) if model.mlp_far is not None else [])
+    graph = bool(cfg.get("fast_graph")) and cuda
+    # In a CUDA graph a learning rate that is a Python number would be recorded as a constant. A tensor is read at each replay.
+    lr_mlp = torch.tensor(cfg["lr_mlp"], device=dev) if graph else cfg["lr_mlp"]
+    lr_grid = torch.tensor(cfg["lr_grid"], device=dev) if graph else cfg["lr_grid"]
+    if cfg.get("fast_adam"):
+        lazy = FastRowAdam(model.grids)
+        opt = torch.optim.Adam(params, lr=lr_mlp, **({"fused": True, "capturable": graph} if cuda else {}))
+    else:
+        lazy, opt = LazyRowAdam(model.grids), torch.optim.Adam(params, lr=lr_mlp)
+    steps = cfg["steps"]
+    freeze_step = int(steps * cfg["freeze_at"]) if cfg.get("freeze_at") else -1
+    ste_step = int(steps * cfg["ste_from"]) if cfg.get("ste_from") else -1
+
+    def one_step(lr_grid_now):
+        # The random numbers are drawn in the order of train_mips: x, y, then the noise of each layer.
+        x = torch.minimum((torch.rand(k.shape[0], device=dev) * m_size).long(), m_max)
+        y = torch.minimum((torch.rand(k.shape[0], device=dev) * m_size).long(), m_max)
+        feats, goal = model.fast_features(torch.stack([x, y])), target[t_off + y * m_size + x]
+        out = model.fast_decode(feats)
+        loss = torch.nn.functional.mse_loss(out, goal) if even else (w_big * ((out - goal) ** 2).mean(1)).mean()
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        opt.step()
+        lazy.step(model.touched, lr_grid_now)
+        model.touched = []
+
+    t0 = time.time()
+    model.train()
+    recorded, normal_steps = None, 3
+    for step in range(steps):
+        scale = 0.5 * (1.0 + math.cos(math.pi * step / steps))
+        if step == freeze_step:
+            model.freeze()
+            recorded = None                                         # the step is another one from here: record it again
+        if step == ste_step:
+            model.ste = True
+            recorded = None
+        if not graph:
+            opt.param_groups[0]["lr"] = cfg["lr_mlp"] * scale
+            one_step(cfg["lr_grid"] * scale)
+            continue
+        lr_mlp.fill_(cfg["lr_mlp"] * scale)
+        lr_grid.fill_(cfg["lr_grid"] * scale)
+        if normal_steps:                                            # the optimizers make their state in the first steps
+            normal_steps -= 1
+            one_step(lr_grid)
+            continue
+        if recorded is None:
+            recorded = torch.cuda.CUDAGraph()
+            with torch.cuda.graph(recorded):                        # recording runs nothing; the replay below is the step
+                one_step(lr_grid)
+        recorded.replay()
+    model.freeze()
+    if cuda:
+        torch.cuda.synchronize()
+    return time.time() - t0
+
+
 def train_mips(model, mips, cfg):
+    if cfg.get("fast") or cfg.get("fast_adam") or cfg.get("fast_graph"):   # P23. Off by default: the code below is the frozen v2.
+        return train_mips_fast(model, mips, cfg)
     dev = model.table.device
     target = torch.cat([torch.from_numpy(m.reshape(-1, 8)) for m in mips]).to(dev).float() / 255.0
     toff = torch.tensor([0] + [m.shape[0] * m.shape[1] for m in mips[:-1]]).cumsum(0).to(dev)
