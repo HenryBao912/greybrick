@@ -25,3 +25,5 @@ results/figures/crops_mips_acg_*.png
 phone/GreybrickBench.swiftpm/Data/
 phone/GreybrickBench.swiftpm/.build/
 phone/GreybrickBench.swiftpm/.swiftpm/
+# P26: surfaces of the Unreal scene (mostly assets from online libraries). Made by scripts/hutong_extract.py; never committed.
+textures/hts_*/
