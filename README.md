@@ -9,7 +9,7 @@ Two things surprised me:
 - My own test set flattered me. On the eight materials I developed on, the codec looked level with RTXNTC. On 30 materials it had never seen, it lost.
 - Less data on disk is not less GPU memory. The files are half the size of ASTC, but in the Unity scene the texel cache takes the saving back with up to eight materials.
 
-The next goal was to beat RTXNTC. On the 30-material benchmark it is 0.8 dB ahead of this codec at the same memory, and the loss is on the easy materials. A second recipe, v2, came out of that work. In a clean test on 14 materials that no method had seen, v2 is above RTXNTC on 13 and level on one, by 1.3 dB at the median. On the 30 benchmark materials it is above on 25 of 30, by 1.1 dB at the median. v2 costs the same to decode on the laptop and the iPhone, and it runs in the Unity scenes. The engine numbers below are the first recipe unless a line says v2.
+The next goal was to beat RTXNTC. On the 30-material benchmark it is 0.8 dB ahead of this codec at the same memory, and the loss is on the easy materials. A second recipe, v2, came out of that work. In a clean test on 14 materials that no method had seen, v2 is above RTXNTC on 13 and level on one, by 1.3 dB at the median. On the 30 benchmark materials it is above on 25 of 30, by 1.1 dB at the median. On six surfaces of my own scene, which come from other sources, it is above ASTC on all six and above RTXNTC on five. v2 costs the same to decode on the laptop and the iPhone, and it runs in the Unity scenes. The engine numbers below are the first recipe unless a line says v2.
 
 The code, the tables and the figures call the main design "codec A". "Codec B" is a second design, kept as a negative result.
 
@@ -101,15 +101,28 @@ v2 is above RTXNTC on this test. But these 14 are kinder to codec A than the ben
 
 The easy materials were where the headline recipe lost. On the seven where ASTC is above 36 dB, RTXNTC was better on all seven. With v2 the count is 4 for v2, 1 for RTXNTC and 2 level. RTXNTC is still better on two materials: Tiles114 (-0.90 dB) and DiamondPlate006A (-0.80).
 
+Both sets are from ambientCG. For a set from another source I took the six other surface materials of my Unreal scene, Hutong After Rain. They are mostly assets from online libraries, so their files and pictures are not in this repo. Only the numbers are. The measure, v2 against ASTC, was fixed before the first run, and no setting was changed.
+
+| 6 surfaces of the scene, level 0, one seed | v2 | headline recipe |
+|---|---|---|
+| Over ASTC at the same memory | +4.07 to +5.25 dB, median +4.50 | +1.44 to +4.49 dB, median +3.57 |
+| ASTC memory for the same quality | 2.45x to 2.79x, median 2.53x | 1.42x to 2.35x, median 2.35x |
+| Minus RTXNTC at the same memory | -0.43 to +1.96 dB, median +1.43, mean +1.21 | -3.40 to +1.24 dB, median +0.43, mean -0.04 |
+| Codec A better / RTXNTC better / level | 5 / 1 / 0 | 5 / 1 / 0 |
+
+RTXNTC is better on the roof tiles (GreyRoofTiles, -0.43 dB), the easiest of the six. Three of the six have no AO map, so their AO is constant white.
+
+A second person reproduced the clean test in part. From a fresh clone of this repo, on a PC with an RTX 5080, the frozen v2 gave the published level-0 values of five reserve materials within 0.04 dB, with files of the same size ([`docs/friend-run.md`](docs/friend-run.md), `results/runs_friend.jsonl`).
+
 The limits:
 
 - Mip level 4 (128x128) is still below RTXNTC, by 1.8 dB at the median on the 14 and by 2.0 dB on the 30. Over levels 0 to 5, v2 is above on 69 of 84 and on 142 of 180.
-- v2 takes about 11 minutes per material on the RTX 4080. RTXNTC took 13 to 20 s on the 14.
+- The tested v2 takes about 11 minutes per material on the RTX 4080. A training loop with the same arithmetic and fewer waits between the GPU and the CPU takes 220 s, and gives the same result within seed noise in a test with three seeds (`experiments/p23_fast_v2.py`). RTXNTC took 13 to 20 s on the 14.
 - The decode cost, phone and Unity numbers in this README are the headline recipe unless a line says v2. v2 has its own lines under What it costs and under The Unity demo.
 - RTXNTC had one seed and its default training, and its value at 4.60 bpp is a straight line between two measured runs. At level 0 the seeds of v2 differ by 0.01 to 0.25 dB on the 14, and by up to 0.57 dB (median 0.05) on the 30.
-- All 44 materials are from one source (ambientCG), at one resolution, with one set of four maps.
+- The 44 ambientCG materials are from one source, at one resolution, with one set of four maps. The six surfaces of the scene are the only test from another source, and they have one seed.
 
-Tables per material: [`results/figures/reserves_table.md`](results/figures/reserves_table.md) for the 14 and [`results/figures/bench30_v2_table.md`](results/figures/bench30_v2_table.md) for the 30. The drivers, with the frozen recipe: `experiments/p20_reserves.py` and `experiments/p21_bench30_v2.py`. The runs that led to v2 are the `p19_` records in `results/runs.jsonl` and `results/runs_pc.jsonl`.
+Tables per material: [`results/figures/reserves_table.md`](results/figures/reserves_table.md) for the 14, [`results/figures/bench30_v2_table.md`](results/figures/bench30_v2_table.md) for the 30 and [`results/figures/hutong_table.md`](results/figures/hutong_table.md) for the six surfaces. The drivers, with the frozen recipe: `experiments/p20_reserves.py` and `experiments/p21_bench30_v2.py`. The runs that led to v2 are the `p19_` records in `results/runs.jsonl` and `results/runs_pc.jsonl`.
 
 ### Where the gain is small
 
