@@ -71,8 +71,6 @@ mark { background: linear-gradient(transparent 80%, var(--marker) 80%); color: i
 #iso .hot, #iso2 .hot { fill: var(--marker); stroke: var(--ink); stroke-width: 1; }
 #iso .floor { fill: none; stroke: var(--ink-2); stroke-width: 0.6; opacity: 0.55; }
 #iso .axis { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linecap: round; }
-#iso, #iso2 { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-#iso.turning, #iso2.turning { cursor: grabbing; }
 #iso { overflow: visible; }
 .claim { font-size: clamp(1.45rem, 3.4vw, 1.95rem); line-height: 1.25; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; margin-bottom: 16px !important; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 0.95rem; margin-bottom: 30px !important; }
@@ -208,7 +206,7 @@ ul.plain { padding-left: 1.2em; display: grid; gap: 8px; }
 
 <h2>One grid of small numbers, and a network that reads it</h2>
 <p>A material has eight channels: colour, a normal map, roughness and ambient occlusion. ASTC compresses each texture alone. A neural codec stores one grid of latent values for all eight, because the maps of one material repeat each other. To get a texel back, a tiny network reads the nearest grid cells and returns all eight channels at once. Compressing a material means training that grid and that network on it, which is why a compression takes minutes.</p>
-<p><span class="do">Pick a recipe and move the slider.</span> The drawing shows what one decode reads at that mip level: a patch of 8 &times; 8 texels at the top, the latent grids under it, and the decoder between them. Try mip level 4 with v2, then with the v3 candidate. You can drag the drawing to turn it.</p>
+<p><span class="do">Pick a recipe and move the slider.</span> The drawing shows what one decode reads at that mip level: a patch of 8 &times; 8 texels at the top, the latent grids under it, and the decoder between them. Try mip level 4 with v2, then with the v3 candidate.</p>
 
 <figure>
   <div class="sheet">
@@ -456,7 +454,6 @@ function drawExploded(svg, f, k, S, fixedTop, floor) {
     const u = [o[0] + (cs - sn) * C * n, o[1] - (cs + sn) * 0.5 * n], v = [o[0] - (sn + cs) * C * n, o[1] - (cs - sn) * 0.5 * n];
     line(o, u, "axis"); line(o, v, "axis");
     svg.appendChild(el("text", { x: u[0] + 4, y: u[1] + 2 }, "u")); svg.appendChild(el("text", { x: v[0] - 10, y: v[1] + 2 }, "v"));
-    svg.appendChild(el("text", { x: o[0] + 34, y: H - 6 }, "drag to turn"));
   }
   const cx = 3.5, cy = 3.5;                                      // the centre of the texel that is decoded
   grids.forEach((g, n) => {
@@ -482,22 +479,19 @@ function drawExploded(svg, f, k, S, fixedTop, floor) {
   label(P(W, 0, zt), ["mip " + k + ": " + f.size.toLocaleString("en-US") + "² texels", "one texel, 8 channels"]);
 }
 
-/* Turn a drawing: a horizontal drag turns it, and the page scroll turns it a little. rest() gives the scroll part, -1 to 1.
-   The total stays under 40 degrees, so the same sides of the drawing stay in front. */
+/* Turn a drawing a little with the page scroll. rest() gives the scroll part, -1 to 1.
+   The turn stays under 40 degrees, so the same sides of the drawing stay in front. */
 function orbit(svg, redraw, rest) {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, lim = (v, m) => Math.max(-m, Math.min(m, v));
-  let drag = 0, last = null, raf = 0;
+  let raf = 0;
   function update() {
     raf = 0;
     const r = svg.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return;
-    const yaw = lim(drag + (still ? 0 : 0.3 * lim(rest(r), 1)), 0.68);
+    const yaw = still ? 0 : 0.3 * lim(rest(r), 1);
     if (yaw !== (svg._yaw || 0)) { svg._yaw = yaw; redraw(); }
   }
   const ask = () => { if (!raf) raf = requestAnimationFrame(update); };
-  svg.addEventListener("pointerdown", e => { last = e.clientX; svg.setPointerCapture(e.pointerId); svg.classList.add("turning"); });
-  svg.addEventListener("pointermove", e => { if (last == null) return; drag = lim(drag + (e.clientX - last) * 0.008, 0.6); last = e.clientX; ask(); });
-  for (const type of ["pointerup", "pointercancel"]) svg.addEventListener(type, () => { last = null; svg.classList.remove("turning"); });
   addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
   update();
 }
