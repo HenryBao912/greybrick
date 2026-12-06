@@ -1,0 +1,29 @@
+{
+  "name": "Leather035D (ambientCG, 2K, CC0). Material of the second held-out set, drawn by scripts/select_holdout2.py before any result.",
+  "source": "https://ambientcg.com/a/Leather035D",
+  "license": "CC0",
+  "maps": {
+    "color": {
+      "file": "Leather035D_2K-PNG_Color.png",
+      "channels": 3,
+      "space": "srgb"
+    },
+    "normal": {
+      "file": "Leather035D_2K-PNG_NormalGL.png",
+      "channels": 3,
+      "space": "linear",
+      "renormalize": true,
+      "note": "OpenGL convention. Renormalized at load, because ASTC normal mode assumes unit length."
+    },
+    "roughness": {
+      "file": "Leather035D_2K-PNG_Roughness.png",
+      "channels": 1,
+      "space": "linear"
+    },
+    "ao": {
+      "file": "Leather035D_2K-PNG_AmbientOcclusion.png",
+      "channels": 1,
+      "space": "linear"
+    }
+  }
+}

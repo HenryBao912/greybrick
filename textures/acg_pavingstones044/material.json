@@ -1,0 +1,29 @@
+{
+  "name": "PavingStones044 (ambientCG, 2K, CC0). Material of the second held-out set, drawn by scripts/select_holdout2.py before any result.",
+  "source": "https://ambientcg.com/a/PavingStones044",
+  "license": "CC0",
+  "maps": {
+    "color": {
+      "file": "PavingStones044_2K-PNG_Color.png",
+      "channels": 3,
+      "space": "srgb"
+    },
+    "normal": {
+      "file": "PavingStones044_2K-PNG_NormalGL.png",
+      "channels": 3,
+      "space": "linear",
+      "renormalize": true,
+      "note": "OpenGL convention. Renormalized at load, because ASTC normal mode assumes unit length."
+    },
+    "roughness": {
+      "file": "PavingStones044_2K-PNG_Roughness.png",
+      "channels": 1,
+      "space": "linear"
+    },
+    "ao": {
+      "file": "PavingStones044_2K-PNG_AmbientOcclusion.png",
+      "channels": 1,
+      "space": "linear"
+    }
+  }
+}
