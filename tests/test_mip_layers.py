@@ -99,6 +99,41 @@ def test_files_roundtrip_two_layers_two_decoders():
             assert np.array_equal(m.decode_level(k), again.decode_level(k)), "level %d" % k
 
 
+def test_files_roundtrip_far_decoder_of_another_size():
+    """P24, cfg["hidden_far"]: the two decoders have their own sizes, in the model, in the counts and in the files."""
+    torch.manual_seed(6)
+    size = 64
+    layers = [{"shift": 1, "ch": 6, "bits": 2, "low_bits": 4}, {"shift": 2, "ch": 4, "bits": 4, "low_bits": 8, "blend": True}]
+    cfg = {"layers": layers, "hidden": [16, 8], "hidden_far": [24, 12, 8], "far_from": 2}
+    m = LayeredMipCodec(cfg, size)
+    inputs = 4 * 6 + 4 + 12                                         # latents and positional encoding; the level is not counted
+    assert m.mlp_madds() == inputs * 16 + 16 * 8 + 8 * 8
+    assert m.mlp_madds(m.mlp_far) == inputs * 24 + 24 * 12 + 12 * 8 + 8 * 8
+    assert [l.out_features for l in m.mlp_far if hasattr(l, "out_features")] == [24, 12, 8, 8]
+    assert m.mlp_params() == sum(p.numel() for p in m.mlp.parameters()) + sum(p.numel() for p in m.mlp_far.parameters())
+    same = LayeredMipCodec({**cfg, "hidden_far": None}, size)        # without the key: the far decoder has cfg["hidden"]
+    assert same.mlp_madds(same.mlp_far) == same.mlp_madds()
+    with torch.no_grad():
+        for t in m.tables:
+            t.copy_(torch.rand_like(t))
+    m.freeze()
+    quant.quantize_mlp_(m.mlp, "fp16")
+    quant.quantize_mlp_(m.mlp_far, "fp16")
+    computed = m.latent_bits() + quant.mlp_bits(m.mlp, "fp16") + quant.mlp_bits(m.mlp_far, "fp16")
+    with tempfile.TemporaryDirectory() as folder:
+        bits = mip_layers_container.save(m, folder, "fp16")
+        assert 0 <= bits - computed < 8, (bits, computed)
+        again = mip_layers_container.load(folder)
+        assert again.mlp_madds(again.mlp_far) == m.mlp_madds(m.mlp_far)
+        for k in range(m.n_levels):
+            assert np.array_equal(m.decode_level(k), again.decode_level(k)), "level %d" % k
+    try:
+        LayeredMipCodec({"layers": layers, "hidden": [16, 8], "hidden_far": [8]}, size)
+    except ValueError:
+        return
+    raise AssertionError("no error for hidden_far without far_from")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

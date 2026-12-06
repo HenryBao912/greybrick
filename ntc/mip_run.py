@@ -233,6 +233,8 @@ def run_mip(cfg):
         "mlp_madds": model.mlp_madds(), "seconds": round(seconds, 1),
         **{key: val for key, val in rows[0].items() if key not in ("level", "size")}, "mips": rows, "config": cfg, **extra,
     }
+    if getattr(model, "mlp_far", None) is not None:      # P24: "mlp_madds" is the decoder of levels 0 and 1, this one the other
+        rec["mlp_madds_far"] = model.mlp_madds(model.mlp_far)
     rec["run_id"] = log_run(rec)
     print(chain_line(rec), flush=True)
     if model.aux is not None:

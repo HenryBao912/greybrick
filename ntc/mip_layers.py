@@ -19,6 +19,8 @@ Two more switches, both off by default. RTXNTC does both (its source, src/Regres
   cfg["far_from"]  for example 2: mip levels 2 and smaller have their own decoder of the same size (mlp_far). The
                    pairs of levels have separate grids already, so the small levels then share nothing with levels
                    0 and 1, and their training cannot take quality from level 0. It costs one more set of weights.
+  cfg["hidden_far"] (P24) the hidden layers of mlp_far, for example [64, 48, 32], when the decoder of levels 0 and 1
+                   (cfg["hidden"]) has another size. Without the key mlp_far has cfg["hidden"]. Needs far_from.
   cfg["out_norm"]  the decoder's output 0..1 means "from the smallest to the largest value of this channel in the
                    material", not "from 0 to 255". The 16 numbers are stored with the weights (set_range, extra_bits).
 """
@@ -66,7 +68,9 @@ class LayeredMipCodec(nn.Module):
                     nn.init.normal_(m.weight, std=(2.0 / m.in_features) ** 0.5)
                     nn.init.zeros_(m.bias)
         self.far_from = int(cfg.get("far_from") or 0)
-        self.mlp_far = make_mlp(in_dim + 12 + self.n_levels, cfg["hidden"]) if self.far_from else None
+        if cfg.get("hidden_far") and not self.far_from:
+            raise ValueError('cfg["hidden_far"] needs cfg["far_from"]')
+        self.mlp_far = make_mlp(in_dim + 12 + self.n_levels, cfg.get("hidden_far") or cfg["hidden"]) if self.far_from else None
         self.center = bool(cfg.get("center"))
         self.out_norm = bool(cfg.get("out_norm"))
         self.register_buffer("out_scale", torch.ones(8))            # out_norm: largest - smallest value of each channel, 0..1
