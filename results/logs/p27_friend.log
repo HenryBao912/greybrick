@@ -1,0 +1,432 @@
+Python 3.13.14
+torch 2.15.0+cu132, numpy 2.5.4, pillow 13.0.0
+GPU: NVIDIA GeForce RTX 5080, 14.6 of 15.9 GB free
+free disk: 124 GB (the run needs about 2 GB)
+ready
+=== start (2026-12-05 23:44:05) on NVIDIA GeForce RTX 5080, torch 2.15.0+cu132
+material Tiles101: ready
+material Rock035: ready
+material Rock043S: ready
+material Ground042: ready
+material Bricks043: ready
+material CorrugatedSteel008C: ready
+material Ground079S: ready
+=== parity, run 1 of 7: p27_tiles101_v2fast (fast loop)  23:44:27
+f0001 p27_tiles101_v2fast            acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.87  44.14  46.20  49.03  48.37  50.27    193s
+=== parity, run 2 of 7: p27_tiles101_v2 (frozen loop)  23:47:42
+f0002 p27_tiles101_v2                acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.80  44.00  46.26  49.10  48.19  50.28    631s
+=== reproduce, run 3 of 7: p27_rock043s_v2 (frozen loop)  23:58:16
+f0003 p27_rock043s_v2                acg_rock043s   2048  chain bpp  4.597  PSNR by level: 31.91  35.10  33.59  38.98  34.44  39.26    633s
+=== reproduce, run 4 of 7: p27_ground042_v2 (frozen loop)  00:08:51
+f0004 p27_ground042_v2               acg_ground042  2048  chain bpp  4.597  PSNR by level: 27.53  31.01  30.32  35.06  34.94  39.58    625s
+=== reproduce, run 5 of 7: p27_bricks043_v2 (frozen loop)  00:19:18
+f0005 p27_bricks043_v2               acg_bricks043  2048  chain bpp  4.597  PSNR by level: 32.89  36.65  37.08  42.29  39.73  43.67    629s
+=== reproduce, run 6 of 7: p27_corrugatedsteel008c_v2 (frozen loop)  00:29:49
+Python 3.13.14
+torch 2.15.0+cu132, numpy 2.5.4, pillow 13.0.0
+GPU: NVIDIA GeForce RTX 5080, 14.6 of 15.9 GB free
+free disk: 123 GB (the run needs about 2 GB)
+ready
+=== start (2026-12-06 00:33:06) on NVIDIA GeForce RTX 5080, torch 2.15.0+cu132
+material Tiles101: ready
+material Rock035: ready
+material Rock043S: ready
+material Ground042: ready
+material Bricks043: ready
+material CorrugatedSteel008C: ready
+material Ground079S: ready
+skip p27_tiles101_v2fast (it has its record)
+skip p27_tiles101_v2 (it has its record)
+skip p27_rock043s_v2 (it has its record)
+skip p27_ground042_v2 (it has its record)
+skip p27_bricks043_v2 (it has its record)
+=== reproduce, run 6 of 7: p27_corrugatedsteel008c_v2 (frozen loop)  00:33:06
+f0006 p27_corrugatedsteel008c_v2     acg_corrugatedsteel008c 2048  chain bpp  4.597  PSNR by level: 38.74  41.04  42.90  46.09  43.59  46.54    645s
+=== reproduce, run 7 of 7: p27_ground079s_v2 (frozen loop)  00:43:53
+f0007 p27_ground079s_v2              acg_ground079s 2048  chain bpp  4.597  PSNR by level: 32.55  35.46  33.50  38.41  37.08  42.12    625s
+=== end (2026-12-06 00:54:21). Failed steps: none
+
+Comparison with the repository's PC (RTX 4080). Levels 0 to 5, all-channel PSNR in dB.
+p27_tiles101_v2fast  (fast loop, NVIDIA GeForce RTX 5080)
+  here             42.87   44.14   46.20   49.03   48.37   50.27    193 s
+  PC, 3 seeds      42.75   43.95   46.42   49.13   48.47   50.38    220 s
+  difference       +0.12   +0.19   -0.22   -0.10   -0.10   -0.10
+  limit             0.20    0.15    0.23    0.15    0.15    0.20
+  file size equal; level 0 inside the limit; levels 1 to 5 inside the limit: 4 of 5  ->  reproduced
+p27_tiles101_v2  (frozen loop, NVIDIA GeForce RTX 5080)
+  here             42.80   44.00   46.26   49.10   48.19   50.28    631 s
+  PC, 3 seeds      42.72   43.88   46.43   49.14   48.53   50.42    664 s
+  difference       +0.08   +0.12   -0.17   -0.04   -0.34   -0.14
+  limit             0.15    0.15    0.15    0.15    0.15    0.18
+  file size equal; level 0 inside the limit; levels 1 to 5 inside the limit: 3 of 5  ->  reproduced
+parity: 2 of 2 runs reproduced
+p27_rock043s_v2  (frozen loop, NVIDIA GeForce RTX 5080)
+  here             31.91   35.10   33.59   38.98   34.44   39.26    633 s
+  PC, 3 seeds      31.87   34.99   33.77   39.00   34.58   39.27    672 s
+  difference       +0.03   +0.11   -0.18   -0.02   -0.14   -0.01
+  limit             0.15    0.28    0.25    0.15    0.15    0.15
+  file size equal; level 0 inside the limit; levels 1 to 5 inside the limit: 5 of 5  ->  reproduced
+p27_ground042_v2  (frozen loop, NVIDIA GeForce RTX 5080)
+  here             27.53   31.01   30.32   35.06   34.94   39.58    625 s
+  PC, 3 seeds      27.52   30.96   30.31   35.28   35.01   39.81    666 s
+  difference       +0.01   +0.05   +0.01   -0.22   -0.06   -0.23
+  limit             0.15    0.16    0.19    0.28    0.15    0.31
+  file size equal; level 0 inside the limit; levels 1 to 5 inside the limit: 5 of 5  ->  reproduced
+p27_bricks043_v2  (frozen loop, NVIDIA GeForce RTX 5080)
+  here             32.89   36.65   37.08   42.29   39.73   43.67    629 s
+  PC, 3 seeds      32.88   36.55   36.99   42.42   39.71   43.69    662 s
+  difference       +0.01   +0.10   +0.09   -0.13   +0.02   -0.03
+  limit             0.15    0.25    0.18    0.17    0.15    0.16
+  file size equal; level 0 inside the limit; levels 1 to 5 inside the limit: 5 of 5  ->  reproduced
+p27_corrugatedsteel008c_v2  (frozen loop, NVIDIA GeForce RTX 5080)
+  here             38.74   41.04   42.90   46.09   43.59   46.54    645 s
+  PC, 3 seeds      38.70   40.98   42.88   45.93   43.55   46.51    670 s
+  difference       +0.04   +0.06   +0.02   +0.17   +0.05   +0.03
+  limit             0.15    0.15    0.44    0.37    0.71    0.41
+  file size equal; level 0 inside the limit; levels 1 to 5 inside the limit: 5 of 5  ->  reproduced
+p27_ground079s_v2  (frozen loop, NVIDIA GeForce RTX 5080)
+  here             32.55   35.46   33.50   38.41   37.08   42.12    625 s
+  PC, 3 seeds      32.53   35.43   33.43   38.42   37.11   42.06    665 s
+  difference       +0.02   +0.03   +0.07   -0.01   -0.03   +0.06
+  limit             0.15    0.15    0.15    0.24    0.16    0.28
+  file size equal; level 0 inside the limit; levels 1 to 5 inside the limit: 5 of 5  ->  reproduced
+reproduce: 5 of 5 runs reproduced
+
+Please send back these two files: results/runs_friend.jsonl and results/logs/p27_friend.log
+Python 3.13.14
+NOT READY: No module named 'numpy'. Install the packages (docs/friend-run.md).
+free disk: 123 GB (the run needs about 2 GB)
+not ready
+Python 3.13.14
+torch 2.15.0+cu132, numpy 2.5.4, pillow 13.0.0
+GPU: NVIDIA GeForce RTX 5080, 14.6 of 15.9 GB free
+free disk: 123 GB (the run needs about 2 GB)
+ready
+=== start (2026-12-06 00:58:20) on NVIDIA GeForce RTX 5080, torch 2.15.0+cu132
+material Tiles101: ready
+material Rock035: ready
+material Rock043S: ready
+material Ground042: ready
+material Bricks043: ready
+material CorrugatedSteel008C: ready
+material Ground079S: ready
+skip p27_tiles101_v2fast (it has its record)
+skip p27_tiles101_v2 (it has its record)
+skip p27_rock043s_v2 (it has its record)
+skip p27_ground042_v2 (it has its record)
+skip p27_bricks043_v2 (it has its record)
+skip p27_corrugatedsteel008c_v2 (it has its record)
+skip p27_ground079s_v2 (it has its record)
+=== level4, run 8 of 114: p27_tiles101_g1 (fast loop)  00:58:20
+f0008 p27_tiles101_g1                acg_tiles101   2048  chain bpp  4.672  PSNR by level: 42.94  44.27  46.35  49.06  50.78  52.93    183s
+=== level4, run 9 of 114: p27_tiles101_g2 (fast loop)  01:01:26
+f0009 p27_tiles101_g2                acg_tiles101   2048  chain bpp  4.622  PSNR by level: 42.92  44.40  46.50  49.32  47.60  49.62    184s
+=== level4, run 10 of 114: p27_tiles101_g3 (fast loop)  01:04:31
+f0010 p27_tiles101_g3                acg_tiles101   2048  chain bpp  4.697  PSNR by level: 42.77  43.99  46.50  49.27  51.97  54.02    183s
+=== level4, run 11 of 114: p27_tiles101_g4 (fast loop)  01:07:36
+f0011 p27_tiles101_g4                acg_tiles101   2048  chain bpp  4.622  PSNR by level: 42.91  44.32  46.21  49.03  48.85  51.19    185s
+=== level4, run 12 of 114: p27_tiles101_h1 (fast loop)  01:10:44
+f0012 p27_tiles101_h1                acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.78  43.89  46.08  48.94  49.46  49.83    179s
+=== level4, run 13 of 114: p27_tiles101_f1 (fast loop)  01:13:45
+f0013 p27_tiles101_f1                acg_tiles101   2048  chain bpp  4.617  PSNR by level: 42.82  44.05  47.00  49.70  49.00  50.93    190s
+=== level4, run 14 of 114: p27_tiles101_g2h1 (fast loop)  01:16:57
+f0014 p27_tiles101_g2h1              acg_tiles101   2048  chain bpp  4.622  PSNR by level: 42.85  44.17  46.15  49.18  49.34  49.51    177s
+=== level4, run 15 of 114: p27_tiles101_g3h1 (fast loop)  01:19:56
+f0015 p27_tiles101_g3h1              acg_tiles101   2048  chain bpp  4.697  PSNR by level: 42.85  44.03  46.33  49.15  53.78  53.84    174s
+=== level4, run 16 of 114: p27_rock035_v2fast (fast loop)  01:22:52
+f0016 p27_rock035_v2fast             acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.94  34.83  33.76  38.63  35.34  40.17    176s
+=== level4, run 17 of 114: p27_rock035_g1 (fast loop)  01:25:49
+f0017 p27_rock035_g1                 acg_rock035    2048  chain bpp  4.672  PSNR by level: 32.12  35.07  33.91  38.79  46.32  48.53    177s
+=== level4, run 18 of 114: p27_rock035_g2 (fast loop)  01:28:48
+f0018 p27_rock035_g2                 acg_rock035    2048  chain bpp  4.622  PSNR by level: 32.09  35.00  33.86  38.90  39.47  42.44    177s
+=== level4, run 19 of 114: p27_rock035_g3 (fast loop)  01:31:47
+f0019 p27_rock035_g3                 acg_rock035    2048  chain bpp  4.697  PSNR by level: 31.91  34.55  33.94  38.82  46.83  49.56    178s
+=== level4, run 20 of 114: p27_rock035_g4 (fast loop)  01:34:47
+f0020 p27_rock035_g4                 acg_rock035    2048  chain bpp  4.622  PSNR by level: 31.99  34.52  33.99  38.55  37.75  42.46    177s
+=== level4, run 21 of 114: p27_rock035_h1 (fast loop)  01:37:45
+f0021 p27_rock035_h1                 acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.96  34.80  33.57  38.19  36.52  38.26    175s
+=== level4, run 22 of 114: p27_rock035_f1 (fast loop)  01:40:42
+f0022 p27_rock035_f1                 acg_rock035    2048  chain bpp  4.617  PSNR by level: 31.92  34.77  34.10  38.87  36.19  40.71    183s
+=== level4, run 23 of 114: p27_rock035_g2h1 (fast loop)  01:43:47
+f0023 p27_rock035_g2h1               acg_rock035    2048  chain bpp  4.622  PSNR by level: 32.09  34.97  33.68  38.93  40.38  41.89    176s
+=== level4, run 24 of 114: p27_rock035_g3h1 (fast loop)  01:46:45
+f0024 p27_rock035_g3h1               acg_rock035    2048  chain bpp  4.697  PSNR by level: 31.93  34.52  33.86  38.77  48.27  49.23    176s
+=== speed, run 25 of 114: p27_tiles101_s48 (fast loop)  01:49:42
+f0025 p27_tiles101_s48               acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.10  43.15  45.87  48.95  47.96  50.16     88s
+=== speed, run 26 of 114: p27_tiles101_s32 (fast loop)  01:51:12
+f0026 p27_tiles101_s32               acg_tiles101   2048  chain bpp  4.597  PSNR by level: 41.62  42.59  45.34  48.37  47.28  49.67     59s
+=== speed, run 27 of 114: p27_tiles101_s24 (fast loop)  01:52:12
+f0027 p27_tiles101_s24               acg_tiles101   2048  chain bpp  4.597  PSNR by level: 41.17  42.18  44.86  47.86  46.89  49.44     44s
+=== speed, run 28 of 114: p27_tiles101_s16 (fast loop)  01:52:58
+f0028 p27_tiles101_s16               acg_tiles101   2048  chain bpp  4.597  PSNR by level: 40.33  41.37  43.95  46.67  45.82  48.32     29s
+=== speed, run 29 of 114: p27_tiles101_s48b (fast loop)  01:53:29
+f0029 p27_tiles101_s48b              acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.27  43.28  45.95  49.16  47.79  50.04    187s
+=== speed, run 30 of 114: p27_tiles101_s48lr (fast loop)  01:56:38
+f0030 p27_tiles101_s48lr             acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.17  43.11  45.82  48.41  48.06  49.79     88s
+=== speed, run 31 of 114: p27_tiles101_s24lr (fast loop)  01:58:07
+f0031 p27_tiles101_s24lr             acg_tiles101   2048  chain bpp  4.597  PSNR by level: 41.29  42.14  45.16  48.13  47.55  49.89     44s
+=== speed, run 32 of 114: p27_tiles101_tf32 (fast loop)  01:58:53
+f0032 p27_tiles101_tf32              acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.84  43.94  46.29  49.16  48.36  50.27    152s
+=== speed, run 33 of 114: p27_tiles101_tf32s48 (fast loop)  02:01:26
+f0033 p27_tiles101_tf32s48           acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.08  43.05  45.85  48.78  47.85  50.05     76s
+=== speed, run 34 of 114: p27_rock035_s48 (fast loop)  02:02:44
+f0034 p27_rock035_s48                acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.80  34.66  33.48  38.32  34.99  40.11     88s
+=== speed, run 35 of 114: p27_rock035_s32 (fast loop)  02:04:13
+f0035 p27_rock035_s32                acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.66  34.53  33.29  38.32  34.73  39.99     59s
+=== speed, run 36 of 114: p27_rock035_s24 (fast loop)  02:05:14
+f0036 p27_rock035_s24                acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.53  34.40  33.05  38.44  34.51  40.26     44s
+=== speed, run 37 of 114: p27_rock035_s16 (fast loop)  02:06:00
+f0037 p27_rock035_s16                acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.27  34.08  32.77  38.43  34.10  40.41     30s
+=== speed, run 38 of 114: p27_rock035_s48b (fast loop)  02:06:31
+f0038 p27_rock035_s48b               acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.99  34.62  33.63  38.43  35.23  40.06    187s
+=== speed, run 39 of 114: p27_rock035_s48lr (fast loop)  02:09:40
+f0039 p27_rock035_s48lr              acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.73  34.49  33.64  38.60  35.14  40.31     88s
+=== speed, run 40 of 114: p27_rock035_s24lr (fast loop)  02:11:10
+f0040 p27_rock035_s24lr              acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.52  34.27  33.37  38.41  34.87  40.25     44s
+=== speed, run 41 of 114: p27_rock035_tf32 (fast loop)  02:11:56
+f0041 p27_rock035_tf32               acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.97  34.82  33.95  38.52  35.55  40.20    152s
+=== speed, run 42 of 114: p27_rock035_tf32s48 (fast loop)  02:14:29
+f0042 p27_rock035_tf32s48            acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.80  34.68  33.56  38.47  35.04  40.15     76s
+=== seeds, run 43 of 114: p27_tiles101_v2fast_seed1 (fast loop)  02:15:47
+f0043 p27_tiles101_v2fast_seed1      acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.72  43.83  46.24  48.98  48.35  50.13    176s
+=== seeds, run 44 of 114: p27_tiles101_g1_seed1 (fast loop)  02:18:45
+f0044 p27_tiles101_g1_seed1          acg_tiles101   2048  chain bpp  4.672  PSNR by level: 42.71  43.88  46.74  49.51  52.06  53.70    177s
+=== seeds, run 45 of 114: p27_tiles101_g2_seed1 (fast loop)  02:21:43
+f0045 p27_tiles101_g2_seed1          acg_tiles101   2048  chain bpp  4.622  PSNR by level: 42.70  43.70  46.38  49.24  47.85  49.58    177s
+=== seeds, run 46 of 114: p27_tiles101_g3_seed1 (fast loop)  02:24:42
+f0046 p27_tiles101_g3_seed1          acg_tiles101   2048  chain bpp  4.697  PSNR by level: 42.81  43.79  46.39  49.17  52.27  54.73    177s
+=== seeds, run 47 of 114: p27_tiles101_g4_seed1 (fast loop)  02:27:40
+f0047 p27_tiles101_g4_seed1          acg_tiles101   2048  chain bpp  4.622  PSNR by level: 42.63  43.82  46.35  48.79  49.58  51.96    176s
+=== seeds, run 48 of 114: p27_tiles101_h1_seed1 (fast loop)  02:30:38
+f0048 p27_tiles101_h1_seed1          acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.79  43.81  46.30  49.17  49.93  50.30    175s
+=== seeds, run 49 of 114: p27_tiles101_f1_seed1 (fast loop)  02:33:35
+f0049 p27_tiles101_f1_seed1          acg_tiles101   2048  chain bpp  4.617  PSNR by level: 42.78  43.84  47.13  49.83  49.39  50.98    183s
+=== seeds, run 50 of 114: p27_tiles101_g2h1_seed1 (fast loop)  02:36:39
+f0050 p27_tiles101_g2h1_seed1        acg_tiles101   2048  chain bpp  4.622  PSNR by level: 42.65  43.88  46.26  49.04  49.45  49.59    176s
+=== seeds, run 51 of 114: p27_tiles101_g3h1_seed1 (fast loop)  02:39:37
+f0051 p27_tiles101_g3h1_seed1        acg_tiles101   2048  chain bpp  4.697  PSNR by level: 42.76  43.92  46.11  48.92  53.42  53.63    176s
+=== seeds, run 52 of 114: p27_rock035_v2fast_seed1 (fast loop)  02:42:34
+f0052 p27_rock035_v2fast_seed1       acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.94  34.55  33.89  38.88  35.43  40.34    176s
+=== seeds, run 53 of 114: p27_rock035_g1_seed1 (fast loop)  02:45:33
+f0053 p27_rock035_g1_seed1           acg_rock035    2048  chain bpp  4.672  PSNR by level: 31.93  34.62  33.97  39.02  46.26  48.40    177s
+=== seeds, run 54 of 114: p27_rock035_g2_seed1 (fast loop)  02:48:31
+f0054 p27_rock035_g2_seed1           acg_rock035    2048  chain bpp  4.622  PSNR by level: 31.93  34.63  33.82  38.90  39.67  42.86    177s
+=== seeds, run 55 of 114: p27_rock035_g3_seed1 (fast loop)  02:51:30
+f0055 p27_rock035_g3_seed1           acg_rock035    2048  chain bpp  4.697  PSNR by level: 31.99  34.58  33.85  38.57  46.87  49.32    177s
+=== seeds, run 56 of 114: p27_rock035_g4_seed1 (fast loop)  02:54:28
+f0056 p27_rock035_g4_seed1           acg_rock035    2048  chain bpp  4.622  PSNR by level: 31.99  34.85  33.69  38.56  37.71  42.14    176s
+=== seeds, run 57 of 114: p27_rock035_h1_seed1 (fast loop)  02:57:26
+f0057 p27_rock035_h1_seed1           acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.96  34.55  33.63  38.49  36.44  38.51    175s
+=== seeds, run 58 of 114: p27_rock035_f1_seed1 (fast loop)  03:00:23
+f0058 p27_rock035_f1_seed1           acg_rock035    2048  chain bpp  4.617  PSNR by level: 31.96  34.55  34.11  38.78  36.01  40.54    183s
+=== seeds, run 59 of 114: p27_rock035_g2h1_seed1 (fast loop)  03:03:27
+f0059 p27_rock035_g2h1_seed1         acg_rock035    2048  chain bpp  4.622  PSNR by level: 31.95  34.64  33.51  38.45  40.26  41.69    176s
+=== seeds, run 60 of 114: p27_rock035_g3h1_seed1 (fast loop)  03:06:25
+f0060 p27_rock035_g3h1_seed1         acg_rock035    2048  chain bpp  4.697  PSNR by level: 32.01  34.60  33.99  38.63  48.26  49.31    176s
+=== seeds, run 61 of 114: p27_tiles101_s48_seed1 (fast loop)  03:09:22
+f0061 p27_tiles101_s48_seed1         acg_tiles101   2048  chain bpp  4.597  PSNR by level: 41.84  42.75  45.90  48.85  47.89  49.84     88s
+=== seeds, run 62 of 114: p27_tiles101_s32_seed1 (fast loop)  03:10:52
+f0062 p27_tiles101_s32_seed1         acg_tiles101   2048  chain bpp  4.597  PSNR by level: 41.33  42.17  45.57  48.50  47.30  49.47     59s
+=== seeds, run 63 of 114: p27_tiles101_s24_seed1 (fast loop)  03:11:53
+f0063 p27_tiles101_s24_seed1         acg_tiles101   2048  chain bpp  4.597  PSNR by level: 40.96  41.80  45.14  48.04  46.63  49.05     44s
+=== seeds, run 64 of 114: p27_tiles101_s16_seed1 (fast loop)  03:12:39
+f0064 p27_tiles101_s16_seed1         acg_tiles101   2048  chain bpp  4.597  PSNR by level: 40.30  41.22  44.24  46.92  45.61  48.17     30s
+=== seeds, run 65 of 114: p27_tiles101_s48b_seed1 (fast loop)  03:13:10
+f0065 p27_tiles101_s48b_seed1        acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.25  43.28  46.02  49.08  47.68  50.35    187s
+=== seeds, run 66 of 114: p27_tiles101_s48lr_seed1 (fast loop)  03:16:19
+f0066 p27_tiles101_s48lr_seed1       acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.23  43.40  46.13  48.98  48.45  50.44     88s
+=== seeds, run 67 of 114: p27_tiles101_s24lr_seed1 (fast loop)  03:17:49
+f0067 p27_tiles101_s24lr_seed1       acg_tiles101   2048  chain bpp  4.597  PSNR by level: 41.48  42.51  45.50  48.28  47.42  49.84     44s
+=== seeds, run 68 of 114: p27_tiles101_tf32_seed1 (fast loop)  03:18:35
+f0068 p27_tiles101_tf32_seed1        acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.70  43.77  46.32  48.97  48.33  50.18    152s
+=== seeds, run 69 of 114: p27_tiles101_tf32s48_seed1 (fast loop)  03:21:08
+f0069 p27_tiles101_tf32s48_seed1     acg_tiles101   2048  chain bpp  4.597  PSNR by level: 41.80  42.66  45.82  48.73  47.73  49.76     76s
+=== seeds, run 70 of 114: p27_rock035_s48_seed1 (fast loop)  03:22:26
+f0070 p27_rock035_s48_seed1          acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.82  34.44  33.48  39.01  34.89  40.48     88s
+=== seeds, run 71 of 114: p27_rock035_s32_seed1 (fast loop)  03:23:56
+f0071 p27_rock035_s32_seed1          acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.73  34.37  33.24  39.04  34.60  40.58     59s
+=== seeds, run 72 of 114: p27_rock035_s24_seed1 (fast loop)  03:24:57
+f0072 p27_rock035_s24_seed1          acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.61  34.24  33.00  39.10  34.30  40.75     44s
+=== seeds, run 73 of 114: p27_rock035_s16_seed1 (fast loop)  03:25:43
+f0073 p27_rock035_s16_seed1          acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.39  34.03  32.67  39.08  33.92  40.90     30s
+=== seeds, run 74 of 114: p27_rock035_s48b_seed1 (fast loop)  03:26:14
+f0074 p27_rock035_s48b_seed1         acg_rock035    2048  chain bpp  4.597  PSNR by level: 32.02  34.95  33.79  38.55  35.19  40.23    187s
+=== seeds, run 75 of 114: p27_rock035_s48lr_seed1 (fast loop)  03:29:23
+f0075 p27_rock035_s48lr_seed1        acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.76  34.40  33.62  38.71  35.11  40.42     88s
+=== seeds, run 76 of 114: p27_rock035_s24lr_seed1 (fast loop)  03:30:53
+f0076 p27_rock035_s24lr_seed1        acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.56  34.20  33.16  38.87  34.56  40.72     44s
+=== seeds, run 77 of 114: p27_rock035_tf32_seed1 (fast loop)  03:31:39
+f0077 p27_rock035_tf32_seed1         acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.95  34.54  33.96  38.78  35.50  40.31    152s
+=== seeds, run 78 of 114: p27_rock035_tf32s48_seed1 (fast loop)  03:34:13
+f0078 p27_rock035_tf32s48_seed1      acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.81  34.45  33.53  39.03  34.92  40.58     76s
+=== seeds, run 79 of 114: p27_tiles101_v2fast_seed2 (fast loop)  03:35:30
+f0079 p27_tiles101_v2fast_seed2      acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.96  44.20  46.40  49.11  48.54  50.10    177s
+=== seeds, run 80 of 114: p27_tiles101_g1_seed2 (fast loop)  03:38:29
+f0080 p27_tiles101_g1_seed2          acg_tiles101   2048  chain bpp  4.672  PSNR by level: 42.49  43.59  46.48  49.35  51.81  53.79    178s
+=== seeds, run 81 of 114: p27_tiles101_g2_seed2 (fast loop)  03:41:28
+f0081 p27_tiles101_g2_seed2          acg_tiles101   2048  chain bpp  4.622  PSNR by level: 42.45  43.60  46.30  49.37  47.65  49.47    178s
+=== seeds, run 82 of 114: p27_tiles101_g3_seed2 (fast loop)  03:44:28
+f0082 p27_tiles101_g3_seed2          acg_tiles101   2048  chain bpp  4.697  PSNR by level: 42.85  44.39  46.48  49.29  51.90  54.41    178s
+=== seeds, run 83 of 114: p27_tiles101_g4_seed2 (fast loop)  03:47:27
+f0083 p27_tiles101_g4_seed2          acg_tiles101   2048  chain bpp  4.622  PSNR by level: 42.66  43.74  46.26  49.22  49.33  51.55    177s
+=== seeds, run 84 of 114: p27_tiles101_h1_seed2 (fast loop)  03:50:26
+f0084 p27_tiles101_h1_seed2          acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.98  44.39  46.34  49.03  49.95  50.26    175s
+=== seeds, run 85 of 114: p27_tiles101_f1_seed2 (fast loop)  03:53:23
+f0085 p27_tiles101_f1_seed2          acg_tiles101   2048  chain bpp  4.617  PSNR by level: 43.08  44.11  47.15  49.78  49.18  50.95    182s
+=== seeds, run 86 of 114: p27_tiles101_g2h1_seed2 (fast loop)  03:56:27
+f0086 p27_tiles101_g2h1_seed2        acg_tiles101   2048  chain bpp  4.622  PSNR by level: 42.92  44.10  45.92  48.82  48.74  48.77    176s
+=== seeds, run 87 of 114: p27_tiles101_g3h1_seed2 (fast loop)  03:59:24
+f0087 p27_tiles101_g3h1_seed2        acg_tiles101   2048  chain bpp  4.697  PSNR by level: 42.87  44.29  46.35  49.12  53.04  53.12    176s
+=== seeds, run 88 of 114: p27_rock035_v2fast_seed2 (fast loop)  04:02:22
+f0088 p27_rock035_v2fast_seed2       acg_rock035    2048  chain bpp  4.597  PSNR by level: 32.08  34.73  33.90  38.71  35.52  40.21    177s
+=== seeds, run 89 of 114: p27_rock035_g1_seed2 (fast loop)  04:05:20
+f0089 p27_rock035_g1_seed2           acg_rock035    2048  chain bpp  4.672  PSNR by level: 32.09  35.06  33.97  38.68  46.56  48.57    178s
+=== seeds, run 90 of 114: p27_rock035_g2_seed2 (fast loop)  04:08:20
+f0090 p27_rock035_g2_seed2           acg_rock035    2048  chain bpp  4.622  PSNR by level: 32.09  35.08  34.01  38.68  39.70  42.92    178s
+=== seeds, run 91 of 114: p27_rock035_g3_seed2 (fast loop)  04:11:19
+f0091 p27_rock035_g3_seed2           acg_rock035    2048  chain bpp  4.697  PSNR by level: 32.02  35.02  33.96  38.81  47.39  49.46    178s
+=== seeds, run 92 of 114: p27_rock035_g4_seed2 (fast loop)  04:14:19
+f0092 p27_rock035_g4_seed2           acg_rock035    2048  chain bpp  4.622  PSNR by level: 32.11  35.04  33.79  38.64  37.66  42.15    177s
+=== seeds, run 93 of 114: p27_rock035_h1_seed2 (fast loop)  04:17:18
+f0093 p27_rock035_h1_seed2           acg_rock035    2048  chain bpp  4.597  PSNR by level: 32.08  34.75  33.72  38.29  36.42  38.39    175s
+=== seeds, run 94 of 114: p27_rock035_f1_seed2 (fast loop)  04:20:15
+f0094 p27_rock035_f1_seed2           acg_rock035    2048  chain bpp  4.617  PSNR by level: 32.07  34.77  34.19  38.73  36.10  40.50    182s
+=== seeds, run 95 of 114: p27_rock035_g2h1_seed2 (fast loop)  04:23:19
+f0095 p27_rock035_g2h1_seed2         acg_rock035    2048  chain bpp  4.622  PSNR by level: 32.11  35.10  33.70  38.99  40.31  41.81    176s
+=== seeds, run 96 of 114: p27_rock035_g3h1_seed2 (fast loop)  04:26:16
+f0096 p27_rock035_g3h1_seed2         acg_rock035    2048  chain bpp  4.697  PSNR by level: 32.05  35.07  33.74  38.92  48.25  49.05    176s
+=== seeds, run 97 of 114: p27_tiles101_s48_seed2 (fast loop)  04:29:14
+f0097 p27_tiles101_s48_seed2         acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.12  43.18  46.00  48.79  48.09  50.05     88s
+=== seeds, run 98 of 114: p27_tiles101_s32_seed2 (fast loop)  04:30:44
+f0098 p27_tiles101_s32_seed2         acg_tiles101   2048  chain bpp  4.597  PSNR by level: 41.44  42.53  45.59  48.24  47.50  49.61     59s
+=== seeds, run 99 of 114: p27_tiles101_s24_seed2 (fast loop)  04:31:45
+f0099 p27_tiles101_s24_seed2         acg_tiles101   2048  chain bpp  4.597  PSNR by level: 40.99  42.09  45.07  47.84  46.95  49.19     44s
+=== seeds, run 100 of 114: p27_tiles101_s16_seed2 (fast loop)  04:32:31
+f0100 p27_tiles101_s16_seed2         acg_tiles101   2048  chain bpp  4.597  PSNR by level: 40.21  41.35  44.05  46.64  45.81  48.38     30s
+=== seeds, run 101 of 114: p27_tiles101_s48b_seed2 (fast loop)  04:33:02
+f0101 p27_tiles101_s48b_seed2        acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.19  43.29  46.12  49.04  47.99  50.32    187s
+=== seeds, run 102 of 114: p27_tiles101_s48lr_seed2 (fast loop)  04:36:10
+f0102 p27_tiles101_s48lr_seed2       acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.35  43.52  46.00  48.23  48.04  49.78     88s
+=== seeds, run 103 of 114: p27_tiles101_s24lr_seed2 (fast loop)  04:37:41
+f0103 p27_tiles101_s24lr_seed2       acg_tiles101   2048  chain bpp  4.597  PSNR by level: 41.37  42.43  45.14  47.90  47.26  49.55     44s
+=== seeds, run 104 of 114: p27_tiles101_tf32_seed2 (fast loop)  04:38:27
+f0104 p27_tiles101_tf32_seed2        acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.96  44.18  46.45  49.14  48.63  50.37    152s
+=== seeds, run 105 of 114: p27_tiles101_tf32s48_seed2 (fast loop)  04:41:00
+f0105 p27_tiles101_tf32s48_seed2     acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.08  43.26  45.96  48.81  48.03  49.89     76s
+=== seeds, run 106 of 114: p27_rock035_s48_seed2 (fast loop)  04:42:18
+f0106 p27_rock035_s48_seed2          acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.95  34.64  33.62  38.84  35.11  40.30     88s
+=== seeds, run 107 of 114: p27_rock035_s32_seed2 (fast loop)  04:43:48
+f0107 p27_rock035_s32_seed2          acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.85  34.55  33.38  38.81  34.86  40.50     59s
+=== seeds, run 108 of 114: p27_rock035_s24_seed2 (fast loop)  04:44:49
+f0108 p27_rock035_s24_seed2          acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.75  34.46  33.19  38.77  34.60  40.49     44s
+=== seeds, run 109 of 114: p27_rock035_s16_seed2 (fast loop)  04:45:35
+f0109 p27_rock035_s16_seed2          acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.56  34.30  32.84  38.82  34.17  40.70     30s
+=== seeds, run 110 of 114: p27_rock035_s48b_seed2 (fast loop)  04:46:06
+f0110 p27_rock035_s48b_seed2         acg_rock035    2048  chain bpp  4.597  PSNR by level: 32.01  34.68  33.64  38.61  35.10  40.20    187s
+=== seeds, run 111 of 114: p27_rock035_s48lr_seed2 (fast loop)  04:49:15
+f0111 p27_rock035_s48lr_seed2        acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.83  34.41  33.71  38.76  35.24  40.45     88s
+=== seeds, run 112 of 114: p27_rock035_s24lr_seed2 (fast loop)  04:50:45
+f0112 p27_rock035_s24lr_seed2        acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.64  34.23  33.25  38.79  34.75  40.38     44s
+=== seeds, run 113 of 114: p27_rock035_tf32_seed2 (fast loop)  04:51:31
+f0113 p27_rock035_tf32_seed2         acg_rock035    2048  chain bpp  4.597  PSNR by level: 32.09  34.75  33.82  38.78  35.42  40.35    152s
+=== seeds, run 114 of 114: p27_rock035_tf32s48_seed2 (fast loop)  04:54:04
+f0114 p27_rock035_tf32s48_seed2      acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.94  34.64  33.70  38.61  35.15  40.27     76s
+=== end (2026-12-06 04:55:22). Failed steps: none
+
+Comparison with the repository's PC (RTX 4080). Levels 0 to 5, all-channel PSNR in dB.
+p27_tiles101_v2fast  (fast loop, NVIDIA GeForce RTX 5080)
+  here             42.87   44.14   46.20   49.03   48.37   50.27    193 s
+  PC, 3 seeds      42.75   43.95   46.42   49.13   48.47   50.38    220 s
+  difference       +0.12   +0.19   -0.22   -0.10   -0.10   -0.10
+  limit             0.20    0.15    0.23    0.15    0.15    0.20
+  file size equal; level 0 inside the limit; levels 1 to 5 inside the limit: 4 of 5  ->  reproduced
+p27_tiles101_v2  (frozen loop, NVIDIA GeForce RTX 5080)
+  here             42.80   44.00   46.26   49.10   48.19   50.28    631 s
+  PC, 3 seeds      42.72   43.88   46.43   49.14   48.53   50.42    664 s
+  difference       +0.08   +0.12   -0.17   -0.04   -0.34   -0.14
+  limit             0.15    0.15    0.15    0.15    0.15    0.18
+  file size equal; level 0 inside the limit; levels 1 to 5 inside the limit: 3 of 5  ->  reproduced
+parity: 2 of 2 runs reproduced
+p27_rock043s_v2  (frozen loop, NVIDIA GeForce RTX 5080)
+  here             31.91   35.10   33.59   38.98   34.44   39.26    633 s
+  PC, 3 seeds      31.87   34.99   33.77   39.00   34.58   39.27    672 s
+  difference       +0.03   +0.11   -0.18   -0.02   -0.14   -0.01
+  limit             0.15    0.28    0.25    0.15    0.15    0.15
+  file size equal; level 0 inside the limit; levels 1 to 5 inside the limit: 5 of 5  ->  reproduced
+p27_ground042_v2  (frozen loop, NVIDIA GeForce RTX 5080)
+  here             27.53   31.01   30.32   35.06   34.94   39.58    625 s
+  PC, 3 seeds      27.52   30.96   30.31   35.28   35.01   39.81    666 s
+  difference       +0.01   +0.05   +0.01   -0.22   -0.06   -0.23
+  limit             0.15    0.16    0.19    0.28    0.15    0.31
+  file size equal; level 0 inside the limit; levels 1 to 5 inside the limit: 5 of 5  ->  reproduced
+p27_bricks043_v2  (frozen loop, NVIDIA GeForce RTX 5080)
+  here             32.89   36.65   37.08   42.29   39.73   43.67    629 s
+  PC, 3 seeds      32.88   36.55   36.99   42.42   39.71   43.69    662 s
+  difference       +0.01   +0.10   +0.09   -0.13   +0.02   -0.03
+  limit             0.15    0.25    0.18    0.17    0.15    0.16
+  file size equal; level 0 inside the limit; levels 1 to 5 inside the limit: 5 of 5  ->  reproduced
+p27_corrugatedsteel008c_v2  (frozen loop, NVIDIA GeForce RTX 5080)
+  here             38.74   41.04   42.90   46.09   43.59   46.54    645 s
+  PC, 3 seeds      38.70   40.98   42.88   45.93   43.55   46.51    670 s
+  difference       +0.04   +0.06   +0.02   +0.17   +0.05   +0.03
+  limit             0.15    0.15    0.44    0.37    0.71    0.41
+  file size equal; level 0 inside the limit; levels 1 to 5 inside the limit: 5 of 5  ->  reproduced
+p27_ground079s_v2  (frozen loop, NVIDIA GeForce RTX 5080)
+  here             32.55   35.46   33.50   38.41   37.08   42.12    625 s
+  PC, 3 seeds      32.53   35.43   33.43   38.42   37.11   42.06    665 s
+  difference       +0.02   +0.03   +0.07   -0.01   -0.03   +0.06
+  limit             0.15    0.15    0.15    0.24    0.16    0.28
+  file size equal; level 0 inside the limit; levels 1 to 5 inside the limit: 5 of 5  ->  reproduced
+reproduce: 5 of 5 runs reproduced
+
+level4 screening, Tiles101: levels 0 to 5 in dB, then the difference to the v2 baseline of this computer
+  variant  seeds    bpp     s  level 0 to 5
+  v2fast       3  4.597   182   42.85  44.06  46.28  49.04  48.42  50.17
+  g1           3  4.672   179   42.71  43.91  46.53  49.31  51.55  53.48   -0.14 -0.14 +0.25 +0.27 +3.13 +3.31
+  g2           3  4.622   180   42.69  43.90  46.39  49.31  47.70  49.56   -0.16 -0.16 +0.11 +0.27 -0.72 -0.61
+  g3           3  4.697   179   42.81  44.06  46.46  49.25  52.05  54.39   -0.04 +0.00 +0.18 +0.21 +3.63 +4.22
+  g4           3  4.622   180   42.73  43.96  46.27  49.01  49.25  51.57   -0.12 -0.10 -0.01 -0.03 +0.83 +1.40
+  h1           3  4.597   176   42.85  44.03  46.24  49.05  49.78  50.13   -0.00 -0.03 -0.04 +0.01 +1.36 -0.04
+  f1           3  4.617   185   42.89  44.00  47.10  49.77  49.19  50.95   +0.04 -0.06 +0.82 +0.73 +0.77 +0.78
+  g2h1         3  4.622   176   42.81  44.05  46.11  49.01  49.18  49.29   -0.05 -0.00 -0.17 -0.02 +0.76 -0.88
+  g3h1         3  4.697   175   42.83  44.08  46.26  49.06  53.41  53.53   -0.03 +0.02 -0.02 +0.02 +4.99 +3.36
+
+level4 screening, Rock035: levels 0 to 5 in dB, then the difference to the v2 baseline of this computer
+  variant  seeds    bpp     s  level 0 to 5
+  v2fast       3  4.597   176   31.98  34.70  33.85  38.74  35.43  40.24
+  g1           3  4.672   177   32.05  34.92  33.95  38.83  46.38  48.50   +0.06 +0.22 +0.10 +0.09 +10.95 +8.26
+  g2           3  4.622   177   32.04  34.90  33.90  38.83  39.61  42.74   +0.05 +0.20 +0.04 +0.09 +4.18 +2.50
+  g3           3  4.697   177   31.97  34.72  33.92  38.73  47.03  49.45   -0.01 +0.01 +0.07 -0.01 +11.60 +9.21
+  g4           3  4.622   177   32.03  34.81  33.82  38.59  37.71  42.25   +0.05 +0.10 -0.03 -0.16 +2.28 +2.01
+  h1           3  4.597   175   32.00  34.70  33.64  38.32  36.46  38.39   +0.01 -0.01 -0.21 -0.42 +1.03 -1.85
+  f1           3  4.617   183   31.98  34.70  34.14  38.79  36.10  40.58   -0.00 -0.01 +0.28 +0.05 +0.67 +0.34
+  g2h1         3  4.622   176   32.05  34.90  33.63  38.79  40.31  41.80   +0.06 +0.20 -0.22 +0.05 +4.88 +1.56
+  g3h1         3  4.697   176   32.00  34.73  33.86  38.77  48.26  49.20   +0.01 +0.03 +0.01 +0.03 +12.83 +8.96
+
+speed screening, Tiles101: levels 0 to 5 in dB, then the difference to the v2 baseline of this computer
+  variant  seeds    bpp     s  level 0 to 5
+  v2fast       3  4.597   182   42.85  44.06  46.28  49.04  48.42  50.17
+  s48          3  4.597    88   42.02  43.03  45.93  48.87  47.98  50.01   -0.83 -1.03 -0.35 -0.17 -0.44 -0.16
+  s32          3  4.597    59   41.47  42.43  45.50  48.37  47.36  49.58   -1.39 -1.63 -0.78 -0.67 -1.06 -0.59
+  s24          3  4.597    44   41.04  42.02  45.02  47.91  46.82  49.23   -1.81 -2.03 -1.26 -1.13 -1.60 -0.94
+  s16          3  4.597    30   40.28  41.31  44.08  46.74  45.75  48.29   -2.57 -2.74 -2.20 -2.30 -2.67 -1.88
+  s48b         3  4.597   187   42.24  43.28  46.03  49.09  47.82  50.24   -0.62 -0.77 -0.25 +0.05 -0.60 +0.07
+  s48lr        3  4.597    88   42.25  43.34  45.98  48.54  48.18  50.01   -0.60 -0.71 -0.30 -0.50 -0.24 -0.16
+  s24lr        3  4.597    44   41.38  42.36  45.27  48.11  47.41  49.76   -1.47 -1.70 -1.01 -0.93 -1.01 -0.41
+  tf32         3  4.597   152   42.83  43.96  46.35  49.09  48.44  50.27   -0.02 -0.09 +0.07 +0.05 +0.02 +0.10
+  tf32s48      3  4.597    76   41.99  42.99  45.88  48.77  47.87  49.90   -0.86 -1.07 -0.40 -0.26 -0.55 -0.27
+
+speed screening, Rock035: levels 0 to 5 in dB, then the difference to the v2 baseline of this computer
+  variant  seeds    bpp     s  level 0 to 5
+  v2fast       3  4.597   176   31.98  34.70  33.85  38.74  35.43  40.24
+  s48          3  4.597    88   31.85  34.58  33.53  38.72  34.99  40.30   -0.13 -0.12 -0.32 -0.02 -0.44 +0.06
+  s32          3  4.597    59   31.75  34.49  33.30  38.72  34.73  40.36   -0.24 -0.22 -0.55 -0.02 -0.70 +0.12
+  s24          3  4.597    44   31.63  34.37  33.08  38.77  34.47  40.50   -0.36 -0.34 -0.77 +0.03 -0.96 +0.26
+  s16          3  4.597    30   31.41  34.13  32.76  38.78  34.06  40.67   -0.58 -0.57 -1.09 +0.04 -1.37 +0.43
+  s48b         3  4.597   187   32.01  34.75  33.69  38.53  35.17  40.17   +0.02 +0.05 -0.16 -0.21 -0.25 -0.07
+  s48lr        3  4.597    88   31.77  34.43  33.66  38.69  35.16  40.39   -0.22 -0.27 -0.19 -0.05 -0.27 +0.15
+  s24lr        3  4.597    44   31.58  34.23  33.26  38.69  34.73  40.45   -0.41 -0.47 -0.59 -0.05 -0.70 +0.21
+  tf32         3  4.597   152   32.00  34.70  33.91  38.69  35.49  40.29   +0.02 +0.00 +0.06 -0.05 +0.06 +0.05
+  tf32s48      3  4.597    76   31.85  34.59  33.60  38.70  35.04  40.34   -0.14 -0.11 -0.25 -0.04 -0.39 +0.10
+
+Please send back these two files: results/runs_friend.jsonl and results/logs/p27_friend.log
