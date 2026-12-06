@@ -31,6 +31,7 @@ There is no pass or fail: the report is a curve. The seed spread of level 0 is a
 difference between two variants means nothing.
 """
 import os
+import re
 import statistics
 import sys
 import time
@@ -77,7 +78,8 @@ def one_run(material, variant, seed):
 
 def report():
     recs = records()
-    variants = sorted({name.split("_", 2)[2].split("_seed")[0] for name in recs if name.startswith("p24_")},
+    variants = {name.split("_", 2)[2].split("_seed")[0] for name in recs if name.startswith("p24_")}
+    variants = sorted((v for v in variants if re.fullmatch(r"n[\d-]+_f[\d-]+", v)),   # not c0207, a check run with another name
                       key=lambda v: (-madds(sizes(v)[0]), -madds(sizes(v)[1]), v))
     for material in MATERIALS:
         base = [recs[p23_name(material, "a3", seed)] for seed in (0, 1, 2)]
