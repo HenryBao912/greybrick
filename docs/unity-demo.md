@@ -581,7 +581,7 @@ The many-material scene on the iPhone 17 Pro Max, as in the section above, one r
 
 - **120 Hz holds with v2.** All 18 on-screen rows of both v2 runs have no late frame, the same as the first recipe.
 - **The run that came second was slower, whatever it was:** by 14% (median of the rows) in the first pair and 17.5% in the second, also in the ASTC rows that do not use the codec.
-- **With both orders added, v2 over the first recipe:** the 24 cache rows have a median of +1.8% (range -4.3% to +35.8%; the two rows above +5% are the walk with one material, which read 2.8 and 4.3 ms in the two orders), and the 12 ASTC rows +0.7%. With eight materials in the walk it is +4%.
+- **With both orders added, v2 over the first recipe:** the 24 cache rows have a median of +1.8% (range -4.3% to +35.8%), and the 12 ASTC rows +0.7%. Four cache rows are above +5%, all with one or two materials: the walk with one material (+12% and +36%) and the floor with two (+9% and +12%). Seven rows are below zero. With eight materials in the walk it is +4%.
 - **The cache check passes** on the phone for both sets.
 
 So on the phone the two recipes cost the same within what two pairs can show, and a comparison of two things that run one after the other on a phone needs both orders.
