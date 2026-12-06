@@ -5,6 +5,7 @@ Usage: scripts/v2_shader_bench.py export MODEL_FOLDER DATA_FOLDER   a folder of 
        scripts/v2_shader_bench.py run DATA_FOLDER LABEL [FRAMES]    LABEL goes into the record names
        scripts/v2_shader_bench.py astc OLD_DATA_FOLDER [FRAMES]     ASTC, hardware trilinear, in the same session
        scripts/v2_shader_bench.py phone LABEL=DATA_FOLDER ...       the data of the phone app's v2 stage (Data/chain)
+       scripts/v2_shader_bench.py shapes 64-48-32 32-32-16 ...      P24: the decode time of other decoder sizes (untrained files)
 The same shader code reads both recipes, so their times can be compared: run both in the same session, with the GPU idle.
 
 Scenes (all timed with REAL = half, the precision of the stored weights; `float` once more for the check):
@@ -156,6 +157,27 @@ def astc(old_data, frames):
         print("%s %-36s %8.3f ms" % (rec["run_id"], rec["name"], rec["gpu_ms_per_frame"]), flush=True)
 
 
+def shapes(specs, frames):
+    """P24: the decode time of other decoder sizes for the v2 grids. The time depends on the shape and not on the weights,
+    so each shape is an UNTRAINED file (random weights, rounded latents) of the hutong wall: its picture means nothing,
+    and only the times and the check against PyTorch count. A spec is the hidden layers, for example 32-32-16; the near
+    and the far decoder have the same shape here. Files in out/p24_shapes/<spec>/."""
+    import torch
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    from p20_reserves import V2
+    from ntc.mip_layers import LayeredMipCodec
+    for spec in specs:
+        hidden = [int(h) for h in spec.split("-")]
+        folder, data = "out/p24_shapes/%s/model" % spec, "out/p24_shapes/%s/data" % spec
+        torch.manual_seed(0)
+        cfg = {**V2, "hidden": hidden, "material": "textures/hutong_wall/material.json", "size": None, "name": "p24_shape_" + spec}
+        model = LayeredMipCodec(cfg, 2048)
+        model.freeze()
+        mip_layers_container.save(model, folder, "fp16")
+        export(folder, data)
+        run(data, "shape_" + spec, frames)
+
+
 def phone(data_folders, out="phone/GreybrickBench.swiftpm/Data/chain", rows_step=8):
     """The data of the phone app's v2 stage (phone/GreybrickBench.swiftpm/Core/ChainBench.swift): for each exported data
     folder (LABEL=FOLDER), the latents, the half weights and the PyTorch results of full0, wall and wall12 on every
@@ -191,6 +213,8 @@ def phone(data_folders, out="phone/GreybrickBench.swiftpm/Data/chain", rows_step
 if __name__ == "__main__":
     if sys.argv[1] == "export":
         export(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "shapes":
+        shapes(sys.argv[2:], int(os.environ.get("FRAMES", "50")))
     elif sys.argv[1] == "phone":
         phone(sys.argv[2:])
     elif sys.argv[1] == "astc":
