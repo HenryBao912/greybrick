@@ -18,6 +18,9 @@ quality, and three layers beat two at the same cost):
        p24_small_decoders.py n64-32-24_f64-48-32 n48-48-32_f64-48-32 n32-32-24-16_f64-48-32 n32-24-24-16_f64-48-32
   A, seeds 0, 1, 2: three near sizes of round 1, with the far decoder at the same size and with the far decoder 64,48,32
        SEEDS="0 1 2" p24_small_decoders.py n48-32-24_f48-32-24 n32-32-16_f32-32-16 n32-24-16_f32-24-16                                            n48-32-24_f64-48-32 n32-32-16_f64-48-32 n32-24-16_f64-48-32
+Round 3, fixed on 6 Dec 2026 after the report of round 2: seeds 1 and 2 for the two shapes of B that look best
+(near 48,48,32 and near 32,32,24,16; far decoder 64,48,32), so that their means are of three seeds as the means of A are
+       SEEDS="1 2" p24_small_decoders.py n48-48-32_f64-48-32 n32-32-24-16_f64-48-32
 
 Usage, from the repo root, with nothing else on the GPU:
   p24_small_decoders.py                     round 1 on both materials
