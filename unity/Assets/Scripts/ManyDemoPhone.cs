@@ -156,7 +156,7 @@ public partial class ManyDemo
     {
         ConditionsSample();
         int low = GreybrickLowPowerMode();
-        return "\"conditions_ok\": " + (ConditionsOk() ? "true" : "false")
+        return "\"material_set\": \"" + Root + "\", \"conditions_ok\": " + (ConditionsOk() ? "true" : "false")
             + ", \"thermal_state_start\": " + Thermal(thermalStart) + ", \"thermal_state_end\": " + Thermal(GreybrickThermalState())
             + ", \"thermal_state_worst\": " + Thermal(thermalWorst) + ", \"low_power_mode\": " + (low < 0 ? "null" : low > 0 ? "true" : "false")
             + ", \"calls_active_most\": " + (callsWorst < 0 ? "null" : callsWorst.ToString()) + ", \"app_interruptions\": " + interruptions
@@ -176,6 +176,9 @@ public partial class ManyDemo
         nativeHeight = Screen.height;
         string width = PhoneArgument("-width");
         if (width != null) SetWidth(int.Parse(width));
+        string set = PhoneArgument("-materials");      // "materials_v2": the files of the second recipe
+        if (set != null) Root = set;
+        PhoneNote("material set: " + Root);
         PhoneLoad(Places, false, TexelCache.Capacity, "cache", "walls");
         PhoneNote("scene loaded");
         if (PhoneFlag("-autotime")) StartCoroutine(PhoneTiming());
