@@ -514,6 +514,84 @@ The second scene (one to eight materials, one cache) as an iOS player on an iPho
 - **An earlier run of three rounds** heated the phone to the thermal state "serious" in its nine minutes of back-to-back frames, and its record was not kept. One round stays at "fair".
 - **Not measured:** Unity's GPU frame time on the screen is in the records but not in the table. For the cache rows it is near or above the frame interval while no frame is late, so on this device it is not GPU work alone. No power draw, no other phone.
 
+## The second recipe, v2, in Unity
+
+The second recipe (v2: two layers of grids, a 64,48,32 decoder for mip levels 0 and 1 and a second one for the smaller levels, 4.60 bpp) runs in both scenes. The first recipe is still the default. Everything in the sections above is the first recipe.
+
+### What is new in the code
+
+- `CodecFile.cs` reads the v2 file (`ntc/mip_layers_container.py`): `latents.bin`, `weights.bin` and `weights_far.bin`. The latents go to the GPU as the file's own stream of bits, 32 per `uint`, so the GPU holds the file's size (2.44 MB for the wall with its weights as 32-bit floats, against 2.41 MB for the first recipe).
+- `CodecDecodeV2.hlsl` is the v2 decoder, with the same interface as `CodecDecode.hlsl`. The keyword `CODEC_V2` picks it in `CodecDecode.compute`, `TexelCache.compute` and `Wall.shader`; `CodecDecoder.Bind` turns it on for a v2 file. The first recipe's decoder is not changed.
+- The wall scene takes the file with `-codec hutong_wall_v2`, the many-material scene the set with `-materials materials_v2`.
+- The loops of the v2 decoder carry `[loop]`. Without it the per-pixel variant of `Wall.shader` did not compile in Unity's limit of ten minutes; with it it compiles in under a second and gives the same values.
+
+### Checks
+
+1. **Loader (u0071, u0078).** The stream of latent bits (594,195 `uint`s), the 16,688 weights and the 2,410,151 counted bytes equal what Python computed from the trained model (`scripts/unity_export.py v2`).
+2. **Decoder against PyTorch (u0074, u0078).** All 12 levels, every value: 821 of 44,739,240 values differ, each by 1 of 255. Level 0 against the original: 34.9027 dB in Unity, in PyTorch and in r2116. ASTC of the same quality in the scene is 33.96 dB at 10.71 bpp.
+3. **Texel cache (u0075, u0076).** Complete views against decode at load: largest difference 1 of 255 (RGBA8 cache), no pixel on a coarser level. The moving-camera rows give the same tiles decoded and dropped as the first recipe (u0077), because the cache does not depend on the decoder.
+4. **The first recipe after the change (u0072, u0073, u0077).** Loader, decoder and cache checks give the same counts and scores as before, value for value (828 values differ from PyTorch).
+5. **Many materials (u0085, u0086).** The shared cache with 1, 2, 4 and 8 materials of the v2 set passes for the RGBA8 cache and for the ASTC cache.
+
+### The v2 set of eight materials (u0084)
+
+The frozen v2 on the eight development materials, seed 0, trained on the Mac (r2116, r2149 to r2155; 24 to 25 minutes each on the M5 Pro). Level 0 is 0.47 to 2.75 dB above the first recipe's files on all eight. The ASTC baseline "of the same quality" is therefore larger: 8.2 to 16.4 bpp per material, 12.8 bpp on average, against 10.0 for the first recipe.
+
+| 8 materials | first recipe | v2 |
+|---|---|---|
+| Codec A files | 18.3 MiB | 18.4 MiB |
+| ASTC of the same quality | 40.1 MiB | 51.3 MiB |
+| ASTC over codec A, per material | 1.22x to 2.92x | 1.78x to 3.56x |
+
+GPU memory in the built player (u0093; the first recipe is u0048), computed from the formats and, in brackets, measured as the growth of `MTLDevice.currentAllocatedSize`:
+
+| 8 materials, MB | first recipe | v2 |
+|---|---|---|
+| ASTC of the same quality | 42.1 (47.7) | 53.8 (55.8) |
+| Texel cache, 628 tiles | 43.4 (46.8) | 43.6 (47.0) |
+| Texel cache, 2,512 tiles | 109.6 (116.5) | 109.9 (129.3) |
+
+With v2 and the small cache, the cache mode needs less GPU memory than ASTC of the same quality at eight materials: 43.6 against 53.8 MB computed. The cache did not get smaller; ASTC needs more to reach v2's quality. With the large cache the cache mode still needs twice as much as ASTC. The small cache drops tiles when many materials are in view, as before.
+
+### Timing on the Mac (built player, 1920x1080)
+
+The wall scene, two runs per recipe in one session (u0079 to u0082), ms per frame:
+
+| | first recipe | v2 |
+|---|---|---|
+| Decode at load, all 12 levels | 56 to 71 | 56 to 74 |
+| Per pixel, level 0 | 142, 166 | 149, 141 |
+| Texel cache, still | 0.202 | 0.202 |
+| Texel cache, moving | 0.272, 0.271 | 0.277, 0.279 |
+| ASTC texel cache, moving | 0.292, 0.291 | 0.300, 0.300 |
+
+The many-material scene, three runs per recipe (u0087 to u0092). The Mac was in use, and the rows under 0.6 ms move by a factor of two between runs, so only the heavy rows can be compared: eight materials with the camera walking.
+
+| 8 materials, walk, ms per frame | first recipe | v2 |
+|---|---|---|
+| Cache of 628 tiles | 1.55 to 1.59 | 1.62 to 1.66 |
+| Cache of 1,256 tiles | 1.01 to 1.02 | 1.07 to 1.18 |
+| Cache of 2,512 tiles | 0.87 to 0.89 | 0.94 to 1.04 |
+
+v2 costs 2% to 3% more in the wall scene and 4% to 17% more in the walk with eight materials. In the Metal benchmark the two recipes cost the same (r2117 to r2134, within 3%). The Unity decoder of v2 is written to be read: plain loops, and a bit reader that handles any cell size with up to two reads. The difference is in that code, not in the multiply count, which is the same.
+
+### On the iPhone (ui0004 to ui0015)
+
+The many-material scene on the iPhone 17 Pro Max, as in the section above, one round per run, four runs in one evening: v2 then the first recipe, and later the first recipe then v2. Every run started at the thermal state "nominal"; the second run of each pair reached "fair".
+
+- **120 Hz holds with v2.** All 18 on-screen rows of both v2 runs have no late frame, the same as the first recipe.
+- **The run that came second was slower, whatever it was:** by 14% (median of the rows) in the first pair and 17.5% in the second, also in the ASTC rows that do not use the codec.
+- **With both orders added, v2 over the first recipe:** the 24 cache rows have a median of +1.8% (range -4.3% to +35.8%; the two rows above +5% are the walk with one material, which read 2.8 and 4.3 ms in the two orders), and the 12 ASTC rows +0.7%. With eight materials in the walk it is +4%.
+- **The cache check passes** on the phone for both sets.
+
+So on the phone the two recipes cost the same within what two pairs can show, and a comparison of two things that run one after the other on a phone needs both orders.
+
+### Not done, v2
+
+- The on-screen labels of the many-material scene and the screenshots are the first recipe's.
+- One seed per material. The Unity timing has no GPU clock control, and the Mac was in use.
+- The v2 decoder in Unity is not tuned for speed.
+
 ## What I found on the way
 
 - **Unity refuses integer textures for sampling here** (`R16_UInt`, `R32_UInt`; u0020). The latents go in a `uint` buffer (结构化缓冲区). That is also the simpler choice: codec A never needs hardware filtering of the latents, because the decoder reads the four neighbours itself.
