@@ -151,7 +151,16 @@ public partial class ManyDemo : MonoBehaviour
         }
     }
 
-    static string Folder(int m) { return Path.Combine(Path.Combine(Application.streamingAssetsPath, "materials"), Names[m]); }
+    // The set of files in StreamingAssets: "materials" is the first recipe (scripts/unity_export.py materials),
+    // "materials_v2" the second recipe with its own ASTC baseline of the same quality (scripts/unity_export.py materials_v2).
+    // A built player takes it from the command line: -materials materials_v2.
+    public static string Root = "materials";
+    static string Folder(int m)
+    {
+        string given = RunLog.Argument("-materials");
+        if (given != null) Root = given;
+        return Path.Combine(Path.Combine(Application.streamingAssetsPath, Root), Names[m]);
+    }
 
     // Reads the codec A files of the first n materials. Nothing goes to the GPU yet.
     public void LoadFiles(int n)
@@ -458,7 +467,7 @@ public partial class ManyDemo : MonoBehaviour
         {
             string[] rows = File.ReadAllLines(rowsFile);
             string id = RunLog.Append("many_materials_memory",
-                "\"how\": \"built player, 1920x1080, the walls arrangement, one process per row; each state is read 60 times, 5 frames apart, "
+                "\"material_set\": \"" + Root + "\", \"how\": \"built player, 1920x1080, the walls arrangement, one process per row; each state is read 60 times, 5 frames apart, "
                 + "and the smallest value counts (metal_before, metal_loaded; the largest is given too); before = after 600 frames with nothing "
                 + "loaded; loaded = after the configuration is loaded and 300 frames are drawn; measured_bytes = loaded - before, as "
                 + "MTLDevice.currentAllocatedSize reports it for the whole process; computed_bytes = from the formats: ASTC blocks, or latents "
@@ -549,7 +558,7 @@ public partial class ManyDemo : MonoBehaviour
             for (int i = 0; i < 30; i++) yield return null;
         }
         string id = RunLog.Append("many_materials_timing",
-            "\"cache_is_astc\": " + (compressedCache ? "true" : "false") + ", "
+            "\"material_set\": \"" + Root + "\", \"cache_is_astc\": " + (compressedCache ? "true" : "false") + ", "
             + "\"how\": \"built player, vsync off, 1920x1080, labels off, 5 rounds over all rows of one number of materials; "
             + "ms_per_frame = wall clock until the GPU has finished 600 frames / 600, after 200 frames that are not counted; "
             + "frames follow each other with no pause in every row; floor and walls: still camera; walk: the camera goes along "

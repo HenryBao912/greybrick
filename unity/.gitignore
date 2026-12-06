@@ -48,3 +48,5 @@ crashlytics-build.properties
 # Rebuild with scripts/unity_export.py materials.
 /Assets/StreamingAssets/materials/
 /Assets/StreamingAssets/materials.meta
+/Assets/StreamingAssets/materials_v2/
+/Assets/StreamingAssets/materials_v2.meta

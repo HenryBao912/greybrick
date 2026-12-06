@@ -28,7 +28,8 @@ The second scene (Assets/Scenes/Materials.unity) shows up to eight materials at 
 into unity/Assets/StreamingAssets/materials/<material>/ (about 60 MB, not in git): the codec A file of each of the
 eight headline materials (out/p12_6_chain_<key>_d2, seed 0) and its ASTC baseline of the same quality, astc_same_quality/
 (the cheapest -exhaustive mix of results/astc_exhaustive_mixes.json whose level-0 PSNR reaches ours, the same rule as
-above). SOURCE is the folder that holds out/ and runs_cache/ (default: the repo). An ASTC level that is not in
+above). `materials_v2` in place of `materials` does the same for the second recipe (out/p22_<key>_v2), into
+StreamingAssets/materials_v2/. SOURCE is the folder that holds out/ and runs_cache/ (default: the repo). An ASTC level that is not in
 SOURCE/runs_cache is encoded here with astcenc -exhaustive from the reference mip chain. The list goes to
 materials/materials.json.
 """
@@ -199,18 +200,22 @@ MATERIALS = [("hutong2k", "hutong_wall"), ("tiles101", "acg_tiles101"), ("ground
 MANY = "unity/Assets/StreamingAssets/materials"
 
 
-def export_materials(source):
-    """The codec A file and the same-quality ASTC chain of each headline material, for the many-material scene."""
+def export_materials(source, v2=False):
+    """The codec A file and the same-quality ASTC chain of each headline material, for the many-material scene.
+    v2: the files of the second recipe (out/p22_<key>_v2, seed 0) into materials_v2/, with the ASTC mix that reaches
+    the level-0 PSNR of v2 (a larger mix than the first recipe's, because v2 is better)."""
     from ntc.astc import roundtrip
     runs = [json.loads(line) for line in open("results/runs.jsonl")]
     mixes = json.load(open("results/astc_exhaustive_mixes.json"))
     listing = []
+    many = MANY + "_v2" if v2 else MANY
+    codec_files = FILES + ["weights_far.bin"] if v2 else FILES
     for key, material in MATERIALS:
-        name = "p12_6_chain_%s_d2" % key
+        name = "p22_%s_v2" % key if v2 else "p12_6_chain_%s_d2" % key
         folder = os.path.join(source, "out", name)
-        dest = os.path.join(MANY, material)
+        dest = os.path.join(many, material)
         os.makedirs(os.path.join(dest, "astc_same_quality"), exist_ok=True)
-        for f in FILES:
+        for f in codec_files:
             shutil.copyfile(os.path.join(folder, f), os.path.join(dest, f))
         run = [r for r in runs if r.get("name") == name][-1]
         ours = run["psnr_all"]                                                   # level 0, all channels
@@ -246,19 +251,20 @@ def export_materials(source):
                 total += os.path.getsize(found) - 16                             # the file header is not stored on the GPU
         chain_bpp = total * 8 / size ** 2
         assert abs(chain_bpp - mix["chain_bpp"]) < 1e-9, (material, chain_bpp, mix["chain_bpp"])
-        codec_bytes = sum(os.path.getsize(os.path.join(dest, f)) for f in FILES[1:])   # header.json is not counted
+        codec_bytes = sum(os.path.getsize(os.path.join(dest, f)) for f in codec_files[1:])   # header.json is not counted
         listing.append({"material": material, "key": key, "source_run": run["run_id"], "level0_psnr": ours,
                         "codec_bytes": codec_bytes, "codec_chain_bpp": codec_bytes * 8 / size ** 2,
                         "astc_blocks": mix["mix"], "astc_bytes": total, "astc_chain_bpp": chain_bpp,
                         "astc_level0_psnr_recorded": mix["psnr"][0], "astc_files_encoded_here": encoded})
         print("  %-18s %s  ours %.2f dB at %.3f bpp | ASTC %s %.2f dB at %.3f bpp (%d files encoded here)" % (
             material, run["run_id"], ours, codec_bytes * 8 / size ** 2, " ".join(mix["mix"]), mix["psnr"][0], chain_bpp, encoded))
-    with open(os.path.join(MANY, "materials.json"), "w") as f:
+    with open(os.path.join(many, "materials.json"), "w") as f:
         json.dump({"materials": listing}, f, indent=1)
-    run_id = log_unity_run({"name": "export_materials", "source": "out/p12_6_chain_<key>_d2 (seed 0) and runs_cache/",
+    run_id = log_unity_run({"name": "export_materials_v2" if v2 else "export_materials",
+                            "source": ("out/p22_<key>_v2" if v2 else "out/p12_6_chain_<key>_d2") + " (seed 0) and runs_cache/",
                             "rule": "ASTC same quality = the cheapest -exhaustive mix of results/astc_exhaustive_mixes.json "
                                     "whose level-0 PSNR reaches ours", "materials": listing})
-    print(run_id, "wrote", MANY)
+    print(run_id, "wrote", many)
 
 
 if __name__ == "__main__":
@@ -268,8 +274,8 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "v2":
         export_v2(sys.argv[2] if len(sys.argv) > 2 else "out/p22_hutong2k_v2")
         sys.exit(0)
-    if len(sys.argv) > 1 and sys.argv[1] == "materials":
-        export_materials(sys.argv[2] if len(sys.argv) > 2 else ".")
+    if len(sys.argv) > 1 and sys.argv[1] in ("materials", "materials_v2"):
+        export_materials(sys.argv[2] if len(sys.argv) > 2 else ".", v2=sys.argv[1] == "materials_v2")
         sys.exit(0)
     default = "out/p12_6_chain_hutong2k_d2"
     main(sys.argv[1] if len(sys.argv) > 1 else default if os.path.isdir(default) else STREAMING)
