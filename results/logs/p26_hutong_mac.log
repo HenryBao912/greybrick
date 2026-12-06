@@ -1,0 +1,343 @@
+=== 1 of 6: brickpavement02  (2026-12-05 21:29:03)
+r2236 p26_brickpavement02_v2         hts_brickpavement02 2048  chain bpp  4.597  PSNR by level: 35.18  38.36  38.30  43.11  43.53  46.56   1501s
+r2237 p26_brickpavement02_d2         hts_brickpavement02 2048  chain bpp  4.565  PSNR by level: 34.42  38.08  37.96  43.71  41.03  45.40    281s
+a2809 hts_brickpavement02 color         4x4      5.7 s  level 0: color 0.000019
+a2810 hts_brickpavement02 color         5x5      5.2 s  level 0: color 0.000073
+a2811 hts_brickpavement02 color         6x6      6.0 s  level 0: color 0.000224
+a2812 hts_brickpavement02 color         8x8      7.0 s  level 0: color 0.000660
+a2813 hts_brickpavement02 color         10x10    7.9 s  level 0: color 0.001135
+a2814 hts_brickpavement02 color         12x12    8.6 s  level 0: color 0.001598
+a2815 hts_brickpavement02 normal        4x4      8.5 s  level 0: normal 0.000080
+a2816 hts_brickpavement02 normal        5x5      7.5 s  level 0: normal 0.000263
+a2817 hts_brickpavement02 normal        6x6      7.6 s  level 0: normal 0.000488
+a2818 hts_brickpavement02 normal        8x8      8.0 s  level 0: normal 0.000959
+a2819 hts_brickpavement02 normal        10x10    9.0 s  level 0: normal 0.001376
+a2820 hts_brickpavement02 normal        12x12    9.7 s  level 0: normal 0.001720
+a2821 hts_brickpavement02 packed_rg0    4x4      6.0 s  level 0: ao 0.000030  roughness 0.000022
+a2822 hts_brickpavement02 packed_rg0    5x5      5.7 s  level 0: ao 0.000068  roughness 0.000060
+a2823 hts_brickpavement02 packed_rg0    6x6      6.0 s  level 0: ao 0.000123  roughness 0.000094
+a2824 hts_brickpavement02 packed_rg0    8x8      6.9 s  level 0: ao 0.000251  roughness 0.000148
+a2825 hts_brickpavement02 packed_rg0    10x10    7.8 s  level 0: ao 0.000388  roughness 0.000180
+a2826 hts_brickpavement02 packed_rg0    12x12    8.4 s  level 0: ao 0.000519  roughness 0.000197
+a2827 hts_brickpavement02 packed_la     4x4      7.7 s  level 0: ao 0.000020  roughness 0.000016
+a2828 hts_brickpavement02 packed_la     5x5      6.5 s  level 0: ao 0.000052  roughness 0.000050
+a2829 hts_brickpavement02 packed_la     6x6      6.5 s  level 0: ao 0.000101  roughness 0.000084
+a2830 hts_brickpavement02 packed_la     8x8      7.2 s  level 0: ao 0.000218  roughness 0.000141
+a2831 hts_brickpavement02 packed_la     10x10    8.1 s  level 0: ao 0.000349  roughness 0.000173
+a2832 hts_brickpavement02 packed_la     12x12    8.8 s  level 0: ao 0.000478  roughness 0.000192
+a2833 hts_brickpavement02 color_ao      4x4      7.0 s  level 0: color 0.000092  ao 0.000182
+a2834 hts_brickpavement02 color_ao      5x5      6.4 s  level 0: color 0.000185  ao 0.000485
+a2835 hts_brickpavement02 color_ao      6x6      6.7 s  level 0: color 0.000374  ao 0.000698
+a2836 hts_brickpavement02 color_ao      8x8      7.8 s  level 0: color 0.000846  ao 0.001008
+a2837 hts_brickpavement02 color_ao      10x10    8.9 s  level 0: color 0.001371  ao 0.001195
+a2838 hts_brickpavement02 color_ao      12x12    9.4 s  level 0: color 0.001864  ao 0.001338
+a2839 hts_brickpavement02 color_rough   4x4      3.8 s  level 0: color 0.000029  roughness 0.000020
+a2840 hts_brickpavement02 color_rough   5x5      3.7 s  level 0: color 0.000109  roughness 0.000034
+a2841 hts_brickpavement02 color_rough   6x6      5.2 s  level 0: color 0.000295  roughness 0.000053
+a2842 hts_brickpavement02 color_rough   8x8      7.0 s  level 0: color 0.000754  roughness 0.000098
+a2843 hts_brickpavement02 color_rough   10x10    8.3 s  level 0: color 0.001265  roughness 0.000129
+a2844 hts_brickpavement02 color_rough   12x12    9.0 s  level 0: color 0.001753  roughness 0.000158
+a2845 hts_brickpavement02 nxy_rough     4x4      7.5 s  level 0: normal 0.000113  roughness 0.000145
+a2846 hts_brickpavement02 nxy_rough     5x5      6.7 s  level 0: normal 0.000309  roughness 0.000187
+a2847 hts_brickpavement02 nxy_rough     6x6      6.8 s  level 0: normal 0.000539  roughness 0.000211
+a2848 hts_brickpavement02 nxy_rough     8x8      7.7 s  level 0: normal 0.001023  roughness 0.000230
+a2849 hts_brickpavement02 nxy_rough     10x10    8.7 s  level 0: normal 0.001445  roughness 0.000239
+a2850 hts_brickpavement02 nxy_rough     12x12    9.4 s  level 0: normal 0.001793  roughness 0.000245
+a2851 hts_brickpavement02 nxy_ao        4x4      7.6 s  level 0: normal 0.000181  ao 0.000508
+a2852 hts_brickpavement02 nxy_ao        5x5      6.7 s  level 0: normal 0.000375  ao 0.000743
+a2853 hts_brickpavement02 nxy_ao        6x6      6.8 s  level 0: normal 0.000607  ao 0.000899
+a2854 hts_brickpavement02 nxy_ao        8x8      7.8 s  level 0: normal 0.001097  ao 0.001095
+a2855 hts_brickpavement02 nxy_ao        10x10    8.8 s  level 0: normal 0.001525  ao 0.001212
+a2856 hts_brickpavement02 nxy_ao        12x12    9.4 s  level 0: normal 0.001882  ao 0.001293
+a2857 hts_brickpavement02 nxy_rough_ao  4x4      6.9 s  level 0: normal 0.000223  roughness 0.000155  ao 0.000591
+a2858 hts_brickpavement02 nxy_rough_ao  5x5      6.8 s  level 0: normal 0.000445  roughness 0.000184  ao 0.000787
+a2859 hts_brickpavement02 nxy_rough_ao  6x6      7.2 s  level 0: normal 0.000697  roughness 0.000206  ao 0.000929
+a2860 hts_brickpavement02 nxy_rough_ao  8x8      8.2 s  level 0: normal 0.001203  roughness 0.000232  ao 0.001116
+a2861 hts_brickpavement02 nxy_rough_ao  10x10    8.9 s  level 0: normal 0.001629  roughness 0.000240  ao 0.001228
+a2862 hts_brickpavement02 nxy_rough_ao  12x12    9.2 s  level 0: normal 0.001982  roughness 0.000244  ao 0.001309
+=== 2 of 6: crackedconcrete  (2026-12-05 22:05:28)
+r2238 p26_crackedconcrete_v2         hts_crackedconcrete 2048  chain bpp  4.597  PSNR by level: 38.30  41.34  40.45  44.94  43.72  47.54   1502s
+r2239 p26_crackedconcrete_d2         hts_crackedconcrete 2048  chain bpp  4.565  PSNR by level: 37.43  40.52  39.35  45.02  41.93  46.64    279s
+a2863 hts_crackedconcrete color         4x4      6.7 s  level 0: color 0.000027
+a2864 hts_crackedconcrete color         5x5      6.0 s  level 0: color 0.000058
+a2865 hts_crackedconcrete color         6x6      6.2 s  level 0: color 0.000115
+a2866 hts_crackedconcrete color         8x8      7.3 s  level 0: color 0.000262
+a2867 hts_crackedconcrete color         10x10    8.6 s  level 0: color 0.000418
+a2868 hts_crackedconcrete color         12x12    9.1 s  level 0: color 0.000565
+a2869 hts_crackedconcrete normal        4x4      8.4 s  level 0: normal 0.000032
+a2870 hts_crackedconcrete normal        5x5      7.2 s  level 0: normal 0.000092
+a2871 hts_crackedconcrete normal        6x6      7.5 s  level 0: normal 0.000170
+a2872 hts_crackedconcrete normal        8x8      7.9 s  level 0: normal 0.000346
+a2873 hts_crackedconcrete normal        10x10    9.0 s  level 0: normal 0.000523
+a2874 hts_crackedconcrete normal        12x12    9.3 s  level 0: normal 0.000686
+a2875 hts_crackedconcrete packed_rg0    4x4      4.7 s  level 0: ao 0.000020  roughness 0.000015
+a2876 hts_crackedconcrete packed_rg0    5x5      4.3 s  level 0: ao 0.000039  roughness 0.000034
+a2877 hts_crackedconcrete packed_rg0    6x6      5.1 s  level 0: ao 0.000062  roughness 0.000065
+a2878 hts_crackedconcrete packed_rg0    8x8      6.6 s  level 0: ao 0.000122  roughness 0.000140
+a2879 hts_crackedconcrete packed_rg0    10x10    7.5 s  level 0: ao 0.000194  roughness 0.000221
+a2880 hts_crackedconcrete packed_rg0    12x12    8.0 s  level 0: ao 0.000269  roughness 0.000300
+a2881 hts_crackedconcrete packed_la     4x4      7.0 s  level 0: ao 0.000013  roughness 0.000012
+a2882 hts_crackedconcrete packed_la     5x5      5.9 s  level 0: ao 0.000030  roughness 0.000028
+a2883 hts_crackedconcrete packed_la     6x6      6.1 s  level 0: ao 0.000050  roughness 0.000056
+a2884 hts_crackedconcrete packed_la     8x8      6.8 s  level 0: ao 0.000102  roughness 0.000124
+a2885 hts_crackedconcrete packed_la     10x10    7.7 s  level 0: ao 0.000168  roughness 0.000202
+a2886 hts_crackedconcrete packed_la     12x12    8.2 s  level 0: ao 0.000238  roughness 0.000278
+a2887 hts_crackedconcrete color_ao      4x4      6.1 s  level 0: color 0.000055  ao 0.000078
+a2888 hts_crackedconcrete color_ao      5x5      5.6 s  level 0: color 0.000099  ao 0.000157
+a2889 hts_crackedconcrete color_ao      6x6      6.2 s  level 0: color 0.000172  ao 0.000217
+a2890 hts_crackedconcrete color_ao      8x8      7.3 s  level 0: color 0.000344  ao 0.000324
+a2891 hts_crackedconcrete color_ao      10x10    8.1 s  level 0: color 0.000514  ao 0.000424
+a2892 hts_crackedconcrete color_ao      12x12    8.6 s  level 0: color 0.000669  ao 0.000515
+a2893 hts_crackedconcrete color_rough   4x4      6.3 s  level 0: color 0.000073  roughness 0.000070
+a2894 hts_crackedconcrete color_rough   5x5      6.1 s  level 0: color 0.000120  roughness 0.000210
+a2895 hts_crackedconcrete color_rough   6x6      6.6 s  level 0: color 0.000183  roughness 0.000327
+a2896 hts_crackedconcrete color_rough   8x8      7.3 s  level 0: color 0.000332  roughness 0.000486
+a2897 hts_crackedconcrete color_rough   10x10    8.0 s  level 0: color 0.000490  roughness 0.000576
+a2898 hts_crackedconcrete color_rough   12x12    8.7 s  level 0: color 0.000638  roughness 0.000636
+a2899 hts_crackedconcrete nxy_rough     4x4      7.5 s  level 0: normal 0.000093  roughness 0.000156
+a2900 hts_crackedconcrete nxy_rough     5x5      6.8 s  level 0: normal 0.000172  roughness 0.000251
+a2901 hts_crackedconcrete nxy_rough     6x6      6.8 s  level 0: normal 0.000259  roughness 0.000333
+a2902 hts_crackedconcrete nxy_rough     8x8      7.5 s  level 0: normal 0.000446  roughness 0.000467
+a2903 hts_crackedconcrete nxy_rough     10x10    8.2 s  level 0: normal 0.000630  roughness 0.000573
+a2904 hts_crackedconcrete nxy_rough     12x12    8.9 s  level 0: normal 0.000799  roughness 0.000666
+a2905 hts_crackedconcrete nxy_ao        4x4      7.3 s  level 0: normal 0.000082  ao 0.000170
+a2906 hts_crackedconcrete nxy_ao        5x5      6.5 s  level 0: normal 0.000164  ao 0.000264
+a2907 hts_crackedconcrete nxy_ao        6x6      6.6 s  level 0: normal 0.000259  ao 0.000341
+a2908 hts_crackedconcrete nxy_ao        8x8      7.3 s  level 0: normal 0.000460  ao 0.000476
+a2909 hts_crackedconcrete nxy_ao        10x10    8.1 s  level 0: normal 0.000655  ao 0.000592
+a2910 hts_crackedconcrete nxy_ao        12x12    8.3 s  level 0: normal 0.000837  ao 0.000691
+a2911 hts_crackedconcrete nxy_rough_ao  4x4      6.9 s  level 0: normal 0.000156  roughness 0.000153  ao 0.000157
+a2912 hts_crackedconcrete nxy_rough_ao  5x5      6.8 s  level 0: normal 0.000258  roughness 0.000230  ao 0.000232
+a2913 hts_crackedconcrete nxy_rough_ao  6x6      7.0 s  level 0: normal 0.000365  roughness 0.000301  ao 0.000299
+a2914 hts_crackedconcrete nxy_rough_ao  8x8      7.8 s  level 0: normal 0.000581  roughness 0.000419  ao 0.000427
+a2915 hts_crackedconcrete nxy_rough_ao  10x10    8.4 s  level 0: normal 0.000780  roughness 0.000516  ao 0.000546
+a2916 hts_crackedconcrete nxy_rough_ao  12x12    8.6 s  level 0: normal 0.000967  roughness 0.000596  ao 0.000643
+=== 3 of 6: greyrooftiles  (2026-12-05 22:41:44)
+r2240 p26_greyrooftiles_v2           hts_greyrooftiles 2048  chain bpp  4.597  PSNR by level: 41.06  42.67  40.76  44.43  40.61  44.38   1524s
+r2241 p26_greyrooftiles_d2           hts_greyrooftiles 2048  chain bpp  4.565  PSNR by level: 38.05  39.66  38.95  42.97  38.19  42.87    277s
+a2917 hts_greyrooftiles color         4x4      6.9 s  level 0: color 0.000026
+a2918 hts_greyrooftiles color         5x5      6.6 s  level 0: color 0.000063
+a2919 hts_greyrooftiles color         6x6      7.0 s  level 0: color 0.000118
+a2920 hts_greyrooftiles color         8x8      8.1 s  level 0: color 0.000276
+a2921 hts_greyrooftiles color         10x10    9.2 s  level 0: color 0.000466
+a2922 hts_greyrooftiles color         12x12    9.8 s  level 0: color 0.000667
+a2923 hts_greyrooftiles normal        4x4      8.2 s  level 0: normal 0.000047
+a2924 hts_greyrooftiles normal        5x5      7.9 s  level 0: normal 0.000061
+a2925 hts_greyrooftiles normal        6x6      8.5 s  level 0: normal 0.000080
+a2926 hts_greyrooftiles normal        8x8      9.3 s  level 0: normal 0.000129
+a2927 hts_greyrooftiles normal        10x10   10.3 s  level 0: normal 0.000185
+a2928 hts_greyrooftiles normal        12x12   10.8 s  level 0: normal 0.000242
+a2929 hts_greyrooftiles packed_rg0    4x4      2.0 s  level 0: ao 0.000000  roughness 0.000001
+a2930 hts_greyrooftiles packed_rg0    5x5      2.0 s  level 0: ao 0.000000  roughness 0.000008
+a2931 hts_greyrooftiles packed_rg0    6x6      3.0 s  level 0: ao 0.000000  roughness 0.000019
+a2932 hts_greyrooftiles packed_rg0    8x8      5.3 s  level 0: ao 0.000000  roughness 0.000049
+a2933 hts_greyrooftiles packed_rg0    10x10    6.9 s  level 0: ao 0.000000  roughness 0.000084
+a2934 hts_greyrooftiles packed_rg0    12x12    7.6 s  level 0: ao 0.000000  roughness 0.000122
+a2935 hts_greyrooftiles packed_la     4x4      2.4 s  level 0: ao 0.000000  roughness 0.000000
+a2936 hts_greyrooftiles packed_la     5x5      2.8 s  level 0: ao 0.000000  roughness 0.000006
+a2937 hts_greyrooftiles packed_la     6x6      4.0 s  level 0: ao 0.000000  roughness 0.000016
+a2938 hts_greyrooftiles packed_la     8x8      6.4 s  level 0: ao 0.000000  roughness 0.000043
+a2939 hts_greyrooftiles packed_la     10x10    7.5 s  level 0: ao 0.000000  roughness 0.000076
+a2940 hts_greyrooftiles packed_la     12x12    8.2 s  level 0: ao 0.000000  roughness 0.000113
+a2941 hts_greyrooftiles color_ao      4x4      6.5 s  level 0: color 0.000026  ao 0.000000
+a2942 hts_greyrooftiles color_ao      5x5      5.9 s  level 0: color 0.000063  ao 0.000000
+a2943 hts_greyrooftiles color_ao      6x6      6.1 s  level 0: color 0.000118  ao 0.000000
+a2944 hts_greyrooftiles color_ao      8x8      7.2 s  level 0: color 0.000276  ao 0.000000
+a2945 hts_greyrooftiles color_ao      10x10    8.1 s  level 0: color 0.000466  ao 0.000000
+a2946 hts_greyrooftiles color_ao      12x12    8.8 s  level 0: color 0.000667  ao 0.000000
+a2947 hts_greyrooftiles color_rough   4x4      5.6 s  level 0: color 0.000040  roughness 0.000043
+a2948 hts_greyrooftiles color_rough   5x5      5.3 s  level 0: color 0.000086  roughness 0.000068
+a2949 hts_greyrooftiles color_rough   6x6      6.2 s  level 0: color 0.000153  roughness 0.000095
+a2950 hts_greyrooftiles color_rough   8x8      7.6 s  level 0: color 0.000331  roughness 0.000149
+a2951 hts_greyrooftiles color_rough   10x10    8.8 s  level 0: color 0.000538  roughness 0.000202
+a2952 hts_greyrooftiles color_rough   12x12    9.1 s  level 0: color 0.000751  roughness 0.000250
+a2953 hts_greyrooftiles nxy_rough     4x4      6.4 s  level 0: normal 0.000065  roughness 0.000032
+a2954 hts_greyrooftiles nxy_rough     5x5      6.6 s  level 0: normal 0.000088  roughness 0.000064
+a2955 hts_greyrooftiles nxy_rough     6x6      7.1 s  level 0: normal 0.000115  roughness 0.000097
+a2956 hts_greyrooftiles nxy_rough     8x8      8.3 s  level 0: normal 0.000174  roughness 0.000176
+a2957 hts_greyrooftiles nxy_rough     10x10    9.2 s  level 0: normal 0.000243  roughness 0.000248
+a2958 hts_greyrooftiles nxy_rough     12x12    9.7 s  level 0: normal 0.000309  roughness 0.000314
+a2959 hts_greyrooftiles nxy_ao        4x4      5.1 s  level 0: normal 0.000051  ao 0.000000
+a2960 hts_greyrooftiles nxy_ao        5x5      5.3 s  level 0: normal 0.000067  ao 0.000000
+a2961 hts_greyrooftiles nxy_ao        6x6      6.0 s  level 0: normal 0.000088  ao 0.000000
+a2962 hts_greyrooftiles nxy_ao        8x8      7.4 s  level 0: normal 0.000141  ao 0.000000
+a2963 hts_greyrooftiles nxy_ao        10x10    8.3 s  level 0: normal 0.000200  ao 0.000000
+a2964 hts_greyrooftiles nxy_ao        12x12    8.9 s  level 0: normal 0.000262  ao 0.000000
+a2965 hts_greyrooftiles nxy_rough_ao  4x4      6.4 s  level 0: normal 0.000065  roughness 0.000032  ao 0.000000
+a2966 hts_greyrooftiles nxy_rough_ao  5x5      6.6 s  level 0: normal 0.000088  roughness 0.000064  ao 0.000000
+a2967 hts_greyrooftiles nxy_rough_ao  6x6      7.2 s  level 0: normal 0.000115  roughness 0.000097  ao 0.000000
+a2968 hts_greyrooftiles nxy_rough_ao  8x8      8.4 s  level 0: normal 0.000174  roughness 0.000176  ao 0.000000
+a2969 hts_greyrooftiles nxy_rough_ao  10x10    9.3 s  level 0: normal 0.000243  roughness 0.000248  ao 0.000000
+a2970 hts_greyrooftiles nxy_rough_ao  12x12    9.9 s  level 0: normal 0.000309  roughness 0.000314  ao 0.000000
+=== 4 of 6: largegreytiles  (2026-12-05 23:18:10)
+r2242 p26_largegreytiles_v2          hts_largegreytiles 2048  chain bpp  4.597  PSNR by level: 38.25  42.35  44.09  47.93  47.44  50.43   1527s
+r2243 p26_largegreytiles_d2          hts_largegreytiles 2048  chain bpp  4.565  PSNR by level: 37.12  40.88  42.51  46.96  45.00  47.98    274s
+a2971 hts_largegreytiles color         4x4      5.5 s  level 0: color 0.000014
+a2972 hts_largegreytiles color         5x5      5.1 s  level 0: color 0.000040
+a2973 hts_largegreytiles color         6x6      5.9 s  level 0: color 0.000099
+a2974 hts_largegreytiles color         8x8      7.1 s  level 0: color 0.000261
+a2975 hts_largegreytiles color         10x10    8.4 s  level 0: color 0.000430
+a2976 hts_largegreytiles color         12x12    9.1 s  level 0: color 0.000587
+a2977 hts_largegreytiles normal        4x4      8.2 s  level 0: normal 0.000035
+a2978 hts_largegreytiles normal        5x5      7.0 s  level 0: normal 0.000120
+a2979 hts_largegreytiles normal        6x6      7.0 s  level 0: normal 0.000223
+a2980 hts_largegreytiles normal        8x8      7.4 s  level 0: normal 0.000414
+a2981 hts_largegreytiles normal        10x10    8.2 s  level 0: normal 0.000566
+a2982 hts_largegreytiles normal        12x12    8.9 s  level 0: normal 0.000689
+a2983 hts_largegreytiles packed_rg0    4x4      2.1 s  level 0: ao 0.000000  roughness 0.000007
+a2984 hts_largegreytiles packed_rg0    5x5      2.3 s  level 0: ao 0.000000  roughness 0.000035
+a2985 hts_largegreytiles packed_rg0    6x6      3.9 s  level 0: ao 0.000000  roughness 0.000109
+a2986 hts_largegreytiles packed_rg0    8x8      5.7 s  level 0: ao 0.000000  roughness 0.000301
+a2987 hts_largegreytiles packed_rg0    10x10    6.7 s  level 0: ao 0.000000  roughness 0.000500
+a2988 hts_largegreytiles packed_rg0    12x12    7.2 s  level 0: ao 0.000000  roughness 0.000679
+a2989 hts_largegreytiles packed_la     4x4      2.3 s  level 0: ao 0.000000  roughness 0.000004
+a2990 hts_largegreytiles packed_la     5x5      2.9 s  level 0: ao 0.000000  roughness 0.000024
+a2991 hts_largegreytiles packed_la     6x6      4.3 s  level 0: ao 0.000000  roughness 0.000087
+a2992 hts_largegreytiles packed_la     8x8      6.1 s  level 0: ao 0.000000  roughness 0.000269
+a2993 hts_largegreytiles packed_la     10x10    6.9 s  level 0: ao 0.000000  roughness 0.000464
+a2994 hts_largegreytiles packed_la     12x12    7.5 s  level 0: ao 0.000000  roughness 0.000641
+a2995 hts_largegreytiles color_ao      4x4      5.0 s  level 0: color 0.000014  ao 0.000000
+a2996 hts_largegreytiles color_ao      5x5      4.5 s  level 0: color 0.000040  ao 0.000000
+a2997 hts_largegreytiles color_ao      6x6      5.1 s  level 0: color 0.000099  ao 0.000000
+a2998 hts_largegreytiles color_ao      8x8      6.2 s  level 0: color 0.000261  ao 0.000000
+a2999 hts_largegreytiles color_ao      10x10    7.2 s  level 0: color 0.000430  ao 0.000000
+a3000 hts_largegreytiles color_ao      12x12    7.8 s  level 0: color 0.000587  ao 0.000000
+a3001 hts_largegreytiles color_rough   4x4      3.5 s  level 0: color 0.000021  roughness 0.000017
+a3002 hts_largegreytiles color_rough   5x5      3.3 s  level 0: color 0.000058  roughness 0.000054
+a3003 hts_largegreytiles color_rough   6x6      4.3 s  level 0: color 0.000129  roughness 0.000136
+a3004 hts_largegreytiles color_rough   8x8      6.6 s  level 0: color 0.000306  roughness 0.000340
+a3005 hts_largegreytiles color_rough   10x10    7.7 s  level 0: color 0.000480  roughness 0.000541
+a3006 hts_largegreytiles color_rough   12x12    8.3 s  level 0: color 0.000640  roughness 0.000724
+a3007 hts_largegreytiles nxy_rough     4x4      7.1 s  level 0: normal 0.000130  roughness 0.000140
+a3008 hts_largegreytiles nxy_rough     5x5      6.2 s  level 0: normal 0.000241  roughness 0.000260
+a3009 hts_largegreytiles nxy_rough     6x6      6.2 s  level 0: normal 0.000351  roughness 0.000383
+a3010 hts_largegreytiles nxy_rough     8x8      6.8 s  level 0: normal 0.000559  roughness 0.000596
+a3011 hts_largegreytiles nxy_rough     10x10    7.7 s  level 0: normal 0.000716  roughness 0.000765
+a3012 hts_largegreytiles nxy_rough     12x12    8.1 s  level 0: normal 0.000840  roughness 0.000919
+a3013 hts_largegreytiles nxy_ao        4x4      6.0 s  level 0: normal 0.000048  ao 0.000001
+a3014 hts_largegreytiles nxy_ao        5x5      5.6 s  level 0: normal 0.000142  ao 0.000001
+a3015 hts_largegreytiles nxy_ao        6x6      5.7 s  level 0: normal 0.000249  ao 0.000001
+a3016 hts_largegreytiles nxy_ao        8x8      6.3 s  level 0: normal 0.000449  ao 0.000001
+a3017 hts_largegreytiles nxy_ao        10x10    7.0 s  level 0: normal 0.000601  ao 0.000001
+a3018 hts_largegreytiles nxy_ao        12x12    7.4 s  level 0: normal 0.000721  ao 0.000001
+a3019 hts_largegreytiles nxy_rough_ao  4x4      7.2 s  level 0: normal 0.000130  roughness 0.000140  ao 0.000000
+a3020 hts_largegreytiles nxy_rough_ao  5x5      6.2 s  level 0: normal 0.000241  roughness 0.000260  ao 0.000000
+a3021 hts_largegreytiles nxy_rough_ao  6x6      6.2 s  level 0: normal 0.000351  roughness 0.000383  ao 0.000000
+a3022 hts_largegreytiles nxy_rough_ao  8x8      6.9 s  level 0: normal 0.000559  roughness 0.000596  ao 0.000000
+a3023 hts_largegreytiles nxy_rough_ao  10x10    7.7 s  level 0: normal 0.000716  roughness 0.000765  ao 0.000000
+a3024 hts_largegreytiles nxy_rough_ao  12x12    8.2 s  level 0: normal 0.000840  roughness 0.000919  ao 0.000000
+=== 5 of 6: rocktilefloor  (2026-12-05 23:53:52)
+r2244 p26_rocktilefloor_v2           hts_rocktilefloor 2048  chain bpp  4.597  PSNR by level: 33.83  37.15  36.89  41.97  38.60  43.69   1483s
+r2245 p26_rocktilefloor_d2           hts_rocktilefloor 2048  chain bpp  4.565  PSNR by level: 32.88  36.49  36.39  42.33  37.73  43.90    274s
+a3025 hts_rocktilefloor color         4x4      6.1 s  level 0: color 0.000042
+a3026 hts_rocktilefloor color         5x5      5.8 s  level 0: color 0.000142
+a3027 hts_rocktilefloor color         6x6      6.2 s  level 0: color 0.000383
+a3028 hts_rocktilefloor color         8x8      7.0 s  level 0: color 0.001085
+a3029 hts_rocktilefloor color         10x10    8.0 s  level 0: color 0.001849
+a3030 hts_rocktilefloor color         12x12    8.6 s  level 0: color 0.002607
+a3031 hts_rocktilefloor normal        4x4      8.3 s  level 0: normal 0.000069
+a3032 hts_rocktilefloor normal        5x5      7.2 s  level 0: normal 0.000224
+a3033 hts_rocktilefloor normal        6x6      7.3 s  level 0: normal 0.000416
+a3034 hts_rocktilefloor normal        8x8      7.6 s  level 0: normal 0.000820
+a3035 hts_rocktilefloor normal        10x10    8.5 s  level 0: normal 0.001180
+a3036 hts_rocktilefloor normal        12x12    9.1 s  level 0: normal 0.001498
+a3037 hts_rocktilefloor packed_rg0    4x4      6.1 s  level 0: ao 0.000041  roughness 0.000035
+a3038 hts_rocktilefloor packed_rg0    5x5      5.7 s  level 0: ao 0.000099  roughness 0.000096
+a3039 hts_rocktilefloor packed_rg0    6x6      5.9 s  level 0: ao 0.000178  roughness 0.000156
+a3040 hts_rocktilefloor packed_rg0    8x8      6.7 s  level 0: ao 0.000355  roughness 0.000262
+a3041 hts_rocktilefloor packed_rg0    10x10    7.6 s  level 0: ao 0.000537  roughness 0.000337
+a3042 hts_rocktilefloor packed_rg0    12x12    8.0 s  level 0: ao 0.000715  roughness 0.000390
+a3043 hts_rocktilefloor packed_la     4x4      7.1 s  level 0: ao 0.000028  roughness 0.000024
+a3044 hts_rocktilefloor packed_la     5x5      6.0 s  level 0: ao 0.000078  roughness 0.000080
+a3045 hts_rocktilefloor packed_la     6x6      6.1 s  level 0: ao 0.000148  roughness 0.000139
+a3046 hts_rocktilefloor packed_la     8x8      6.8 s  level 0: ao 0.000314  roughness 0.000244
+a3047 hts_rocktilefloor packed_la     10x10    7.7 s  level 0: ao 0.000487  roughness 0.000321
+a3048 hts_rocktilefloor packed_la     12x12    8.3 s  level 0: ao 0.000660  roughness 0.000375
+a3049 hts_rocktilefloor color_ao      4x4      6.7 s  level 0: color 0.000133  ao 0.000274
+a3050 hts_rocktilefloor color_ao      5x5      6.0 s  level 0: color 0.000283  ao 0.000609
+a3051 hts_rocktilefloor color_ao      6x6      6.3 s  level 0: color 0.000579  ao 0.000868
+a3052 hts_rocktilefloor color_ao      8x8      7.1 s  level 0: color 0.001318  ao 0.001282
+a3053 hts_rocktilefloor color_ao      10x10    7.9 s  level 0: color 0.002138  ao 0.001577
+a3054 hts_rocktilefloor color_ao      12x12    8.4 s  level 0: color 0.002920  ao 0.001813
+a3055 hts_rocktilefloor color_rough   4x4      4.2 s  level 0: color 0.000063  roughness 0.000033
+a3056 hts_rocktilefloor color_rough   5x5      4.2 s  level 0: color 0.000200  roughness 0.000052
+a3057 hts_rocktilefloor color_rough   6x6      5.3 s  level 0: color 0.000489  roughness 0.000091
+a3058 hts_rocktilefloor color_rough   8x8      6.7 s  level 0: color 0.001223  roughness 0.000167
+a3059 hts_rocktilefloor color_rough   10x10    7.7 s  level 0: color 0.002043  roughness 0.000238
+a3060 hts_rocktilefloor color_rough   12x12    8.3 s  level 0: color 0.002827  roughness 0.000298
+a3061 hts_rocktilefloor nxy_rough     4x4      7.3 s  level 0: normal 0.000116  roughness 0.000231
+a3062 hts_rocktilefloor nxy_rough     5x5      6.5 s  level 0: normal 0.000282  roughness 0.000335
+a3063 hts_rocktilefloor nxy_rough     6x6      6.6 s  level 0: normal 0.000481  roughness 0.000405
+a3064 hts_rocktilefloor nxy_rough     8x8      7.5 s  level 0: normal 0.000888  roughness 0.000501
+a3065 hts_rocktilefloor nxy_rough     10x10    8.3 s  level 0: normal 0.001247  roughness 0.000554
+a3066 hts_rocktilefloor nxy_rough     12x12    8.8 s  level 0: normal 0.001561  roughness 0.000588
+a3067 hts_rocktilefloor nxy_ao        4x4      7.3 s  level 0: normal 0.000211  ao 0.000459
+a3068 hts_rocktilefloor nxy_ao        5x5      6.5 s  level 0: normal 0.000397  ao 0.000748
+a3069 hts_rocktilefloor nxy_ao        6x6      6.7 s  level 0: normal 0.000607  ao 0.000968
+a3070 hts_rocktilefloor nxy_ao        8x8      7.6 s  level 0: normal 0.001032  ao 0.001314
+a3071 hts_rocktilefloor nxy_ao        10x10    8.5 s  level 0: normal 0.001403  ao 0.001579
+a3072 hts_rocktilefloor nxy_ao        12x12    9.0 s  level 0: normal 0.001727  ao 0.001805
+a3073 hts_rocktilefloor nxy_rough_ao  4x4      7.1 s  level 0: normal 0.000273  roughness 0.000249  ao 0.000572
+a3074 hts_rocktilefloor nxy_rough_ao  5x5      6.9 s  level 0: normal 0.000475  roughness 0.000344  ao 0.000816
+a3075 hts_rocktilefloor nxy_rough_ao  6x6      7.2 s  level 0: normal 0.000693  roughness 0.000407  ao 0.001013
+a3076 hts_rocktilefloor nxy_rough_ao  8x8      8.2 s  level 0: normal 0.001136  roughness 0.000488  ao 0.001333
+a3077 hts_rocktilefloor nxy_rough_ao  10x10    9.0 s  level 0: normal 0.001515  roughness 0.000536  ao 0.001589
+a3078 hts_rocktilefloor nxy_rough_ao  12x12    9.4 s  level 0: normal 0.001843  roughness 0.000567  ao 0.001808
+=== 6 of 6: woodpeelingpaint  (2026-12-06 00:29:41)
+r2246 p26_woodpeelingpaint_v2        hts_woodpeelingpaint 2048  chain bpp  4.597  PSNR by level: 38.71  41.87  43.11  47.19  46.40  50.03   1488s
+r2247 p26_woodpeelingpaint_d2        hts_woodpeelingpaint 2048  chain bpp  4.565  PSNR by level: 37.72  41.20  42.05  47.12  45.08  48.74    272s
+a3079 hts_woodpeelingpaint color         4x4      6.4 s  level 0: color 0.000024
+a3080 hts_woodpeelingpaint color         5x5      6.3 s  level 0: color 0.000058
+a3081 hts_woodpeelingpaint color         6x6      6.9 s  level 0: color 0.000108
+a3082 hts_woodpeelingpaint color         8x8      7.9 s  level 0: color 0.000238
+a3083 hts_woodpeelingpaint color         10x10    9.0 s  level 0: color 0.000380
+a3084 hts_woodpeelingpaint color         12x12    9.5 s  level 0: color 0.000522
+a3085 hts_woodpeelingpaint normal        4x4      8.3 s  level 0: normal 0.000055
+a3086 hts_woodpeelingpaint normal        5x5      7.2 s  level 0: normal 0.000166
+a3087 hts_woodpeelingpaint normal        6x6      7.1 s  level 0: normal 0.000297
+a3088 hts_woodpeelingpaint normal        8x8      7.6 s  level 0: normal 0.000540
+a3089 hts_woodpeelingpaint normal        10x10    8.6 s  level 0: normal 0.000740
+a3090 hts_woodpeelingpaint normal        12x12    9.2 s  level 0: normal 0.000911
+a3091 hts_woodpeelingpaint packed_rg0    4x4      1.4 s  level 0: ao 0.000000  roughness 0.000001
+a3092 hts_woodpeelingpaint packed_rg0    5x5      1.4 s  level 0: ao 0.000000  roughness 0.000002
+a3093 hts_woodpeelingpaint packed_rg0    6x6      2.0 s  level 0: ao 0.000000  roughness 0.000006
+a3094 hts_woodpeelingpaint packed_rg0    8x8      3.6 s  level 0: ao 0.000000  roughness 0.000012
+a3095 hts_woodpeelingpaint packed_rg0    10x10    5.1 s  level 0: ao 0.000000  roughness 0.000019
+a3096 hts_woodpeelingpaint packed_rg0    12x12    6.5 s  level 0: ao 0.000000  roughness 0.000025
+a3097 hts_woodpeelingpaint packed_la     4x4      1.7 s  level 0: ao 0.000000  roughness 0.000000
+a3098 hts_woodpeelingpaint packed_la     5x5      1.9 s  level 0: ao 0.000000  roughness 0.000002
+a3099 hts_woodpeelingpaint packed_la     6x6      2.8 s  level 0: ao 0.000000  roughness 0.000004
+a3100 hts_woodpeelingpaint packed_la     8x8      5.3 s  level 0: ao 0.000000  roughness 0.000010
+a3101 hts_woodpeelingpaint packed_la     10x10    7.0 s  level 0: ao 0.000000  roughness 0.000017
+a3102 hts_woodpeelingpaint packed_la     12x12    7.8 s  level 0: ao 0.000000  roughness 0.000023
+a3103 hts_woodpeelingpaint color_ao      4x4      6.0 s  level 0: color 0.000024  ao 0.000000
+a3104 hts_woodpeelingpaint color_ao      5x5      5.6 s  level 0: color 0.000058  ao 0.000000
+a3105 hts_woodpeelingpaint color_ao      6x6      6.0 s  level 0: color 0.000108  ao 0.000000
+a3106 hts_woodpeelingpaint color_ao      8x8      6.9 s  level 0: color 0.000238  ao 0.000000
+a3107 hts_woodpeelingpaint color_ao      10x10    7.8 s  level 0: color 0.000380  ao 0.000000
+a3108 hts_woodpeelingpaint color_ao      12x12    8.2 s  level 0: color 0.000522  ao 0.000000
+a3109 hts_woodpeelingpaint color_rough   4x4      4.8 s  level 0: color 0.000039  roughness 0.000019
+a3110 hts_woodpeelingpaint color_rough   5x5      4.9 s  level 0: color 0.000085  roughness 0.000031
+a3111 hts_woodpeelingpaint color_rough   6x6      5.7 s  level 0: color 0.000146  roughness 0.000044
+a3112 hts_woodpeelingpaint color_rough   8x8      7.1 s  level 0: color 0.000295  roughness 0.000067
+a3113 hts_woodpeelingpaint color_rough   10x10    8.1 s  level 0: color 0.000449  roughness 0.000086
+a3114 hts_woodpeelingpaint color_rough   12x12    8.5 s  level 0: color 0.000601  roughness 0.000104
+a3115 hts_woodpeelingpaint nxy_rough     4x4      6.9 s  level 0: normal 0.000079  roughness 0.000054
+a3116 hts_woodpeelingpaint nxy_rough     5x5      6.3 s  level 0: normal 0.000205  roughness 0.000076
+a3117 hts_woodpeelingpaint nxy_rough     6x6      6.4 s  level 0: normal 0.000344  roughness 0.000089
+a3118 hts_woodpeelingpaint nxy_rough     8x8      7.2 s  level 0: normal 0.000593  roughness 0.000111
+a3119 hts_woodpeelingpaint nxy_rough     10x10    7.9 s  level 0: normal 0.000792  roughness 0.000134
+a3120 hts_woodpeelingpaint nxy_rough     12x12    8.4 s  level 0: normal 0.000960  roughness 0.000155
+a3121 hts_woodpeelingpaint nxy_ao        4x4      6.3 s  level 0: normal 0.000076  ao 0.000000
+a3122 hts_woodpeelingpaint nxy_ao        5x5      5.8 s  level 0: normal 0.000203  ao 0.000001
+a3123 hts_woodpeelingpaint nxy_ao        6x6      6.0 s  level 0: normal 0.000340  ao 0.000001
+a3124 hts_woodpeelingpaint nxy_ao        8x8      6.9 s  level 0: normal 0.000587  ao 0.000001
+a3125 hts_woodpeelingpaint nxy_ao        10x10    7.6 s  level 0: normal 0.000784  ao 0.000001
+a3126 hts_woodpeelingpaint nxy_ao        12x12    8.0 s  level 0: normal 0.000951  ao 0.000000
+a3127 hts_woodpeelingpaint nxy_rough_ao  4x4      6.9 s  level 0: normal 0.000079  roughness 0.000054  ao 0.000000
+a3128 hts_woodpeelingpaint nxy_rough_ao  5x5      6.5 s  level 0: normal 0.000205  roughness 0.000076  ao 0.000000
+a3129 hts_woodpeelingpaint nxy_rough_ao  6x6      6.5 s  level 0: normal 0.000344  roughness 0.000089  ao 0.000000
+a3130 hts_woodpeelingpaint nxy_rough_ao  8x8      7.5 s  level 0: normal 0.000593  roughness 0.000111  ao 0.000000
+a3131 hts_woodpeelingpaint nxy_rough_ao  10x10    8.3 s  level 0: normal 0.000792  roughness 0.000134  ao 0.000000
+a3132 hts_woodpeelingpaint nxy_rough_ao  12x12    8.7 s  level 0: normal 0.000960  roughness 0.000155  ao 0.000000
+=== end (2026-12-06 01:04:51). Failed steps: none
