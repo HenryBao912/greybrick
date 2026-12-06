@@ -83,7 +83,7 @@ public static class ManyCheck
         }
 
         string id = RunLog.Append(compressed ? "many_materials_astc_cache_check" : "many_materials_check",
-            "\"cache_is_astc\": " + (compressed ? "true" : "false") + ", "
+            "\"material_set\": \"" + ManyDemo.Root + "\", \"cache_is_astc\": " + (compressed ? "true" : "false") + ", "
             + "\"what\": \"the shared texel cache against codec A decoded at load (hardware trilinear), second scene, in the editor, "
             + "1920x1080 pictures, 8-bit RGB values; place p shows material p mod N; feedback used exactly one frame later; "
             + "psnr 999 = identical\", "
