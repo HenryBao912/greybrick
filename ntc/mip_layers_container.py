@@ -2,7 +2,8 @@
 
   header.json       config and size (not counted in bpp)
   latents.bin       every grid as one stream of bits: for each layer, its first grid at `bits` per value, then its
-                    smaller grids at `low_bits` per value. No padding between the parts; the end is padded to a byte.
+                    smaller grids at `low_bits` per value (and, with fine_from, the finer grids at `fine_bits`).
+                    No padding between the parts; the end is padded to a byte.
   weights.bin       the decoder of the near levels (all levels when there is one decoder)
   weights_far.bin   only with far_from: the decoder of the small levels
   range.bin         only with out_norm: the smallest value and the range of each of the 8 channels, 16 FP16 numbers
@@ -42,10 +43,10 @@ def save(model, folder, weight_mode="fp16"):
         if os.path.exists(os.path.join(folder, name)):
             os.remove(os.path.join(folder, name))
     stream = []
-    for i, (layer, table, first) in enumerate(zip(model.layers, model.tables, model.first_rows)):
+    for i, (table, parts) in enumerate(zip(model.tables, model.segments)):
         codes = np.round((table.detach() * getattr(model, "steps%d" % i)).cpu().numpy())   # integer code of every latent
-        stream.append(_to_bits(codes[:first], layer["bits"]))
-        stream.append(_to_bits(codes[first:], layer.get("low_bits") or layer["bits"]))
+        for a, b, bits in parts:                                    # the first grid, the smaller grids, the finer grids (P27)
+            stream.append(_to_bits(codes[a:b], bits))
     with open(os.path.join(folder, "latents.bin"), "wb") as f:
         f.write(np.packbits(np.concatenate(stream)).tobytes())
     write_weights(model.mlp, os.path.join(folder, "weights.bin"), weight_mode)
@@ -66,11 +67,11 @@ def load(folder, device="cpu"):
     model = LayeredMipCodec(header["cfg"], header["size"])
     stream = np.unpackbits(np.frombuffer(open(os.path.join(folder, "latents.bin"), "rb").read(), dtype=np.uint8))
     at = 0
-    for i, (layer, table, first) in enumerate(zip(model.layers, model.tables, model.first_rows)):
+    for i, (layer, table, segments) in enumerate(zip(model.layers, model.tables, model.segments)):
         ch, parts = layer["ch"], []
-        for rows, bits in ((first, layer["bits"]), (table.shape[0] - first, layer.get("low_bits") or layer["bits"])):
-            parts.append(_from_bits(stream[at:], bits, rows * ch))
-            at += rows * ch * bits
+        for a, b, bits in segments:
+            parts.append(_from_bits(stream[at:], bits, (b - a) * ch))
+            at += (b - a) * ch * bits
         codes = np.concatenate(parts).astype(np.float32).reshape(-1, ch)
         table.copy_(torch.from_numpy(codes) / getattr(model, "steps%d" % i))
     read_weights(model.mlp, os.path.join(folder, "weights.bin"), header["weight_mode"])

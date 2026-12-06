@@ -8,12 +8,20 @@ How to set the computer up and what to send back: docs/friend-run.md.
     python experiments/p27_friend.py plan      which runs have their record
     python experiments/p27_friend.py report    the comparison with the records of the repository
 
-Steps (more are added to STEPS in later versions of this file; `git pull`, then start the script again):
+Steps, in this order (`git pull` and start the script again to get the steps of a later version of this file):
   parity      the v2 recipe on Tiles101, seed 0: one time with the fast training loop of P23 and one time with the
               frozen loop. Compared with the same runs of the repository's PC (RTX 4080). It shows whether this GPU
               gives the same result, and how long a compression takes on it.
   reproduce   the frozen v2, seed 0, on five of the 14 reserve materials of the clean test (P20), compared with the
               published records (results/runs_pc.jsonl, p20_<id>_v2 and its two other seeds).
+  level4      a screening, seed 0, on the two development materials Tiles101 and Rock035, fast loop. Mip level 4 of v2
+              is 2 dB below RTXNTC. Variants (LEVEL4): finer grids for mip levels 4 and smaller (fine_from of
+              ntc/mip_layers.py), a larger share of each training step for level 4, a larger decoder for the small levels.
+  speed       a screening, seed 0, same materials, fast loop: how short can the training be? Variants (SPEED): fewer
+              steps, the same number of texels in fewer and larger steps, higher learning rates, TF32 arithmetic.
+  seeds       the level4 and speed variants and the v2 baseline again with seeds 1 and 2.
+The two screenings have no pass or fail. Their variants are candidates for a later recipe; the frozen v2 does not
+change. `report` prints each variant against the v2 baseline of this computer.
 
 The materials are CC0 packs of ambientcg.com (2K PNG); the script downloads the seven it needs (about 500 MB).
 Records go to results/runs_friend.jsonl (ids f0001, ...) and the log to results/logs/p27_friend.log. Both are small
@@ -45,11 +53,58 @@ RESERVES = ["Rock043S", "Ground042", "Bricks043", "CorrugatedSteel008C", "Ground
 ASSETS = ["Tiles101", "Rock035"] + RESERVES
 LIMIT = 0.15
 
-# name of the run here -> (asset, fast loop?, the three runs of the repository's PC it is compared with)
-STEPS = {"parity": [("p27_tiles101_v2fast", "Tiles101", True, ["p23_tiles101_a3", "p23_tiles101_a3_seed1", "p23_tiles101_a3_seed2"]),
-                    ("p27_tiles101_v2", "Tiles101", False, ["p23_tiles101_frozen", "p23_tiles101_frozen_seed1", "p23_tiles101_frozen_seed2"])],
-         "reproduce": [("p27_%s_v2" % a.lower(), a, False, ["p20_%s_v2%s" % (a.lower(), s) for s in ("", "_seed1", "_seed2")])
-                       for a in RESERVES]}
+SCREEN = ["Tiles101", "Rock035"]                                    # the two development materials of the screenings
+# The layers of the frozen v2 (V2_LAYERS of experiments/p20_reserves.py), written out so that a variant can change one.
+L0 = {"shift": 1, "ch": 6, "bits": 2, "low_bits": 4, "blend": False}
+L1 = {"shift": 2, "ch": 4, "bits": 4, "low_bits": 8, "blend": True}
+HEAD4 = [0.6, 0.15, 0.10, 0.05, 0.07]                               # level 4 gets 7% of a step; in v2 it gets about 3%
+LEVEL4 = {
+    "g1": {"layers": [{**L0, "fine_from": 2}, L1]},                                   # finer first layer, 4 bits: about +0.07 bpp
+    "g2": {"layers": [{**L0, "fine_from": 2, "fine_bits": 2}, L1]},                   # the same at 2 bits: about +0.02 bpp
+    "g3": {"layers": [{**L0, "fine_from": 2}, {**L1, "fine_from": 2}]},               # both layers finer: about +0.10 bpp
+    "g4": {"layers": [L0, {**L1, "fine_from": 2}]},                                   # only the second layer finer: about +0.02 bpp
+    "h1": {"mip_head": HEAD4},                                                        # no change to the file
+    "f1": {"hidden_far": [96, 64, 32]},                                               # a larger decoder for levels 2 and smaller
+    "g2h1": {"layers": [{**L0, "fine_from": 2, "fine_bits": 2}, L1], "mip_head": HEAD4},
+    "g3h1": {"layers": [{**L0, "fine_from": 2}, {**L1, "fine_from": 2}], "mip_head": HEAD4},
+}
+SPEED = {
+    "s48": {"steps": 48000}, "s32": {"steps": 32000}, "s24": {"steps": 24000}, "s16": {"steps": 16000},
+    "s48b": {"steps": 48000, "batch": 131072},                                        # the texels of v2 in half the steps
+    "s48lr": {"steps": 48000, "lr_grid": 0.09, "lr_mlp": 0.0075},
+    "s24lr": {"steps": 24000, "lr_grid": 0.09, "lr_mlp": 0.0075},
+    "tf32": {"tf32": True},                                                           # the driver turns TF32 on for this run
+    "tf32s48": {"tf32": True, "steps": 48000},
+}
+
+
+def seed_part(seed):
+    return "_seed%d" % seed if seed else ""
+
+
+def specs():
+    """Every run, in order: stage, name, asset, seed, fast loop?, changes to the v2 config, and the three runs of the
+    repository's PC it is compared with (parity and reproduce only)."""
+    out = [{"stage": "parity", "name": "p27_tiles101_v2fast", "asset": "Tiles101", "seed": 0, "fast": True, "cfg": {}, "variant": "v2fast",
+            "compare": ["p23_tiles101_a3", "p23_tiles101_a3_seed1", "p23_tiles101_a3_seed2"]},
+           {"stage": "parity", "name": "p27_tiles101_v2", "asset": "Tiles101", "seed": 0, "fast": False, "cfg": {}, "variant": "v2",
+            "compare": ["p23_tiles101_frozen", "p23_tiles101_frozen_seed1", "p23_tiles101_frozen_seed2"]}]
+    out += [{"stage": "reproduce", "name": "p27_%s_v2" % a.lower(), "asset": a, "seed": 0, "fast": False, "cfg": {}, "variant": "v2",
+             "compare": ["p20_%s_v2%s" % (a.lower(), s) for s in ("", "_seed1", "_seed2")]} for a in RESERVES]
+    for seed in (0, 1, 2):
+        for stage, variants in (("level4", LEVEL4), ("speed", SPEED)):
+            rows = [("v2fast", {})] + list(variants.items()) if stage == "level4" else list(variants.items())
+            for asset in SCREEN:
+                for variant, cfg in rows:
+                    name = "p27_%s_%s%s" % (asset.lower(), variant, seed_part(seed))
+                    if name == "p27_tiles101_v2fast":               # the parity run is this baseline
+                        continue
+                    out.append({"stage": stage if seed == 0 else "seeds", "name": name, "asset": asset, "seed": seed, "fast": True,
+                                "cfg": cfg, "variant": variant, "compare": None, "group": stage})
+    return out
+
+
+STAGES = ["parity", "reproduce", "level4", "speed", "seeds"]
 
 
 class Tee:
@@ -122,14 +177,21 @@ def run_all(only):
     fetch()
     keep_awake()
     failures = []
-    todo = [(s, row) for s, rows in STEPS.items() if not only or s in only for row in rows]
-    for n, (stage, (name, asset, fast, _)) in enumerate(todo):
+    todo = [r for r in specs() if not only or r["stage"] in only]
+    for n, r in enumerate(todo):
+        name = r["name"]
         if name in mine():
             print("skip %s (it has its record)" % name, flush=True)
             continue
-        print("=== %s, run %d of %d: %s (%s loop)  %s" % (stage, n + 1, len(todo), name, "fast" if fast else "frozen", time.strftime("%H:%M:%S")), flush=True)
-        cfg = {**v2_config("textures/acg_%s/material.json" % asset.lower(), name, 0), **(FAST if fast else {}), "env": environment()}
+        print("=== %s, run %d of %d: %s (%s loop)  %s" % (r["stage"], n + 1, len(todo), name, "fast" if r["fast"] else "frozen", time.strftime("%H:%M:%S")), flush=True)
+        cfg = {**v2_config("textures/acg_%s/material.json" % r["asset"].lower(), name, r["seed"]), **(FAST if r["fast"] else {}),
+               **r["cfg"], "env": environment()}
+        tf32 = bool(cfg.get("tf32"))                                # TF32: matrix products with 10-bit mantissas inside the GPU
+        torch.backends.cuda.matmul.allow_tf32 = tf32
+        torch.backends.cudnn.allow_tf32 = tf32
         step(failures, name, run_mip, cfg)
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
     print("=== end (%s). Failed steps: %s" % (time.strftime("%Y-%m-%d %H:%M:%S"), ", ".join(failures) or "none"), flush=True)
     report()
     print("\nPlease send back these two files: %s and %s" % (RECORDS, LOG))
@@ -138,9 +200,11 @@ def run_all(only):
 
 def plan():
     done = mine()
-    for stage, rows in STEPS.items():
-        print("%-10s %d of %d runs have their record%s" % (stage, sum(r[0] in done for r in rows), len(rows),
-                                                             "" if all(r[0] in done for r in rows) else "; not done: " + ", ".join(r[0] for r in rows if r[0] not in done)))
+    for stage in STAGES:
+        rows = [r["name"] for r in specs() if r["stage"] == stage]
+        left = [n for n in rows if n not in done]
+        print("%-10s %d of %d runs have their record%s" % (stage, len(rows) - len(left), len(rows),
+                                                             "" if not left else "; next: " + ", ".join(left[:3]) + (" ..." if len(left) > 3 else "")))
 
 
 def report():
@@ -148,9 +212,9 @@ def report():
     done = mine()
     psnr = lambda r: [m["psnr_all"] for m in r["mips"]]  # noqa: E731
     print("\nComparison with the repository's PC (RTX 4080). Levels 0 to 5, all-channel PSNR in dB.")
-    for stage, rows in STEPS.items():
+    for stage in ("parity", "reproduce"):
         verdicts = []
-        for name, asset, fast, names in rows:
+        for name, asset, fast, names in [(r["name"], r["asset"], r["fast"], r["compare"]) for r in specs() if r["stage"] == stage]:
             if name not in done or any(n not in theirs for n in names):
                 print("%s: %s" % (name, "no record here yet" if name not in done else "the repository has no record to compare with"))
                 continue
@@ -172,6 +236,26 @@ def report():
                 "inside the limit" if inside[0] else "OUTSIDE the limit", sum(inside[1:]), "reproduced" if ok else "NOT reproduced"))
         if verdicts:
             print("%s: %d of %d runs reproduced" % (stage, sum(verdicts), len(verdicts)))
+    # The screenings: every variant against the v2 baseline of this computer, means of the seeds that are there.
+    for group, variants in (("level4", LEVEL4), ("speed", SPEED)):
+        for asset in SCREEN:
+            def seeds_of(variant):
+                return [done[n] for n in ("p27_%s_%s%s" % (asset.lower(), variant, seed_part(s)) for s in (0, 1, 2)) if n in done]
+            base = seeds_of("v2fast")
+            if not base or not any(seeds_of(v) for v in variants):
+                continue
+            mean = lambda runs, k: sum(psnr(r)[k] for r in runs) / len(runs)  # noqa: E731
+            print("\n%s screening, %s: levels 0 to 5 in dB, then the difference to the v2 baseline of this computer" % (group, asset))
+            print("  %-8s %5s %6s %5s  %s" % ("variant", "seeds", "bpp", "s", "level 0 to 5"))
+            for variant in ["v2fast"] + list(variants):
+                runs = seeds_of(variant)
+                if not runs:
+                    continue
+                line = "  %-8s %5d %6.3f %5.0f  %s" % (variant, len(runs), runs[0]["bpp"], sum(r["seconds"] for r in runs) / len(runs),
+                                                      " ".join("%6.2f" % mean(runs, k) for k in range(6)))
+                if variant != "v2fast":
+                    line += "   " + " ".join("%+5.2f" % (mean(runs, k) - mean(base, k)) for k in range(6))
+                print(line)
     bad = [r["name"] for r in done.values() if any(w in json.dumps(r) for w in ("Users", "home/", "Documents"))]
     if bad:
         print("note: these records hold a path of this computer, tell the owner of the repository before you send them: " + ", ".join(bad))
@@ -190,4 +274,4 @@ if __name__ == "__main__":
         sys.stderr = Tee(sys.stderr, LOG)
         if not check():
             sys.exit(1)
-        run_all([a for a in args if a in STEPS])
+        run_all([a for a in args if a in STAGES])

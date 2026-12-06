@@ -134,6 +134,57 @@ def test_files_roundtrip_far_decoder_of_another_size():
     raise AssertionError("no error for hidden_far without far_from")
 
 
+def test_finer_grids_for_the_small_levels():
+    """fine_from (P27): the grids of the later pairs have twice the resolution; the cells are read by the float rule
+    floor((x + 0.5) / c - 0.5) with half the cell size; the bits and the file follow; without the key nothing changes."""
+    size = 128
+    base = [{"shift": 1, "ch": 6, "bits": 2, "low_bits": 4}, {"shift": 2, "ch": 4, "bits": 4, "low_bits": 8, "blend": True}]
+    fine = [{**base[0], "fine_from": 2, "fine_bits": 2}, {**base[1], "fine_from": 1}]
+    cfg = {"hidden": [16, 8], "far_from": 2}
+    torch.manual_seed(3)
+    old, new = LayeredMipCodec({**cfg, "layers": base}, size), LayeredMipCodec({**cfg, "layers": fine}, size)
+    assert old.gsize0.tolist() == [64, 16, 4, 1] and new.gsize0.tolist() == [64, 16, 8, 2]       # pairs 2 and 3 are finer
+    assert old.gsize1.tolist() == [32, 8, 2, 1] and new.gsize1.tolist() == [32, 16, 4, 1]        # pairs 1, 2 and 3
+    assert new.latent_bits() == 64 * 64 * 6 * 2 + 16 * 16 * 6 * 4 + (8 * 8 + 2 * 2) * 6 * 2 + 32 * 32 * 4 * 4 + (16 * 16 + 4 * 4 + 1) * 4 * 8
+    assert old.latent_bits() == 64 * 64 * 6 * 2 + (16 * 16 + 4 * 4 + 1) * 6 * 4 + 32 * 32 * 4 * 4 + (8 * 8 + 2 * 2 + 1) * 4 * 8
+    # The cells of every texel of every level, against the rule in floats.
+    for i, layer in enumerate(fine):
+        for k in range(new.n_levels):
+            m = size >> k
+            x = torch.arange(m)
+            j, odd = torch.full_like(x, k // 2), torch.full_like(x, k % 2)
+            q = LayeredMipCodec.cell_q(layer, j, odd)
+            c = (2.0 ** layer["shift"]) / (2 if k % 2 else 1) / (2 if k // 2 >= layer["fine_from"] else 1)
+            assert torch.equal(q.double() / 2, torch.full((m,), c, dtype=torch.float64)), (i, k)
+            got = torch.div(4 * x + 2 - q, 2 * q, rounding_mode="floor")
+            assert torch.equal(got, torch.floor((x.double() + 0.5) / c - 0.5).long()), (i, k)
+            assert int(getattr(new, "gsize%d" % i)[k // 2]) == max(1, round(m / c)) or m / c < 1, (i, k)
+    # The inputs of the levels of the first pair are the same with and without the key (same tables there).
+    with torch.no_grad():
+        for t_old, t_new in zip(old.tables, new.tables):
+            t_old.copy_(torch.rand_like(t_old))
+            t_new.copy_(torch.rand_like(t_new))
+        new.tables[0][:64 * 64].copy_(old.tables[0][:64 * 64])
+        new.tables[1][:32 * 32].copy_(old.tables[1][:32 * 32])
+    old.eval(); new.eval()
+    idx = torch.arange(size * size)
+    for k in (0, 1):
+        m = size >> k
+        i = idx[:m * m]
+        assert torch.equal(old.features(i % m, i // m, torch.full_like(i, k)), new.features(i % m, i // m, torch.full_like(i, k))), k
+    # The file: every part at its own bit depth, and the same decode after a load.
+    new.freeze()
+    quant.quantize_mlp_(new.mlp, "fp16")
+    quant.quantize_mlp_(new.mlp_far, "fp16")
+    computed = new.latent_bits() + quant.mlp_bits(new.mlp, "fp16") + quant.mlp_bits(new.mlp_far, "fp16")
+    with tempfile.TemporaryDirectory() as folder:
+        bits = mip_layers_container.save(new, folder, "fp16")
+        assert 0 <= bits - computed < 8, (bits, computed)
+        again = mip_layers_container.load(folder)
+        for k in range(new.n_levels):
+            assert np.array_equal(new.decode_level(k), again.decode_level(k)), "level %d" % k
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

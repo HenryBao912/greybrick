@@ -26,7 +26,8 @@ def queries(model, batch=4096, seed=5):
 
 def test_fast_features_and_decode_are_the_normal_ones():
     """In every mode of training: noise, rounded latents (ste), frozen. The noise is drawn in the same order."""
-    for extra in ({}, {"center": True, "out_norm": True}, {"far_from": 0}):
+    fine = [{**V2_SMALL["layers"][0], "fine_from": 2, "fine_bits": 2}, {**V2_SMALL["layers"][1], "fine_from": 1}]   # P27
+    for extra in ({}, {"center": True, "out_norm": True}, {"far_from": 0}, {"layers": fine}):
         torch.manual_seed(1)
         model = LayeredMipCodec({**V2_SMALL, **extra}, 128)
         with torch.no_grad():

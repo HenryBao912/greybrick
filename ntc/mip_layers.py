@@ -10,6 +10,10 @@ shift      the grid of the pair (2j, 2j+1) is size >> (2j + shift) on a side
 bits       bit depth in the first pair (levels 0 and 1); low_bits in every later pair (default: bits)
 blend      False: the decoder reads the 4 nearest latent vectors side by side (4 x ch inputs), as ntc/mips.py does
            True:  it reads their bilinear blend (ch inputs), which is what a texture sampler returns
+fine_from  (P27, optional) for example 2: the grids of the pairs 2, 3, ... (mip levels 4 and smaller) have twice the
+           resolution, size >> (2j + shift - 1). A cell then covers half as many texels per side on both levels of
+           the pair. These grids are small, so this costs little: about 0.07 bpp for the first layer of v2.
+fine_bits  (optional) the bit depth of those finer grids (default: low_bits)
 
 With the one layer {"shift": 1, "ch": 8, "bits": 2, "low_bits": 4} this class computes the same thing as MipCodec
 (tests/test_mip_layers.py). Square power-of-two textures only.
@@ -41,9 +45,13 @@ class LayeredMipCodec(nn.Module):
         n_pairs = (self.n_levels + 1) // 2
         self.tables = nn.ParameterList()
         self.first_rows = []
+        self.segments = []                                          # per layer: (first row, end row, bits per latent)
         in_dim = 0
         for i, layer in enumerate(self.layers):
-            gsize = [max(1, size >> (2 * j + layer["shift"])) for j in range(n_pairs)]
+            fine = layer.get("fine_from")                           # None, or the first pair with a grid of twice the resolution
+            if fine is not None and fine < 1:
+                raise ValueError('"fine_from" must be 1 or more: the first pair keeps its grid')
+            gsize = [max(1, size >> (2 * j + layer["shift"] - (1 if fine is not None and j >= fine else 0))) for j in range(n_pairs)]
             goff = np.concatenate([[0], np.cumsum([g * g for g in gsize])])
             self.register_buffer("gsize%d" % i, torch.tensor(gsize))
             self.register_buffer("goff%d" % i, torch.tensor(goff[:-1]))
@@ -52,10 +60,17 @@ class LayeredMipCodec(nn.Module):
             else:                                                   # the start of ntc/mips.py: near the middle
                 start = 0.5 + 0.1 * (torch.rand(int(goff[-1]), layer["ch"]) - 0.5)
             self.tables.append(nn.Parameter(start))
-            steps = torch.full((int(goff[-1]), 1), float(2 ** (layer.get("low_bits") or layer["bits"]) - 1))
-            steps[:gsize[0] * gsize[0]] = float(2 ** layer["bits"] - 1)
+            # The rows of the table in parts of one bit depth: the first grid, the smaller grids, the finer grids.
+            low = layer.get("low_bits") or layer["bits"]
+            first, total = gsize[0] * gsize[0], int(goff[-1])
+            fine_row = int(goff[fine]) if fine is not None and fine < n_pairs else total
+            parts = [(0, first, layer["bits"]), (first, fine_row, low), (fine_row, total, layer.get("fine_bits") or low)]
+            self.segments.append([p for p in parts if p[1] > p[0]])
+            steps = torch.empty((total, 1))
+            for a, b, bits in self.segments[-1]:
+                steps[a:b] = float(2 ** bits - 1)
             self.register_buffer("steps%d" % i, steps)              # quantization steps between 0 and 1, per row
-            self.first_rows.append(gsize[0] * gsize[0])
+            self.first_rows.append(first)
             in_dim += layer["ch"] * (1 if layer.get("blend") else 4)
         self.register_buffer("msize", torch.tensor([size >> k for k in range(self.n_levels)]))
         self.grids = list(self.tables)                              # the name LazyRowAdam expects
@@ -109,6 +124,15 @@ class LayeredMipCodec(nn.Module):
     def forward(self, x, y, k):
         return self.decode_feats(self.features(x, y, k))
 
+    @staticmethod
+    def cell_q(layer, j, odd):
+        """Twice the side of a grid cell in texels of the level, per query: 2^(shift+1) on the even level of a pair and
+        2^shift on the odd one; half of that in the pairs from fine_from on."""
+        q = torch.where(odd == 1, 1 << layer["shift"], 1 << (layer["shift"] + 1))
+        if layer.get("fine_from") is not None:
+            q = torch.where(j >= layer["fine_from"], q // 2, q)
+        return q
+
     def features(self, x, y, k):
         """What the decoder reads for these texels: the latents of every layer, positional encoding, one-hot level."""
         j, odd = k // 2, k % 2
@@ -116,10 +140,11 @@ class LayeredMipCodec(nn.Module):
         for i, layer in enumerate(self.layers):
             gw = getattr(self, "gsize%d" % i)[j]
             # A cell covers c x c texels of this level: 2^shift on the even level of the pair, half of that on the odd one.
-            c = torch.where(odd == 1, 1 << (layer["shift"] - 1), 1 << layer["shift"])
+            # q = 2c, so that the half texel of a finer grid (fine_from) on an odd level stays an integer.
+            q = self.cell_q(layer, j, odd)
             # Top-left of the 4 cells around the texel centre, in integers: floor((x + 0.5) / c - 0.5).
-            x0 = torch.div(2 * x + 1 - c, 2 * c, rounding_mode="floor")
-            y0 = torch.div(2 * y + 1 - c, 2 * c, rounding_mode="floor")
+            x0 = torch.div(4 * x + 2 - q, 2 * q, rounding_mode="floor")
+            y0 = torch.div(4 * y + 2 - q, 2 * q, rounding_mode="floor")
             xa, xb = torch.minimum(x0.clamp(min=0), gw - 1), torch.minimum((x0 + 1).clamp(min=0), gw - 1)
             ya, yb = torch.minimum(y0.clamp(min=0), gw - 1), torch.minimum((y0 + 1).clamp(min=0), gw - 1)
             flat = getattr(self, "goff%d" % i)[j].repeat(4) + torch.cat([ya, ya, yb, yb]) * gw.repeat(4) + torch.cat([xa, xb, xa, xb])
@@ -137,8 +162,8 @@ class LayeredMipCodec(nn.Module):
             if self.center:
                 rows = rows * 2.0 - 1.0
             if layer.get("blend"):
-                fx = ((2 * x + 1 - c) - x0 * 2 * c).float().div(2 * c).unsqueeze(-1)   # where the texel centre is between the cells
-                fy = ((2 * y + 1 - c) - y0 * 2 * c).float().div(2 * c).unsqueeze(-1)
+                fx = ((4 * x + 2 - q) - x0 * 2 * q).float().div(2 * q).unsqueeze(-1)   # where the texel centre is between the cells
+                fy = ((4 * y + 2 - q) - y0 * 2 * q).float().div(2 * q).unsqueeze(-1)
                 v00, v10, v01, v11 = rows.chunk(4)
                 feats.append((v00 * (1 - fx) + v10 * fx) * (1 - fy) + (v01 * (1 - fx) + v11 * fx) * fy)
             else:
@@ -159,10 +184,14 @@ class LayeredMipCodec(nn.Module):
         per_layer = []
         for i, layer in enumerate(self.layers):
             gw = getattr(self, "gsize%d" % i)[j]
-            c = torch.where(odd == 1, 1 << (layer["shift"] - 1), 1 << layer["shift"])
-            # The quantization steps of a row: the rows of the first pair of levels have "bits", the others "low_bits".
-            st = torch.where(j == 0, float(2 ** layer["bits"] - 1), float(2 ** (layer.get("low_bits") or layer["bits"]) - 1))
-            per_layer.append({"c": c, "two_c": 2 * c, "inv_two_c": 1.0 / (2 * c).float(), "gw_max": gw - 1,
+            q = self.cell_q(layer, j, odd)                          # twice the cell size, as in features()
+            # The quantization steps of a row: the rows of the first pair of levels have "bits", the others "low_bits"
+            # (or "fine_bits" in the finer grids).
+            low = float(2 ** (layer.get("low_bits") or layer["bits"]) - 1)
+            st = torch.where(j == 0, float(2 ** layer["bits"] - 1), low)
+            if layer.get("fine_from") is not None:
+                st = torch.where(j >= layer["fine_from"], float(2 ** (layer.get("fine_bits") or layer.get("low_bits") or layer["bits"]) - 1), st)
+            per_layer.append({"q": q, "two_q": 2 * q, "inv_two_q": 1.0 / (2 * q).float(), "gw_max": gw - 1,
                               "goff4": getattr(self, "goff%d" % i)[j].repeat(4), "gw4": gw.repeat(4),
                               "st": st.repeat(4).unsqueeze(1)})
         # The positional encoding has a period of 8 texels in x and in y: 64 rows hold every value it can take.
@@ -177,11 +206,11 @@ class LayeredMipCodec(nn.Module):
     def fast_features(self, xy):
         """features() for the queries of fast_setup. xy: (2, N) integers, row 0 is x and row 1 is y."""
         fast = self._fast
-        num = 2 * xy + 1
+        num = 4 * xy + 2
         feats = []
         for i, (layer, f) in enumerate(zip(self.layers, fast["layers"])):
-            n = num - f["c"]
-            xy0 = torch.div(n, f["two_c"], rounding_mode="floor")   # top-left of the 4 cells, x and y in one call
+            n = num - f["q"]
+            xy0 = torch.div(n, f["two_q"], rounding_mode="floor")   # top-left of the 4 cells, x and y in one call
             (xa, ya), (xb, yb) = torch.clamp(xy0, fast["zero"], f["gw_max"]), torch.clamp(xy0 + 1, fast["zero"], f["gw_max"])
             flat = f["goff4"] + torch.cat([ya, ya, yb, yb]) * f["gw4"] + torch.cat([xa, xb, xa, xb])
             rows = self.tables[i].detach()[flat]
@@ -195,7 +224,7 @@ class LayeredMipCodec(nn.Module):
             if self.center:
                 rows = rows * 2.0 - 1.0
             if layer.get("blend"):
-                fx, fy = ((n - xy0 * f["two_c"]) * f["inv_two_c"]).unsqueeze(-1)
+                fx, fy = ((n - xy0 * f["two_q"]) * f["inv_two_q"]).unsqueeze(-1)
                 v00, v10, v01, v11 = rows.chunk(4)
                 feats.append(torch.lerp(torch.lerp(v00, v10, fx), torch.lerp(v01, v11, fx), fy))
             else:
@@ -232,8 +261,8 @@ class LayeredMipCodec(nn.Module):
 
     def latent_bits(self):
         total = 0
-        for layer, table, first in zip(self.layers, self.tables, self.first_rows):
-            total += first * layer["ch"] * layer["bits"] + (table.shape[0] - first) * layer["ch"] * (layer.get("low_bits") or layer["bits"])
+        for layer, parts in zip(self.layers, self.segments):
+            total += sum((b - a) * layer["ch"] * bits for a, b, bits in parts)
         return total
 
     def mlp_params(self):

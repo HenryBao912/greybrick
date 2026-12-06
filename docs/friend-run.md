@@ -6,10 +6,13 @@ You do not need Unity, Xcode, the ASTC encoder or NVIDIA's RTXNTC SDK.
 
 ## What the run does
 
-1. **Parity.** It compresses one material (Tiles101) two times, and compares the result with the same runs on the PC of this repository (an RTX 4080). This shows if your GPU gives the same result, and how fast it is.
-2. **Reproduction.** It compresses five materials of the published test and compares each with the published records.
+1. **Parity** (about 15 minutes on an RTX 4080). It compresses one material (Tiles101) two times, and compares the result with the same runs on the PC of this repository. This shows if your GPU gives the same result, and how fast it is.
+2. **Reproduction** (about 55 minutes). It compresses five materials of the published test and compares each with the published records.
+3. **Screening: mip level 4** (about 65 minutes). Eight changes to the recipe that can make the small mip levels better, on two materials.
+4. **Screening: speed** (about 30 minutes). Nine ways to make the compression shorter, on the same two materials.
+5. **More seeds** (about 3 hours 20 minutes). Steps 3 and 4 again with two other random seeds, so that a small difference can be told from chance.
 
-Later versions of the script add more steps. The steps of today take about 70 minutes on an RTX 4080.
+In all: 114 runs, about 6 hours on an RTX 4080. The steps run in this order, and every complete run is kept. If you have less time, stop when you want: steps 1 and 2 alone are already useful.
 
 ## Set up (one time, about 15 minutes)
 
@@ -63,14 +66,16 @@ Two small text files:
 
 They hold the numbers of the runs, the name of your GPU and the version of PyTorch. They hold no user name, no folder of your computer and no account.
 
-## When there are new steps
+## If you started with an earlier version of this page
+
+The first version of the script had steps 1 and 2 only. To get the others: stop the script with Ctrl+C (the run in progress is lost, the complete ones are kept), then
 
 ```
 git pull
 python experiments/p27_friend.py
 ```
 
-The script skips every run that has its record and starts the new ones.
+The script skips every run that has its record and goes on with the rest.
 
 ## If something fails
 
