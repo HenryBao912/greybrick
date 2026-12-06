@@ -199,7 +199,17 @@ def run_mip(cfg):
     model = (LayeredMipCodec if cfg.get("layers") else MipCodec)(cfg, h).to(device())   # layers: ntc/mip_layers.py
     if cfg.get("out_norm"):
         model.set_range(mips)
-    seconds = train_mips(model, mips, cfg)
+    # cfg["tf32"] (P27, P29): on a CUDA GPU the matrix products of the TRAINING run with TF32 arithmetic (10-bit mantissas
+    # inside the GPU), which is faster. The decoding for the score below runs without it, as for every other file.
+    tf32 = bool(cfg.get("tf32")) and torch.cuda.is_available()
+    before = (torch.backends.cuda.matmul.allow_tf32, torch.backends.cudnn.allow_tf32)
+    if tf32:
+        torch.backends.cuda.matmul.allow_tf32 = torch.backends.cudnn.allow_tf32 = True
+    try:
+        seconds = train_mips(model, mips, cfg)
+    finally:
+        if tf32:
+            torch.backends.cuda.matmul.allow_tf32, torch.backends.cudnn.allow_tf32 = before
     quant.quantize_mlp_(model.mlp, cfg["weight_mode"])
     mlp_bits = quant.mlp_bits(model.mlp, cfg["weight_mode"])
     if getattr(model, "mlp_far", None) is not None:      # P19: the file holds the second decoder too
