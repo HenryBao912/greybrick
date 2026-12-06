@@ -1,0 +1,37 @@
+device: {'torch': '2.15.0+cu132', 'gpu': 'NVIDIA GeForce RTX 4080'}   records: results/runs_pc.jsonl
+=== p23_tiles101_a3  (2026-12-05 15:41:56)
+c0173 p23_tiles101_a3                acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.81  43.95  46.30  49.14  48.39  50.31    220s
+GPU load of p23_tiles101_a3: median 100%, mean 100%, 108 samples
+=== p23_rock035_a3  (2026-12-05 15:45:39)
+c0174 p23_rock035_a3                 acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.95  34.80  33.79  38.77  35.34  40.26    217s
+GPU load of p23_rock035_a3: median 100%, mean 98%, 107 samples
+=== p23_tiles101_a2  (2026-12-05 15:49:18)
+c0175 p23_tiles101_a2                acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.79  43.86  46.24  49.01  48.26  50.14    341s
+GPU load of p23_tiles101_a2: median 72%, mean 71%, 167 samples
+=== p23_rock035_a2  (2026-12-05 15:55:01)
+c0176 p23_rock035_a2                 acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.95  34.78  33.74  38.78  35.34  40.36    341s
+GPU load of p23_rock035_a2: median 72%, mean 72%, 167 samples
+=== p23_tiles101_a1  (2026-12-05 16:00:44)
+c0177 p23_tiles101_a1                acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.81  43.98  46.16  49.08  48.38  50.17    367s
+GPU load of p23_tiles101_a1: median 68%, mean 68%, 180 samples
+=== p23_rock035_a1  (2026-12-05 16:06:52)
+c0178 p23_rock035_a1                 acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.94  34.77  33.86  38.65  35.50  40.24    365s
+GPU load of p23_rock035_a1: median 67%, mean 67%, 179 samples
+=== p23_tiles101_frozen  (2026-12-05 16:12:59)
+c0179 p23_tiles101_frozen            acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.78  43.90  46.38  49.15  48.47  50.50    655s
+GPU load of p23_tiles101_frozen: median 49%, mean 49%, 321 samples
+=== p23_rock035_frozen  (2026-12-05 16:23:56)
+c0180 p23_rock035_frozen             acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.94  34.80  33.74  38.71  35.30  40.33    662s
+GPU load of p23_rock035_frozen: median 49%, mean 49%, 324 samples
+=== end (2026-12-05 16:34:59). Failed steps: none
+run                    seconds        bits  PSNR, levels 0 to 5                        minus the frozen v2 (c0039, c0040)
+p19_tiles101_mix62_h64     647    19281208   42.83  43.90  46.26  48.99  48.19  50.19  
+p23_tiles101_frozen        655    19281208   42.78  43.90  46.38  49.15  48.47  50.50  -0.05 +0.00 +0.12 +0.16 +0.28 +0.30
+p23_tiles101_a1            367    19281208   42.81  43.98  46.16  49.08  48.38  50.17  -0.01 +0.08 -0.10 +0.08 +0.20 -0.02  NOT within the limits
+p23_tiles101_a2            341    19281208   42.79  43.86  46.24  49.01  48.26  50.14  -0.03 -0.03 -0.02 +0.02 +0.07 -0.05  within the limits
+p23_tiles101_a3            220    19281208   42.81  43.95  46.30  49.14  48.39  50.31  -0.02 +0.05 +0.03 +0.15 +0.21 +0.12  NOT within the limits
+p19_rock035_mix62_h64-     648    19281208   31.94  34.79  33.87  38.61  35.51  40.29  
+p23_rock035_frozen         662    19281208   31.94  34.80  33.74  38.71  35.30  40.33  -0.00 +0.01 -0.13 +0.10 -0.20 +0.04
+p23_rock035_a1             365    19281208   31.94  34.77  33.86  38.65  35.50  40.24  +0.00 -0.01 -0.01 +0.04 -0.01 -0.05  within the limits
+p23_rock035_a2             341    19281208   31.95  34.78  33.74  38.78  35.34  40.36  +0.01 -0.00 -0.13 +0.17 -0.17 +0.07  NOT within the limits
+p23_rock035_a3             217    19281208   31.95  34.80  33.79  38.77  35.34  40.26  +0.01 +0.01 -0.08 +0.16 -0.16 -0.03  NOT within the limits
