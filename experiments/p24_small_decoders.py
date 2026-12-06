@@ -44,6 +44,7 @@ Resumable: a run whose name has its record is not made again.
 There is no pass or fail: the report is a curve. The seed spread of level 0 is about 0.1 to 0.2 dB (P23), so a smaller
 difference between two variants means nothing.
 """
+import json
 import os
 import re
 import statistics
@@ -96,12 +97,33 @@ def one_run(material, variant, seed):
     run_mip({**v2_config("textures/%s/material.json" % FOLDERS[material.lower()], name, seed), **other, **FAST, "env": environment()})
 
 
+def references(bpp):
+    """Level 0 of RTXNTC (INT8 weights) and of ASTC -exhaustive (the best mix of the five layouts) at a chain bpp, for the eight
+    development materials, by the rules of scripts/reserves_report.py: RTXNTC on a straight line between its two nearest rates,
+    ASTC's best mix whose mip-0 bpp is at most 0.75 x 1.01 x the chain bpp. Returns {key: (RTXNTC, ASTC)}."""
+    sys.path.insert(0, "scripts")
+    from astc_layouts_report import mixes_of
+    from bench30_report import BEST, against_astc, rate_points
+    from rtxntc_report import interp
+    lines = lambda path: [json.loads(line) for line in open(path) if line.strip()]  # noqa: E731
+    layouts = {(r["material"], r["texture"], r["block"]): r for r in lines("results/astc_layout_runs.jsonl")}
+    ntc = [r for r in lines("results/rtxntc_int8_runs.jsonl") if r["training_steps"] == 100000 and "genmips" not in r["name"]]
+    out = {}
+    for key, folder in FOLDERS.items():
+        mixes = mixes_of(layouts, folder)
+        mine = [r for r in ntc if r["material"] == folder]
+        assert len(mixes) == 540 and len({r["requested_bpp"] for r in mine}) == 6, folder
+        points = rate_points(mine, {BEST: mixes}, lambda r: r["int8"]["mips"])
+        out[key] = (interp(points, bpp, lambda p: p["level"][0]), against_astc(mixes, bpp, [0.0] * 6, "chain_bpp")[0])
+    return out
+
+
 def report4():
     """Round 4: level 0 and level 1 per material, then the loss at level 0 of each size on the eight development materials."""
     recs = records()
     base_name, cuts = ROUND_4_VARIANTS[0], ROUND_4_VARIANTS[1:]
     level = lambda runs, k: statistics.mean(r["mips"][k]["psnr_all"] for r in runs)  # noqa: E731
-    loss = {v: {} for v in cuts}
+    loss, level0 = {v: {} for v in cuts}, {v: {} for v in ROUND_4_VARIANTS}
     print("Round 4, seed 0. PSNR of level 0 and of level 1; minus the v2 baseline of the same material (fast loop, seed 0).")
     print("  %-13s %-21s %5s %10s %6s  %6s %6s  %6s %6s %7s" % ("material", "near _ far", "near", "bits", "bpp", "lev 0", "lev 1", "d 0", "d 1", "seconds"))
     for key in ROUND_4:
@@ -115,14 +137,17 @@ def report4():
             print("  %-13s %-21s %5d %10d %6.3f  %6.2f %6.2f  %6s %6s %7.0f" % (
                 key, variant, rec["mlp_madds"], rec["bits"], rec["bpp"], rec["mips"][0]["psnr_all"], rec["mips"][1]["psnr_all"],
                 diff[0], diff[1], rec["seconds"]))
+            level0[variant][key] = rec["mips"][0]["psnr_all"]
             if base and rec is not base:
                 loss[variant][key] = rec["mips"][0]["psnr_all"] - base["mips"][0]["psnr_all"]
     for material in MATERIALS:                                     # Tiles101 and Rock035: the means of the seeds 0, 1, 2
         base = [recs[p23_name(material, "a3", seed)] for seed in (0, 1, 2)]
+        level0[base_name][material.lower()] = level(base, 0)
         for variant in cuts:
             runs = [recs[n] for n in (run_name(material, variant, seed) for seed in (0, 1, 2)) if n in recs]
             if len(runs) == 3:
                 loss[variant][material.lower()] = level(runs, 0) - level(base, 0)
+                level0[variant][material.lower()] = level(runs, 0)
     keys = [m.lower() for m in MATERIALS] + list(ROUND_4)
     print("Level 0 minus v2 on the eight development materials (tiles101, rock035: three seeds; the others: seed 0).")
     print("  %-21s %5s  %s  %7s %7s %7s" % ("near _ far", "near", " ".join("%12s" % k for k in keys), "median", "least", "most"))
@@ -130,6 +155,17 @@ def report4():
         have = [loss[variant][k] for k in keys if k in loss[variant]]
         print("  %-21s %5d  %s  %s" % (variant, madds(sizes(variant)[0]), " ".join("%+12.2f" % loss[variant][k] if k in loss[variant] else "%12s" % "-" for k in keys),
                                       "%+7.2f %+7.2f %+7.2f" % (statistics.median(have), max(have), min(have)) if have else ""))
+    v2_bpp = recs[p23_name(MATERIALS[0], "a3")]["bpp"]
+    ref = references(v2_bpp)
+    print("Level 0 against the references at v2's chain memory (%.3f bpp; the files of the smaller decoders are up to 0.5%% smaller):" % v2_bpp)
+    print("RTXNTC with its INT8 weights, and ASTC -exhaustive, the best mix of the five layouts. Each cell: minus RTXNTC / minus ASTC.")
+    print("  %-21s  %s  %s" % ("near _ far", " ".join("%13s" % k for k in keys), "above RTXNTC, level (under 0.2 dB), below"))
+    print("  %-21s  %s" % ("RTXNTC / ASTC, dB", " ".join("%6.2f /%5.2f" % ref[k] for k in keys)))
+    for variant in ROUND_4_VARIANTS:
+        diff = {k: level0[variant][k] - ref[k][0] for k in keys if k in level0[variant]}
+        count = (sum(d >= 0.2 for d in diff.values()), sum(abs(d) < 0.2 for d in diff.values()), sum(d <= -0.2 for d in diff.values()))
+        print("  %-21s  %s  %d, %d, %d" % (variant, " ".join(
+            "%+6.2f /%+5.1f" % (diff[k], level0[variant][k] - ref[k][1]) if k in diff else "%13s" % "-" for k in keys), *count))
 
 
 def report():
