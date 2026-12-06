@@ -12,6 +12,12 @@ The runs use the fast loop of P23 (fast, fast_adam, fast_graph), which P23 accep
 The baseline is v2 with that loop: the three seeds of p23_<material>_a3. It is not run again here.
 
 Round 1: the far decoder stays 64,48,32, the near decoder takes the sizes of ROUND_1. Seed 0.
+Round 2, fixed on 5 Dec 2026 after the report of round 1 (the first cut, 7,424 to 4,416 multiplies, costs most of the
+quality, and three layers beat two at the same cost):
+  B, run first, seed 0, far decoder 64,48,32: two sizes between v2 and 4,864 multiplies and two shapes of four layers
+       p24_small_decoders.py n64-32-24_f64-48-32 n48-48-32_f64-48-32 n32-32-24-16_f64-48-32 n32-24-24-16_f64-48-32
+  A, seeds 0, 1, 2: three near sizes of round 1, with the far decoder at the same size and with the far decoder 64,48,32
+       SEEDS="0 1 2" p24_small_decoders.py n48-32-24_f48-32-24 n32-32-16_f32-32-16 n32-24-16_f32-24-16                                            n48-32-24_f64-48-32 n32-32-16_f64-48-32 n32-24-16_f64-48-32
 
 Usage, from the repo root, with nothing else on the GPU:
   p24_small_decoders.py                     round 1 on both materials
