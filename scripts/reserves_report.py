@@ -1,6 +1,8 @@
 """The test on the reserve materials (P20): codec A v2 and the headline recipe against RTXNTC and against ASTC -exhaustive.
 
 Usage: scripts/reserves_report.py          the table, from the records of experiments/p20_reserves.py
+       scripts/reserves_report.py hutong   the same table for six surfaces of the scene Hutong After Rain (P26), with SEEDS=0.
+                                           Writes results/figures/hutong_table.md and results/hutong_report.json.
        scripts/reserves_report.py bench30  the same table for the 30 benchmark materials (P21): v2 from the records of
                                            experiments/p21_bench30_v2.py (names p21_<id>_v2[_seed<N>]), the headline recipe
                                            from experiments/p17_bench30.py (names p17_bench30_<id>_d2[_seed<N>]). This is
@@ -63,6 +65,9 @@ TEST_NAMES = {"v2": lambda key, s: "p20_%s_v2%s" % (key, seed_part(s)), "headlin
 CHECK_NAMES = {"v2": lambda key, s: "p19_%s_mix62%s_h64-48-32_far2_hd0.6-0.15" % (key, seed_part(s)),
                "headline": lambda key, s: "p12_6_chain_%s_d2%s" % (key, seed_part(s))}
 CHECK_ASSETS = ["Tiles101", "Rock035"]
+HUTONG_NAMES = {"v2": lambda key, s: "p26_%s_v2%s" % (key, seed_part(s)), "headline": lambda key, s: "p26_%s_d2%s" % (key, seed_part(s))}
+HUTONG_SURFACES = ["BrickPavement02", "CrackedConcrete", "GreyRoofTiles", "LargeGreyTiles", "RockTileFloor", "WoodPeelingPaint"]
+HUTONG_NO_AO = ["GreyRoofTiles", "LargeGreyTiles", "WoodPeelingPaint"]
 BENCH_NAMES = {"v2": lambda key, s: "p21_%s_v2%s" % (key, seed_part(s)), "headline": lambda key, s: "p17_bench30_%s_d2%s" % (key, seed_part(s))}
 
 
@@ -105,8 +110,8 @@ def codec_row(runs, mixes, int8_points, fp8_points):
     return row
 
 
-def material_row(asset, names, by_name, layout_records, ntc_records):
-    key, material = asset.lower(), "acg_" + asset.lower()
+def material_row(asset, names, by_name, layout_records, ntc_records, prefix="acg_"):
+    key, material = asset.lower(), prefix + asset.lower()
     mixes = mixes_of(layout_records, material)
     mixes = mixes if len(mixes) == ALL_MIXES else None
     mine = [r for r in ntc_records if r["material"] == material]
@@ -143,7 +148,7 @@ def summary_of(rows, codec):
     return s
 
 
-def build(assets, names, title):
+def build(assets, names, title, prefix="acg_"):
     by_name = {}
     for path in RUN_FILES:
         for r in lines_of(path):
@@ -151,7 +156,7 @@ def build(assets, names, title):
     layout_records = {(r["material"], r["texture"], r["block"]): r for r in lines_of("results/astc_layout_runs.jsonl")}
     default = lambda r: r["training_steps"] == 100000 and "genmips" not in r["name"]  # noqa: E731  the default recipe only
     ntc_records = [r for r in lines_of("results/rtxntc_int8_runs.jsonl") if default(r)]
-    rows = [material_row(a, names, by_name, layout_records, ntc_records) for a in assets]
+    rows = [material_row(a, names, by_name, layout_records, ntc_records, prefix) for a in assets]
     summary = {c: summary_of(rows, c) for c in CODECS}
     both = [r for r in rows if r["v2"] and r["headline"]]
     summary["v2_minus_headline"] = {"n": len(both), "by_level": [stats([r["v2"]["level"][k] - r["headline"]["level"][k] for r in both]) for k in range(6)],
@@ -289,6 +294,22 @@ def main():
     if sys.argv[1:] == ["check"]:
         out, _ = build(CHECK_ASSETS, CHECK_NAMES, "CHECK of scripts/reserves_report.py on two development materials. Not a result of the test.")
         print("\n".join(out))
+        return
+    if sys.argv[1:] == ["hutong"]:
+        # P26: six surfaces of the Unreal scene (experiments/p26_hutong.py). One seed, so run it with SEEDS=0.
+        out, report = build(HUTONG_SURFACES, HUTONG_NAMES, "Six surfaces of the scene Hutong After Rain: codec A v2 and the headline "
+                            "recipe, RTXNTC and ASTC -exhaustive, full mip chain, 2048", prefix="hts_")
+        out[2:2] = ["Materials: the six surface materials of the Unreal scene that are not the brick wall (the wall is a development material). "
+                    "They are mostly assets from online libraries, stored in the scene as 8K JPEG sources and scaled to 2048 "
+                    "(`scripts/hutong_extract.py`); they are not in this repository. Codec A: %s. The recipes are the frozen ones, and no setting "
+                    "was changed for these surfaces. The measure that was fixed before the first run is v2 against ASTC (the docstring of "
+                    "`experiments/p26_hutong.py`); the line under \"The primary outcome\" below is the comparison with RTXNTC, which was added "
+                    "with the same rules as in the reserve test. %s have no AO map: their AO is constant white, which is the easiest "
+                    "channel a codec can get." % (SEED_TEXT, ", ".join(HUTONG_NO_AO)), ""]
+        report["seeds"], report["no_ao_map"] = list(SEEDS), HUTONG_NO_AO
+        open("results/figures/hutong_table.md", "w", newline="\n").write("\n".join(out) + "\n")
+        json.dump(report, open("results/hutong_report.json", "w", newline="\n"), indent=1)
+        print("\n".join(out[:40]))
         return
     if sys.argv[1:] == ["bench30"]:
         picks = json.load(open("textures/bench30/selection.json"))["picks"]
