@@ -1,6 +1,7 @@
 """P24: smaller decoders for codec A v2: how much quality does a cheaper decode cost? A screening, not a test.
 
-Development materials only: Tiles101 and Rock035. Never the 30 picks or the 14 reserves of textures/bench30.
+Development materials only. Rounds 1 to 3: Tiles101 and Rock035. Round 4: the six other development materials.
+Never the 30 picks or the 14 reserves of textures/bench30.
 These variants are candidates for a new recipe. They are not v2.
 
 Why: the decode time follows the multiplies of the decoder almost directly, and v2 has 7,424 per texel on levels 0 and 1.
@@ -21,13 +22,23 @@ quality, and three layers beat two at the same cost):
 Round 3, fixed on 6 Dec 2026 after the report of round 2: seeds 1 and 2 for the two shapes of B that look best
 (near 48,48,32 and near 32,32,24,16; far decoder 64,48,32), so that their means are of three seeds as the means of A are
        SEEDS="1 2" p24_small_decoders.py n48-48-32_f64-48-32 n32-32-24-16_f64-48-32
+Round 4, fixed on 6 Dec 2026 after the report of round 3. Why: Tiles101 loses 1 dB at the first cut and Rock035 almost
+nothing, and it is not known which of the two is typical. The six other development materials (ROUND_4), seed 0, four
+runs per material: the v2 baseline with the fast loop (near = far = 64,48,32; no key but the three of the fast loop is
+added to the v2 recipe) and the near decoders 48,48,32, 48,32,24 and 32,24,16 with the far decoder 64,48,32. 24 runs.
+One seed: a difference at level 0 inside the seed spread (about 0.1 to 0.25 dB) means nothing.
+       p24_small_decoders.py round4
+The report of round 4 gives level 0 and level 1 per material, and the loss at level 0 of each size on all eight
+development materials (Tiles101 and Rock035: the means of three seeds), with its median and range.
 
 Usage, from the repo root, with nothing else on the GPU:
   p24_small_decoders.py                     round 1 on both materials
   p24_small_decoders.py n32-32_f32-32 ...   only these variants: n<near>_f<far>, layers joined by "-"
-  p24_small_decoders.py report              the table from the records. Runs nothing.
+  p24_small_decoders.py round4              round 4: the six materials of ROUND_4, the four variants of ROUND_4_VARIANTS
+  p24_small_decoders.py report              the table of Tiles101 and Rock035 from the records. Runs nothing.
+  p24_small_decoders.py report4             the tables of round 4 from the records. Runs nothing.
 Env: SEEDS (default "0"). The seed is the outer loop.
-Names p24_<material>_n<near>_f<far> for seed 0, with _seed<N> for the other seeds. Files in out/<name>/, scored from the files.
+Names p24_<material>_n<near>_f<far> for seed 0, with _seed<N> for the other seeds (round 4: the keys of ROUND_4). Files in out/<name>/, scored from the files.
 Records go to the file that NTC_RUNS names (on the PC: NTC_RUNS=results/runs_pc.jsonl NTC_RUN_PREFIX=c).
 Resumable: a run whose name has its record is not made again.
 There is no pass or fail: the report is a curve. The seed spread of level 0 is about 0.1 to 0.2 dB (P23), so a smaller
@@ -52,6 +63,12 @@ FAST = VARIANTS["a3"]
 ROUND_1 = [[64, 32], [48, 32, 24], [48, 32], [32, 32, 16], [32, 32], [32, 24, 16], [32, 16], [24, 16], [16, 16]]
 ROUND_1 = ["n%s_f%s" % ("-".join(str(h) for h in near), "-".join(str(h) for h in V2["hidden"])) for near in ROUND_1]
 
+# Round 4: key (as in MATERIALS of scripts/unity_export.py) -> folder in textures/. With FOLDERS: the eight development materials.
+ROUND_4 = {"hutong2k": "hutong_wall", "ground054": "acg_ground054", "woodfloor051": "acg_woodfloor051",
+           "fabric061": "acg_fabric061", "bark012": "acg_bark012", "standin2k": "standin_bricks"}
+ROUND_4_VARIANTS = ["n64-48-32_f64-48-32", "n48-48-32_f64-48-32", "n48-32-24_f64-48-32", "n32-24-16_f64-48-32"]   # the first is v2
+FOLDERS = {"tiles101": "acg_tiles101", "rock035": "acg_rock035", **ROUND_4}
+
 
 def sizes(variant):
     """'n32-32_f64-48-32' -> ([32, 32], [64, 48, 32])"""
@@ -75,8 +92,44 @@ def run_name(material, variant, seed=0):
 def one_run(material, variant, seed):
     near, far = sizes(variant)
     name = run_name(material, variant, seed)
-    run_mip({**v2_config("textures/acg_%s/material.json" % material.lower(), name, seed), "hidden": near, "hidden_far": far,
-             **FAST, "env": environment()})
+    other = {} if near == far == V2["hidden"] else {"hidden": near, "hidden_far": far}     # no key: the v2 recipe itself
+    run_mip({**v2_config("textures/%s/material.json" % FOLDERS[material.lower()], name, seed), **other, **FAST, "env": environment()})
+
+
+def report4():
+    """Round 4: level 0 and level 1 per material, then the loss at level 0 of each size on the eight development materials."""
+    recs = records()
+    base_name, cuts = ROUND_4_VARIANTS[0], ROUND_4_VARIANTS[1:]
+    level = lambda runs, k: statistics.mean(r["mips"][k]["psnr_all"] for r in runs)  # noqa: E731
+    loss = {v: {} for v in cuts}
+    print("Round 4, seed 0. PSNR of level 0 and of level 1; minus the v2 baseline of the same material (fast loop, seed 0).")
+    print("  %-13s %-21s %5s %10s %6s  %6s %6s  %6s %6s %7s" % ("material", "near _ far", "near", "bits", "bpp", "lev 0", "lev 1", "d 0", "d 1", "seconds"))
+    for key in ROUND_4:
+        base = recs.get(run_name(key, base_name))
+        for variant in ROUND_4_VARIANTS:
+            rec = recs.get(run_name(key, variant))
+            if rec is None:
+                print("  %-13s %-21s no record" % (key, variant))
+                continue
+            diff = ["%+6.2f" % (rec["mips"][k]["psnr_all"] - base["mips"][k]["psnr_all"]) if base and rec is not base else "" for k in (0, 1)]
+            print("  %-13s %-21s %5d %10d %6.3f  %6.2f %6.2f  %6s %6s %7.0f" % (
+                key, variant, rec["mlp_madds"], rec["bits"], rec["bpp"], rec["mips"][0]["psnr_all"], rec["mips"][1]["psnr_all"],
+                diff[0], diff[1], rec["seconds"]))
+            if base and rec is not base:
+                loss[variant][key] = rec["mips"][0]["psnr_all"] - base["mips"][0]["psnr_all"]
+    for material in MATERIALS:                                     # Tiles101 and Rock035: the means of the seeds 0, 1, 2
+        base = [recs[p23_name(material, "a3", seed)] for seed in (0, 1, 2)]
+        for variant in cuts:
+            runs = [recs[n] for n in (run_name(material, variant, seed) for seed in (0, 1, 2)) if n in recs]
+            if len(runs) == 3:
+                loss[variant][material.lower()] = level(runs, 0) - level(base, 0)
+    keys = [m.lower() for m in MATERIALS] + list(ROUND_4)
+    print("Level 0 minus v2 on the eight development materials (tiles101, rock035: three seeds; the others: seed 0).")
+    print("  %-21s %5s  %s  %7s %7s %7s" % ("near _ far", "near", " ".join("%12s" % k for k in keys), "median", "least", "most"))
+    for variant in cuts:
+        have = [loss[variant][k] for k in keys if k in loss[variant]]
+        print("  %-21s %5d  %s  %s" % (variant, madds(sizes(variant)[0]), " ".join("%+12.2f" % loss[variant][k] if k in loss[variant] else "%12s" % "-" for k in keys),
+                                      "%+7.2f %+7.2f %+7.2f" % (statistics.median(have), max(have), min(have)) if have else ""))
 
 
 def report():
@@ -109,7 +162,11 @@ def main():
     if args == ["report"]:
         report()
         return
-    variants = args or ROUND_1
+    if args == ["report4"]:
+        report4()
+        return
+    round4 = args == ["round4"]
+    variants = ROUND_4_VARIANTS if round4 else args or ROUND_1
     for variant in variants:
         try:
             sizes(variant)
@@ -119,17 +176,19 @@ def main():
     print("device: %s   records: %s   seeds: %s" % (environment(), RUNS, seeds), flush=True)
     keep_awake()
     failures = []
-    for seed in seeds:
-        for variant in variants:
-            for material in MATERIALS:
-                name = run_name(material, variant, seed)
-                print("=== %s  (%s)" % (name, time.strftime("%Y-%m-%d %H:%M:%S")), flush=True)
-                if name in names_done():
-                    print("skip", name, "(it has its record)", flush=True)
-                    continue
-                step(failures, name, one_run, material, variant, seed)
+    if round4:                                                     # the material is the outer loop, seed 0
+        jobs = [(material, variant, 0) for material in ROUND_4 for variant in variants]
+    else:
+        jobs = [(material, variant, seed) for seed in seeds for variant in variants for material in MATERIALS]
+    for material, variant, seed in jobs:
+        name = run_name(material, variant, seed)
+        print("=== %s  (%s)" % (name, time.strftime("%Y-%m-%d %H:%M:%S")), flush=True)
+        if name in names_done():
+            print("skip", name, "(it has its record)", flush=True)
+            continue
+        step(failures, name, one_run, material, variant, seed)
     print("=== end (%s). Failed steps: %s" % (time.strftime("%Y-%m-%d %H:%M:%S"), ", ".join(failures) or "none"), flush=True)
-    report()
+    report4() if round4 else report()
     sys.exit(1 if failures else 0)
 
 
