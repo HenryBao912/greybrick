@@ -1,0 +1,56 @@
+device: {'torch': '2.15.0+cu132', 'gpu': 'NVIDIA GeForce RTX 4080'}   records: results/runs_pc.jsonl
+=== p23_tiles101_a3_seed1  (2026-12-05 16:36:56)
+c0181 p23_tiles101_a3_seed1          acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.62  43.92  46.52  49.16  48.48  50.51    220s
+GPU load of p23_tiles101_a3_seed1: median 100%, mean 99%, 109 samples
+=== p23_rock035_a3_seed1  (2026-12-05 16:40:39)
+c0182 p23_rock035_a3_seed1           acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.94  34.55  33.81  38.92  35.33  40.39    219s
+GPU load of p23_rock035_a3_seed1: median 100%, mean 100%, 108 samples
+=== p23_tiles101_frozen_seed1  (2026-12-05 16:44:21)
+c0183 p23_tiles101_frozen_seed1      acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.70  43.85  46.44  49.08  48.50  50.44    666s
+GPU load of p23_tiles101_frozen_seed1: median 50%, mean 50%, 326 samples
+=== p23_rock035_frozen_seed1  (2026-12-05 16:55:29)
+c0184 p23_rock035_frozen_seed1       acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.93  34.55  33.92  38.87  35.38  40.33    665s
+GPU load of p23_rock035_frozen_seed1: median 50%, mean 49%, 326 samples
+=== p23_tiles101_a3_seed2  (2026-12-05 17:06:35)
+c0185 p23_tiles101_a3_seed2          acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.82  43.98  46.45  49.09  48.54  50.31    219s
+GPU load of p23_tiles101_a3_seed2: median 100%, mean 99%, 108 samples
+=== p23_rock035_a3_seed2  (2026-12-05 17:10:17)
+c0186 p23_rock035_a3_seed2           acg_rock035    2048  chain bpp  4.597  PSNR by level: 32.09  34.74  33.83  38.73  35.49  40.18    215s
+GPU load of p23_rock035_a3_seed2: median 100%, mean 99%, 106 samples
+=== p23_tiles101_frozen_seed2  (2026-12-05 17:13:54)
+c0187 p23_tiles101_frozen_seed2      acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.67  43.88  46.48  49.18  48.62  50.32    670s
+GPU load of p23_tiles101_frozen_seed2: median 49%, mean 49%, 328 samples
+=== p23_rock035_frozen_seed2  (2026-12-05 17:25:06)
+c0188 p23_rock035_frozen_seed2       acg_rock035    2048  chain bpp  4.597  PSNR by level: 32.08  34.75  33.86  38.80  35.51  40.19    664s
+GPU load of p23_rock035_frozen_seed2: median 49%, mean 49%, 325 samples
+=== end (2026-12-05 17:36:12). Failed steps: none
+check 1, bits: 19281208 in all 12 runs, scored from the files: yes
+Tiles101, PSNR of the levels 0 to 5, seeds 0, 1, 2
+  frozen  seed 0   42.78  43.90  46.38  49.15  48.47  50.50    655 s
+  frozen  seed 1   42.70  43.85  46.44  49.08  48.50  50.44    666 s
+  frozen  seed 2   42.67  43.88  46.48  49.18  48.62  50.32    670 s
+  frozen  mean     42.72  43.88  46.43  49.14  48.53  50.42    664 s
+  frozen  range     0.11   0.05   0.10   0.10   0.15   0.18
+  a3      seed 0   42.81  43.95  46.30  49.14  48.39  50.31    220 s
+  a3      seed 1   42.62  43.92  46.52  49.16  48.48  50.51    220 s
+  a3      seed 2   42.82  43.98  46.45  49.09  48.54  50.31    219 s
+  a3      mean     42.75  43.95  46.42  49.13  48.47  50.38    220 s
+  a3      range     0.20   0.06   0.23   0.07   0.15   0.20
+  a3 minus frozen   +0.03  +0.07  -0.01  -0.01  -0.06  -0.04
+  limit              0.10   0.10   0.10   0.10   0.15   0.18
+  check 2, level 0: yes.  check 3, levels 1 to 5: yes
+Rock035, PSNR of the levels 0 to 5, seeds 0, 1, 2
+  frozen  seed 0   31.94  34.80  33.74  38.71  35.30  40.33    662 s
+  frozen  seed 1   31.93  34.55  33.92  38.87  35.38  40.33    665 s
+  frozen  seed 2   32.08  34.75  33.86  38.80  35.51  40.19    664 s
+  frozen  mean     31.98  34.70  33.84  38.79  35.40  40.28    664 s
+  frozen  range     0.15   0.25   0.18   0.16   0.21   0.14
+  a3      seed 0   31.95  34.80  33.79  38.77  35.34  40.26    217 s
+  a3      seed 1   31.94  34.55  33.81  38.92  35.33  40.39    219 s
+  a3      seed 2   32.09  34.74  33.83  38.73  35.49  40.18    215 s
+  a3      mean     31.99  34.70  33.81  38.81  35.39  40.28    217 s
+  a3      range     0.14   0.25   0.04   0.19   0.16   0.21
+  a3 minus frozen   +0.01  -0.00  -0.03  +0.01  -0.01  -0.00
+  limit              0.10   0.25   0.18   0.16   0.21   0.14
+  check 2, level 0: yes.  check 3, levels 1 to 5: yes
+a3 passes the seed test.
