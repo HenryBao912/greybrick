@@ -29,7 +29,7 @@ FIRST = "three textures"
 WEIGHT = {"color": 3, "normal": 3, "roughness": 1, "ao": 1}
 mean = lambda v: sum(v) / len(v)  # noqa: E731
 med = lambda v: (sorted(v)[(len(v) - 1) // 2] + sorted(v)[len(v) // 2]) / 2.0  # noqa: E731
-psnr = lambda m: 10.0 * math.log10(1.0 / m)  # noqa: E731
+psnr = lambda m: 10.0 * math.log10(1.0 / m) if m > 0 else 999.0  # noqa: E731  999 = no error (a constant map)
 
 
 def chain_bpp(mix, size):
