@@ -1,5 +1,13 @@
 # Greybrick: a small neural texture codec, measured against ASTC
 
+**The same quality as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit.** A research prototype by one person. It is not a shipping SDK.
+
+[![The interactive overview: an exploded drawing of one compressed material and a live comparison with ASTC](docs/figures/overview.png)](https://henrybao912.github.io/greybrick/)
+
+**[Interactive overview](https://henrybao912.github.io/greybrick/)** · [Results](#result) · [v2 and the clean test](#a-second-recipe-v2-and-a-clean-test) · [Reproduce](docs/reproduce.md) · [Releases](https://github.com/HenryBao912/greybrick/releases)
+
+The overview page runs the decoder in your browser and explains the method with pictures. This README is the full write-up: every table, every limit, and how to reproduce each number.
+
 I built a photoreal Unreal environment, Hutong After Rain, and its textures were many and large. That is why I started to look at texture compression. This repo is a small rebuild of NVIDIA's neural texture compression, done to find out what the idea costs and where it stops paying. I had no machine learning experience before it, so it is also a learning project. The brick wall from that scene is the first material here.
 
 How it works: a PBR material (color, normal, roughness, AO) is stored as one grid of 2-bit numbers plus a tiny neural network that turns them back into all eight channels. The repo trains that codec in PyTorch, measures it against ASTC on memory, quality and decode cost and against NVIDIA's RTXNTC on quality per bit, and runs it in Metal shaders on a laptop and on an iPhone, and in a Unity scene. The numbers below include the ones that go against it.
