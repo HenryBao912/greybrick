@@ -1,0 +1,54 @@
+=== run 1 of 12: p29_tiles101_v3  (2026-12-06 12:59:32)
+c0278 p29_tiles101_v3                acg_tiles101   2048  chain bpp  4.692  PSNR by level: 42.78  44.07  47.31  50.14  52.01  53.95    196s
+=== run 2 of 12: p29_tiles101_v3_seed1  (2026-12-06 13:02:51)
+c0279 p29_tiles101_v3_seed1          acg_tiles101   2048  chain bpp  4.692  PSNR by level: 42.67  43.95  47.36  49.89  51.84  53.68    196s
+=== run 3 of 12: p29_tiles101_v3_seed2  (2026-12-06 13:06:08)
+c0280 p29_tiles101_v3_seed2          acg_tiles101   2048  chain bpp  4.692  PSNR by level: 42.59  43.62  47.19  49.81  51.91  53.98    196s
+=== run 4 of 12: p29_rock035_v3  (2026-12-06 13:09:26)
+c0281 p29_rock035_v3                 acg_rock035    2048  chain bpp  4.692  PSNR by level: 32.08  34.95  34.34  39.04  47.05  49.35    195s
+=== run 5 of 12: p29_rock035_v3_seed1  (2026-12-06 13:12:44)
+c0282 p29_rock035_v3_seed1           acg_rock035    2048  chain bpp  4.692  PSNR by level: 31.93  34.64  34.25  39.05  46.69  48.80    195s
+=== run 6 of 12: p29_rock035_v3_seed2  (2026-12-06 13:16:01)
+c0283 p29_rock035_v3_seed2           acg_rock035    2048  chain bpp  4.692  PSNR by level: 32.08  35.06  34.32  38.86  46.71  48.62    195s
+=== run 7 of 12: p29_hutong2k_v3  (2026-12-06 13:19:18)
+c0284 p29_hutong2k_v3                hutong_wall    2048  chain bpp  4.692  PSNR by level: 34.91  37.95  37.36  42.02  49.71  51.56    195s
+=== run 8 of 12: p29_ground054_v3  (2026-12-06 13:22:36)
+c0285 p29_ground054_v3               acg_ground054  2048  chain bpp  4.692  PSNR by level: 32.12  36.57  39.47  44.67  50.90  53.02    195s
+=== run 9 of 12: p29_woodfloor051_v3  (2026-12-06 13:25:53)
+c0286 p29_woodfloor051_v3            acg_woodfloor051 2048  chain bpp  4.692  PSNR by level: 46.81  48.77  50.99  54.25  59.04  62.56    200s
+=== run 10 of 12: p29_fabric061_v3  (2026-12-06 13:29:16)
+c0287 p29_fabric061_v3               acg_fabric061  2048  chain bpp  4.692  PSNR by level: 35.20  38.17  42.15  47.29  54.26  57.10    196s
+=== run 11 of 12: p29_bark012_v3  (2026-12-06 13:32:35)
+c0288 p29_bark012_v3                 acg_bark012    2048  chain bpp  4.692  PSNR by level: 31.32  34.13  32.40  37.40  44.47  46.88    196s
+=== run 12 of 12: p29_standin2k_v3  (2026-12-06 13:35:53)
+c0289 p29_standin2k_v3               standin_bricks 2048  chain bpp  4.692  PSNR by level: 35.43  38.23  37.71  42.39  46.34  48.46    196s
+=== end (2026-12-06 13:39:12). Failed steps: none
+candidate v3 against v2 on the development materials (levels 0 to 5, dB; v3 minus v2)
+  tiles101      v3  42.68  43.88  47.29  49.95  51.92  53.87  4.692 bpp  196 s (3 seeds)
+                v2  42.75  43.95  46.42  49.13  48.47  50.38  4.597 bpp  220 s
+                    -0.07  -0.07  +0.86  +0.82  +3.45  +3.49
+  rock035       v3  32.03  34.88  34.30  38.98  46.82  48.92  4.692 bpp  195 s (3 seeds)
+                v2  31.99  34.70  33.81  38.81  35.39  40.28  4.597 bpp  217 s
+                    +0.04  +0.18  +0.49  +0.17 +11.43  +8.65
+  hutong2k      v3  34.91  37.95  37.36  42.02  49.71  51.56  4.692 bpp  195 s (1 seed)
+                v2  34.90  37.98  36.87  41.66  40.24  43.78  4.597 bpp  220 s
+                    +0.01  -0.03  +0.48  +0.35  +9.48  +7.79
+  ground054     v3  32.12  36.57  39.47  44.67  50.90  53.02  4.692 bpp  195 s (1 seed)
+                v2  32.11  36.61  38.88  44.48  42.37  46.53  4.597 bpp  220 s
+                    +0.01  -0.04  +0.60  +0.19  +8.53  +6.49
+  woodfloor051  v3  46.81  48.77  50.99  54.25  59.04  62.56  4.692 bpp  200 s (1 seed)
+                v2  46.79  48.76  50.30  53.25  51.70  54.47  4.597 bpp  220 s
+                    +0.02  +0.01  +0.69  +1.00  +7.34  +8.09
+  fabric061     v3  35.20  38.17  42.15  47.29  54.26  57.10  4.692 bpp  196 s (1 seed)
+                v2  35.24  38.08  41.52  47.00  46.70  50.73  4.597 bpp  219 s
+                    -0.04  +0.09  +0.64  +0.29  +7.56  +6.37
+  bark012       v3  31.32  34.13  32.40  37.40  44.47  46.88  4.692 bpp  196 s (1 seed)
+                v2  31.22  34.02  31.95  37.21  34.25  39.33  4.597 bpp  213 s
+                    +0.10  +0.11  +0.45  +0.19 +10.22  +7.55
+  standin2k     v3  35.43  38.23  37.71  42.39  46.34  48.46  4.692 bpp  196 s (1 seed)
+                v2  35.40  38.23  37.08  41.69  37.60  41.44  4.597 bpp  213 s
+                    +0.03  +0.00  +0.63  +0.70  +8.74  +7.02
+a. level 0: median +0.01 dB (limit -0.10), least -0.07 dB (limit -0.30): yes
+b. level 4: above v2 on 8 of 8 (limit 7), median +8.63 dB (limit +2.00): yes
+c. scored from files, file bits = computed bits, at most 4.70 bpp (4.692): yes
+verdict: accepted: this candidate is v3
