@@ -1,0 +1,15 @@
+=== p22_tiles101_v2 16:31:30
+r2149 p22_tiles101_v2                acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.68  43.85  46.34  49.22  48.52  50.39   1464s
+=== p22_ground054_v2 16:55:56
+r2150 p22_ground054_v2               acg_ground054  2048  chain bpp  4.597  PSNR by level: 32.10  36.66  39.17  44.41  42.42  46.80   1455s
+=== p22_woodfloor051_v2 17:20:12
+r2151 p22_woodfloor051_v2            acg_woodfloor051 2048  chain bpp  4.597  PSNR by level: 46.80  48.77  50.57  53.61  51.86  54.72   1453s
+=== p22_fabric061_v2 17:44:27
+r2152 p22_fabric061_v2               acg_fabric061  2048  chain bpp  4.597  PSNR by level: 35.22  38.11  41.50  46.57  46.76  50.66   1470s
+=== p22_rock035_v2 18:08:57
+r2153 p22_rock035_v2                 acg_rock035    2048  chain bpp  4.597  PSNR by level: 31.91  34.79  33.91  38.54  35.50  40.25   1470s
+=== p22_bark012_v2 18:33:29
+r2154 p22_bark012_v2                 acg_bark012    2048  chain bpp  4.597  PSNR by level: 31.21  34.04  32.11  37.22  34.24  39.53   1472s
+=== p22_standin2k_v2 18:58:02
+r2155 p22_standin2k_v2               standin_bricks 2048  chain bpp  4.597  PSNR by level: 35.39  38.23  37.11  41.66  37.49  41.45   1475s
+=== end 19:22:39
