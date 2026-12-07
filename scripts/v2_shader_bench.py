@@ -65,7 +65,10 @@ def export(model_folder, data):
         rest = sum(codes[first:, c] << np.uint64(low * c) for c in range(ch)).astype("<u4")
         np.concatenate([rest, np.zeros(-len(rest) % REST_WIDTH, "<u4")]).tofile(os.path.join(data, "latents%d_rest.r32" % i))
         blend = bool(layer.get("blend"))
+        fine = layer.get("fine_from")                                       # P30: v3, finer grids from this pair on
+        assert (layer.get("fine_bits") or low) == low, "the shader reads the finer grids with low_bits"
         meta_layers.append({"shift": layer["shift"], "ch": ch, "bits": bits, "low": low, "blend": int(blend), "at": at,
+                            "fine": 99 if fine is None else int(fine),
                             "gsize": [int(x) for x in gsize], "goff": [0] + [int(o) - first for o in goff[1:]]})
         at += ch * (1 if blend else 4)
     far = getattr(model, "mlp_far", None)
@@ -74,7 +77,9 @@ def export(model_folder, data):
         flat.astype("<f4").tofile(os.path.join(data, name + ".f32"))
         flat.astype("<f2").tofile(os.path.join(data, name + ".f16"))
     hidden = [m.out_features for m in model.mlp if hasattr(m, "out_features")][:-1]
-    assert len(hidden) in (2, 3) and all(h % 4 == 0 for h in hidden), "the shader has two or three hidden layers of 4n units"
+    hidden_far = [m.out_features for m in (far if far is not None else model.mlp) if hasattr(m, "out_features")][:-1]
+    for h in (hidden, hidden_far):
+        assert len(h) in (2, 3) and all(x % 4 == 0 for x in h), "the shader has two or three hidden layers of 4n units"
     chain = [model.decode_level(k) for k in range(model.n_levels)]          # PyTorch, from the files: the reference for the check
     ref = build_mips(load_material(model.cfg["material"], model.cfg.get("size"))[0])
     looks = scenes(model.size)
@@ -94,7 +99,8 @@ def export(model_folder, data):
     latent_inputs = at
     meta = {"size": model.size, "width": W, "height": H, "n_levels": model.n_levels, "rest_width": REST_WIDTH,
             "layers": meta_layers, "latent_inputs": latent_inputs, "in_dim": latent_inputs + 12 + model.n_levels,
-            "hidden": hidden, "far_from": int(getattr(model, "far_from", 0) or 99), "material": model.cfg["material"],
+            "hidden": hidden, "hidden_far": hidden_far,
+            "mlp_madds_far": model.mlp_madds(far) if far is not None else model.mlp_madds(), "far_from": int(getattr(model, "far_from", 0) or 99), "material": model.cfg["material"],
             "model_folder": os.path.relpath(model_folder), "mlp_madds": model.mlp_madds(), "scenes": meta_scenes,
             "latent_texture_bytes": int(sum(os.path.getsize(os.path.join(data, f)) for f in os.listdir(data) if f.startswith("latents")))}
     json.dump(meta, open(os.path.join(data, "meta.json"), "w"), indent=1)
@@ -121,12 +127,13 @@ def run(data, label, frames):
             t = json.loads(line.strip().splitlines()[-1])
             shader = np.fromfile(os.path.join(data, "shader_%s_%s.u8" % (scene, real)), np.uint8).reshape(*shape, 8)
             diff = np.abs(shader.astype(np.int16) - py.astype(np.int16))[hit]
-            rec = {"method": "ours", "name": "p22_shader_%s_%s_%s" % (label, scene, real), "material": material_tag(meta["material"]),
+            rec = {"method": "ours", "name": "%s_shader_%s_%s_%s" % (os.environ.get("PREFIX", "p22"), label, scene, real), "material": material_tag(meta["material"]),
                    "resolution": meta["size"], "device": "Metal fragment shader, " + t["device"],
                    "mip": ("level 0, one decode per texel, %dx%d" % shape) if full else "full chain, trilinear lookup, %s scene at %dx%d" % (scene, W, H),
                    "frames": frames, "pixels_per_frame": t["pixels"], "gpu_ms_per_frame": t["median_ms"], "gpu_ms_min": t["min_ms"],
                    "gpu_ms_max": t["max_ms"], "share_of_pixels_showing_the_material": meta["scenes"][scene]["hit_share"],
                    "decodes_per_pixel": meta["scenes"][scene]["decodes_per_pixel"], "mlp_madds": meta["mlp_madds"], "hidden": meta["hidden"],
+                   "hidden_far": meta.get("hidden_far", meta["hidden"]), "mlp_madds_far": meta.get("mlp_madds_far", meta["mlp_madds"]),
                    "layers": meta["layers"], "far_from": meta["far_from"], "model_folder": meta["model_folder"],
                    "view_psnr_all": rp.psnr(ref_view, shader, hit), "python_view_psnr_all": meta["scenes"][scene]["python_psnr"],
                    "share_equal_to_python": float((diff == 0).mean()), "share_within_1_of_python": float((diff <= 1).mean()),
@@ -197,7 +204,9 @@ def phone(data_folders, out="phone/GreybrickBench.swiftpm/Data/chain", rows_step
             shape = (meta["size"], meta["size"]) if scene == "full0" else (H, W)
             py = np.fromfile(os.path.join(data, "py_%s.u8" % scene), np.uint8).reshape(*shape, 8)
             np.ascontiguousarray(py[::rows_step]).tofile(os.path.join(dest, "ref_%s.u8" % scene))
-        keep = ("size", "n_levels", "rest_width", "layers", "latent_inputs", "in_dim", "hidden", "far_from", "mlp_madds", "material", "model_folder")
+        keep = ("size", "n_levels", "rest_width", "layers", "latent_inputs", "in_dim", "hidden", "far_from", "mlp_madds", "material", "model_folder",
+                "hidden_far", "mlp_madds_far")
+        meta = {"hidden_far": meta["hidden"], "mlp_madds_far": meta["mlp_madds"], **meta}     # data folders of P22 have one shape
         json.dump({k: meta[k] for k in keep}, open(os.path.join(dest, "meta.json"), "w"), indent=1)
         recipes.append({"label": label, "folder": label})
         material = material_tag(meta["material"])

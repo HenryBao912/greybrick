@@ -36,14 +36,16 @@ static inline float tri(float t) { return 2.0 * fabs(2.0 * (t - floor(t)) - 1.0)
 static inline REAL4 hard_gelu4(REAL4 x) { return x * clamp(x / 3.0 + 0.5, 0.0, 1.0); }
 static inline int floor_div(int a, int b) { return a >= 0 ? a / b : -((-a + b - 1) / b); }
 
-template <int SHIFT, int CH, int BITS, int LOW, int BLEND, int AT>
+// FINE (P30, v3): the first pair of levels with a finer grid, 99 for none. q = 2c, twice the cell side in texels.
+template <int SHIFT, int CH, int BITS, int LOW, int BLEND, int AT, int FINE>
 static inline void layer(int2 t, int k, texture2d<ushort> first, texture2d<uint> rest, int rest_width,
                          constant int* gsize, constant int* goff, thread float* xs) {
     int j = k >> 1;
-    int c = (k & 1) ? (1 << (SHIFT - 1)) : (1 << SHIFT);
+    int q = (k & 1) ? (1 << SHIFT) : (1 << (SHIFT + 1));
+    if (j >= FINE) q >>= 1;
     int gw = gsize[j];
-    int nx = 2 * t.x + 1 - c, ny = 2 * t.y + 1 - c;
-    int x0 = floor_div(nx, 2 * c), y0 = floor_div(ny, 2 * c);
+    int nx = 4 * t.x + 2 - q, ny = 4 * t.y + 2 - q;
+    int x0 = floor_div(nx, 2 * q), y0 = floor_div(ny, 2 * q);
     int xa = min(max(x0, 0), gw - 1), xb = min(max(x0 + 1, 0), gw - 1);
     int ya = min(max(y0, 0), gw - 1), yb = min(max(y0 + 1, 0), gw - 1);
     int2 corner[4] = { int2(xa, ya), int2(xb, ya), int2(xa, yb), int2(xb, yb) };
@@ -63,7 +65,7 @@ static inline void layer(int2 t, int k, texture2d<ushort> first, texture2d<uint>
         for (int ch = 0; ch < CH; ch++) v[i][ch] = float((code >> uint(ch * b)) & uint((1 << b) - 1)) * scale;
     }
     if (BLEND) {
-        float fx = float(nx - x0 * 2 * c) / float(2 * c), fy = float(ny - y0 * 2 * c) / float(2 * c);
+        float fx = float(nx - x0 * 2 * q) / float(2 * q), fy = float(ny - y0 * 2 * q) / float(2 * q);
         for (int ch = 0; ch < CH; ch++)
             xs[AT + ch] = (v[0][ch] * (1 - fx) + v[1][ch] * fx) * (1 - fy) + (v[2][ch] * (1 - fx) + v[3][ch] * fx) * fy;
     } else {
@@ -85,13 +87,27 @@ static inline void dense(const device REAL* w, const device REAL4* w4, int base,
     }
 }
 
+template <int A, int B, int C>
+static inline void mlp(const device REAL* w, const device REAL4* w4, thread const REAL4* x, thread REAL4* o) {
+    REAL4 h1[A / 4], h2[B / 4];
+    dense<IN, A, 1>(w, w4, 0, x, h1);
+    dense<A, B, 1>(w, w4, A * IN + A, h1, h2);
+    if (C > 0) {
+        REAL4 h3[C > 0 ? C / 4 : 1];
+        dense<B, C, 1>(w, w4, A * IN + A + B * A + B, h2, h3);
+        dense<C, 8, 0>(w, w4, A * IN + A + B * A + B + C * B + C, h3, o);
+    } else {
+        dense<B, 8, 0>(w, w4, A * IN + A + B * A + B, h2, o);
+    }
+}
+
 static Out8 decode(int2 t, int k, texture2d<ushort> f0, texture2d<uint> r0, texture2d<ushort> f1, texture2d<uint> r1,
                    constant Grids& g, const device REAL* wn, const device REAL4* wn4, const device REAL* wf, const device REAL4* wf4) {
     float xs[IN];
     for (int i = 0; i < IN; i++) xs[i] = 0.0;
-    layer<L0_SHIFT, L0_CH, L0_BITS, L0_LOW, L0_BLEND, 0>(t, k, f0, r0, g.rest_width, g.gsize0, g.goff0, xs);
+    layer<L0_SHIFT, L0_CH, L0_BITS, L0_LOW, L0_BLEND, 0, L0_FINE>(t, k, f0, r0, g.rest_width, g.gsize0, g.goff0, xs);
 #if NL > 1
-    layer<L1_SHIFT, L1_CH, L1_BITS, L1_LOW, L1_BLEND, L1_AT>(t, k, f1, r1, g.rest_width, g.gsize1, g.goff1, xs);
+    layer<L1_SHIFT, L1_CH, L1_BITS, L1_LOW, L1_BLEND, L1_AT, L1_FINE>(t, k, f1, r1, g.rest_width, g.gsize1, g.goff1, xs);
 #endif
     float period = 8.0;
     for (int s = 0; s < 3; s++) {
@@ -104,17 +120,12 @@ static Out8 decode(int2 t, int k, texture2d<ushort> f0, texture2d<uint> r0, text
     REAL4 x[IN / 4];
     for (int i = 0; i < IN / 4; i++) x[i] = REAL4(xs[4 * i], xs[4 * i + 1], xs[4 * i + 2], xs[4 * i + 3]);
     bool far = k >= FAR;
-    const device REAL* w = far ? wf : wn;
-    const device REAL4* w4 = far ? wf4 : wn4;
-    REAL4 h1[H1 / 4], h2[H2 / 4], o[2];
-    dense<IN, H1, 1>(w, w4, 0, x, h1);
-    dense<H1, H2, 1>(w, w4, H1 * IN + H1, h1, h2);
-#if H3 > 0
-    REAL4 h3[H3 / 4];
-    dense<H2, H3, 1>(w, w4, H1 * IN + H1 + H2 * H1 + H2, h2, h3);
-    dense<H3, 8, 0>(w, w4, H1 * IN + H1 + H2 * H1 + H2 + H3 * H2 + H3, h3, o);
+    REAL4 o[2];
+#if SAME_SHAPE
+    mlp<H1, H2, H3>(far ? wf : wn, far ? wf4 : wn4, x, o);
 #else
-    dense<H2, 8, 0>(w, w4, H1 * IN + H1 + H2 * H1 + H2, h2, o);
+    if (far) mlp<HF1, HF2, HF3>(wf, wf4, x, o);
+    else mlp<H1, H2, H3>(wn, wn4, x, o);
 #endif
     Out8 r;
     for (int n = 0; n < 8; n++) r.v[n] = floor(saturate(float(o[n >> 2][n & 3])) * 255.0 + 0.5) / 255.0;
@@ -271,6 +282,7 @@ public final class ChainBench {
             let dir = folder.appendingPathComponent(recipe["folder"] as! String)
             let m = try readJSON(dir.appendingPathComponent("meta.json"))
             let size = m["size"] as! Int, layers = m["layers"] as! [[String: Any]], hidden = m["hidden"] as! [Int]
+            let hiddenFar = m["hidden_far"] as? [Int] ?? hidden
             var g = [Int32](repeating: 0, count: 36)                         // the Grids struct of the shader
             g[0] = Int32(size); g[1] = Int32(m["n_levels"] as! Int); g[2] = Int32(m["rest_width"] as! Int)
             var textures: [Int: MTLTexture] = [:]
@@ -291,9 +303,13 @@ public final class ChainBench {
                                               "IN": NSNumber(value: m["in_dim"] as! Int), "LAT": NSNumber(value: m["latent_inputs"] as! Int),
                                               "NL": NSNumber(value: layers.count), "FAR": NSNumber(value: m["far_from"] as! Int),
                                               "H1": NSNumber(value: hidden[0]), "H2": NSNumber(value: hidden[1]),
-                                              "H3": NSNumber(value: hidden.count > 2 ? hidden[2] : 0)]
+                                              "H3": NSNumber(value: hidden.count > 2 ? hidden[2] : 0),
+                                              "HF1": NSNumber(value: hiddenFar[0]), "HF2": NSNumber(value: hiddenFar[1]),
+                                              "HF3": NSNumber(value: hiddenFar.count > 2 ? hiddenFar[2] : 0),
+                                              "SAME_SHAPE": NSNumber(value: hidden == hiddenFar ? 1 : 0)]
             for (i, l) in layers.enumerated() {
                 for key in ["shift", "ch", "bits", "low", "blend", "at"] { macros["L\(i)_" + key.uppercased()] = NSNumber(value: l[key] as! Int) }
+                macros["L\(i)_FINE"] = NSNumber(value: l["fine"] as? Int ?? 99)
             }
             for s in scenes(size, w, h) {
                 progress("v2 stage: \(label), \(s.name)")
@@ -304,7 +320,7 @@ public final class ChainBench {
                 let before = thermalName()
                 var rec: Record = ["method": "ours", "name": "phone_chain_\(label)_\(s.name)_\(real)", "recipe": label, "scene": s.name,
                                    "material": material, "resolution": size, "device": "Metal fragment shader, " + gpu.device.name,
-                                   "decodes_per_pixel": s.decodes, "hidden": hidden, "layers": layers.count,
+                                   "decodes_per_pixel": s.decodes, "hidden": hidden, "hidden_far": hiddenFar, "layers": layers.count,
                                    "far_from": m["far_from"] as! Int, "mlp_madds": m["mlp_madds"] as! Int,
                                    "mip": s.name == "full0" ? "level 0, one decode per texel, \(size)x\(size)" :
                                        "full chain, trilinear, every pixel at level \(s.lod), \(s.width)x\(s.height)"]
@@ -326,7 +342,8 @@ public final class ChainBench {
                                        "NL": NSNumber(value: 1), "FAR": NSNumber(value: 99), "H1": NSNumber(value: 4), "H2": NSNumber(value: 4),
                                        "H3": NSNumber(value: 0), "SCALE": NSNumber(value: 1), "LOD": NSNumber(value: 0),
                                        "L0_SHIFT": NSNumber(value: 1), "L0_CH": NSNumber(value: 1), "L0_BITS": NSNumber(value: 2),
-                                       "L0_LOW": NSNumber(value: 4), "L0_BLEND": NSNumber(value: 0), "L0_AT": NSNumber(value: 0)])
+                                       "L0_LOW": NSNumber(value: 4), "L0_BLEND": NSNumber(value: 0), "L0_AT": NSNumber(value: 0),
+                                       "L0_FINE": NSNumber(value: 99), "SAME_SHAPE": NSNumber(value: 1)])
         let targets = (gpu.texture(.rgba8Unorm, size, size, nil, 4, target: true), gpu.texture(.rgba8Unorm, size, size, nil, 4, target: true))
         let before = thermalName()
         var rec: Record = ["method": "astc_shader", "name": "phone_chain_astc_full0_hardware", "scene": "full0", "material": material,
