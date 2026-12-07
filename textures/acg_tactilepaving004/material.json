@@ -1,0 +1,29 @@
+{
+  "name": "TactilePaving004 (ambientCG, 2K, CC0). Material of the third held-out set, drawn by scripts/select_holdout3.py before any result.",
+  "source": "https://ambientcg.com/a/TactilePaving004",
+  "license": "CC0",
+  "maps": {
+    "color": {
+      "file": "TactilePaving004_2K-PNG_Color.png",
+      "channels": 3,
+      "space": "srgb"
+    },
+    "normal": {
+      "file": "TactilePaving004_2K-PNG_NormalGL.png",
+      "channels": 3,
+      "space": "linear",
+      "renormalize": true,
+      "note": "OpenGL convention. Renormalized at load, because ASTC normal mode assumes unit length."
+    },
+    "roughness": {
+      "file": "TactilePaving004_2K-PNG_Roughness.png",
+      "channels": 1,
+      "space": "linear"
+    },
+    "ao": {
+      "file": "TactilePaving004_2K-PNG_AmbientOcclusion.png",
+      "channels": 1,
+      "space": "linear"
+    }
+  }
+}

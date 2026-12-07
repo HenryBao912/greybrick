@@ -14,6 +14,9 @@ The rule, fixed with the selection file (6 Dec 2026):
 Usage, from the repo root (first: python scripts/select_holdout2.py fetch):
   p28_holdout2_baselines.py           every pick, in the order of the selection file
   p28_holdout2_baselines.py plan      which steps have their records. Runs nothing.
+Env: SET names the selection: holdout2 (the default) or holdout3 (the third set, scripts/select_holdout3.py, drawn on
+7 Dec 2026 for P31; the same rule holds for it: codec A does not run on it before its recipes and measure are fixed
+and committed, and nobody reads these records before the report of that test).
 Env: SKIP (any of "astc", "rtxntc") leaves a step out, so that two computers share the work: the Mac runs ASTC
 (SKIP=rtxntc), the PC runs RTXNTC (SKIP=astc, with NTC_CLI = the path of ntc-cli).
 Records: results/astc_layout_runs.jsonl and results/rtxntc_int8_runs.jsonl. Resumable.
@@ -26,7 +29,10 @@ import time
 from p17_bench30 import keep_awake, step
 from p20_reserves import ASTC_ENCODES, RATES, astc_layouts, rtxntc
 
-SELECTION = "textures/holdout2/selection.json"
+SET = os.environ.get("SET", "holdout2")
+if SET not in ("holdout2", "holdout3"):
+    raise SystemExit("SET must be holdout2 or holdout3")
+SELECTION = "textures/%s/selection.json" % SET
 
 
 def lines(path):
@@ -56,7 +62,7 @@ def main():
         maps = [m["file"] for m in json.load(open(manifest))["maps"].values()]
         absent = [f for f in maps if not os.path.exists(os.path.join(os.path.dirname(manifest), f))]
         if absent:
-            raise SystemExit("%s: no file %s. Run scripts/select_holdout2.py fetch." % (asset, ", ".join(absent)))
+            raise SystemExit("%s: no file %s. Run scripts/select_%s.py fetch." % (asset, ", ".join(absent), SET))
     tool = os.environ.get("NTC_CLI")
     if "rtxntc" not in skip and not tool:
         raise SystemExit("NTC_CLI is not set: give the path of ntc-cli, or leave RTXNTC out with SKIP=rtxntc")
