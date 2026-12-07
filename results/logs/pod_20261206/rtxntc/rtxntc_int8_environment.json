@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-03",
+ "what": "results/rtxntc_int8_runs.jsonl (records i0001 to i0228): each of the 228 RTXNTC runs of results/rtxntc_runs.jsonl made again, and each .ntc file scored two times through the same Vulkan path, with the FP8 weights and with the INT8 weights.",
+ "pc": "The PC of results/rtxntc_environment.json and results/bench30_environment.json; the same ntc-cli build (LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54), GPU driver 621.40.",
+ "why": "The scored decode of results/rtxntc_runs.jsonl (--vk --no-dithering) uses the FP8 weights of the file. The .ntc files of those runs were deleted after the score, so an INT8 score needed the compression again. Training is not exactly repeatable, thus each new record has the FP8 and the INT8 score of the same file.",
+ "decodes": {
+  "fp8": "ntc-cli --vk --loadCompressed FILE --saveImages ... --saveMips --imageFormat png --bcFormat none --no-dithering; the tool prints \"CoopVec [Y]\". Top-level numbers and \"mips\" of a record.",
+  "int8": "the same command with --no-coopVec; the tool prints \"CoopVec [N]\". Under \"int8\" in a record.",
+  "check": "A record is written only if both decodes ran and the tool printed Y for the first and N for the second (\"coopvec_printed\"). All 228 records have this."
+ },
+ "run": {
+  "command": ".venv\\Scripts\\python scripts/rtxntc_compare.py --tool C:/RTXNTC/bin/windows-x64/ntc-cli.exe --int8 --keep-files --materials <the first eight, then the 30 picks>",
+  "settings": "As the first runs: six rates, seed 1, 100,000 training steps, our mip chain, --gdeflate none.",
+  "first_record": "i0001 (standin_bricks at 3.75) came from the single test run with the same settings. The full run skipped it; its output is not in results/logs/rtxntc_int8_all.log.",
+  "wall_time": "86 min for the 227 other runs (06:42 to 08:08); compression 16.4 s in the median.",
+  "failures": 0,
+  "files_kept": "The .ntc files are kept in out/rtxntc_int8 (605 MB, not committed)."
+ },
+ "results_in_short": {
+  "repeat_check": "FP8 level 0 of the new run minus the old record of the same name, 228 runs: median -0.001 dB, mean -0.006 dB, median of the absolute difference 0.024 dB, largest 0.357 dB (acg_fabric081a at 1.67). The chain bpp is equal in all 228.",
+  "int8_minus_fp8_level0_same_file": "first eight (48 runs): median +0.105 dB, mean +0.133 dB, -0.020 to +0.559 dB. Benchmark (180 runs): median +0.148 dB, mean +0.162 dB, -0.358 to +0.668 dB. INT8 is lower than FP8 on 7 of 228 runs; the largest is i0182 (acg_fabric081a at 2.5, -0.358 dB).",
+  "against_the_numbers_of_ntc_cli": "ntc-cli's INT8 number minus the measured INT8 level 0: median +0.033 dB, -0.380 to +0.797 dB. Its FP8 number minus the measured FP8 level 0: median +0.019 dB, -0.017 to +0.483 dB. The measured scores are of 8-bit PNG output."
+ },
+ "notes": [
+  "The 20 CHECK lines in results/logs/rtxntc_int8_all.log compare the measured FP8 level 0 with the INT8 number of ntc-cli, as before. They are not errors.",
+  "No table uses these records yet. results/rtxntc_runs.jsonl was not changed."
+ ],
+ "script_changes": [
+  "scripts/rtxntc_compare.py: new option --int8 (a third decode with --no-coopVec; records to results/rtxntc_int8_runs.jsonl with ids i0001...; logs to results/logs/<name>_int8.log; default work folder out/rtxntc_int8). commands_for returns the fourth command. next_id and done_names take the record file as an argument.",
+  "scripts/rtxntc_compare.py: a record line is now written with newline=\"\\n\", so that it has the same line end on Windows as on the Mac. Without --int8 the runs, the scores and the record form are as before."
+ ]
+}

@@ -1,0 +1,30 @@
+start Mon Dec  7 05:42:57 UTC 2026
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+i0001 rtxntc_acg_tiles101_b1.67_seed1              chain bpp  1.805  PSNR by level: 36.49  37.92  35.95  34.67  37.86  40.19     11s  (Vulkan, no dithering)
+                                                                INT8 weights:  36.58  37.95  35.87  34.89  37.82  41.28
+i0002 rtxntc_acg_tiles101_b2.5_seed1               chain bpp  2.701  PSNR by level: 39.86  41.65  40.20  39.47  39.77  38.94      9s  (Vulkan, no dithering)
+                                                                INT8 weights:  40.34  41.71  40.08  39.96  40.06  39.71
+  CHECK: ntc-cli reports 40.44 dB for level 0, this script measures 39.86 dB
+i0003 rtxntc_acg_tiles101_b3.75_seed1              chain bpp  4.034  PSNR by level: 41.39  43.25  41.77  41.29  41.40  38.10     11s  (Vulkan, no dithering)
+                                                                INT8 weights:  42.01  43.35  42.05  41.56  42.17  38.70
+  CHECK: ntc-cli reports 42.12 dB for level 0, this script measures 41.39 dB
+i0004 rtxntc_acg_tiles101_b5_seed1                 chain bpp  5.368  PSNR by level: 42.56  44.32  43.64  42.74  42.76  41.32     13s  (Vulkan, no dithering)
+                                                                INT8 weights:  42.91  43.85  44.08  43.10  43.82  42.27
+  CHECK: ntc-cli reports 43.19 dB for level 0, this script measures 42.56 dB
+i0005 rtxntc_acg_tiles101_b6.67_seed1              chain bpp  7.128  PSNR by level: 43.20  44.39  43.48  43.04  43.15  42.87     13s  (Vulkan, no dithering)
+                                                                INT8 weights:  43.47  43.77  44.14  42.68  44.20  43.03
+i0006 rtxntc_acg_tiles101_b10_seed1                chain bpp 10.701  PSNR by level: 46.35  48.02  47.05  47.82  47.32  47.11     11s  (Vulkan, no dithering)
+                                                                INT8 weights:  46.49  48.33  47.53  48.72  48.22  48.12
+i0007 rtxntc_acg_ground042_b1.67_seed1             chain bpp  1.805  PSNR by level: 22.35  26.02  27.38  28.96  38.32  39.77     11s  (Vulkan, no dithering)
+                                                                INT8 weights:  22.42  26.17  27.46  29.02  38.69  40.80
+i0008 rtxntc_acg_ground042_b2.5_seed1              chain bpp  2.701  PSNR by level: 23.62  27.61  27.93  32.02  34.31  35.33      9s  (Vulkan, no dithering)
+                                                                INT8 weights:  23.70  27.75  28.04  32.33  34.56  35.76
+i0009 rtxntc_acg_ground042_b3.75_seed1             chain bpp  4.034  PSNR by level: 24.99  29.49  29.11  34.19  35.88  36.95     11s  (Vulkan, no dithering)
+                                                                INT8 weights:  25.05  29.54  29.15  34.36  35.40  37.24
+i0010 rtxntc_acg_ground042_b5_seed1                chain bpp  5.368  PSNR by level: 26.46  30.66  29.90  35.73  37.54  37.73     13s  (Vulkan, no dithering)
+                                                                INT8 weights:  26.59  30.58  30.02  35.89  38.08  38.12
+i0011 rtxntc_acg_ground042_b6.67_seed1             chain bpp  7.128  PSNR by level: 28.02  31.47  30.04  38.08  40.08  40.13     13s  (Vulkan, no dithering)
+                                                                INT8 weights:  28.14  31.51  30.15  38.29  40.92  40.90
+i0012 rtxntc_acg_ground042_b10_seed1               chain bpp 10.701  PSNR by level: 31.11  32.96  34.15  41.72  43.36  43.30     12s  (Vulkan, no dithering)
+                                                                INT8 weights:  31.17  33.08  34.32  42.25  44.02  43.82
+RTXNTC_EXIT 0 Mon Dec  7 05:47:15 UTC 2026

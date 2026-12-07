@@ -1,0 +1,305 @@
+-- Updating Zstandard from https://github.com/facebook/zstd.git, tag v1.5.6, into folder /root/RTXNTC/external/donut/thirdparty/zstd/x64 - please wait!
+-- ZSTD VERSION: 1.5.6
+-- CMAKE_INSTALL_PREFIX: /usr/local
+-- CMAKE_INSTALL_LIBDIR: lib
+-- ZSTD_LEGACY_SUPPORT not defined!
+-- ZSTD_MULTITHREAD_SUPPORT is enabled
+-- Including X11 support
+-- ShaderMake: downloading DXC v1.10.2605.24...
+-- ShaderMake: downloading Slang 2026.10.2...
+-- SHADERMAKE_PATH = 'ShaderMake'
+-- SHADERMAKE_FXC_PATH = ''
+-- SHADERMAKE_DXC_PATH = '/root/dxc/bin/dxc'
+-- SHADERMAKE_DXC_VK_PATH = '/root/dxc/bin/dxc'
+-- SHADERMAKE_SLANG_PATH = '/root/RTXNTC/build/_deps/slang-src/bin/slangc'
+-- Fetching Vulkan-Headers from https://github.com/KhronosGroup/Vulkan-Headers.git, tag v1.4.352
+-- LibNTC version: 0.10.1 HEAD-a8dca62
+-- NTC SDK version: main-8311b54
+-- Configuring done (1.8s)
+-- Generating done (0.1s)
+-- Build files have been written to: /root/RTXNTC/build
+[  0%] Building C object CMakeFiles/argparse.dir/external/argparse/argparse.c.o
+[  0%] Building C object external/donut/ShaderMake/ShaderMake/CMakeFiles/ShaderMake.dir/argparse.c.o
+[  0%] Building CXX object external/donut/ShaderMake/ShaderMake/CMakeFiles/ShaderMake.dir/ShaderBlob.cpp.o
+[  1%] Building CXX object external/donut/ShaderMake/CMakeFiles/ShaderMakeBlob.dir/ShaderMake/ShaderBlob.cpp.o
+[  2%] Building CXX object external/donut/ShaderMake/ShaderMake/CMakeFiles/ShaderMake.dir/ShaderMake.cpp.o
+[  2%] Building CXX object CMakeFiles/lodepng.dir/external/lodepng/lodepng.cpp.o
+[  2%] Building CXX object external/donut/thirdparty/CMakeFiles/jsoncpp_static.dir/jsoncpp-amalgam/jsoncpp.cpp.o
+[  2%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/adler32.c.o
+[  3%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/arm/cpu_features.c.o
+[  3%] Building CXX object external/donut/thirdparty/CMakeFiles/imgui.dir/imgui/imgui_tables.cpp.o
+[  4%] Building CXX object external/donut/thirdparty/CMakeFiles/imgui.dir/imgui/imgui_draw.cpp.o
+[  5%] Building CXX object external/donut/thirdparty/CMakeFiles/imgui.dir/imgui/imgui_widgets.cpp.o
+[  7%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi.dir/src/common/format-info.cpp.o
+[  8%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/common/debug.c.o
+[  8%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/context.c.o
+[  8%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/common/entropy_common.c.o
+[  8%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-allocator.cpp.o
+[  8%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-buffer.cpp.o
+[  9%] Linking C static library libargparse.a
+[ 10%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-commandlist.cpp.o
+[ 10%] Built target argparse
+[ 10%] Building CXX object external/donut/thirdparty/CMakeFiles/imgui.dir/imgui/imgui.cpp.o
+[ 11%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/common/error_private.c.o
+[ 11%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/init.c.o
+[ 11%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/common/fse_decompress.c.o
+[ 12%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/input.c.o
+[ 12%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi.dir/src/common/misc.cpp.o
+[ 12%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/crc32.c.o
+[ 12%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/common/pool.c.o
+[ 14%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/common/threading.c.o
+[ 14%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/common/xxhash.c.o
+[ 14%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/monitor.c.o
+[ 14%] Linking CXX static library libShaderMakeBlob.a
+[ 15%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/platform.c.o
+[ 15%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/deflate_compress.c.o
+[ 15%] Built target ShaderMakeBlob
+[ 16%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/common/zstd_common.c.o
+[ 17%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/deflate_decompress.c.o
+[ 17%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/gdeflate_compress.c.o
+[ 17%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/vulkan.c.o
+[ 17%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/fse_compress.c.o
+[ 18%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi.dir/src/common/state-tracking.cpp.o
+[ 20%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/window.c.o
+[ 20%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/hist.c.o
+[ 21%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/huf_compress.c.o
+[ 21%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/egl_context.c.o
+[ 21%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/osmesa_context.c.o
+[ 21%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_compress.c.o
+[ 22%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/null_init.c.o
+[ 23%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/gdeflate_decompress.c.o
+[ 23%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/null_monitor.c.o
+[ 24%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/null_window.c.o
+[ 24%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/null_joystick.c.o
+[ 24%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/posix_module.c.o
+[ 25%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/posix_time.c.o
+[ 25%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/posix_thread.c.o
+[ 27%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/x11_init.c.o
+[ 27%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/x11_monitor.c.o
+[ 27%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/x11_window.c.o
+[ 28%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_compress_literals.c.o
+[ 29%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/xkb_unicode.c.o
+[ 29%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_compress_sequences.c.o
+[ 29%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi.dir/src/common/utils.cpp.o
+[ 29%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi.dir/src/common/aftermath.cpp.o
+[ 30%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi.dir/src/validation/validation-commandlist.cpp.o
+[ 30%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/gzip_compress.c.o
+[ 30%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/gzip_decompress.c.o
+[ 30%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_compress_superblock.c.o
+[ 31%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/utils.c.o
+[ 31%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/x86/cpu_features.c.o
+[ 31%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/glx_context.c.o
+[ 32%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/zlib_compress.c.o
+[ 32%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/zlib_decompress.c.o
+[ 32%] Linking C static library liblibdeflate.a
+[ 32%] Built target libdeflate
+[ 34%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/linux_joystick.c.o
+[ 34%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/posix_poll.c.o
+[ 35%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_double_fast.c.o
+[ 35%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-compute.cpp.o
+[ 36%] Linking C static library libglfw3.a
+[ 36%] Built target glfw
+[ 37%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-constants.cpp.o
+[ 37%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-device.cpp.o
+[ 38%] Linking CXX static library liblodepng.a
+[ 40%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-graphics.cpp.o
+[ 40%] Built target lodepng
+[ 40%] Building CXX object external/donut/thirdparty/CMakeFiles/imgui.dir/imgui/imgui_demo.cpp.o
+[ 40%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi.dir/src/validation/validation-device.cpp.o
+[ 40%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-meshlets.cpp.o
+[ 40%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-queries.cpp.o
+[ 41%] Linking CXX static library libjsoncpp_static.a
+[ 41%] Built target jsoncpp_static
+[ 42%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-queue.cpp.o
+[ 42%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_fast.c.o
+[ 42%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-raytracing.cpp.o
+[ 43%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-resource-bindings.cpp.o
+[ 44%] Linking CXX static library libnvrhi.a
+[ 44%] Built target nvrhi
+[ 44%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/chunk/chunkFile.cpp.o
+[ 44%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-shader.cpp.o
+[ 44%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-staging-texture.cpp.o
+[ 45%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/chunk/chunkReader.cpp.o
+[ 45%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/chunk/chunkWriter.cpp.o
+[ 47%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_lazy.c.o
+[ 47%] Linking CXX executable ShaderMake
+[ 47%] Built target ShaderMake
+[ 47%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_ldm.c.o
+[ 48%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_opt.c.o
+[ 49%] Linking CXX static library libimgui.a
+[ 49%] Built target imgui
+Compiling shaders using default compiler: /root/dxc/bin/dxc
+( 10.0%) LibNTC SPIRV ImageDifference.hlsl {main} {}
+[ 50%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-state-tracking.cpp.o
+( 20.0%) LibNTC SPIRV DecompressINT8.hlsl {main} {}
+( 30.0%) LibNTC SPIRV CompressBC2.hlsl {main} {}
+( 40.0%) LibNTC SPIRV CompressBC6.hlsl {main} {}
+[ 50%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/json.cpp.o
+[ 51%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/log.cpp.o
+( 50.0%) LibNTC SPIRV CompressBC1.hlsl {main} {}
+[ 51%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-texture.cpp.o
+[ 52%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-upload.cpp.o
+[ 52%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/math/color.cpp.o
+[ 54%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/math/float.cpp.o
+( 60.0%) LibNTC SPIRV CompressBC4.hlsl {main} {}
+[ 54%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/math/frustum.cpp.o
+( 70.0%) LibNTC SPIRV CompressBC3.hlsl {main} {}
+Compiling shaders using default compiler: /root/dxc/bin/dxc
+(  1.0%) Donut SPIRV passes/environment_map_ps.hlsl {main} {LATLONG_TEXTURE=1}
+(  2.1%) Donut SPIRV passes/light_probe.hlsl {cubemap_gs} {}
+(  3.1%) Donut SPIRV passes/tonemapping_ps.hlsl {main} {HISTOGRAM_BINS=256 SOURCE_ARRAY=1}
+(  4.2%) Donut SPIRV passes/exposure_cs.hlsl {main} {HISTOGRAM_BINS=256 SOURCE_ARRAY=0}
+(  5.2%) Donut SPIRV passes/light_probe.hlsl {environment_brdf_ps} {}
+(  6.2%) Donut SPIRV passes/dlss_exposure_cs.hlsl {main} {}
+(  7.3%) Donut SPIRV passes/exposure_cs.hlsl {main} {HISTOGRAM_BINS=256 SOURCE_ARRAY=1}
+(  8.3%) Donut SPIRV passes/joints.hlsl {main_vs} {}
+(  9.4%) Donut SPIRV passes/tonemapping_ps.hlsl {main} {HISTOGRAM_BINS=256 SOURCE_ARRAY=0}
+( 10.4%) Donut SPIRV passes/histogram_cs.hlsl {main} {HISTOGRAM_BINS=256 SOURCE_ARRAY=1}
+( 11.5%) Donut SPIRV passes/manipulator_scan_cs.hlsl {main} {}
+( 12.5%) Donut SPIRV passes/pixel_readback_cs.hlsl {main} {INPUT_MSAA=0 TYPE=uint4}
+[ 54%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/math/matrix.cpp.o
+( 13.5%) Donut SPIRV passes/histogram_cs.hlsl {main} {HISTOGRAM_BINS=256 SOURCE_ARRAY=0}
+( 14.6%) Donut SPIRV passes/taa_cs.hlsl {main} {SAMPLE_COUNT=2 USE_CATMULL_ROM_FILTER=1}
+( 15.6%) Donut SPIRV passes/ssao_compute_cs.hlsl {main} {DIRECTIONAL_OCCLUSION=1 OCT_ENCODED_NORMALS=0}
+( 16.7%) Donut SPIRV passes/ssao_deinterleave_cs.hlsl {main} {LINEAR_DEPTH=1}
+( 17.7%) Donut SPIRV passes/environment_map_ps.hlsl {main} {LATLONG_TEXTURE=0}
+( 18.8%) Donut SPIRV passes/manipulator.hlsl {ps_main} {ELEM_LINES=1 MANIP_MODE=3 PICK_PASS=0}
+( 19.8%) Donut SPIRV passes/pixel_readback_cs.hlsl {main} {INPUT_MSAA=1 TYPE=uint4}
+( 20.8%) Donut SPIRV passes/light_probe.hlsl {diffuse_probe_ps} {}
+( 21.9%) Donut SPIRV passes/bloom_ps.hlsl {main} {}
+( 22.9%) Donut SPIRV passes/manipulator.hlsl {ps_main} {ELEM_LINES=0 MANIP_MODE=3 PICK_PASS=1}
+( 24.0%) Donut SPIRV passes/taa_cs.hlsl {main} {SAMPLE_COUNT=2 USE_CATMULL_ROM_FILTER=0}
+( 25.0%) Donut SPIRV passes/light_probe.hlsl {specular_probe_ps} {}
+( 26.0%) Donut SPIRV passes/manipulator.hlsl {ps_main} {ELEM_LINES=1 MANIP_MODE=2 PICK_PASS=1}
+( 27.1%) Donut SPIRV passes/sky_ps.hlsl {main} {}
+( 28.1%) Donut SPIRV passes/light_probe.hlsl {mip_ps} {}
+( 29.2%) Donut SPIRV passes/manipulator.hlsl {vs_main} {}
+( 30.2%) Donut SPIRV passes/ssao_deinterleave_cs.hlsl {main} {LINEAR_DEPTH=0}
+( 31.2%) Donut SPIRV passes/manipulator.hlsl {ps_main} {ELEM_LINES=0 MANIP_MODE=1 PICK_PASS=1}
+( 32.3%) Donut SPIRV passes/taa_cs.hlsl {main} {SAMPLE_COUNT=1 USE_CATMULL_ROM_FILTER=1}
+( 33.3%) Donut SPIRV passes/material_id_ps.hlsl {main} {ALPHA_TESTED=0}
+( 34.4%) Donut SPIRV passes/pixel_readback_cs.hlsl {main} {INPUT_MSAA=0 TYPE=int4}
+( 35.4%) Donut SPIRV passes/mipmapgen_cs.hlsl {main} {MODE=1}
+( 36.5%) Donut SPIRV passes/taa_cs.hlsl {main} {SAMPLE_COUNT=8 USE_CATMULL_ROM_FILTER=0}
+( 37.5%) Donut SPIRV passes/taa_cs.hlsl {main} {SAMPLE_COUNT=1 USE_CATMULL_ROM_FILTER=0}
+( 38.5%) Donut SPIRV passes/manipulator.hlsl {gs_main} {ELEM_LINES=1 MANIPULATOR_STAGE=1 MANIP_MODE=2}
+( 39.6%) Donut SPIRV passes/manipulator.hlsl {gs_main} {ELEM_LINES=0 MANIPULATOR_STAGE=1 MANIP_MODE=3}
+( 40.6%) Donut SPIRV passes/motion_vectors_ps.hlsl {main} {USE_STENCIL=0}
+( 41.7%) Donut SPIRV passes/manipulator.hlsl {gs_main} {ELEM_LINES=1 MANIPULATOR_STAGE=1 MANIP_MODE=3}
+( 42.7%) Donut SPIRV passes/taa_cs.hlsl {main} {SAMPLE_COUNT=8 USE_CATMULL_ROM_FILTER=1}
+( 43.8%) Donut SPIRV passes/manipulator.hlsl {ps_main} {ELEM_LINES=1 MANIP_MODE=1 PICK_PASS=1}
+( 44.8%) Donut SPIRV passes/pixel_readback_cs.hlsl {main} {INPUT_MSAA=0 TYPE=float4}
+( 45.8%) Donut SPIRV passes/material_id_ps.hlsl {main} {ALPHA_TESTED=1}
+( 46.9%) Donut SPIRV passes/ssao_blur_cs.hlsl {main} {DIRECTIONAL_OCCLUSION=1}
+( 47.9%) Donut SPIRV passes/motion_vectors_ps.hlsl {main} {USE_STENCIL=1}
+( 49.0%) Donut SPIRV passes/manipulator.hlsl {ps_main} {ELEM_LINES=0 MANIP_MODE=2 PICK_PASS=1}
+( 50.0%) Donut SPIRV passes/mipmapgen_cs.hlsl {main} {MODE=2}
+( 51.0%) Donut SPIRV passes/manipulator.hlsl {gs_main} {ELEM_LINES=0 MANIPULATOR_STAGE=1 MANIP_MODE=2}
+( 52.1%) Donut SPIRV passes/taa_cs.hlsl {main} {SAMPLE_COUNT=4 USE_CATMULL_ROM_FILTER=0}
+( 53.1%) Donut SPIRV passes/mipmapgen_cs.hlsl {main} {MODE=0}
+( 54.2%) Donut SPIRV passes/ssao_blur_cs.hlsl {main} {DIRECTIONAL_OCCLUSION=0}
+( 55.2%) Donut SPIRV passes/manipulator.hlsl {ps_main} {ELEM_LINES=1 MANIP_MODE=1 PICK_PASS=0}
+( 56.2%) Donut SPIRV passes/manipulator.hlsl {ps_main} {ELEM_LINES=1 MANIP_MODE=2 PICK_PASS=0}
+( 57.3%) Donut SPIRV passes/ssao_compute_cs.hlsl {main} {DIRECTIONAL_OCCLUSION=0 OCT_ENCODED_NORMALS=0}
+( 58.3%) Donut SPIRV passes/manipulator.hlsl {ps_main} {ELEM_LINES=0 MANIP_MODE=1 PICK_PASS=0}
+( 59.4%) Donut SPIRV passes/ssao_compute_cs.hlsl {main} {DIRECTIONAL_OCCLUSION=1 OCT_ENCODED_NORMALS=1}
+( 60.4%) Donut SPIRV passes/manipulator.hlsl {ps_main} {ELEM_LINES=0 MANIP_MODE=2 PICK_PASS=0}
+( 61.5%) Donut SPIRV passes/gbuffer_vs.hlsl {buffer_loads} {MOTION_VECTORS=1}
+( 62.5%) Donut SPIRV passes/manipulator.hlsl {gs_main} {ELEM_LINES=0 MANIPULATOR_STAGE=1 MANIP_MODE=1}
+( 63.5%) Donut SPIRV passes/manipulator.hlsl {ps_main} {ELEM_LINES=1 MANIP_MODE=3 PICK_PASS=1}
+( 64.6%) Donut SPIRV passes/pixel_readback_cs.hlsl {main} {INPUT_MSAA=1 TYPE=int4}
+( 65.6%) Donut SPIRV passes/pixel_readback_cs.hlsl {main} {INPUT_MSAA=1 TYPE=float4}
+( 66.7%) Donut SPIRV passes/cubemap_gs.hlsl {main} {}
+( 67.7%) Donut SPIRV passes/gbuffer_vs.hlsl {input_assembler} {MOTION_VECTORS=1}
+( 68.8%) Donut SPIRV passes/mipmapgen_cs.hlsl {main} {MODE=3}
+( 69.8%) Donut SPIRV passes/manipulator.hlsl {gs_main} {ELEM_LINES=1 MANIPULATOR_STAGE=1 MANIP_MODE=1}
+( 70.8%) Donut SPIRV passes/gbuffer_vs.hlsl {input_assembler} {MOTION_VECTORS=0}
+( 71.9%) Donut SPIRV sharpen_ps.hlsl {main} {TEXTURE_ARRAY=0}
+( 72.9%) Donut SPIRV passes/gbuffer_ps.hlsl {main} {ALPHA_TESTED=0 MOTION_VECTORS=1}
+( 74.0%) Donut SPIRV blit_ps.hlsl {main} {TEXTURE_ARRAY=0}
+( 75.0%) Donut SPIRV imgui_pixel.hlsl {main} {}
+( 76.0%) Donut SPIRV passes/depth_vs.hlsl {buffer_loads} {}
+( 77.1%) Donut SPIRV passes/joints.hlsl {main_ps} {}
+( 78.1%) Donut SPIRV imgui_vertex.hlsl {main} {}
+( 79.2%) Donut SPIRV fullscreen_vs.hlsl {main} {QUAD_Z=0}
+( 80.2%) Donut SPIRV passes/taa_cs.hlsl {main} {SAMPLE_COUNT=4 USE_CATMULL_ROM_FILTER=1}
+( 81.2%) Donut SPIRV passes/manipulator.hlsl {ps_main} {ELEM_LINES=0 MANIP_MODE=3 PICK_PASS=0}
+( 82.3%) Donut SPIRV passes/forward_vs.hlsl {buffer_loads} {}
+( 83.3%) Donut SPIRV passes/ssao_compute_cs.hlsl {main} {DIRECTIONAL_OCCLUSION=0 OCT_ENCODED_NORMALS=1}
+( 84.4%) Donut SPIRV passes/forward_vs.hlsl {input_assembler} {}
+( 85.4%) Donut SPIRV blit_ps.hlsl {main} {TEXTURE_ARRAY=1}
+( 86.5%) Donut SPIRV ies_profile_cs.hlsl {main} {}
+( 87.5%) Donut SPIRV sharpen_ps.hlsl {main} {TEXTURE_ARRAY=1}
+( 88.5%) Donut SPIRV rect_vs.hlsl {main} {}
+( 89.6%) Donut SPIRV fullscreen_vs.hlsl {main} {QUAD_Z=1}
+( 90.6%) Donut SPIRV passes/depth_vs.hlsl {input_assembler} {}
+( 91.7%) Donut SPIRV passes/gbuffer_vs.hlsl {buffer_loads} {MOTION_VECTORS=0}
+( 92.7%) Donut SPIRV passes/gbuffer_ps.hlsl {main} {ALPHA_TESTED=1 MOTION_VECTORS=1}
+( 93.8%) Donut SPIRV skinning_cs.hlsl {main} {}
+( 94.8%) Donut SPIRV passes/gbuffer_ps.hlsl {main} {ALPHA_TESTED=1 MOTION_VECTORS=0}
+( 95.8%) Donut SPIRV passes/depth_ps.hlsl {main} {}
+( 96.9%) Donut SPIRV passes/deferred_lighting_cs.hlsl {main} {}
+[ 55%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/math/vector.cpp.o
+[ 55%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstdmt_compress.c.o
+( 97.9%) Donut SPIRV passes/gbuffer_ps.hlsl {main} {ALPHA_TESTED=0 MOTION_VECTORS=0}
+( 99.0%) Donut SPIRV passes/forward_ps.hlsl {main} {TRANSMISSIVE_MATERIAL=0}
+(100.0%) Donut SPIRV passes/forward_ps.hlsl {main} {TRANSMISSIVE_MATERIAL=1}
+[ 55%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/string_utils.cpp.o
+96 task(s) completed successfully (elapsed time 2458.10 ms)
+[ 55%] Built target donut_shaders
+[ 55%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/decompress/huf_decompress.c.o
+[ 56%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/decompress/zstd_ddict.c.o
+[ 57%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/vfs/TarFile.cpp.o
+[ 57%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/decompress/zstd_decompress.c.o
+[ 58%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/decompress/zstd_decompress_block.c.o
+[ 58%] Building ASM object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/decompress/huf_decompress_amd64.S.o
+[ 58%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/dictBuilder/cover.c.o
+[ 60%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/dictBuilder/divsufsort.c.o
+[ 60%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/dictBuilder/fastcover.c.o
+( 80.0%) LibNTC SPIRV CompressBC5.hlsl {main} {}
+[ 61%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/dictBuilder/zdict.c.o
+[ 61%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/vfs/VFS.cpp.o
+( 90.0%) LibNTC SPIRV CompressBC7.hlsl {main} {USE_MODE_BUFFER=1}
+[ 62%] Linking CXX static library libdonut_core.a
+[ 62%] Built target donut_core
+[ 62%] Linking CXX static library libnvrhi_vk.a
+[ 62%] Built target nvrhi_vk
+[ 62%] Linking C static library libzstd.a
+[ 62%] Built target libzstd_static
+[ 63%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/BindingCache.cpp.o
+[ 63%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/CommonRenderPasses.cpp.o
+[ 63%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/AudioCache.cpp.o
+[ 64%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/MaterialBindingCache.cpp.o
+[ 64%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/AudioEngine.cpp.o
+[ 64%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/KeyframeAnimation.cpp.o
+[ 65%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/DescriptorTableManager.cpp.o
+[ 65%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/DDSFile.cpp.o
+[ 67%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/ConsoleInterpreter.cpp.o
+[ 67%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/FramebufferFactory.cpp.o
+[ 67%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/ConsoleObjects.cpp.o
+[ 67%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/IesProfile.cpp.o
+[ 68%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/GltfImporter.cpp.o
+[ 68%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/Material.cpp.o
+[ 69%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/KTX2File.cpp.o
+[ 69%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/MemoryStats.cpp.o
+[ 70%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/Scene.cpp.o
+[ 70%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/SceneGraph.cpp.o
+[ 70%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/SceneTypes.cpp.o
+[ 71%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/ShaderFactory.cpp.o
+[ 71%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/TextureCache.cpp.o
+[ 72%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/ThreadPool.cpp.o
+[ 72%] Building CXX object external/donut/CMakeFiles/donut_engine.dir/src/engine/View.cpp.o
+[ 72%] Building C object external/donut/CMakeFiles/donut_engine.dir/src/engine/stb_impl.c.o
+(100.0%) LibNTC SPIRV CompressBC7.hlsl {main} {USE_MODE_BUFFER=0}
+10 task(s) completed successfully (elapsed time 23905.21 ms)
+ERROR: Can't find include file 'dx/linalg.h', included in:
+	/root/RTXNTC/libraries/RTXNTC-Library/include/libntc/shaders/InferenceCoopVec.hlsli
+	/root/RTXNTC/libraries/RTXNTC-Library/src/shaders/DecompressCoopVecFP8.slang
+gmake[3]: *** [libraries/RTXNTC-Library/src/CMakeFiles/libntc-shaders.dir/build.make:74: libntc-shaders] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:966: libraries/RTXNTC-Library/src/CMakeFiles/libntc-shaders.dir/all] Error 2
+gmake[2]: *** Waiting for unfinished jobs....
+[ 74%] Linking CXX static library libdonut_engine.a
+[ 74%] Built target donut_engine
+gmake[1]: *** [CMakeFiles/Makefile2:1048: tools/cli/CMakeFiles/ntc-cli.dir/rule] Error 2
+gmake: *** [Makefile:455: ntc-cli] Error 2
+BUILD_EXIT 2

@@ -1,0 +1,261 @@
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Updating Zstandard from https://github.com/facebook/zstd.git, tag v1.5.6, into folder /root/RTXNTC/external/donut/thirdparty/zstd/x64 - please wait!
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/cc
+-- ZSTD VERSION: 1.5.6
+-- Performing Test C_FLAG_WALL
+-- Performing Test C_FLAG_WALL - Success
+-- Performing Test CXX_FLAG_WALL
+-- Performing Test CXX_FLAG_WALL - Success
+-- Performing Test C_FLAG_WEXTRA
+-- Performing Test C_FLAG_WEXTRA - Success
+-- Performing Test CXX_FLAG_WEXTRA
+-- Performing Test CXX_FLAG_WEXTRA - Success
+-- Performing Test C_FLAG_WUNDEF
+-- Performing Test C_FLAG_WUNDEF - Success
+-- Performing Test CXX_FLAG_WUNDEF
+-- Performing Test CXX_FLAG_WUNDEF - Success
+-- Performing Test C_FLAG_WSHADOW
+-- Performing Test C_FLAG_WSHADOW - Success
+-- Performing Test CXX_FLAG_WSHADOW
+-- Performing Test CXX_FLAG_WSHADOW - Success
+-- Performing Test C_FLAG_WCAST_ALIGN
+-- Performing Test C_FLAG_WCAST_ALIGN - Success
+-- Performing Test CXX_FLAG_WCAST_ALIGN
+-- Performing Test CXX_FLAG_WCAST_ALIGN - Success
+-- Performing Test C_FLAG_WCAST_QUAL
+-- Performing Test C_FLAG_WCAST_QUAL - Success
+-- Performing Test CXX_FLAG_WCAST_QUAL
+-- Performing Test CXX_FLAG_WCAST_QUAL - Success
+-- Performing Test C_FLAG_WSTRICT_PROTOTYPES
+-- Performing Test C_FLAG_WSTRICT_PROTOTYPES - Success
+-- Performing Test LD_FLAG_Z_NOEXECSTACK
+-- Performing Test LD_FLAG_Z_NOEXECSTACK - Success
+-- Performing Test C_FLAG_QUNUSED_ARGUMENTS
+-- Performing Test C_FLAG_QUNUSED_ARGUMENTS - Failed
+-- Performing Test CXX_FLAG_QUNUSED_ARGUMENTS
+-- Performing Test CXX_FLAG_QUNUSED_ARGUMENTS - Failed
+-- Performing Test C_FLAG_WA_NOEXECSTACK
+-- Performing Test C_FLAG_WA_NOEXECSTACK - Success
+-- Performing Test CXX_FLAG_WA_NOEXECSTACK
+-- Performing Test CXX_FLAG_WA_NOEXECSTACK - Success
+-- CMAKE_INSTALL_PREFIX: /usr/local
+-- CMAKE_INSTALL_LIBDIR: lib
+-- ZSTD_LEGACY_SUPPORT not defined!
+-- ZSTD_MULTITHREAD_SUPPORT is enabled
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Including X11 support
+-- Found X11: /usr/include   
+-- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so
+-- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so - found
+-- Looking for gethostbyname
+-- Looking for gethostbyname - found
+-- Looking for connect
+-- Looking for connect - found
+-- Looking for remove
+-- Looking for remove - found
+-- Looking for shmat
+-- Looking for shmat - found
+-- ShaderMake: downloading DXC v1.10.2605.24...
+-- ShaderMake: downloading Slang 2026.10.2...
+-- SHADERMAKE_PATH = 'ShaderMake'
+-- SHADERMAKE_FXC_PATH = ''
+-- SHADERMAKE_DXC_PATH = '/root/dxc/bin/dxc'
+-- SHADERMAKE_DXC_VK_PATH = '/root/dxc/bin/dxc'
+-- SHADERMAKE_SLANG_PATH = '/root/RTXNTC/build/_deps/slang-src/bin/slangc'
+-- Fetching Vulkan-Headers from https://github.com/KhronosGroup/Vulkan-Headers.git, tag v1.4.352
+-- The CUDA compiler identification is NVIDIA 13.2.86
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /usr/local/cuda/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- LibNTC version: 0.10.1 HEAD-a8dca62
+-- Found CUDAToolkit: /usr/local/cuda/targets/x86_64-linux/include (found version "13.2.86") 
+-- NTC SDK version: main-8311b54
+-- Configuring done (29.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /root/RTXNTC/build
+[  0%] Building CXX object external/donut/thirdparty/CMakeFiles/jsoncpp_static.dir/jsoncpp-amalgam/jsoncpp.cpp.o
+[  0%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/common/entropy_common.c.o
+[  0%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/context.c.o
+[  0%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/init.c.o
+[  0%] Building C object external/donut/ShaderMake/ShaderMake/CMakeFiles/ShaderMake.dir/argparse.c.o
+[  2%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi.dir/src/common/format-info.cpp.o
+[  2%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/adler32.c.o
+[  2%] Building CXX object external/donut/ShaderMake/CMakeFiles/ShaderMakeBlob.dir/ShaderMake/ShaderBlob.cpp.o
+[  2%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-allocator.cpp.o
+[  3%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-commandlist.cpp.o
+[  5%] Building CXX object external/donut/thirdparty/CMakeFiles/imgui.dir/imgui/imgui_draw.cpp.o
+[  5%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/arm/cpu_features.c.o
+[  5%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-buffer.cpp.o
+[  5%] Building CXX object CMakeFiles/lodepng.dir/external/lodepng/lodepng.cpp.o
+[  7%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/common/debug.c.o
+[  7%] Building C object CMakeFiles/argparse.dir/external/argparse/argparse.c.o
+[  7%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-compute.cpp.o
+[  7%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/crc32.c.o
+[  7%] Building CXX object external/donut/ShaderMake/ShaderMake/CMakeFiles/ShaderMake.dir/ShaderBlob.cpp.o
+[  8%] Linking C static library libargparse.a
+[  9%] Building CXX object external/donut/ShaderMake/ShaderMake/CMakeFiles/ShaderMake.dir/ShaderMake.cpp.o
+[ 10%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/common/error_private.c.o
+[ 11%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/input.c.o
+[ 11%] Built target argparse
+[ 11%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/common/fse_decompress.c.o
+[ 12%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-constants.cpp.o
+[ 12%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi.dir/src/common/misc.cpp.o
+[ 14%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi.dir/src/common/state-tracking.cpp.o
+[ 14%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/common/pool.c.o
+[ 14%] Linking CXX static library libShaderMakeBlob.a
+[ 14%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/deflate_compress.c.o
+[ 15%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/common/threading.c.o
+[ 15%] Built target ShaderMakeBlob
+[ 16%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/deflate_decompress.c.o
+[ 16%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/common/xxhash.c.o
+[ 16%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/monitor.c.o
+[ 17%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/common/zstd_common.c.o
+[ 18%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/platform.c.o
+[ 18%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/fse_compress.c.o
+[ 18%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/hist.c.o
+[ 18%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/vulkan.c.o
+[ 18%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/gdeflate_compress.c.o
+[ 20%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/window.c.o
+[ 21%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/gdeflate_decompress.c.o
+[ 22%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/huf_compress.c.o
+[ 22%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-device.cpp.o
+[ 22%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/egl_context.c.o
+[ 22%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/osmesa_context.c.o
+[ 23%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/null_init.c.o
+[ 23%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi.dir/src/common/utils.cpp.o
+[ 23%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/null_monitor.c.o
+[ 23%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/gzip_compress.c.o
+[ 23%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi.dir/src/common/aftermath.cpp.o
+[ 24%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/null_window.c.o
+[ 24%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/null_joystick.c.o
+[ 24%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/posix_module.c.o
+[ 24%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_compress.c.o
+[ 25%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi.dir/src/validation/validation-commandlist.cpp.o
+[ 27%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/posix_time.c.o
+[ 27%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/posix_thread.c.o
+[ 27%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/gzip_decompress.c.o
+[ 28%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/utils.c.o
+[ 29%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/x11_init.c.o
+[ 29%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/x86/cpu_features.c.o
+[ 30%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/zlib_compress.c.o
+[ 30%] Building C object libraries/RTXNTC-Library/CMakeFiles/libdeflate.dir/external/libdeflate/lib/zlib_decompress.c.o
+[ 30%] Linking C static library liblibdeflate.a
+[ 30%] Built target libdeflate
+[ 30%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/x11_monitor.c.o
+[ 30%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi.dir/src/validation/validation-device.cpp.o
+[ 30%] Building CXX object external/donut/thirdparty/CMakeFiles/imgui.dir/imgui/imgui_tables.cpp.o
+[ 31%] Linking CXX static library libjsoncpp_static.a
+[ 31%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/x11_window.c.o
+[ 31%] Built target jsoncpp_static
+[ 32%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/xkb_unicode.c.o
+[ 32%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/glx_context.c.o
+[ 32%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/chunk/chunkFile.cpp.o
+[ 34%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/chunk/chunkReader.cpp.o
+[ 35%] Linking CXX static library liblodepng.a
+[ 35%] Built target lodepng
+[ 35%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/chunk/chunkWriter.cpp.o
+[ 36%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/linux_joystick.c.o
+[ 36%] Building C object external/donut/thirdparty/glfw/src/CMakeFiles/glfw.dir/posix_poll.c.o
+[ 37%] Building CXX object external/donut/thirdparty/CMakeFiles/imgui.dir/imgui/imgui_widgets.cpp.o
+[ 38%] Linking C static library libglfw3.a
+[ 40%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_compress_literals.c.o
+[ 40%] Built target glfw
+[ 40%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_compress_sequences.c.o
+[ 40%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_compress_superblock.c.o
+[ 41%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-graphics.cpp.o
+[ 41%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-meshlets.cpp.o
+[ 41%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-queries.cpp.o
+[ 42%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-queue.cpp.o
+[ 43%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_double_fast.c.o
+[ 43%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_fast.c.o
+[ 43%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-raytracing.cpp.o
+[ 43%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/json.cpp.o
+[ 43%] Linking CXX executable ShaderMake
+[ 43%] Built target ShaderMake
+[ 44%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/log.cpp.o
+[ 44%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/math/color.cpp.o
+[ 45%] Linking CXX static library libnvrhi.a
+[ 45%] Built target nvrhi
+Compiling shaders using default compiler: /root/dxc/bin/dxc
+[ 45%] Building CXX object external/donut/thirdparty/CMakeFiles/imgui.dir/imgui/imgui.cpp.o
+( 10.0%) LibNTC SPIRV ImageDifference.hlsl {main} {}
+[ 47%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/math/float.cpp.o
+( 20.0%) LibNTC SPIRV CompressBC6.hlsl {main} {}
+( 30.0%) LibNTC SPIRV DecompressINT8.hlsl {main} {}
+( 40.0%) LibNTC SPIRV CompressBC2.hlsl {main} {}
+[ 47%] Building CXX object external/donut/CMakeFiles/donut_core.dir/src/core/math/frustum.cpp.o
+[ 48%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-resource-bindings.cpp.o
+In file included from /usr/lib/gcc/x86_64-linux-gnu/13/include/immintrin.h:111,
+                 from /root/RTXNTC/external/donut/src/core/math/float.cpp:33:
+/usr/lib/gcc/x86_64-linux-gnu/13/include/f16cintrin.h: In function ‘donut::math::float16_t donut::math::Float32ToFloat16(float)’:
+/usr/lib/gcc/x86_64-linux-gnu/13/include/f16cintrin.h:67:1: error: inlining failed in call to ‘always_inline’ ‘__m128i _mm_cvtps_ph(__m128, int)’: target specific option mismatch
+   67 | _mm_cvtps_ph (__m128 __A, const int __I)
+      | ^~~~~~~~~~~~
+/root/RTXNTC/external/donut/src/core/math/float.cpp:417:37: note: called from here
+  417 |             __m128i b = _mm_cvtps_ph(a, _MM_FROUND_TO_NEAREST_INT);
+      |                         ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/13/include/f16cintrin.h:67:1: error: inlining failed in call to ‘always_inline’ ‘__m128i _mm_cvtps_ph(__m128, int)’: target specific option mismatch
+   67 | _mm_cvtps_ph (__m128 __A, const int __I)
+      | ^~~~~~~~~~~~
+/root/RTXNTC/external/donut/src/core/math/float.cpp:417:37: note: called from here
+  417 |             __m128i b = _mm_cvtps_ph(a, _MM_FROUND_TO_NEAREST_INT);
+      |                         ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+gmake[3]: *** [external/donut/CMakeFiles/donut_core.dir/build.make:160: external/donut/CMakeFiles/donut_core.dir/src/core/math/float.cpp.o] Error 1
+gmake[3]: *** Waiting for unfinished jobs....
+[ 48%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-shader.cpp.o
+( 50.0%) LibNTC SPIRV CompressBC1.hlsl {main} {}
+gmake[2]: *** [CMakeFiles/Makefile2:476: external/donut/CMakeFiles/donut_core.dir/all] Error 2
+gmake[2]: *** Waiting for unfinished jobs....
+[ 48%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-staging-texture.cpp.o
+[ 49%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-state-tracking.cpp.o
+[ 50%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_lazy.c.o
+[ 50%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-texture.cpp.o
+( 60.0%) LibNTC SPIRV CompressBC4.hlsl {main} {}
+[ 51%] Building CXX object external/donut/nvrhi/CMakeFiles/nvrhi_vk.dir/src/vulkan/vulkan-upload.cpp.o
+( 70.0%) LibNTC SPIRV CompressBC3.hlsl {main} {}
+[ 51%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_ldm.c.o
+[ 52%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstd_opt.c.o
+[ 52%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/compress/zstdmt_compress.c.o
+( 80.0%) LibNTC SPIRV CompressBC5.hlsl {main} {}
+[ 52%] Building CXX object external/donut/thirdparty/CMakeFiles/imgui.dir/imgui/imgui_demo.cpp.o
+[ 52%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/decompress/huf_decompress.c.o
+[ 54%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/decompress/zstd_ddict.c.o
+[ 54%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/decompress/zstd_decompress.c.o
+[ 55%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/decompress/zstd_decompress_block.c.o
+[ 55%] Building ASM object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/decompress/huf_decompress_amd64.S.o
+[ 55%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/dictBuilder/cover.c.o
+[ 56%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/dictBuilder/divsufsort.c.o
+[ 56%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/dictBuilder/fastcover.c.o
+[ 57%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/__/lib/dictBuilder/zdict.c.o
+( 90.0%) LibNTC SPIRV CompressBC7.hlsl {main} {USE_MODE_BUFFER=1}
+[ 58%] Linking CXX static library libimgui.a
+[ 58%] Built target imgui
+[ 58%] Linking CXX static library libnvrhi_vk.a
+[ 58%] Built target nvrhi_vk
+(100.0%) LibNTC SPIRV CompressBC7.hlsl {main} {USE_MODE_BUFFER=0}
+[ 58%] Linking C static library libzstd.a
+[ 58%] Built target libzstd_static
+10 task(s) completed successfully (elapsed time 23090.44 ms)
+Compiling shaders using default compiler: /root/RTXNTC/build/_deps/slang-src/bin/slangc
+(100.0%) LibNTC SPIRV DecompressCoopVecFP8.slang {main} {}
+1 task(s) completed successfully (elapsed time 850.22 ms)
+[ 58%] Built target libntc-shaders
+gmake[1]: *** [CMakeFiles/Makefile2:1048: tools/cli/CMakeFiles/ntc-cli.dir/rule] Error 2
+gmake: *** [Makefile:455: ntc-cli] Error 2
+BUILD_EXIT 2

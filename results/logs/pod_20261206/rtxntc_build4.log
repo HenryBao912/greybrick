@@ -1,0 +1,126 @@
+[  1%] Built target lodepng
+[  4%] Built target imgui
+[  9%] Built target ShaderMakeBlob
+[ 11%] Built target libdeflate
+[ 12%] Built target jsoncpp_static
+[ 14%] Built target argparse
+[ 15%] Built target ShaderMake
+[ 20%] Built target nvrhi
+[ 41%] Built target libzstd_static
+[ 47%] Built target glfw
+[ 55%] Built target nvrhi_vk
+Compiling shaders using default compiler: /root/RTXNTC/build/_deps/slang-src/bin/slangc
+[ 62%] Built target donut_core
+[ 62%] Built target donut_shaders
+[ 74%] Built target donut_engine
+[ 74%] Building CXX object external/donut/CMakeFiles/donut_app.dir/src/app/Camera.cpp.o
+[ 75%] Building CXX object external/donut/CMakeFiles/donut_app.dir/src/app/DeviceManager.cpp.o
+[ 76%] Building CXX object external/donut/CMakeFiles/donut_app.dir/src/app/imgui_nvrhi.cpp.o
+[ 76%] Building CXX object external/donut/CMakeFiles/donut_app.dir/src/app/vulkan/DeviceManager_VK.cpp.o
+[ 76%] Building CXX object external/donut/CMakeFiles/donut_app.dir/src/app/ApplicationBase.cpp.o
+[ 76%] Building CXX object external/donut/CMakeFiles/donut_app.dir/src/app/imgui_console.cpp.o
+[ 76%] Building CXX object external/donut/CMakeFiles/donut_app.dir/src/app/MediaFileSystem.cpp.o
+[ 77%] Building CXX object external/donut/CMakeFiles/donut_app.dir/src/app/UserInterfaceUtils.cpp.o
+[ 77%] Building CXX object external/donut/CMakeFiles/donut_app.dir/src/app/imgui_renderer.cpp.o
+(100.0%) LibNTC SPIRV DecompressCoopVecFP8.slang {main} {}
+1 task(s) completed successfully (elapsed time 885.69 ms)
+[ 77%] Built target libntc-shaders
+[ 77%] Building CUDA object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/Optimizer.cu.o
+[ 78%] Building CUDA object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/Quantizer.cu.o
+[ 78%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/CudaDeviceGuard.cpp.o
+[ 78%] Building CUDA object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/ImageProcessing.cu.o
+[ 80%] Building CUDA object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/CudaRandomGen.cu.o
+[ 80%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/FeatureGridHost.cpp.o
+[ 81%] Building CUDA object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/Inference.cu.o
+[ 82%] Building CUDA object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/Regression.cu.o
+[ 82%] Building CUDA object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/RegressionFast.cu.o
+[ 83%] Building CUDA object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/RegressionStable.cu.o
+[ 83%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/SharedTexture.cpp.o
+[ 83%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/TextureSet.cpp.o
+[ 84%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/AdaptiveCompressionSession.cpp.o
+[ 84%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/BinaryChunkBuilder.cpp.o
+[ 85%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/Context.cpp.o
+[ 85%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/CoopVecWeightConverter.cpp.o
+[ 85%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/Errors.cpp.o
+[ 87%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/FeatureGridMath.cpp.o
+[ 87%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/GDeflate.cpp.o
+[ 88%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/GraphicsResources.cpp.o
+[ 88%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/JsonFileFormat.cpp.o
+[ 89%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/JsonSerialization.cpp.o
+[ 89%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/PublicFunctions.cpp.o
+[ 89%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/Stream.cpp.o
+[ 90%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/TextureMetadata.cpp.o
+[ 90%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/TextureSetMetadata.cpp.o
+[ 91%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/ThreadPool.cpp.o
+[ 91%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/WeightLayout.cpp.o
+[ 91%] Building CXX object libraries/RTXNTC-Library/src/CMakeFiles/libntc.dir/Shaders.cpp.o
+[ 92%] Linking CXX static library libdonut_app.a
+[ 92%] Built target donut_app
+[ 94%] Linking CUDA device code CMakeFiles/libntc.dir/cmake_device_link.o
+[ 94%] Linking CXX shared library /root/RTXNTC/bin/linux-x64/libntc.so
+[ 94%] Built target libntc
+[ 96%] Building CXX object libraries/ntc-utils/CMakeFiles/ntc-utils.dir/src/Misc.cpp.o
+[ 96%] Building CXX object libraries/ntc-utils/CMakeFiles/ntc-utils.dir/src/GraphicsImageDifferencePass.cpp.o
+[ 96%] Building CXX object libraries/ntc-utils/CMakeFiles/ntc-utils.dir/src/Semantics.cpp.o
+[ 96%] Building CXX object libraries/ntc-utils/CMakeFiles/ntc-utils.dir/src/BufferLoading.cpp.o
+[ 96%] Building CXX object libraries/ntc-utils/CMakeFiles/ntc-utils.dir/src/GraphicsDecompressionPass.cpp.o
+[ 96%] Building CXX object libraries/ntc-utils/CMakeFiles/ntc-utils.dir/src/DeviceUtils.cpp.o
+[ 97%] Building CXX object libraries/ntc-utils/CMakeFiles/ntc-utils.dir/src/GraphicsBlockCompressionPass.cpp.o
+[ 97%] Building CXX object libraries/ntc-utils/CMakeFiles/ntc-utils.dir/src/Manifest.cpp.o
+[ 97%] Linking CXX static library libntc-utils.a
+[ 97%] Built target ntc-utils
+[ 97%] Building CXX object tools/cli/CMakeFiles/ntc-cli.dir/NtcCommandLine.cpp.o
+[ 98%] Building CXX object tools/cli/CMakeFiles/ntc-cli.dir/GraphicsPasses.cpp.o
+[ 98%] Building CXX object tools/cli/CMakeFiles/ntc-cli.dir/Utils.cpp.o
+/root/RTXNTC/tools/cli/GraphicsPasses.cpp: In function ‘bool SaveGraphicsStagingTextures(ntc::ITextureSetMetadata*, nvrhi::IDevice*, const char*, ImageContainer, bool, const GraphicsResourcesForTextureSet&)’:
+/root/RTXNTC/tools/cli/GraphicsPasses.cpp:462:52: warning: ‘%02d’ directive output may be truncated writing between 2 and 10 bytes into a region of size 7 [-Wformat-truncation=]
+  462 |                 snprintf(mipStr, sizeof(mipStr), ".%02d", mipLevel);
+      |                                                    ^~~~
+/root/RTXNTC/tools/cli/GraphicsPasses.cpp:462:50: note: directive argument in the range [1, 2147483646]
+  462 |                 snprintf(mipStr, sizeof(mipStr), ".%02d", mipLevel);
+      |                                                  ^~~~~~~
+In file included from /usr/include/stdio.h:980,
+                 from /usr/include/c++/13/cstdio:42,
+                 from /usr/include/c++/13/ext/string_conversions.h:45,
+                 from /usr/include/c++/13/bits/basic_string.h:4109,
+                 from /usr/include/c++/13/string:54,
+                 from /root/RTXNTC/external/donut/nvrhi/include/nvrhi/nvrhi.h:34,
+                 from /root/RTXNTC/tools/cli/GraphicsPasses.h:15,
+                 from /root/RTXNTC/tools/cli/GraphicsPasses.cpp:13:
+In function ‘int snprintf(char*, size_t, const char*, ...)’,
+    inlined from ‘bool SaveGraphicsStagingTextures(ntc::ITextureSetMetadata*, nvrhi::IDevice*, const char*, ImageContainer, bool, const GraphicsResourcesForTextureSet&)’ at /root/RTXNTC/tools/cli/GraphicsPasses.cpp:462:25:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:35: note: ‘__builtin___snprintf_chk’ output between 4 and 12 bytes into a destination of size 8
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/root/RTXNTC/tools/cli/NtcCommandLine.cpp: In function ‘bool SaveImagesFromTextureSet(ntc::IContext*, ntc::ITextureSet*)’:
+/root/RTXNTC/tools/cli/NtcCommandLine.cpp:608:52: warning: ‘%02d’ directive output may be truncated writing between 2 and 10 bytes into a region of size 7 [-Wformat-truncation=]
+  608 |                 snprintf(mipStr, sizeof(mipStr), ".%02d", mip);
+      |                                                    ^~~~
+/root/RTXNTC/tools/cli/NtcCommandLine.cpp:608:50: note: directive argument in the range [1, 2147483646]
+  608 |                 snprintf(mipStr, sizeof(mipStr), ".%02d", mip);
+      |                                                  ^~~~~~~
+In file included from /usr/include/stdio.h:980,
+                 from /usr/include/c++/13/cstdio:42,
+                 from /usr/include/c++/13/ext/string_conversions.h:45,
+                 from /usr/include/c++/13/bits/basic_string.h:4109,
+                 from /usr/include/c++/13/string:54,
+                 from /root/RTXNTC/external/donut/nvrhi/include/nvrhi/nvrhi.h:34,
+                 from /root/RTXNTC/external/donut/nvrhi/include/nvrhi/vulkan.h:26,
+                 from /root/RTXNTC/external/donut/include/donut/app/DeviceManager.h:65,
+                 from /root/RTXNTC/tools/cli/NtcCommandLine.cpp:17:
+In function ‘int snprintf(char*, size_t, const char*, ...)’,
+    inlined from ‘bool SaveImagesFromTextureSet(ntc::IContext*, ntc::ITextureSet*)’ at /root/RTXNTC/tools/cli/NtcCommandLine.cpp:608:25:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:35: note: ‘__builtin___snprintf_chk’ output between 4 and 12 bytes into a destination of size 8
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+[100%] Linking CXX executable /root/RTXNTC/bin/linux-x64/ntc-cli
+[100%] Built target ntc-cli
+BUILD_EXIT 0

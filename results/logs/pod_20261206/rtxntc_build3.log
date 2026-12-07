@@ -1,0 +1,22 @@
+[  1%] Built target jsoncpp_static
+[  2%] Built target ShaderMake
+[  3%] Built target ShaderMakeBlob
+[  4%] Built target lodepng
+[ 10%] Built target libdeflate
+[ 11%] Built target argparse
+[ 15%] Built target imgui
+[ 20%] Built target nvrhi
+ERROR: Can't find include file 'dx/linalg.h', included in:
+	/root/RTXNTC/libraries/RTXNTC-Library/include/libntc/shaders/InferenceCoopVec.hlsli
+	/root/RTXNTC/libraries/RTXNTC-Library/src/shaders/DecompressCoopVecFP8.slang
+gmake[3]: *** [libraries/RTXNTC-Library/src/CMakeFiles/libntc-shaders.dir/build.make:74: libntc-shaders] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:966: libraries/RTXNTC-Library/src/CMakeFiles/libntc-shaders.dir/all] Error 2
+gmake[2]: *** Waiting for unfinished jobs....
+[ 35%] Built target libzstd_static
+[ 35%] Built target donut_shaders
+[ 47%] Built target glfw
+[ 55%] Built target nvrhi_vk
+[ 62%] Built target donut_core
+gmake[1]: *** [CMakeFiles/Makefile2:1048: tools/cli/CMakeFiles/ntc-cli.dir/rule] Error 2
+gmake: *** [Makefile:455: ntc-cli] Error 2
+BUILD_EXIT 2

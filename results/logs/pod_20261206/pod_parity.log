@@ -1,0 +1,20 @@
+Python 3.12.3
+torch 2.15.0+cu132, numpy 2.5.4, pillow 13.0.0
+GPU: NVIDIA GeForce RTX 4090, 23.1 of 23.5 GB free
+free disk: 43 GB (the run needs about 2 GB)
+ready
+=== start (2026-12-07 04:30:39) on NVIDIA GeForce RTX 4090, torch 2.15.0+cu132
+material Tiles101: ready
+material Rock035: ready
+material Rock043S: ready
+material Ground042: ready
+material Bricks043: ready
+material CorrugatedSteel008C: ready
+material Ground079S: ready
+=== parity, run 1 of 7: p27_tiles101_v2fast (fast loop)  04:30:51
+p0001 p27_tiles101_v2fast            acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.61  43.69  46.28  48.93  48.32  50.32    178s
+=== parity, run 2 of 7: p27_tiles101_v2 (frozen loop)  04:33:53
+p0002 p27_tiles101_v2                acg_tiles101   2048  chain bpp  4.597  PSNR by level: 42.54  43.60  46.22  48.99  48.28  50.13   1372s
+=== reproduce, run 3 of 7: p27_rock043s_v2 (frozen loop)  04:56:47
+p0003 p27_rock043s_v2                acg_rock043s   2048  chain bpp  4.597  PSNR by level: 31.91  34.97  33.71  38.89  34.50  39.16   1496s
+=== reproduce, run 4 of 7: p27_ground042_v2 (frozen loop)  05:21:47
