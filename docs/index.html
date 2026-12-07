@@ -164,11 +164,37 @@ ul.plain { padding-left: 1.2em; display: grid; gap: 8px; }
   .demo, .two, .explode, .setrow, .sum, .counts, .prose > .lead { grid-template-columns: minmax(0, 1fr); }
   .sheet { padding: 14px; box-shadow: 4px 4px 0 var(--ink); }
 }
+/* the way back to the portfolio, and on to the projects either side of this one */
+.prose > .gb-top { max-width: 980px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; margin-bottom: 28px; font-size: 0.92rem; }
+.gb-top a { font-weight: 700; text-decoration: none; }
+.gb-top a:hover { text-decoration: underline; text-decoration-color: var(--s1); }
+.gb-top .pn { display: flex; gap: 18px; color: var(--ink-2); }
+.gb-top .pn a { font-weight: 400; color: var(--ink-2); }
+.gb-top .pn a:hover { color: var(--ink); }
+.gb-nav { margin-top: 48px !important; }
+.gb-nav .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.gb-nav .card { display: block; padding: 14px 16px; border: 2px solid var(--ink); background: var(--sheet); box-shadow: 3px 3px 0 var(--ink);
+                text-decoration: none; transition: transform 0.05s, box-shadow 0.05s; }
+.gb-nav .card span { display: block; font-size: 0.8rem; font-weight: 700; color: var(--ink-2); }
+.gb-nav .card b { display: block; font-size: 1.15rem; line-height: 1.3; }
+.gb-nav .card.next { text-align: right; }
+.gb-nav .card:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.gb-nav .card:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.gb-top a:focus-visible, .gb-nav a:focus-visible { outline: 3px solid var(--s1); outline-offset: 2px; }
+.gb-nav .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin: 14px 0 0; font-size: 0.88rem; color: var(--ink-2); }
+.gb-nav .foot a { color: var(--ink); font-weight: 700; }
+.gb-nav kbd { font: 700 0.8rem/1 var(--body); padding: 2px 5px; border: 1.5px solid var(--line); border-radius: 3px; color: var(--ink); }
+@media (max-width: 480px) { .gb-nav .pair { grid-template-columns: minmax(0, 1fr); } .gb-nav .card.next { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
 <div class="page prose">
+
+<nav class="gb-top" aria-label="Portfolio">
+  <a href="https://henrybao912.github.io/">← Henry Bao, all projects</a>
+  <span class="pn"><a href="https://henrybao912.github.io/wikispeedrun/">← WikiSpeedrun</a><a href="https://henrybao912.github.io/halfway-home/">Halfway Home →</a></span>
+</nav>
 
 <div class="lead">
 <div>
@@ -328,8 +354,26 @@ ul.plain { padding-left: 1.2em; display: grid; gap: 8px; }
 <p>The proof is the 30 sealed materials above. The rules for that test are already written down, and it has a second arm: v3 with a decoder that is 1.7 times cheaper, to see what the cheaper decode costs on new materials. After that, the codec goes back into the Unreal scene that started all this.</p>
 
 <p class="signoff small">Code, records and every table: <a href="https://github.com/HenryBao912/greybrick">github.com/HenryBao912/greybrick</a>. MIT licence. Materials: ambientCG, CC0. Every number on this page comes from the run records in the repository. Thanks to the friend who ran the reproduction.</p>
+
+<nav class="gb-nav" aria-label="More projects">
+  <div class="pair">
+    <a class="card prev" href="https://henrybao912.github.io/wikispeedrun/" rel="prev"><span>← Previous project</span><b>WikiSpeedrun</b></a>
+    <a class="card next" href="https://henrybao912.github.io/halfway-home/" rel="next"><span>Next project →</span><b>Halfway Home</b></a>
+  </div>
+  <p class="foot"><a href="https://henrybao912.github.io/">All projects</a><span>The <kbd>←</kbd> and <kbd>→</kbd> keys move between projects.</span></p>
+</nav>
 </div>
 <div id="tip" role="status"></div>
+<script>
+/* the left and right arrow keys move to the previous and next project of the portfolio, as on its other pages */
+addEventListener("keydown", e => {
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const t = e.target;
+  if (t && (t.isContentEditable || /^(input|textarea|select|button)$/i.test(t.tagName) || t.closest(".stage"))) return;
+  const a = document.querySelector(e.key === "ArrowLeft" ? 'a[rel="prev"]' : e.key === "ArrowRight" ? 'a[rel="next"]' : null);
+  if (a) location.href = a.href;
+});
+</script>
 
 <script>// The v2 decoder of Greybrick for mip level 0, in plain JavaScript. The same steps as LayeredMipCodec.features and
 // the MLP in ntc/mip_layers.py: 4 cells of the first grid side by side, a bilinear blend of the second grid,
