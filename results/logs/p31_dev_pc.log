@@ -1,0 +1,95 @@
+=== run 1 of 24: p31_tiles101_v3c  (2026-12-07 06:39:04)
+c0512 p31_tiles101_v3c               acg_tiles101   2048  chain bpp  4.672  PSNR by level: 42.83  44.28  46.33  49.19  51.18  53.27    188s
+=== run 2 of 24: p31_tiles101_v3c_seed1  (2026-12-07 06:42:15)
+c0513 p31_tiles101_v3c_seed1         acg_tiles101   2048  chain bpp  4.672  PSNR by level: 42.71  43.82  46.80  49.53  52.13  53.82    187s
+=== run 3 of 24: p31_tiles101_v3c_seed2  (2026-12-07 06:45:24)
+c0514 p31_tiles101_v3c_seed2         acg_tiles101   2048  chain bpp  4.672  PSNR by level: 42.63  43.56  46.51  49.44  51.63  53.42    187s
+=== run 4 of 24: p31_rock035_v3c  (2026-12-07 06:48:33)
+c0515 p31_rock035_v3c                acg_rock035    2048  chain bpp  4.672  PSNR by level: 32.07  34.96  33.96  38.84  46.24  48.40    187s
+=== run 5 of 24: p31_rock035_v3c_seed1  (2026-12-07 06:51:42)
+c0516 p31_rock035_v3c_seed1          acg_rock035    2048  chain bpp  4.672  PSNR by level: 31.93  34.63  33.96  38.93  46.40  48.43    187s
+=== run 6 of 24: p31_rock035_v3c_seed2  (2026-12-07 06:54:51)
+c0517 p31_rock035_v3c_seed2          acg_rock035    2048  chain bpp  4.672  PSNR by level: 32.07  35.05  33.94  38.72  46.57  48.43    187s
+=== run 7 of 24: p31_hutong2k_v3c  (2026-12-07 06:58:00)
+c0518 p31_hutong2k_v3c               hutong_wall    2048  chain bpp  4.672  PSNR by level: 34.91  37.94  36.93  41.58  49.84  51.27    187s
+=== run 8 of 24: p31_ground054_v3c  (2026-12-07 07:01:09)
+c0519 p31_ground054_v3c              acg_ground054  2048  chain bpp  4.672  PSNR by level: 32.11  36.59  39.15  44.36  50.26  52.37    187s
+=== run 9 of 24: p31_woodfloor051_v3c  (2026-12-07 07:04:18)
+c0520 p31_woodfloor051_v3c           acg_woodfloor051 2048  chain bpp  4.672  PSNR by level: 46.80  48.78  50.71  53.96  58.32  61.08    187s
+=== run 10 of 24: p31_fabric061_v3c  (2026-12-07 07:07:28)
+c0521 p31_fabric061_v3c              acg_fabric061  2048  chain bpp  4.672  PSNR by level: 35.22  38.16  41.79  46.67  53.24  56.22    187s
+=== run 11 of 24: p31_bark012_v3c  (2026-12-07 07:10:37)
+c0522 p31_bark012_v3c                acg_bark012    2048  chain bpp  4.672  PSNR by level: 31.32  34.14  32.04  37.40  43.68  45.96    187s
+=== run 12 of 24: p31_standin2k_v3c  (2026-12-07 07:13:46)
+c0523 p31_standin2k_v3c              standin_bricks 2048  chain bpp  4.672  PSNR by level: 35.43  38.21  37.22  41.77  44.98  47.32    187s
+=== run 13 of 24: p31_tiles101_v3sc  (2026-12-07 07:16:56)
+c0524 p31_tiles101_v3sc              acg_tiles101   2048  chain bpp  4.660  PSNR by level: 41.91  43.12  46.38  49.24  51.21  52.90    167s
+=== run 14 of 24: p31_tiles101_v3sc_seed1  (2026-12-07 07:19:45)
+c0525 p31_tiles101_v3sc_seed1        acg_tiles101   2048  chain bpp  4.660  PSNR by level: 41.80  42.71  46.51  49.32  51.66  53.40    167s
+=== run 15 of 24: p31_tiles101_v3sc_seed2  (2026-12-07 07:22:34)
+c0526 p31_tiles101_v3sc_seed2        acg_tiles101   2048  chain bpp  4.660  PSNR by level: 41.61  42.94  46.39  49.21  51.41  53.52    167s
+=== run 16 of 24: p31_rock035_v3sc  (2026-12-07 07:25:23)
+c0527 p31_rock035_v3sc               acg_rock035    2048  chain bpp  4.660  PSNR by level: 31.82  34.61  33.76  38.68  46.32  47.91    167s
+=== run 17 of 24: p31_rock035_v3sc_seed1  (2026-12-07 07:28:12)
+c0528 p31_rock035_v3sc_seed1         acg_rock035    2048  chain bpp  4.660  PSNR by level: 31.95  34.87  33.87  38.57  45.92  48.01    167s
+=== run 18 of 24: p31_rock035_v3sc_seed2  (2026-12-07 07:31:01)
+c0529 p31_rock035_v3sc_seed2         acg_rock035    2048  chain bpp  4.660  PSNR by level: 31.86  34.45  33.89  38.76  46.18  48.40    167s
+=== run 19 of 24: p31_hutong2k_v3sc  (2026-12-07 07:33:50)
+c0530 p31_hutong2k_v3sc              hutong_wall    2048  chain bpp  4.660  PSNR by level: 34.72  37.83  36.94  41.69  49.36  50.96    167s
+=== run 20 of 24: p31_ground054_v3sc  (2026-12-07 07:36:39)
+c0531 p31_ground054_v3sc             acg_ground054  2048  chain bpp  4.660  PSNR by level: 32.03  36.22  39.11  44.12  50.45  52.54    167s
+=== run 21 of 24: p31_woodfloor051_v3sc  (2026-12-07 07:39:28)
+c0532 p31_woodfloor051_v3sc          acg_woodfloor051 2048  chain bpp  4.660  PSNR by level: 46.56  48.36  50.80  54.12  58.60  61.11    167s
+=== run 22 of 24: p31_fabric061_v3sc  (2026-12-07 07:42:17)
+c0533 p31_fabric061_v3sc             acg_fabric061  2048  chain bpp  4.660  PSNR by level: 34.98  37.92  41.68  46.85  53.14  55.42    167s
+=== run 23 of 24: p31_bark012_v3sc  (2026-12-07 07:45:06)
+c0534 p31_bark012_v3sc               acg_bark012    2048  chain bpp  4.660  PSNR by level: 31.13  34.01  31.93  37.41  43.90  46.37    167s
+=== run 24 of 24: p31_standin2k_v3sc  (2026-12-07 07:47:55)
+c0535 p31_standin2k_v3sc             standin_bricks 2048  chain bpp  4.660  PSNR by level: 35.14  37.91  37.27  42.03  45.57  47.38    167s
+=== end (2026-12-07 07:50:44). Failed steps: none
+
+v3c against its parent v3 on the development materials (levels 0 to 5, dB; arm minus parent), and level 4 minus v2
+  tiles101      42.72  43.89  46.54  49.39  51.65  53.50  4.672 bpp  188 s
+                +0.04  +0.01  -0.74  -0.56  -0.27  -0.37  level 4 minus v2 +3.17
+  rock035       32.03  34.88  33.95  38.83  46.40  48.42  4.672 bpp  187 s
+                -0.01  +0.00  -0.35  -0.15  -0.42  -0.51  level 4 minus v2 +11.01
+  hutong2k      34.91  37.94  36.93  41.58  49.84  51.27  4.672 bpp  187 s
+                +0.00  -0.00  -0.42  -0.44  +0.12  -0.29  level 4 minus v2 +9.60
+  ground054     32.11  36.59  39.15  44.36  50.26  52.37  4.672 bpp  187 s
+                -0.01  +0.02  -0.32  -0.31  -0.64  -0.66  level 4 minus v2 +7.89
+  woodfloor051  46.80  48.78  50.71  53.96  58.32  61.08  4.672 bpp  187 s
+                -0.01  +0.02  -0.28  -0.28  -0.73  -1.48  level 4 minus v2 +6.62
+  fabric061     35.22  38.16  41.79  46.67  53.24  56.22  4.672 bpp  187 s
+                +0.01  -0.01  -0.37  -0.62  -1.02  -0.88  level 4 minus v2 +6.54
+  bark012       31.32  34.14  32.04  37.40  43.68  45.96  4.672 bpp  187 s
+                +0.00  +0.01  -0.36  +0.00  -0.79  -0.92  level 4 minus v2 +9.43
+  standin2k     35.43  38.21  37.22  41.77  44.98  47.32  4.672 bpp  187 s
+                -0.00  -0.02  -0.49  -0.62  -1.36  -1.14  level 4 minus v2 +7.37
+a. level 0 minus v3: median +0.00 dB (limit -0.10), least -0.01 dB (limit -0.30): yes
+b. level 4 minus v2: above on 8 of 8 (at least 7), median +7.63 dB (at least +2.0): yes
+c. scored from files, file bits = computed bits, at most 4.70 bpp: yes
+   levels 2 to 5 minus v3, median: -0.36 -0.37 -0.68 -0.77 (no limit: the price of the smaller decoder)
+verdict for v3c: accepted: it goes into the clean test
+
+v3sc against its parent v3s on the development materials (levels 0 to 5, dB; arm minus parent), and level 4 minus v2
+  tiles101      41.77  42.92  46.43  49.26  51.43  53.27  4.660 bpp  167 s
+                -0.15  -0.13  -0.90  -0.78  -0.47  -0.43  level 4 minus v2 +2.96
+  rock035       31.88  34.64  33.84  38.67  46.14  48.11  4.660 bpp  167 s
+                +0.01  +0.00  -0.46  -0.32  -0.47  -0.48  level 4 minus v2 +10.75
+  hutong2k      34.72  37.83  36.94  41.69  49.36  50.96  4.660 bpp  167 s
+                -0.00  -0.01  -0.38  -0.31  -0.60  -0.74  level 4 minus v2 +9.13
+  ground054     32.03  36.22  39.11  44.12  50.45  52.54  4.660 bpp  167 s
+                -0.00  +0.03  -0.36  -0.45  -0.41  -0.24  level 4 minus v2 +8.08
+  woodfloor051  46.56  48.36  50.80  54.12  58.60  61.11  4.660 bpp  167 s
+                +0.01  +0.01  -0.12  -0.26  -0.59  -1.47  level 4 minus v2 +6.90
+  fabric061     34.98  37.92  41.68  46.85  53.14  55.42  4.660 bpp  167 s
+                -0.00  +0.01  -0.44  -0.57  -1.41  -1.41  level 4 minus v2 +6.45
+  bark012       31.13  34.01  31.93  37.41  43.90  46.37  4.660 bpp  167 s
+                +0.00  +0.00  -0.56  -0.22  -0.85  -1.04  level 4 minus v2 +9.65
+  standin2k     35.14  37.91  37.27  42.03  45.57  47.38  4.660 bpp  167 s
+                -0.01  +0.01  -0.33  -0.27  -0.52  -0.90  level 4 minus v2 +7.96
+a. level 0 minus v3s: median -0.00 dB (limit -0.10), least -0.15 dB (limit -0.30): yes
+b. level 4 minus v2: above on 8 of 8 (at least 7), median +8.02 dB (at least +2.0): yes
+c. scored from files, file bits = computed bits, at most 4.70 bpp: yes
+   levels 2 to 5 minus v3s, median: -0.41 -0.31 -0.55 -0.82 (no limit: the price of the smaller decoder)
+verdict for v3sc: accepted: it goes into the clean test
