@@ -4,7 +4,7 @@
 
 [![The interactive overview: an exploded drawing of one compressed material and a live comparison with ASTC](docs/figures/overview.png)](https://henrybao912.github.io/greybrick/)
 
-**[Interactive overview](https://henrybao912.github.io/greybrick/)** · [Results](#result) · [v2 and the clean test](#a-second-recipe-v2-and-a-clean-test) · [Reproduce](docs/reproduce.md) · [Releases](https://github.com/HenryBao912/greybrick/releases)
+**[Interactive overview](https://henrybao912.github.io/greybrick/)** · [Results](#result) · [v2 and the clean test](#a-second-recipe-v2-and-a-clean-test) · [v3](#a-third-recipe-v3-and-a-second-clean-test) · [Reproduce](docs/reproduce.md) · [Releases](https://github.com/HenryBao912/greybrick/releases)
 
 The overview page runs the decoder in your browser and explains the method with pictures. This README is the full write-up: every table, every limit, and how to reproduce each number.
 
@@ -17,7 +17,7 @@ Two things surprised me:
 - My own test set flattered me. On the eight materials I developed on, the codec looked level with RTXNTC. On 30 materials it had never seen, it lost.
 - Less data on disk is not less GPU memory. The files are half the size of ASTC, but in the Unity scene the texel cache takes the saving back with up to eight materials.
 
-The next goal was to beat RTXNTC. On the 30-material benchmark it is 0.8 dB ahead of this codec at the same memory, and the loss is on the easy materials. A second recipe, v2, came out of that work. In a clean test on 14 materials that no method had seen, v2 is above RTXNTC on 13 and level on one, by 1.3 dB at the median. On the 30 benchmark materials it is above on 25 of 30, by 1.1 dB at the median. On six surfaces of my own scene, which come from other sources, it is above ASTC on all six and above RTXNTC on five. v2 costs the same to decode on the laptop and the iPhone, and it runs in the Unity scenes. The engine numbers below are the first recipe unless a line says v2.
+The next goal was to beat RTXNTC. On the 30-material benchmark it is 0.8 dB ahead of this codec at the same memory, and the loss is on the easy materials. A second recipe, v2, came out of that work. In a clean test on 14 materials that no method had seen, v2 is above RTXNTC on 13 and level on one, by 1.3 dB at the median. On the 30 benchmark materials it is above on 25 of 30, by 1.1 dB at the median. On six surfaces of my own scene, which come from other sources, it is above ASTC on all six and above RTXNTC on five. v2 costs the same to decode on the laptop and the iPhone, and it runs in the Unity scenes. A third recipe, v3, fixes the one place where v2 was still behind: the small mip levels. In a second clean test, on 30 other new materials, v3 is above RTXNTC at level 0 on 25, by 1.2 dB at the median, and above at mip level 4 on all 30. The engine numbers below are the first recipe unless a line says v2 or v3.
 
 The code, the tables and the figures call the main design "codec A". "Codec B" is a second design, kept as a negative result.
 
@@ -120,17 +120,73 @@ Both sets are from ambientCG. For a set from another source I took the six other
 
 RTXNTC is better on the roof tiles (GreyRoofTiles, -0.43 dB), the easiest of the six. Three of the six have no AO map, so their AO is constant white.
 
-A second person reproduced the clean test in part. From a fresh clone of this repo, on a PC with an RTX 5080, the frozen v2 gave the published level-0 values of five reserve materials within 0.04 dB, with files of the same size ([`docs/friend-run.md`](docs/friend-run.md), `results/runs_friend.jsonl`).
+A second person reproduced the clean test in part. From a fresh clone of this repo, on a PC with an RTX 5080, the frozen v2 gave the published level-0 values of five reserve materials within 0.04 dB, with files of the same size ([`docs/friend-run.md`](docs/friend-run.md), `results/runs_friend.jsonl`). On a rented RTX 4090 under Linux the same check gave six of seven runs inside the limit; Tiles101 with the old training loop was 0.03 dB outside it (`results/runs_pod.jsonl`).
 
 The limits:
 
-- Mip level 4 (128x128) is still below RTXNTC, by 1.8 dB at the median on the 14 and by 2.0 dB on the 30. Over levels 0 to 5, v2 is above on 69 of 84 and on 142 of 180.
+- Mip level 4 (128x128) is below RTXNTC with v2, by 1.8 dB at the median on the 14 and by 2.0 dB on the 30. Over levels 0 to 5, v2 is above on 69 of 84 and on 142 of 180. The third recipe, v3, is for this ([below](#a-third-recipe-v3-and-a-second-clean-test)).
 - The tested v2 takes about 11 minutes per material on the RTX 4080. A training loop with the same arithmetic and fewer waits between the GPU and the CPU takes 220 s, and gives the same result within seed noise in a test with three seeds (`experiments/p23_fast_v2.py`). RTXNTC took 13 to 20 s on the 14.
 - The decode cost, phone and Unity numbers in this README are the headline recipe unless a line says v2. v2 has its own lines under What it costs and under The Unity demo.
 - RTXNTC had one seed and its default training, and its value at 4.60 bpp is a straight line between two measured runs. At level 0 the seeds of v2 differ by 0.01 to 0.25 dB on the 14, and by up to 0.57 dB (median 0.05) on the 30.
 - The 44 ambientCG materials are from one source, at one resolution, with one set of four maps. The six surfaces of the scene are the only test from another source, and they have one seed.
 
 Tables per material: [`results/figures/reserves_table.md`](results/figures/reserves_table.md) for the 14, [`results/figures/bench30_v2_table.md`](results/figures/bench30_v2_table.md) for the 30 and [`results/figures/hutong_table.md`](results/figures/hutong_table.md) for the six surfaces. The drivers, with the frozen recipe: `experiments/p20_reserves.py` and `experiments/p21_bench30_v2.py`. The runs that led to v2 are the `p19_` records in `results/runs.jsonl` and `results/runs_pc.jsonl`.
+
+### A third recipe, v3, and a second clean test
+
+v2 had one clear weak point. At mip level 4 it was about 2 dB below RTXNTC in every test. To find the cause I screened eight changes on two development materials, with three seeds each. A second person ran these on an RTX 5080, from a clone of this repo ([`docs/friend-run.md`](docs/friend-run.md)). One change stood out: the grids of the small levels were too coarse. From mip level 4 on, one grid cell covered 2x2 texels where it could cover one.
+
+v3 is v2 with three changes:
+
+- The first grid has twice the resolution for mip levels 4 and smaller. These grids are small, so the file grows by 0.075 bits per pixel.
+- The decoder of mip levels 2 and smaller is 96,64,32 in place of 64,48,32. This gave 0.3 to 0.8 dB at levels 2 to 5 in the screening.
+- Training uses TF32 arithmetic on the GPU. It is 16% shorter and I found no loss.
+
+The file is 4.69 bits per pixel for the whole chain. A second arm, v3s, is v3 with a smaller decoder (48,32,24) for levels 0 and 1. It asks what a cheaper decode costs in quality.
+
+The 14 reserves were used, so I drew a second set of 30 new materials with the same rule and another seed (`scripts/select_holdout2.py`). ASTC and RTXNTC ran on them first, and nobody read those records. Then I froze both arms, wrote the win rule and the report, and committed all of it before the first run. The rule: v3 wins if the median and the mean of v3 minus RTXNTC (INT8) at level 0 are both above +0.2 dB and more materials are above than below. The report ran one time.
+
+| 30 new materials, three seeds | v3 | v3s | v2 (one seed) |
+|---|---|---|---|
+| Level 0 minus RTXNTC at the same memory | -1.59 to +2.61 dB, median +1.20, mean +1.02 | -2.05 to +2.17 dB, median +1.03, mean +0.79 | -1.56 to +2.61 dB, median +1.27, mean +1.08 |
+| Codec A better / RTXNTC better / level | 25 / 4 / 1 | 24 / 4 / 2 | 25 / 5 / 0 |
+| Mip level 4 minus RTXNTC | +3.17 to +17.89 dB, median +6.75 | +1.36 to +17.28 dB, median +6.75 | -5.77 to +13.54 dB, median -1.03 |
+| Mip level 4: better / worse / level | 30 / 0 / 0 | 30 / 0 / 0 | 6 / 21 / 3 |
+| Levels 0 to 5 above RTXNTC | 166 of 180 | 162 of 180 | 139 of 180 |
+| RTXNTC memory for the same level-0 quality | 0.68x to 2.05x, median 1.27x | 0.60x to 1.97x, median 1.23x | 0.68x to 2.07x, median 1.30x |
+| Over ASTC at the same memory | +1.91 to +11.81 dB, median +4.88 | +1.40 to +11.29 dB, median +4.74 | +1.84 to +11.70 dB, median +4.85 |
+| ASTC memory for the same quality | 1.56x to 5.56x, median 2.60x | 1.43x to 5.13x, median 2.40x | 1.56x to 5.68x, median 2.65x |
+| Chain bits per pixel | 4.692 | 4.680 | 4.597 |
+
+By the rule, v3 wins and v3s wins. Mip level 4 is no longer behind: it is above RTXNTC on all 30.
+
+What v3 does not do: it is not better than v2 at level 0. The difference is +0.02 dB at the median, and v3 uses 2% more memory. All of its gain is at the small levels: about +0.4 dB at levels 2 and 3, and +8.4 dB at level 4. So the level-0 line of this table is the v2 result again, now on a third set of new materials.
+
+v3s is 0.19 dB below v3 at level 0 at the median, and 0.69 dB at the most. For that, its decoder of levels 0 and 1 has 4,416 multiplies per texel in place of 7,424.
+
+The decode cost, measured in Metal with trained files (`experiments/p30_v3_shader.py`). M5 Pro and iPhone 17 Pro Max, half precision, the mean of two run orders:
+
+| | v2 | v3 | v3s |
+|---|---|---|---|
+| M5 Pro, every texel of level 0 at 2048x2048 | 11.27 ms | 11.27 ms | 6.80 ms |
+| M5 Pro, 1080p, every pixel between levels 0 and 1 | 50.6 ms | 50.9 ms | 32.0 ms |
+| M5 Pro, 1080p, every pixel between levels 1 and 2 | 51.0 ms | 85.8 ms | 73.9 ms |
+| iPhone, every texel of level 0 at 2048x2048 | 48.2 ms | 49.9 ms | 28.2 ms |
+| iPhone, 1080p, every pixel between levels 0 and 1 | 228.9 ms | 229.0 ms | 140.0 ms |
+| iPhone, 1080p, every pixel between levels 1 and 2 | 241.6 ms | 368.2 ms | 301.3 ms |
+
+At levels 0 and 1, v3 costs the same as v2, and v3s is 1.6 to 1.7 times faster. At the smaller levels the larger decoder costs 1.75 times more per texel than v2's, and it shows in scenes that decode those levels for each pixel. With a texel cache the small levels are 6% of the texels of a chain. The finer grids add no multiplies.
+
+The limits:
+
+- RTXNTC is better on four of the 30 with v3: WoodFloor059 (-1.04 dB), WoodFloor021 (-0.72), Bamboo002B (-1.59) and Bamboo001A (-0.72). All four are easy materials with a regular pattern, as on the benchmark.
+- The larger decoder of the small levels makes those levels slower to decode (the table above).
+- No engine reads a v3 file yet. The Metal benchmark and the phone app do. The Unity scenes are v2 and the first recipe.
+- RTXNTC had one seed and its default training. When I ran RTXNTC with the same seed on another GPU, level 0 moved by up to 0.4 dB and levels 4 and 5 by up to 1.5 dB (`results/rtxntc_int8_runs_pod.jsonl`). The level-4 margin of v3 is several times that.
+- At level 0 the seeds of v3 differ by 0.01 to 0.18 dB (median 0.06) on the 30.
+- The 30 are from ambientCG again: one source, one resolution, one set of four maps.
+
+Table per material: [`results/figures/holdout2_table.md`](results/figures/holdout2_table.md). The driver, with the frozen arms and the rules: `experiments/p29_v3.py`. The screening that led to v3: the `p27_` records in `results/runs_friend.jsonl`.
 
 ### Where the gain is small
 
@@ -199,7 +255,7 @@ Part of the gain is that ASTC compresses each texture alone, while one set of la
 - Quality is PSNR and normal angle, with an SSIM check at one rate. No perceptual metric.
 - ASTC has the six square block sizes only (not the eight non-square ones), and the same block size on every mip level. RTXNTC has one seed and its default settings.
 - The eight development materials are not a held-out test. The grid and the decoder were tuned on the hutong wall. The later choices (the mip chain, the second decoder, decay 2 against decay 4) were compared on all eight before the headline recipe was fixed: about 12 training runs on each ambientCG material and more on the stand-in bricks. The 30 benchmark materials are held out, but they are from one source (ambientCG), at one resolution, with one set of four maps.
-- v2 runs in Metal and in both Unity scenes, but its Unity shader is not tuned for speed, and the screenshots and most Unity numbers here are the first recipe. It has one seed per material in the Unity set.
+- v2 runs in Metal and in both Unity scenes, but its Unity shader is not tuned for speed, and the screenshots and most Unity numbers here are the first recipe. It has one seed per material in the Unity set. v3 runs in the Metal benchmark and in the phone app only.
 - Why the headline recipe loses to RTXNTC on the easy materials is not proven. The changes of v2 were chosen in runs on two development materials and then checked on the other six, and that is the evidence.
 - Codec B (latents stored as ASTC so the hardware can filter them) only ties ASTC. It is kept as a negative result, with two other side results, at the end of `docs/astc-vs-ours.md`.
 
