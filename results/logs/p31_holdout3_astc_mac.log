@@ -1,0 +1,1651 @@
+=== 1 of 30: Ground092B  (2026-12-06 22:20:50)
+a4753 acg_ground092b   color         4x4      4.5 s  level 0: color 0.000005
+a4754 acg_ground092b   color         5x5      4.4 s  level 0: color 0.000012
+a4755 acg_ground092b   color         6x6      5.0 s  level 0: color 0.000023
+a4756 acg_ground092b   color         8x8      6.0 s  level 0: color 0.000052
+a4757 acg_ground092b   color         10x10    7.0 s  level 0: color 0.000083
+a4758 acg_ground092b   color         12x12    7.6 s  level 0: color 0.000114
+a4759 acg_ground092b   normal        4x4      7.4 s  level 0: normal 0.000013
+a4760 acg_ground092b   normal        5x5      6.4 s  level 0: normal 0.000042
+a4761 acg_ground092b   normal        6x6      6.6 s  level 0: normal 0.000077
+a4762 acg_ground092b   normal        8x8      7.6 s  level 0: normal 0.000138
+a4763 acg_ground092b   normal        10x10    8.7 s  level 0: normal 0.000183
+a4764 acg_ground092b   normal        12x12    9.3 s  level 0: normal 0.000218
+a4765 acg_ground092b   packed_rg0    4x4      3.4 s  level 0: ao 0.000013  roughness 0.000009
+a4766 acg_ground092b   packed_rg0    5x5      3.1 s  level 0: ao 0.000021  roughness 0.000044
+a4767 acg_ground092b   packed_rg0    6x6      4.2 s  level 0: ao 0.000027  roughness 0.000151
+a4768 acg_ground092b   packed_rg0    8x8      5.9 s  level 0: ao 0.000036  roughness 0.000432
+a4769 acg_ground092b   packed_rg0    10x10    6.8 s  level 0: ao 0.000040  roughness 0.000697
+a4770 acg_ground092b   packed_rg0    12x12    7.5 s  level 0: ao 0.000042  roughness 0.000906
+a4771 acg_ground092b   packed_la     4x4      5.5 s  level 0: ao 0.000011  roughness 0.000005
+a4772 acg_ground092b   packed_la     5x5      4.5 s  level 0: ao 0.000017  roughness 0.000028
+a4773 acg_ground092b   packed_la     6x6      4.9 s  level 0: ao 0.000023  roughness 0.000109
+a4774 acg_ground092b   packed_la     8x8      6.2 s  level 0: ao 0.000028  roughness 0.000386
+a4775 acg_ground092b   packed_la     10x10    7.1 s  level 0: ao 0.000032  roughness 0.000644
+a4776 acg_ground092b   packed_la     12x12    7.8 s  level 0: ao 0.000035  roughness 0.000857
+a4777 acg_ground092b   color_ao      4x4      4.0 s  level 0: color 0.000008  ao 0.000010
+a4778 acg_ground092b   color_ao      5x5      3.7 s  level 0: color 0.000016  ao 0.000014
+a4779 acg_ground092b   color_ao      6x6      4.3 s  level 0: color 0.000031  ao 0.000016
+a4780 acg_ground092b   color_ao      8x8      5.6 s  level 0: color 0.000064  ao 0.000022
+a4781 acg_ground092b   color_ao      10x10    6.4 s  level 0: color 0.000098  ao 0.000027
+a4782 acg_ground092b   color_ao      12x12    7.0 s  level 0: color 0.000130  ao 0.000032
+a4783 acg_ground092b   color_rough   4x4      5.5 s  level 0: color 0.000028  roughness 0.000073
+a4784 acg_ground092b   color_rough   5x5      4.9 s  level 0: color 0.000063  roughness 0.000175
+a4785 acg_ground092b   color_rough   6x6      5.4 s  level 0: color 0.000091  roughness 0.000305
+a4786 acg_ground092b   color_rough   8x8      6.6 s  level 0: color 0.000125  roughness 0.000612
+a4787 acg_ground092b   color_rough   10x10    7.5 s  level 0: color 0.000153  roughness 0.000864
+a4788 acg_ground092b   color_rough   12x12    8.1 s  level 0: color 0.000180  roughness 0.001060
+a4789 acg_ground092b   nxy_rough     4x4      7.2 s  level 0: normal 0.000090  roughness 0.000088
+a4790 acg_ground092b   nxy_rough     5x5      6.3 s  level 0: normal 0.000144  roughness 0.000229
+a4791 acg_ground092b   nxy_rough     6x6      6.3 s  level 0: normal 0.000190  roughness 0.000390
+a4792 acg_ground092b   nxy_rough     8x8      7.3 s  level 0: normal 0.000254  roughness 0.000696
+a4793 acg_ground092b   nxy_rough     10x10    8.4 s  level 0: normal 0.000285  roughness 0.000966
+a4794 acg_ground092b   nxy_rough     12x12    9.2 s  level 0: normal 0.000306  roughness 0.001177
+a4795 acg_ground092b   nxy_ao        4x4      6.2 s  level 0: normal 0.000018  ao 0.000013
+a4796 acg_ground092b   nxy_ao        5x5      6.1 s  level 0: normal 0.000053  ao 0.000018
+a4797 acg_ground092b   nxy_ao        6x6      6.4 s  level 0: normal 0.000087  ao 0.000019
+a4798 acg_ground092b   nxy_ao        8x8      7.4 s  level 0: normal 0.000147  ao 0.000021
+a4799 acg_ground092b   nxy_ao        10x10    8.4 s  level 0: normal 0.000192  ao 0.000022
+a4800 acg_ground092b   nxy_ao        12x12    9.0 s  level 0: normal 0.000225  ao 0.000024
+a4801 acg_ground092b   nxy_rough_ao  4x4      6.9 s  level 0: normal 0.000101  roughness 0.000124  ao 0.000024
+a4802 acg_ground092b   nxy_rough_ao  5x5      6.5 s  level 0: normal 0.000155  roughness 0.000292  ao 0.000026
+a4803 acg_ground092b   nxy_rough_ao  6x6      6.7 s  level 0: normal 0.000202  roughness 0.000457  ao 0.000028
+a4804 acg_ground092b   nxy_rough_ao  8x8      7.8 s  level 0: normal 0.000258  roughness 0.000777  ao 0.000030
+a4805 acg_ground092b   nxy_rough_ao  10x10    8.7 s  level 0: normal 0.000290  roughness 0.001036  ao 0.000030
+a4806 acg_ground092b   nxy_rough_ao  12x12    9.5 s  level 0: normal 0.000310  roughness 0.001239  ao 0.000032
+=== 2 of 30: WoodSiding003  (2026-12-06 22:26:41)
+a4807 acg_woodsiding003 color         4x4      4.5 s  level 0: color 0.000002
+a4808 acg_woodsiding003 color         5x5      4.8 s  level 0: color 0.000003
+a4809 acg_woodsiding003 color         6x6      5.5 s  level 0: color 0.000005
+a4810 acg_woodsiding003 color         8x8      7.0 s  level 0: color 0.000009
+a4811 acg_woodsiding003 color         10x10    8.1 s  level 0: color 0.000013
+a4812 acg_woodsiding003 color         12x12    8.7 s  level 0: color 0.000017
+a4813 acg_woodsiding003 normal        4x4      7.4 s  level 0: normal 0.000085
+a4814 acg_woodsiding003 normal        5x5      6.7 s  level 0: normal 0.000223
+a4815 acg_woodsiding003 normal        6x6      7.1 s  level 0: normal 0.000391
+a4816 acg_woodsiding003 normal        8x8      8.0 s  level 0: normal 0.000704
+a4817 acg_woodsiding003 normal        10x10    8.8 s  level 0: normal 0.000957
+a4818 acg_woodsiding003 normal        12x12    9.2 s  level 0: normal 0.001194
+a4819 acg_woodsiding003 packed_rg0    4x4      3.6 s  level 0: ao 0.000002  roughness 0.000004
+a4820 acg_woodsiding003 packed_rg0    5x5      3.7 s  level 0: ao 0.000004  roughness 0.000010
+a4821 acg_woodsiding003 packed_rg0    6x6      4.4 s  level 0: ao 0.000005  roughness 0.000016
+a4822 acg_woodsiding003 packed_rg0    8x8      6.2 s  level 0: ao 0.000008  roughness 0.000032
+a4823 acg_woodsiding003 packed_rg0    10x10    7.6 s  level 0: ao 0.000011  roughness 0.000050
+a4824 acg_woodsiding003 packed_rg0    12x12    8.4 s  level 0: ao 0.000014  roughness 0.000067
+a4825 acg_woodsiding003 packed_la     4x4      4.7 s  level 0: ao 0.000002  roughness 0.000003
+a4826 acg_woodsiding003 packed_la     5x5      4.6 s  level 0: ao 0.000003  roughness 0.000007
+a4827 acg_woodsiding003 packed_la     6x6      5.4 s  level 0: ao 0.000004  roughness 0.000013
+a4828 acg_woodsiding003 packed_la     8x8      7.2 s  level 0: ao 0.000006  roughness 0.000028
+a4829 acg_woodsiding003 packed_la     10x10    8.3 s  level 0: ao 0.000009  roughness 0.000044
+a4830 acg_woodsiding003 packed_la     12x12    8.9 s  level 0: ao 0.000011  roughness 0.000060
+a4831 acg_woodsiding003 color_ao      4x4      4.7 s  level 0: color 0.000003  ao 0.000001
+a4832 acg_woodsiding003 color_ao      5x5      4.8 s  level 0: color 0.000005  ao 0.000003
+a4833 acg_woodsiding003 color_ao      6x6      5.5 s  level 0: color 0.000008  ao 0.000004
+a4834 acg_woodsiding003 color_ao      8x8      6.8 s  level 0: color 0.000013  ao 0.000007
+a4835 acg_woodsiding003 color_ao      10x10    7.7 s  level 0: color 0.000020  ao 0.000010
+a4836 acg_woodsiding003 color_ao      12x12    8.4 s  level 0: color 0.000027  ao 0.000014
+a4837 acg_woodsiding003 color_rough   4x4      5.2 s  level 0: color 0.000005  roughness 0.000009
+a4838 acg_woodsiding003 color_rough   5x5      4.9 s  level 0: color 0.000008  roughness 0.000017
+a4839 acg_woodsiding003 color_rough   6x6      5.3 s  level 0: color 0.000011  roughness 0.000026
+a4840 acg_woodsiding003 color_rough   8x8      6.4 s  level 0: color 0.000018  roughness 0.000046
+a4841 acg_woodsiding003 color_rough   10x10    7.3 s  level 0: color 0.000026  roughness 0.000067
+a4842 acg_woodsiding003 color_rough   12x12    8.0 s  level 0: color 0.000033  roughness 0.000087
+a4843 acg_woodsiding003 nxy_rough     4x4      7.1 s  level 0: normal 0.000121  roughness 0.000091
+a4844 acg_woodsiding003 nxy_rough     5x5      6.7 s  level 0: normal 0.000281  roughness 0.000132
+a4845 acg_woodsiding003 nxy_rough     6x6      7.1 s  level 0: normal 0.000469  roughness 0.000166
+a4846 acg_woodsiding003 nxy_rough     8x8      8.0 s  level 0: normal 0.000815  roughness 0.000226
+a4847 acg_woodsiding003 nxy_rough     10x10    8.7 s  level 0: normal 0.001104  roughness 0.000300
+a4848 acg_woodsiding003 nxy_rough     12x12    9.0 s  level 0: normal 0.001384  roughness 0.000395
+a4849 acg_woodsiding003 nxy_ao        4x4      6.8 s  level 0: normal 0.000119  ao 0.000025
+a4850 acg_woodsiding003 nxy_ao        5x5      6.5 s  level 0: normal 0.000280  ao 0.000043
+a4851 acg_woodsiding003 nxy_ao        6x6      6.9 s  level 0: normal 0.000465  ao 0.000057
+a4852 acg_woodsiding003 nxy_ao        8x8      7.9 s  level 0: normal 0.000809  ao 0.000085
+a4853 acg_woodsiding003 nxy_ao        10x10    8.6 s  level 0: normal 0.001099  ao 0.000136
+a4854 acg_woodsiding003 nxy_ao        12x12    8.9 s  level 0: normal 0.001380  ao 0.000214
+a4855 acg_woodsiding003 nxy_rough_ao  4x4      6.8 s  level 0: normal 0.000149  roughness 0.000098  ao 0.000030
+a4856 acg_woodsiding003 nxy_rough_ao  5x5      6.6 s  level 0: normal 0.000328  roughness 0.000138  ao 0.000047
+a4857 acg_woodsiding003 nxy_rough_ao  6x6      7.0 s  level 0: normal 0.000521  roughness 0.000174  ao 0.000063
+a4858 acg_woodsiding003 nxy_rough_ao  8x8      8.0 s  level 0: normal 0.000886  roughness 0.000238  ao 0.000095
+a4859 acg_woodsiding003 nxy_rough_ao  10x10    8.7 s  level 0: normal 0.001197  roughness 0.000308  ao 0.000142
+a4860 acg_woodsiding003 nxy_rough_ao  12x12    8.9 s  level 0: normal 0.001526  roughness 0.000389  ao 0.000210
+=== 3 of 30: Ground076  (2026-12-06 22:32:54)
+a4861 acg_ground076    color         4x4      6.8 s  level 0: color 0.000139
+a4862 acg_ground076    color         5x5      5.8 s  level 0: color 0.000321
+a4863 acg_ground076    color         6x6      5.8 s  level 0: color 0.000581
+a4864 acg_ground076    color         8x8      6.5 s  level 0: color 0.001220
+a4865 acg_ground076    color         10x10    7.3 s  level 0: color 0.001894
+a4866 acg_ground076    color         12x12    7.8 s  level 0: color 0.002540
+a4867 acg_ground076    normal        4x4      7.4 s  level 0: normal 0.000155
+a4868 acg_ground076    normal        5x5      6.3 s  level 0: normal 0.000595
+a4869 acg_ground076    normal        6x6      6.3 s  level 0: normal 0.001155
+a4870 acg_ground076    normal        8x8      6.8 s  level 0: normal 0.002196
+a4871 acg_ground076    normal        10x10    7.7 s  level 0: normal 0.003055
+a4872 acg_ground076    normal        12x12    8.4 s  level 0: normal 0.003738
+a4873 acg_ground076    packed_rg0    4x4      6.5 s  level 0: ao 0.000282  roughness 0.000168
+a4874 acg_ground076    packed_rg0    5x5      5.6 s  level 0: ao 0.000764  roughness 0.000616
+a4875 acg_ground076    packed_rg0    6x6      5.6 s  level 0: ao 0.001311  roughness 0.001167
+a4876 acg_ground076    packed_rg0    8x8      6.2 s  level 0: ao 0.002593  roughness 0.002018
+a4877 acg_ground076    packed_rg0    10x10    7.1 s  level 0: ao 0.003918  roughness 0.002521
+a4878 acg_ground076    packed_rg0    12x12    7.8 s  level 0: ao 0.005095  roughness 0.002858
+a4879 acg_ground076    packed_la     4x4      7.1 s  level 0: ao 0.000187  roughness 0.000123
+a4880 acg_ground076    packed_la     5x5      6.1 s  level 0: ao 0.000547  roughness 0.000563
+a4881 acg_ground076    packed_la     6x6      6.0 s  level 0: ao 0.001022  roughness 0.001099
+a4882 acg_ground076    packed_la     8x8      6.5 s  level 0: ao 0.002259  roughness 0.001908
+a4883 acg_ground076    packed_la     10x10    7.4 s  level 0: ao 0.003565  roughness 0.002410
+a4884 acg_ground076    packed_la     12x12    8.2 s  level 0: ao 0.004738  roughness 0.002754
+a4885 acg_ground076    color_ao      4x4      7.9 s  level 0: color 0.000440  ao 0.000461
+a4886 acg_ground076    color_ao      5x5      6.9 s  level 0: color 0.000823  ao 0.001363
+a4887 acg_ground076    color_ao      6x6      6.9 s  level 0: color 0.001207  ao 0.002505
+a4888 acg_ground076    color_ao      8x8      7.5 s  level 0: color 0.001907  ao 0.004746
+a4889 acg_ground076    color_ao      10x10    8.4 s  level 0: color 0.002548  ao 0.006447
+a4890 acg_ground076    color_ao      12x12    8.8 s  level 0: color 0.003142  ao 0.007711
+a4891 acg_ground076    color_rough   4x4      7.7 s  level 0: color 0.000325  roughness 0.000379
+a4892 acg_ground076    color_rough   5x5      6.8 s  level 0: color 0.000590  roughness 0.000888
+a4893 acg_ground076    color_rough   6x6      6.8 s  level 0: color 0.000886  roughness 0.001409
+a4894 acg_ground076    color_rough   8x8      7.5 s  level 0: color 0.001524  roughness 0.002269
+a4895 acg_ground076    color_rough   10x10    8.2 s  level 0: color 0.002209  roughness 0.002788
+a4896 acg_ground076    color_rough   12x12    8.7 s  level 0: color 0.002861  roughness 0.003159
+a4897 acg_ground076    nxy_rough     4x4      7.3 s  level 0: normal 0.000417  roughness 0.001073
+a4898 acg_ground076    nxy_rough     5x5      6.4 s  level 0: normal 0.000891  roughness 0.001690
+a4899 acg_ground076    nxy_rough     6x6      6.5 s  level 0: normal 0.001474  roughness 0.002082
+a4900 acg_ground076    nxy_rough     8x8      7.2 s  level 0: normal 0.002554  roughness 0.002643
+a4901 acg_ground076    nxy_rough     10x10    8.1 s  level 0: normal 0.003392  roughness 0.003046
+a4902 acg_ground076    nxy_rough     12x12    8.8 s  level 0: normal 0.004056  roughness 0.003339
+a4903 acg_ground076    nxy_ao        4x4      7.3 s  level 0: normal 0.000884  ao 0.001146
+a4904 acg_ground076    nxy_ao        5x5      6.4 s  level 0: normal 0.001570  ao 0.002048
+a4905 acg_ground076    nxy_ao        6x6      6.5 s  level 0: normal 0.002191  ao 0.003072
+a4906 acg_ground076    nxy_ao        8x8      7.2 s  level 0: normal 0.003241  ao 0.004845
+a4907 acg_ground076    nxy_ao        10x10    8.2 s  level 0: normal 0.004034  ao 0.006144
+a4908 acg_ground076    nxy_ao        12x12    8.9 s  level 0: normal 0.004643  ao 0.007150
+a4909 acg_ground076    nxy_rough_ao  4x4      8.0 s  level 0: normal 0.001209  roughness 0.001443  ao 0.001439
+a4910 acg_ground076    nxy_rough_ao  5x5      7.1 s  level 0: normal 0.001853  roughness 0.002075  ao 0.002342
+a4911 acg_ground076    nxy_rough_ao  6x6      7.2 s  level 0: normal 0.002430  roughness 0.002471  ao 0.003353
+a4912 acg_ground076    nxy_rough_ao  8x8      7.9 s  level 0: normal 0.003471  roughness 0.002968  ao 0.005147
+a4913 acg_ground076    nxy_rough_ao  10x10    8.8 s  level 0: normal 0.004264  roughness 0.003288  ao 0.006461
+a4914 acg_ground076    nxy_rough_ao  12x12    9.3 s  level 0: normal 0.004866  roughness 0.003533  ao 0.007447
+=== 4 of 30: Planks029S  (2026-12-06 22:39:27)
+a4915 acg_planks029s   color         4x4      6.5 s  level 0: color 0.000043
+a4916 acg_planks029s   color         5x5      6.1 s  level 0: color 0.000100
+a4917 acg_planks029s   color         6x6      6.6 s  level 0: color 0.000175
+a4918 acg_planks029s   color         8x8      7.9 s  level 0: color 0.000341
+a4919 acg_planks029s   color         10x10    8.8 s  level 0: color 0.000499
+a4920 acg_planks029s   color         12x12    9.2 s  level 0: color 0.000650
+a4921 acg_planks029s   normal        4x4      7.3 s  level 0: normal 0.000085
+a4922 acg_planks029s   normal        5x5      6.7 s  level 0: normal 0.000232
+a4923 acg_planks029s   normal        6x6      7.1 s  level 0: normal 0.000390
+a4924 acg_planks029s   normal        8x8      8.3 s  level 0: normal 0.000664
+a4925 acg_planks029s   normal        10x10    9.1 s  level 0: normal 0.000923
+a4926 acg_planks029s   normal        12x12    9.4 s  level 0: normal 0.001154
+a4927 acg_planks029s   packed_rg0    4x4      5.3 s  level 0: ao 0.000023  roughness 0.000014
+a4928 acg_planks029s   packed_rg0    5x5      5.4 s  level 0: ao 0.000053  roughness 0.000029
+a4929 acg_planks029s   packed_rg0    6x6      6.2 s  level 0: ao 0.000097  roughness 0.000049
+a4930 acg_planks029s   packed_rg0    8x8      7.4 s  level 0: ao 0.000210  roughness 0.000096
+a4931 acg_planks029s   packed_rg0    10x10    8.1 s  level 0: ao 0.000341  roughness 0.000146
+a4932 acg_planks029s   packed_rg0    12x12    8.4 s  level 0: ao 0.000482  roughness 0.000192
+a4933 acg_planks029s   packed_la     4x4      6.9 s  level 0: ao 0.000012  roughness 0.000009
+a4934 acg_planks029s   packed_la     5x5      6.5 s  level 0: ao 0.000034  roughness 0.000020
+a4935 acg_planks029s   packed_la     6x6      7.0 s  level 0: ao 0.000068  roughness 0.000033
+a4936 acg_planks029s   packed_la     8x8      8.3 s  level 0: ao 0.000165  roughness 0.000066
+a4937 acg_planks029s   packed_la     10x10    9.0 s  level 0: ao 0.000285  roughness 0.000103
+a4938 acg_planks029s   packed_la     12x12    9.4 s  level 0: ao 0.000416  roughness 0.000141
+a4939 acg_planks029s   color_ao      4x4      6.9 s  level 0: color 0.000123  ao 0.000105
+a4940 acg_planks029s   color_ao      5x5      7.0 s  level 0: color 0.000238  ao 0.000203
+a4941 acg_planks029s   color_ao      6x6      7.7 s  level 0: color 0.000364  ao 0.000321
+a4942 acg_planks029s   color_ao      8x8      9.1 s  level 0: color 0.000635  ao 0.000598
+a4943 acg_planks029s   color_ao      10x10    9.7 s  level 0: color 0.000915  ao 0.000930
+a4944 acg_planks029s   color_ao      12x12   10.1 s  level 0: color 0.001196  ao 0.001279
+a4945 acg_planks029s   color_rough   4x4      6.1 s  level 0: color 0.000087  roughness 0.000066
+a4946 acg_planks029s   color_rough   5x5      6.3 s  level 0: color 0.000174  roughness 0.000113
+a4947 acg_planks029s   color_rough   6x6      7.2 s  level 0: color 0.000275  roughness 0.000155
+a4948 acg_planks029s   color_rough   8x8      8.7 s  level 0: color 0.000486  roughness 0.000246
+a4949 acg_planks029s   color_rough   10x10    9.5 s  level 0: color 0.000676  roughness 0.000371
+a4950 acg_planks029s   color_rough   12x12    9.9 s  level 0: color 0.000857  roughness 0.000509
+a4951 acg_planks029s   nxy_rough     4x4      6.8 s  level 0: normal 0.000148  roughness 0.000087
+a4952 acg_planks029s   nxy_rough     5x5      6.5 s  level 0: normal 0.000336  roughness 0.000139
+a4953 acg_planks029s   nxy_rough     6x6      7.1 s  level 0: normal 0.000537  roughness 0.000191
+a4954 acg_planks029s   nxy_rough     8x8      8.3 s  level 0: normal 0.000913  roughness 0.000325
+a4955 acg_planks029s   nxy_rough     10x10    9.0 s  level 0: normal 0.001274  roughness 0.000517
+a4956 acg_planks029s   nxy_rough     12x12    9.3 s  level 0: normal 0.001593  roughness 0.000786
+a4957 acg_planks029s   nxy_ao        4x4      6.8 s  level 0: normal 0.000216  ao 0.000172
+a4958 acg_planks029s   nxy_ao        5x5      6.5 s  level 0: normal 0.000443  ao 0.000294
+a4959 acg_planks029s   nxy_ao        6x6      7.1 s  level 0: normal 0.000686  ao 0.000399
+a4960 acg_planks029s   nxy_ao        8x8      8.4 s  level 0: normal 0.001175  ao 0.000670
+a4961 acg_planks029s   nxy_ao        10x10    9.1 s  level 0: normal 0.001763  ao 0.001035
+a4962 acg_planks029s   nxy_ao        12x12    9.4 s  level 0: normal 0.002314  ao 0.001480
+a4963 acg_planks029s   nxy_rough_ao  4x4      6.3 s  level 0: normal 0.000319  roughness 0.000101  ao 0.000245
+a4964 acg_planks029s   nxy_rough_ao  5x5      6.0 s  level 0: normal 0.000609  roughness 0.000143  ao 0.000339
+a4965 acg_planks029s   nxy_rough_ao  6x6      6.6 s  level 0: normal 0.000889  roughness 0.000177  ao 0.000429
+a4966 acg_planks029s   nxy_rough_ao  8x8      7.4 s  level 0: normal 0.001444  roughness 0.000252  ao 0.000753
+a4967 acg_planks029s   nxy_rough_ao  10x10    7.8 s  level 0: normal 0.002103  roughness 0.000320  ao 0.001174
+a4968 acg_planks029s   nxy_rough_ao  12x12    7.4 s  level 0: normal 0.002733  roughness 0.000388  ao 0.001616
+=== 5 of 30: Gravel010  (2026-12-06 22:46:23)
+a4969 acg_gravel010    color         4x4      6.1 s  level 0: color 0.000034
+a4970 acg_gravel010    color         5x5      5.4 s  level 0: color 0.000093
+a4971 acg_gravel010    color         6x6      5.6 s  level 0: color 0.000211
+a4972 acg_gravel010    color         8x8      6.4 s  level 0: color 0.000533
+a4973 acg_gravel010    color         10x10    7.4 s  level 0: color 0.000898
+a4974 acg_gravel010    color         12x12    8.0 s  level 0: color 0.001257
+a4975 acg_gravel010    normal        4x4      7.6 s  level 0: normal 0.000539
+a4976 acg_gravel010    normal        5x5      6.5 s  level 0: normal 0.001574
+a4977 acg_gravel010    normal        6x6      6.6 s  level 0: normal 0.002781
+a4978 acg_gravel010    normal        8x8      7.2 s  level 0: normal 0.005359
+a4979 acg_gravel010    normal        10x10    7.9 s  level 0: normal 0.007774
+a4980 acg_gravel010    normal        12x12    8.3 s  level 0: normal 0.010021
+a4981 acg_gravel010    packed_rg0    4x4      4.7 s  level 0: ao 0.000036  roughness 0.000039
+a4982 acg_gravel010    packed_rg0    5x5      4.6 s  level 0: ao 0.000082  roughness 0.000114
+a4983 acg_gravel010    packed_rg0    6x6      5.4 s  level 0: ao 0.000132  roughness 0.000216
+a4984 acg_gravel010    packed_rg0    8x8      6.4 s  level 0: ao 0.000234  roughness 0.000443
+a4985 acg_gravel010    packed_rg0    10x10    7.0 s  level 0: ao 0.000342  roughness 0.000653
+a4986 acg_gravel010    packed_rg0    12x12    7.5 s  level 0: ao 0.000458  roughness 0.000835
+a4987 acg_gravel010    packed_la     4x4      5.5 s  level 0: ao 0.000025  roughness 0.000026
+a4988 acg_gravel010    packed_la     5x5      5.2 s  level 0: ao 0.000066  roughness 0.000093
+a4989 acg_gravel010    packed_la     6x6      5.8 s  level 0: ao 0.000112  roughness 0.000188
+a4990 acg_gravel010    packed_la     8x8      6.6 s  level 0: ao 0.000206  roughness 0.000407
+a4991 acg_gravel010    packed_la     10x10    7.4 s  level 0: ao 0.000305  roughness 0.000613
+a4992 acg_gravel010    packed_la     12x12    7.9 s  level 0: ao 0.000412  roughness 0.000790
+a4993 acg_gravel010    color_ao      4x4      7.2 s  level 0: color 0.000079  ao 0.000075
+a4994 acg_gravel010    color_ao      5x5      6.4 s  level 0: color 0.000186  ao 0.000182
+a4995 acg_gravel010    color_ao      6x6      6.6 s  level 0: color 0.000347  ao 0.000297
+a4996 acg_gravel010    color_ao      8x8      7.5 s  level 0: color 0.000744  ao 0.000546
+a4997 acg_gravel010    color_ao      10x10    8.5 s  level 0: color 0.001166  ao 0.000796
+a4998 acg_gravel010    color_ao      12x12    8.9 s  level 0: color 0.001571  ao 0.001046
+a4999 acg_gravel010    color_rough   4x4      7.5 s  level 0: color 0.000108  roughness 0.000155
+a5000 acg_gravel010    color_rough   5x5      6.5 s  level 0: color 0.000186  roughness 0.000425
+a5001 acg_gravel010    color_rough   6x6      6.6 s  level 0: color 0.000310  roughness 0.000627
+a5002 acg_gravel010    color_rough   8x8      7.4 s  level 0: color 0.000638  roughness 0.000867
+a5003 acg_gravel010    color_rough   10x10    8.3 s  level 0: color 0.001015  roughness 0.001003
+a5004 acg_gravel010    color_rough   12x12    8.8 s  level 0: color 0.001380  roughness 0.001110
+a5005 acg_gravel010    nxy_rough     4x4      7.3 s  level 0: normal 0.000710  roughness 0.000978
+a5006 acg_gravel010    nxy_rough     5x5      6.5 s  level 0: normal 0.001835  roughness 0.001226
+a5007 acg_gravel010    nxy_rough     6x6      6.6 s  level 0: normal 0.003085  roughness 0.001389
+a5008 acg_gravel010    nxy_rough     8x8      7.4 s  level 0: normal 0.005762  roughness 0.001623
+a5009 acg_gravel010    nxy_rough     10x10    8.2 s  level 0: normal 0.008300  roughness 0.001822
+a5010 acg_gravel010    nxy_rough     12x12    8.6 s  level 0: normal 0.010628  roughness 0.002003
+a5011 acg_gravel010    nxy_ao        4x4      7.4 s  level 0: normal 0.000826  ao 0.000567
+a5012 acg_gravel010    nxy_ao        5x5      6.6 s  level 0: normal 0.001986  ao 0.000959
+a5013 acg_gravel010    nxy_ao        6x6      6.7 s  level 0: normal 0.003255  ao 0.001326
+a5014 acg_gravel010    nxy_ao        8x8      7.4 s  level 0: normal 0.005961  ao 0.002036
+a5015 acg_gravel010    nxy_ao        10x10    8.2 s  level 0: normal 0.008520  ao 0.002693
+a5016 acg_gravel010    nxy_ao        12x12    8.7 s  level 0: normal 0.010862  ao 0.003252
+a5017 acg_gravel010    nxy_rough_ao  4x4      7.8 s  level 0: normal 0.000970  roughness 0.000985  ao 0.000733
+a5018 acg_gravel010    nxy_rough_ao  5x5      7.1 s  level 0: normal 0.002150  roughness 0.001259  ao 0.001164
+a5019 acg_gravel010    nxy_rough_ao  6x6      7.3 s  level 0: normal 0.003429  roughness 0.001445  ao 0.001564
+a5020 acg_gravel010    nxy_rough_ao  8x8      8.1 s  level 0: normal 0.006173  roughness 0.001701  ao 0.002299
+a5021 acg_gravel010    nxy_rough_ao  10x10    8.8 s  level 0: normal 0.008763  roughness 0.001915  ao 0.002952
+a5022 acg_gravel010    nxy_rough_ao  12x12    9.2 s  level 0: normal 0.011171  roughness 0.002067  ao 0.003490
+=== 6 of 30: Bricks047  (2026-12-06 22:52:49)
+a5023 acg_bricks047    color         4x4      5.5 s  level 0: color 0.000017
+a5024 acg_bricks047    color         5x5      5.1 s  level 0: color 0.000040
+a5025 acg_bricks047    color         6x6      5.6 s  level 0: color 0.000075
+a5026 acg_bricks047    color         8x8      6.7 s  level 0: color 0.000159
+a5027 acg_bricks047    color         10x10    7.7 s  level 0: color 0.000238
+a5028 acg_bricks047    color         12x12    8.2 s  level 0: color 0.000309
+a5029 acg_bricks047    normal        4x4      7.3 s  level 0: normal 0.000213
+a5030 acg_bricks047    normal        5x5      6.3 s  level 0: normal 0.000895
+a5031 acg_bricks047    normal        6x6      6.2 s  level 0: normal 0.001709
+a5032 acg_bricks047    normal        8x8      6.8 s  level 0: normal 0.003220
+a5033 acg_bricks047    normal        10x10    7.8 s  level 0: normal 0.004300
+a5034 acg_bricks047    normal        12x12    8.5 s  level 0: normal 0.005087
+a5035 acg_bricks047    packed_rg0    4x4      5.7 s  level 0: ao 0.000071  roughness 0.000072
+a5036 acg_bricks047    packed_rg0    5x5      5.2 s  level 0: ao 0.000168  roughness 0.000173
+a5037 acg_bricks047    packed_rg0    6x6      5.3 s  level 0: ao 0.000334  roughness 0.000300
+a5038 acg_bricks047    packed_rg0    8x8      6.0 s  level 0: ao 0.000775  roughness 0.000610
+a5039 acg_bricks047    packed_rg0    10x10    6.8 s  level 0: ao 0.001244  roughness 0.000934
+a5040 acg_bricks047    packed_rg0    12x12    7.4 s  level 0: ao 0.001682  roughness 0.001247
+a5041 acg_bricks047    packed_la     4x4      6.7 s  level 0: ao 0.000044  roughness 0.000052
+a5042 acg_bricks047    packed_la     5x5      5.9 s  level 0: ao 0.000127  roughness 0.000150
+a5043 acg_bricks047    packed_la     6x6      5.9 s  level 0: ao 0.000268  roughness 0.000275
+a5044 acg_bricks047    packed_la     8x8      6.3 s  level 0: ao 0.000685  roughness 0.000576
+a5045 acg_bricks047    packed_la     10x10    7.1 s  level 0: ao 0.001141  roughness 0.000896
+a5046 acg_bricks047    packed_la     12x12    7.7 s  level 0: ao 0.001577  roughness 0.001207
+a5047 acg_bricks047    color_ao      4x4      6.4 s  level 0: color 0.000067  ao 0.000136
+a5048 acg_bricks047    color_ao      5x5      6.0 s  level 0: color 0.000149  ao 0.000326
+a5049 acg_bricks047    color_ao      6x6      6.4 s  level 0: color 0.000223  ao 0.000557
+a5050 acg_bricks047    color_ao      8x8      7.4 s  level 0: color 0.000352  ao 0.001081
+a5051 acg_bricks047    color_ao      10x10    8.3 s  level 0: color 0.000447  ao 0.001614
+a5052 acg_bricks047    color_ao      12x12    8.8 s  level 0: color 0.000522  ao 0.002097
+a5053 acg_bricks047    color_rough   4x4      6.3 s  level 0: color 0.000062  roughness 0.000110
+a5054 acg_bricks047    color_rough   5x5      6.0 s  level 0: color 0.000130  roughness 0.000277
+a5055 acg_bricks047    color_rough   6x6      6.3 s  level 0: color 0.000197  roughness 0.000464
+a5056 acg_bricks047    color_rough   8x8      7.4 s  level 0: color 0.000317  roughness 0.000864
+a5057 acg_bricks047    color_rough   10x10    8.3 s  level 0: color 0.000411  roughness 0.001249
+a5058 acg_bricks047    color_rough   12x12    8.9 s  level 0: color 0.000486  roughness 0.001601
+a5059 acg_bricks047    nxy_rough     4x4      7.2 s  level 0: normal 0.000441  roughness 0.001125
+a5060 acg_bricks047    nxy_rough     5x5      6.3 s  level 0: normal 0.001188  roughness 0.001547
+a5061 acg_bricks047    nxy_rough     6x6      6.3 s  level 0: normal 0.002166  roughness 0.001754
+a5062 acg_bricks047    nxy_rough     8x8      7.1 s  level 0: normal 0.003644  roughness 0.002100
+a5063 acg_bricks047    nxy_rough     10x10    8.0 s  level 0: normal 0.004645  roughness 0.002340
+a5064 acg_bricks047    nxy_rough     12x12    8.6 s  level 0: normal 0.005387  roughness 0.002540
+a5065 acg_bricks047    nxy_ao        4x4      7.2 s  level 0: normal 0.000518  ao 0.001460
+a5066 acg_bricks047    nxy_ao        5x5      6.3 s  level 0: normal 0.001235  ao 0.002081
+a5067 acg_bricks047    nxy_ao        6x6      6.3 s  level 0: normal 0.002206  ao 0.002340
+a5068 acg_bricks047    nxy_ao        8x8      7.1 s  level 0: normal 0.003677  ao 0.002780
+a5069 acg_bricks047    nxy_ao        10x10    8.0 s  level 0: normal 0.004673  ao 0.003102
+a5070 acg_bricks047    nxy_ao        12x12    8.6 s  level 0: normal 0.005410  ao 0.003361
+a5071 acg_bricks047    nxy_rough_ao  4x4      7.0 s  level 0: normal 0.000824  roughness 0.001021  ao 0.001505
+a5072 acg_bricks047    nxy_rough_ao  5x5      6.6 s  level 0: normal 0.001619  roughness 0.001387  ao 0.001970
+a5073 acg_bricks047    nxy_rough_ao  6x6      6.7 s  level 0: normal 0.002610  roughness 0.001541  ao 0.002184
+a5074 acg_bricks047    nxy_rough_ao  8x8      7.5 s  level 0: normal 0.004137  roughness 0.001850  ao 0.002579
+a5075 acg_bricks047    nxy_rough_ao  10x10    8.2 s  level 0: normal 0.005107  roughness 0.002114  ao 0.002914
+a5076 acg_bricks047    nxy_rough_ao  12x12    8.6 s  level 0: normal 0.005811  roughness 0.002324  ao 0.003178
+=== 7 of 30: Rocks024L  (2026-12-06 22:59:05)
+a5077 acg_rocks024l    color         4x4      6.0 s  level 0: color 0.000031
+a5078 acg_rocks024l    color         5x5      5.4 s  level 0: color 0.000081
+a5079 acg_rocks024l    color         6x6      5.7 s  level 0: color 0.000172
+a5080 acg_rocks024l    color         8x8      6.5 s  level 0: color 0.000419
+a5081 acg_rocks024l    color         10x10    7.5 s  level 0: color 0.000697
+a5082 acg_rocks024l    color         12x12    8.1 s  level 0: color 0.000969
+a5083 acg_rocks024l    normal        4x4      7.3 s  level 0: normal 0.000108
+a5084 acg_rocks024l    normal        5x5      6.4 s  level 0: normal 0.000360
+a5085 acg_rocks024l    normal        6x6      6.4 s  level 0: normal 0.000683
+a5086 acg_rocks024l    normal        8x8      6.9 s  level 0: normal 0.001362
+a5087 acg_rocks024l    normal        10x10    7.7 s  level 0: normal 0.002001
+a5088 acg_rocks024l    normal        12x12    8.3 s  level 0: normal 0.002569
+a5089 acg_rocks024l    packed_rg0    4x4      6.0 s  level 0: ao 0.000065  roughness 0.000044
+a5090 acg_rocks024l    packed_rg0    5x5      5.8 s  level 0: ao 0.000162  roughness 0.000107
+a5091 acg_rocks024l    packed_rg0    6x6      6.1 s  level 0: ao 0.000285  roughness 0.000185
+a5092 acg_rocks024l    packed_rg0    8x8      7.0 s  level 0: ao 0.000575  roughness 0.000369
+a5093 acg_rocks024l    packed_rg0    10x10    7.8 s  level 0: ao 0.000892  roughness 0.000564
+a5094 acg_rocks024l    packed_rg0    12x12    8.2 s  level 0: ao 0.001209  roughness 0.000767
+a5095 acg_rocks024l    packed_la     4x4      7.1 s  level 0: ao 0.000042  roughness 0.000033
+a5096 acg_rocks024l    packed_la     5x5      6.3 s  level 0: ao 0.000123  roughness 0.000092
+a5097 acg_rocks024l    packed_la     6x6      6.5 s  level 0: ao 0.000229  roughness 0.000167
+a5098 acg_rocks024l    packed_la     8x8      7.2 s  level 0: ao 0.000490  roughness 0.000342
+a5099 acg_rocks024l    packed_la     10x10    8.0 s  level 0: ao 0.000784  roughness 0.000528
+a5100 acg_rocks024l    packed_la     12x12    8.4 s  level 0: ao 0.001088  roughness 0.000718
+a5101 acg_rocks024l    color_ao      4x4      7.1 s  level 0: color 0.000105  ao 0.000136
+a5102 acg_rocks024l    color_ao      5x5      6.5 s  level 0: color 0.000222  ao 0.000328
+a5103 acg_rocks024l    color_ao      6x6      6.8 s  level 0: color 0.000369  ao 0.000541
+a5104 acg_rocks024l    color_ao      8x8      7.7 s  level 0: color 0.000698  ao 0.000989
+a5105 acg_rocks024l    color_ao      10x10    8.6 s  level 0: color 0.001027  ao 0.001432
+a5106 acg_rocks024l    color_ao      12x12    9.1 s  level 0: color 0.001329  ao 0.001866
+a5107 acg_rocks024l    color_rough   4x4      7.0 s  level 0: color 0.000093  roughness 0.000104
+a5108 acg_rocks024l    color_rough   5x5      6.4 s  level 0: color 0.000192  roughness 0.000243
+a5109 acg_rocks024l    color_rough   6x6      6.7 s  level 0: color 0.000321  roughness 0.000386
+a5110 acg_rocks024l    color_rough   8x8      7.7 s  level 0: color 0.000623  roughness 0.000659
+a5111 acg_rocks024l    color_rough   10x10    8.5 s  level 0: color 0.000933  roughness 0.000910
+a5112 acg_rocks024l    color_rough   12x12    9.0 s  level 0: color 0.001221  roughness 0.001146
+a5113 acg_rocks024l    nxy_rough     4x4      7.1 s  level 0: normal 0.000219  roughness 0.000424
+a5114 acg_rocks024l    nxy_rough     5x5      6.5 s  level 0: normal 0.000521  roughness 0.000664
+a5115 acg_rocks024l    nxy_rough     6x6      6.6 s  level 0: normal 0.000885  roughness 0.000843
+a5116 acg_rocks024l    nxy_rough     8x8      7.3 s  level 0: normal 0.001615  roughness 0.001179
+a5117 acg_rocks024l    nxy_rough     10x10    8.1 s  level 0: normal 0.002277  roughness 0.001454
+a5118 acg_rocks024l    nxy_rough     12x12    8.6 s  level 0: normal 0.002854  roughness 0.001677
+a5119 acg_rocks024l    nxy_ao        4x4      6.9 s  level 0: normal 0.000292  ao 0.000424
+a5120 acg_rocks024l    nxy_ao        5x5      6.4 s  level 0: normal 0.000637  ao 0.000741
+a5121 acg_rocks024l    nxy_ao        6x6      6.5 s  level 0: normal 0.001032  ao 0.001018
+a5122 acg_rocks024l    nxy_ao        8x8      7.3 s  level 0: normal 0.001827  ao 0.001531
+a5123 acg_rocks024l    nxy_ao        10x10    8.1 s  level 0: normal 0.002544  ao 0.001986
+a5124 acg_rocks024l    nxy_ao        12x12    8.6 s  level 0: normal 0.003168  ao 0.002388
+a5125 acg_rocks024l    nxy_rough_ao  4x4      6.9 s  level 0: normal 0.000439  roughness 0.000465  ao 0.000544
+a5126 acg_rocks024l    nxy_rough_ao  5x5      6.5 s  level 0: normal 0.000838  roughness 0.000694  ao 0.000852
+a5127 acg_rocks024l    nxy_rough_ao  6x6      6.8 s  level 0: normal 0.001275  roughness 0.000862  ao 0.001102
+a5128 acg_rocks024l    nxy_rough_ao  8x8      7.8 s  level 0: normal 0.002121  roughness 0.001160  ao 0.001583
+a5129 acg_rocks024l    nxy_rough_ao  10x10    8.6 s  level 0: normal 0.002873  roughness 0.001407  ao 0.002011
+a5130 acg_rocks024l    nxy_rough_ao  12x12    9.0 s  level 0: normal 0.003505  roughness 0.001625  ao 0.002399
+=== 8 of 30: Snow006  (2026-12-06 23:05:38)
+a5131 acg_snow006      color         4x4      4.4 s  level 0: color 0.000001
+a5132 acg_snow006      color         5x5      4.3 s  level 0: color 0.000003
+a5133 acg_snow006      color         6x6      5.0 s  level 0: color 0.000006
+a5134 acg_snow006      color         8x8      6.2 s  level 0: color 0.000014
+a5135 acg_snow006      color         10x10    7.2 s  level 0: color 0.000021
+a5136 acg_snow006      color         12x12    7.7 s  level 0: color 0.000027
+a5137 acg_snow006      normal        4x4      7.3 s  level 0: normal 0.000178
+a5138 acg_snow006      normal        5x5      6.3 s  level 0: normal 0.000759
+a5139 acg_snow006      normal        6x6      6.1 s  level 0: normal 0.001498
+a5140 acg_snow006      normal        8x8      6.6 s  level 0: normal 0.002766
+a5141 acg_snow006      normal        10x10    7.6 s  level 0: normal 0.003689
+a5142 acg_snow006      normal        12x12    8.4 s  level 0: normal 0.004349
+a5143 acg_snow006      packed_rg0    4x4      4.3 s  level 0: ao 0.000020  roughness 0.000023
+a5144 acg_snow006      packed_rg0    5x5      4.0 s  level 0: ao 0.000054  roughness 0.000070
+a5145 acg_snow006      packed_rg0    6x6      4.5 s  level 0: ao 0.000084  roughness 0.000142
+a5146 acg_snow006      packed_rg0    8x8      5.6 s  level 0: ao 0.000121  roughness 0.000327
+a5147 acg_snow006      packed_rg0    10x10    6.4 s  level 0: ao 0.000147  roughness 0.000493
+a5148 acg_snow006      packed_rg0    12x12    6.9 s  level 0: ao 0.000178  roughness 0.000605
+a5149 acg_snow006      packed_la     4x4      5.5 s  level 0: ao 0.000014  roughness 0.000015
+a5150 acg_snow006      packed_la     5x5      4.8 s  level 0: ao 0.000042  roughness 0.000057
+a5151 acg_snow006      packed_la     6x6      5.0 s  level 0: ao 0.000071  roughness 0.000123
+a5152 acg_snow006      packed_la     8x8      6.0 s  level 0: ao 0.000103  roughness 0.000311
+a5153 acg_snow006      packed_la     10x10    7.0 s  level 0: ao 0.000129  roughness 0.000474
+a5154 acg_snow006      packed_la     12x12    7.6 s  level 0: ao 0.000156  roughness 0.000589
+a5155 acg_snow006      color_ao      4x4      6.6 s  level 0: color 0.000006  ao 0.000011
+a5156 acg_snow006      color_ao      5x5      5.9 s  level 0: color 0.000011  ao 0.000026
+a5157 acg_snow006      color_ao      6x6      6.3 s  level 0: color 0.000018  ao 0.000043
+a5158 acg_snow006      color_ao      8x8      7.2 s  level 0: color 0.000030  ao 0.000079
+a5159 acg_snow006      color_ao      10x10    8.0 s  level 0: color 0.000040  ao 0.000117
+a5160 acg_snow006      color_ao      12x12    8.5 s  level 0: color 0.000049  ao 0.000154
+a5161 acg_snow006      color_rough   4x4      7.2 s  level 0: color 0.000011  roughness 0.000023
+a5162 acg_snow006      color_rough   5x5      6.1 s  level 0: color 0.000026  roughness 0.000054
+a5163 acg_snow006      color_rough   6x6      6.0 s  level 0: color 0.000041  roughness 0.000099
+a5164 acg_snow006      color_rough   8x8      6.6 s  level 0: color 0.000054  roughness 0.000264
+a5165 acg_snow006      color_rough   10x10    7.5 s  level 0: color 0.000058  roughness 0.000426
+a5166 acg_snow006      color_rough   12x12    8.2 s  level 0: color 0.000060  roughness 0.000549
+a5167 acg_snow006      nxy_rough     4x4      7.2 s  level 0: normal 0.000233  roughness 0.000716
+a5168 acg_snow006      nxy_rough     5x5      6.2 s  level 0: normal 0.000849  roughness 0.000818
+a5169 acg_snow006      nxy_rough     6x6      6.1 s  level 0: normal 0.001658  roughness 0.000823
+a5170 acg_snow006      nxy_rough     8x8      6.7 s  level 0: normal 0.002948  roughness 0.000892
+a5171 acg_snow006      nxy_rough     10x10    7.6 s  level 0: normal 0.003798  roughness 0.000917
+a5172 acg_snow006      nxy_rough     12x12    8.2 s  level 0: normal 0.004411  roughness 0.000929
+a5173 acg_snow006      nxy_ao        4x4      7.0 s  level 0: normal 0.000254  ao 0.000317
+a5174 acg_snow006      nxy_ao        5x5      6.0 s  level 0: normal 0.000882  ao 0.000437
+a5175 acg_snow006      nxy_ao        6x6      6.0 s  level 0: normal 0.001691  ao 0.000482
+a5176 acg_snow006      nxy_ao        8x8      6.7 s  level 0: normal 0.002984  ao 0.000580
+a5177 acg_snow006      nxy_ao        10x10    7.6 s  level 0: normal 0.003841  ao 0.000642
+a5178 acg_snow006      nxy_ao        12x12    8.2 s  level 0: normal 0.004458  ao 0.000683
+a5179 acg_snow006      nxy_rough_ao  4x4      7.8 s  level 0: normal 0.000297  roughness 0.000726  ao 0.000359
+a5180 acg_snow006      nxy_rough_ao  5x5      6.7 s  level 0: normal 0.000941  roughness 0.000849  ao 0.000492
+a5181 acg_snow006      nxy_rough_ao  6x6      6.7 s  level 0: normal 0.001740  roughness 0.000860  ao 0.000545
+a5182 acg_snow006      nxy_rough_ao  8x8      7.3 s  level 0: normal 0.003062  roughness 0.000898  ao 0.000603
+a5183 acg_snow006      nxy_rough_ao  10x10    8.1 s  level 0: normal 0.003934  roughness 0.000910  ao 0.000641
+a5184 acg_snow006      nxy_rough_ao  12x12    8.7 s  level 0: normal 0.004548  roughness 0.000916  ao 0.000674
+=== 9 of 30: WoodFloor066A  (2026-12-06 23:11:36)
+a5185 acg_woodfloor066a color         4x4      5.4 s  level 0: color 0.000010
+a5186 acg_woodfloor066a color         5x5      5.5 s  level 0: color 0.000018
+a5187 acg_woodfloor066a color         6x6      5.9 s  level 0: color 0.000028
+a5188 acg_woodfloor066a color         8x8      6.9 s  level 0: color 0.000048
+a5189 acg_woodfloor066a color         10x10    7.6 s  level 0: color 0.000068
+a5190 acg_woodfloor066a color         12x12    8.1 s  level 0: color 0.000087
+a5191 acg_woodfloor066a normal        4x4      7.0 s  level 0: normal 0.000016
+a5192 acg_woodfloor066a normal        5x5      6.0 s  level 0: normal 0.000049
+a5193 acg_woodfloor066a normal        6x6      6.0 s  level 0: normal 0.000088
+a5194 acg_woodfloor066a normal        8x8      6.5 s  level 0: normal 0.000148
+a5195 acg_woodfloor066a normal        10x10    7.3 s  level 0: normal 0.000196
+a5196 acg_woodfloor066a normal        12x12    7.8 s  level 0: normal 0.000233
+a5197 acg_woodfloor066a packed_rg0    4x4      4.8 s  level 0: ao 0.000030  roughness 0.000032
+a5198 acg_woodfloor066a packed_rg0    5x5      4.6 s  level 0: ao 0.000063  roughness 0.000076
+a5199 acg_woodfloor066a packed_rg0    6x6      5.0 s  level 0: ao 0.000132  roughness 0.000115
+a5200 acg_woodfloor066a packed_rg0    8x8      5.6 s  level 0: ao 0.000310  roughness 0.000185
+a5201 acg_woodfloor066a packed_rg0    10x10    6.4 s  level 0: ao 0.000519  roughness 0.000256
+a5202 acg_woodfloor066a packed_rg0    12x12    6.8 s  level 0: ao 0.000702  roughness 0.000308
+a5203 acg_woodfloor066a packed_la     4x4      6.9 s  level 0: ao 0.000019  roughness 0.000021
+a5204 acg_woodfloor066a packed_la     5x5      5.8 s  level 0: ao 0.000046  roughness 0.000059
+a5205 acg_woodfloor066a packed_la     6x6      5.7 s  level 0: ao 0.000099  roughness 0.000098
+a5206 acg_woodfloor066a packed_la     8x8      6.1 s  level 0: ao 0.000258  roughness 0.000165
+a5207 acg_woodfloor066a packed_la     10x10    6.9 s  level 0: ao 0.000451  roughness 0.000232
+a5208 acg_woodfloor066a packed_la     12x12    7.4 s  level 0: ao 0.000626  roughness 0.000285
+a5209 acg_woodfloor066a color_ao      4x4      5.3 s  level 0: color 0.000033  ao 0.000045
+a5210 acg_woodfloor066a color_ao      5x5      4.7 s  level 0: color 0.000055  ao 0.000100
+a5211 acg_woodfloor066a color_ao      6x6      5.1 s  level 0: color 0.000073  ao 0.000186
+a5212 acg_woodfloor066a color_ao      8x8      6.0 s  level 0: color 0.000101  ao 0.000385
+a5213 acg_woodfloor066a color_ao      10x10    6.7 s  level 0: color 0.000124  ao 0.000599
+a5214 acg_woodfloor066a color_ao      12x12    7.3 s  level 0: color 0.000143  ao 0.000780
+a5215 acg_woodfloor066a color_rough   4x4      5.2 s  level 0: color 0.000025  roughness 0.000035
+a5216 acg_woodfloor066a color_rough   5x5      4.7 s  level 0: color 0.000040  roughness 0.000073
+a5217 acg_woodfloor066a color_rough   6x6      5.1 s  level 0: color 0.000053  roughness 0.000116
+a5218 acg_woodfloor066a color_rough   8x8      6.2 s  level 0: color 0.000076  roughness 0.000196
+a5219 acg_woodfloor066a color_rough   10x10    7.0 s  level 0: color 0.000099  roughness 0.000267
+a5220 acg_woodfloor066a color_rough   12x12    7.6 s  level 0: color 0.000117  roughness 0.000322
+a5221 acg_woodfloor066a nxy_rough     4x4      6.8 s  level 0: normal 0.000059  roughness 0.000077
+a5222 acg_woodfloor066a nxy_rough     5x5      6.2 s  level 0: normal 0.000102  roughness 0.000115
+a5223 acg_woodfloor066a nxy_rough     6x6      6.2 s  level 0: normal 0.000139  roughness 0.000153
+a5224 acg_woodfloor066a nxy_rough     8x8      7.0 s  level 0: normal 0.000193  roughness 0.000248
+a5225 acg_woodfloor066a nxy_rough     10x10    7.7 s  level 0: normal 0.000234  roughness 0.000337
+a5226 acg_woodfloor066a nxy_rough     12x12    8.1 s  level 0: normal 0.000266  roughness 0.000397
+a5227 acg_woodfloor066a nxy_ao        4x4      6.6 s  level 0: normal 0.000080  ao 0.000080
+a5228 acg_woodfloor066a nxy_ao        5x5      5.9 s  level 0: normal 0.000125  ao 0.000176
+a5229 acg_woodfloor066a nxy_ao        6x6      5.9 s  level 0: normal 0.000163  ao 0.000291
+a5230 acg_woodfloor066a nxy_ao        8x8      6.3 s  level 0: normal 0.000236  ao 0.000495
+a5231 acg_woodfloor066a nxy_ao        10x10    6.8 s  level 0: normal 0.000296  ao 0.000676
+a5232 acg_woodfloor066a nxy_ao        12x12    7.3 s  level 0: normal 0.000332  ao 0.000831
+a5233 acg_woodfloor066a nxy_rough_ao  4x4      6.6 s  level 0: normal 0.000106  roughness 0.000099  ao 0.000110
+a5234 acg_woodfloor066a nxy_rough_ao  5x5      6.0 s  level 0: normal 0.000151  roughness 0.000152  ao 0.000225
+a5235 acg_woodfloor066a nxy_rough_ao  6x6      6.1 s  level 0: normal 0.000195  roughness 0.000200  ao 0.000340
+a5236 acg_woodfloor066a nxy_rough_ao  8x8      6.6 s  level 0: normal 0.000274  roughness 0.000267  ao 0.000527
+a5237 acg_woodfloor066a nxy_rough_ao  10x10    7.2 s  level 0: normal 0.000331  roughness 0.000328  ao 0.000701
+a5238 acg_woodfloor066a nxy_rough_ao  12x12    7.7 s  level 0: normal 0.000370  roughness 0.000374  ao 0.000856
+=== 10 of 30: Grass005  (2026-12-06 23:17:21)
+a5239 acg_grass005     color         4x4      6.8 s  level 0: color 0.000117
+a5240 acg_grass005     color         5x5      6.1 s  level 0: color 0.000254
+a5241 acg_grass005     color         6x6      6.1 s  level 0: color 0.000418
+a5242 acg_grass005     color         8x8      6.8 s  level 0: color 0.000775
+a5243 acg_grass005     color         10x10    7.5 s  level 0: color 0.001123
+a5244 acg_grass005     color         12x12    8.0 s  level 0: color 0.001442
+a5245 acg_grass005     normal        4x4      7.3 s  level 0: normal 0.000359
+a5246 acg_grass005     normal        5x5      6.3 s  level 0: normal 0.001459
+a5247 acg_grass005     normal        6x6      6.1 s  level 0: normal 0.002837
+a5248 acg_grass005     normal        8x8      6.6 s  level 0: normal 0.005583
+a5249 acg_grass005     normal        10x10    7.5 s  level 0: normal 0.007733
+a5250 acg_grass005     normal        12x12    8.3 s  level 0: normal 0.009390
+a5251 acg_grass005     packed_rg0    4x4      6.4 s  level 0: ao 0.000644  roughness 0.000466
+a5252 acg_grass005     packed_rg0    5x5      5.6 s  level 0: ao 0.001615  roughness 0.001733
+a5253 acg_grass005     packed_rg0    6x6      5.5 s  level 0: ao 0.003162  roughness 0.003173
+a5254 acg_grass005     packed_rg0    8x8      5.7 s  level 0: ao 0.008265  roughness 0.005265
+a5255 acg_grass005     packed_rg0    10x10    6.6 s  level 0: ao 0.014574  roughness 0.006301
+a5256 acg_grass005     packed_rg0    12x12    7.3 s  level 0: ao 0.020420  roughness 0.007015
+a5257 acg_grass005     packed_la     4x4      7.1 s  level 0: ao 0.000391  roughness 0.000379
+a5258 acg_grass005     packed_la     5x5      6.1 s  level 0: ao 0.001139  roughness 0.001421
+a5259 acg_grass005     packed_la     6x6      5.9 s  level 0: ao 0.002516  roughness 0.002698
+a5260 acg_grass005     packed_la     8x8      6.1 s  level 0: ao 0.007444  roughness 0.004749
+a5261 acg_grass005     packed_la     10x10    7.0 s  level 0: ao 0.013630  roughness 0.005880
+a5262 acg_grass005     packed_la     12x12    7.8 s  level 0: ao 0.019410  roughness 0.006647
+a5263 acg_grass005     color_ao      4x4      7.8 s  level 0: color 0.000509  ao 0.000857
+a5264 acg_grass005     color_ao      5x5      6.6 s  level 0: color 0.001078  ao 0.002253
+a5265 acg_grass005     color_ao      6x6      6.5 s  level 0: color 0.001702  ao 0.004169
+a5266 acg_grass005     color_ao      8x8      6.9 s  level 0: color 0.002640  ao 0.009773
+a5267 acg_grass005     color_ao      10x10    7.7 s  level 0: color 0.003186  ao 0.016098
+a5268 acg_grass005     color_ao      12x12    8.4 s  level 0: color 0.003520  ao 0.021888
+a5269 acg_grass005     color_rough   4x4      7.6 s  level 0: color 0.000329  roughness 0.000367
+a5270 acg_grass005     color_rough   5x5      6.8 s  level 0: color 0.000581  roughness 0.000867
+a5271 acg_grass005     color_rough   6x6      6.8 s  level 0: color 0.000828  roughness 0.001468
+a5272 acg_grass005     color_rough   8x8      7.5 s  level 0: color 0.001301  roughness 0.002736
+a5273 acg_grass005     color_rough   10x10    8.3 s  level 0: color 0.001709  roughness 0.003863
+a5274 acg_grass005     color_rough   12x12    8.7 s  level 0: color 0.002056  roughness 0.004822
+a5275 acg_grass005     nxy_rough     4x4      7.3 s  level 0: normal 0.001019  roughness 0.002221
+a5276 acg_grass005     nxy_rough     5x5      6.3 s  level 0: normal 0.002252  roughness 0.003704
+a5277 acg_grass005     nxy_rough     6x6      6.4 s  level 0: normal 0.003845  roughness 0.004568
+a5278 acg_grass005     nxy_rough     8x8      7.0 s  level 0: normal 0.006552  roughness 0.005917
+a5279 acg_grass005     nxy_rough     10x10    8.0 s  level 0: normal 0.008512  roughness 0.006909
+a5280 acg_grass005     nxy_rough     12x12    8.7 s  level 0: normal 0.010016  roughness 0.007598
+a5281 acg_grass005     nxy_ao        4x4      7.3 s  level 0: normal 0.002590  ao 0.002313
+a5282 acg_grass005     nxy_ao        5x5      6.4 s  level 0: normal 0.004611  ao 0.004887
+a5283 acg_grass005     nxy_ao        6x6      6.3 s  level 0: normal 0.006480  ao 0.008479
+a5284 acg_grass005     nxy_ao        8x8      6.8 s  level 0: normal 0.009561  ao 0.014719
+a5285 acg_grass005     nxy_ao        10x10    7.8 s  level 0: normal 0.011848  ao 0.019396
+a5286 acg_grass005     nxy_ao        12x12    8.5 s  level 0: normal 0.013280  ao 0.023687
+a5287 acg_grass005     nxy_rough_ao  4x4      8.2 s  level 0: normal 0.003582  roughness 0.003033  ao 0.002622
+a5288 acg_grass005     nxy_rough_ao  5x5      7.0 s  level 0: normal 0.005341  roughness 0.004465  ao 0.005258
+a5289 acg_grass005     nxy_rough_ao  6x6      6.9 s  level 0: normal 0.007019  roughness 0.005205  ao 0.009207
+a5290 acg_grass005     nxy_rough_ao  8x8      7.5 s  level 0: normal 0.010295  roughness 0.006190  ao 0.015357
+a5291 acg_grass005     nxy_rough_ao  10x10    8.3 s  level 0: normal 0.012582  roughness 0.006928  ao 0.019968
+a5292 acg_grass005     nxy_rough_ao  12x12    8.4 s  level 0: normal 0.013891  roughness 0.007486  ao 0.024342
+=== 11 of 30: Ground015  (2026-12-06 23:23:45)
+a5293 acg_ground015    color         4x4      6.4 s  level 0: color 0.000105
+a5294 acg_ground015    color         5x5      5.6 s  level 0: color 0.000277
+a5295 acg_ground015    color         6x6      5.6 s  level 0: color 0.000611
+a5296 acg_ground015    color         8x8      6.1 s  level 0: color 0.001648
+a5297 acg_ground015    color         10x10    7.1 s  level 0: color 0.002884
+a5298 acg_ground015    color         12x12    7.7 s  level 0: color 0.004110
+a5299 acg_ground015    normal        4x4      7.4 s  level 0: normal 0.000154
+a5300 acg_ground015    normal        5x5      6.6 s  level 0: normal 0.000447
+a5301 acg_ground015    normal        6x6      6.7 s  level 0: normal 0.000838
+a5302 acg_ground015    normal        8x8      7.3 s  level 0: normal 0.001882
+a5303 acg_ground015    normal        10x10    8.0 s  level 0: normal 0.003006
+a5304 acg_ground015    normal        12x12    8.4 s  level 0: normal 0.004045
+a5305 acg_ground015    packed_rg0    4x4      4.7 s  level 0: ao 0.000056  roughness 0.000086
+a5306 acg_ground015    packed_rg0    5x5      4.6 s  level 0: ao 0.000154  roughness 0.000273
+a5307 acg_ground015    packed_rg0    6x6      5.2 s  level 0: ao 0.000277  roughness 0.000597
+a5308 acg_ground015    packed_rg0    8x8      6.2 s  level 0: ao 0.000552  roughness 0.001460
+a5309 acg_ground015    packed_rg0    10x10    7.0 s  level 0: ao 0.000824  roughness 0.002514
+a5310 acg_ground015    packed_rg0    12x12    7.5 s  level 0: ao 0.001066  roughness 0.003566
+a5311 acg_ground015    packed_la     4x4      5.7 s  level 0: ao 0.000039  roughness 0.000056
+a5312 acg_ground015    packed_la     5x5      5.4 s  level 0: ao 0.000125  roughness 0.000207
+a5313 acg_ground015    packed_la     6x6      5.8 s  level 0: ao 0.000238  roughness 0.000492
+a5314 acg_ground015    packed_la     8x8      6.6 s  level 0: ao 0.000477  roughness 0.001322
+a5315 acg_ground015    packed_la     10x10    7.4 s  level 0: ao 0.000726  roughness 0.002318
+a5316 acg_ground015    packed_la     12x12    7.9 s  level 0: ao 0.000950  roughness 0.003345
+a5317 acg_ground015    color_ao      4x4      7.4 s  level 0: color 0.000194  ao 0.000156
+a5318 acg_ground015    color_ao      5x5      6.4 s  level 0: color 0.000441  ao 0.000404
+a5319 acg_ground015    color_ao      6x6      6.5 s  level 0: color 0.000845  ao 0.000674
+a5320 acg_ground015    color_ao      8x8      7.1 s  level 0: color 0.001971  ao 0.001162
+a5321 acg_ground015    color_ao      10x10    8.0 s  level 0: color 0.003293  ao 0.001597
+a5322 acg_ground015    color_ao      12x12    8.6 s  level 0: color 0.004569  ao 0.001921
+a5323 acg_ground015    color_rough   4x4      7.3 s  level 0: color 0.000211  roughness 0.000314
+a5324 acg_ground015    color_rough   5x5      6.2 s  level 0: color 0.000437  roughness 0.000630
+a5325 acg_ground015    color_rough   6x6      6.3 s  level 0: color 0.000837  roughness 0.000975
+a5326 acg_ground015    color_rough   8x8      6.9 s  level 0: color 0.001952  roughness 0.001769
+a5327 acg_ground015    color_rough   10x10    7.8 s  level 0: color 0.003245  roughness 0.002659
+a5328 acg_ground015    color_rough   12x12    8.4 s  level 0: color 0.004493  roughness 0.003557
+a5329 acg_ground015    nxy_rough     4x4      7.4 s  level 0: normal 0.000801  roughness 0.001043
+a5330 acg_ground015    nxy_rough     5x5      6.8 s  level 0: normal 0.001467  roughness 0.001881
+a5331 acg_ground015    nxy_rough     6x6      6.9 s  level 0: normal 0.002095  roughness 0.002947
+a5332 acg_ground015    nxy_rough     8x8      7.8 s  level 0: normal 0.003219  roughness 0.005185
+a5333 acg_ground015    nxy_rough     10x10    8.5 s  level 0: normal 0.004392  roughness 0.006817
+a5334 acg_ground015    nxy_rough     12x12    9.1 s  level 0: normal 0.005348  roughness 0.008462
+a5335 acg_ground015    nxy_ao        4x4      7.2 s  level 0: normal 0.000281  ao 0.000322
+a5336 acg_ground015    nxy_ao        5x5      6.6 s  level 0: normal 0.000654  ao 0.000566
+a5337 acg_ground015    nxy_ao        6x6      6.8 s  level 0: normal 0.001119  ao 0.000838
+a5338 acg_ground015    nxy_ao        8x8      7.6 s  level 0: normal 0.002265  ao 0.001330
+a5339 acg_ground015    nxy_ao        10x10    8.3 s  level 0: normal 0.003564  ao 0.001752
+a5340 acg_ground015    nxy_ao        12x12    8.7 s  level 0: normal 0.004699  ao 0.002194
+a5341 acg_ground015    nxy_rough_ao  4x4      8.0 s  level 0: normal 0.000933  roughness 0.001201  ao 0.000432
+a5342 acg_ground015    nxy_rough_ao  5x5      7.3 s  level 0: normal 0.001630  roughness 0.002090  ao 0.000671
+a5343 acg_ground015    nxy_rough_ao  6x6      7.6 s  level 0: normal 0.002290  roughness 0.003175  ao 0.000910
+a5344 acg_ground015    nxy_rough_ao  8x8      8.4 s  level 0: normal 0.003506  roughness 0.005363  ao 0.001343
+a5345 acg_ground015    nxy_rough_ao  10x10    9.2 s  level 0: normal 0.004766  roughness 0.006965  ao 0.001714
+a5346 acg_ground015    nxy_rough_ao  12x12    9.6 s  level 0: normal 0.005840  roughness 0.008498  ao 0.002057
+=== 12 of 30: Concrete010  (2026-12-06 23:30:12)
+a5347 acg_concrete010  color         4x4      3.2 s  level 0: color 0.000001
+a5348 acg_concrete010  color         5x5      3.7 s  level 0: color 0.000004
+a5349 acg_concrete010  color         6x6      5.1 s  level 0: color 0.000009
+a5350 acg_concrete010  color         8x8      6.3 s  level 0: color 0.000024
+a5351 acg_concrete010  color         10x10    7.3 s  level 0: color 0.000039
+a5352 acg_concrete010  color         12x12    7.9 s  level 0: color 0.000055
+a5353 acg_concrete010  normal        4x4      7.1 s  level 0: normal 0.000016
+a5354 acg_concrete010  normal        5x5      6.0 s  level 0: normal 0.000050
+a5355 acg_concrete010  normal        6x6      6.0 s  level 0: normal 0.000091
+a5356 acg_concrete010  normal        8x8      6.8 s  level 0: normal 0.000165
+a5357 acg_concrete010  normal        10x10    7.6 s  level 0: normal 0.000236
+a5358 acg_concrete010  normal        12x12    8.1 s  level 0: normal 0.000291
+a5359 acg_concrete010  packed_rg0    4x4      5.0 s  level 0: ao 0.000024  roughness 0.000023
+a5360 acg_concrete010  packed_rg0    5x5      4.9 s  level 0: ao 0.000045  roughness 0.000057
+a5361 acg_concrete010  packed_rg0    6x6      5.5 s  level 0: ao 0.000067  roughness 0.000111
+a5362 acg_concrete010  packed_rg0    8x8      6.7 s  level 0: ao 0.000107  roughness 0.000258
+a5363 acg_concrete010  packed_rg0    10x10    7.6 s  level 0: ao 0.000154  roughness 0.000432
+a5364 acg_concrete010  packed_rg0    12x12    8.1 s  level 0: ao 0.000201  roughness 0.000628
+a5365 acg_concrete010  packed_la     4x4      6.9 s  level 0: ao 0.000016  roughness 0.000016
+a5366 acg_concrete010  packed_la     5x5      6.0 s  level 0: ao 0.000037  roughness 0.000045
+a5367 acg_concrete010  packed_la     6x6      6.2 s  level 0: ao 0.000056  roughness 0.000093
+a5368 acg_concrete010  packed_la     8x8      7.1 s  level 0: ao 0.000091  roughness 0.000223
+a5369 acg_concrete010  packed_la     10x10    7.9 s  level 0: ao 0.000132  roughness 0.000389
+a5370 acg_concrete010  packed_la     12x12    8.3 s  level 0: ao 0.000172  roughness 0.000573
+a5371 acg_concrete010  color_ao      4x4      6.8 s  level 0: color 0.000006  ao 0.000010
+a5372 acg_concrete010  color_ao      5x5      6.4 s  level 0: color 0.000013  ao 0.000023
+a5373 acg_concrete010  color_ao      6x6      6.7 s  level 0: color 0.000022  ao 0.000036
+a5374 acg_concrete010  color_ao      8x8      7.7 s  level 0: color 0.000041  ao 0.000062
+a5375 acg_concrete010  color_ao      10x10    8.6 s  level 0: color 0.000060  ao 0.000090
+a5376 acg_concrete010  color_ao      12x12    9.2 s  level 0: color 0.000079  ao 0.000121
+a5377 acg_concrete010  color_rough   4x4      7.4 s  level 0: color 0.000012  roughness 0.000036
+a5378 acg_concrete010  color_rough   5x5      6.6 s  level 0: color 0.000026  roughness 0.000086
+a5379 acg_concrete010  color_rough   6x6      6.9 s  level 0: color 0.000043  roughness 0.000147
+a5380 acg_concrete010  color_rough   8x8      7.9 s  level 0: color 0.000079  roughness 0.000292
+a5381 acg_concrete010  color_rough   10x10    8.8 s  level 0: color 0.000108  roughness 0.000457
+a5382 acg_concrete010  color_rough   12x12    9.3 s  level 0: color 0.000138  roughness 0.000639
+a5383 acg_concrete010  nxy_rough     4x4      6.9 s  level 0: normal 0.000073  roughness 0.000084
+a5384 acg_concrete010  nxy_rough     5x5      6.3 s  level 0: normal 0.000125  roughness 0.000157
+a5385 acg_concrete010  nxy_rough     6x6      6.5 s  level 0: normal 0.000176  roughness 0.000232
+a5386 acg_concrete010  nxy_rough     8x8      7.3 s  level 0: normal 0.000277  roughness 0.000372
+a5387 acg_concrete010  nxy_rough     10x10    8.0 s  level 0: normal 0.000358  roughness 0.000541
+a5388 acg_concrete010  nxy_rough     12x12    8.5 s  level 0: normal 0.000421  roughness 0.000731
+a5389 acg_concrete010  nxy_ao        4x4      6.6 s  level 0: normal 0.000038  ao 0.000068
+a5390 acg_concrete010  nxy_ao        5x5      6.1 s  level 0: normal 0.000083  ao 0.000094
+a5391 acg_concrete010  nxy_ao        6x6      6.2 s  level 0: normal 0.000129  ao 0.000112
+a5392 acg_concrete010  nxy_ao        8x8      7.1 s  level 0: normal 0.000210  ao 0.000137
+a5393 acg_concrete010  nxy_ao        10x10    7.7 s  level 0: normal 0.000283  ao 0.000165
+a5394 acg_concrete010  nxy_ao        12x12    8.1 s  level 0: normal 0.000340  ao 0.000197
+a5395 acg_concrete010  nxy_rough_ao  4x4      6.2 s  level 0: normal 0.000099  roughness 0.000121  ao 0.000084
+a5396 acg_concrete010  nxy_rough_ao  5x5      6.0 s  level 0: normal 0.000158  roughness 0.000212  ao 0.000116
+a5397 acg_concrete010  nxy_rough_ao  6x6      6.6 s  level 0: normal 0.000217  roughness 0.000296  ao 0.000144
+a5398 acg_concrete010  nxy_rough_ao  8x8      7.8 s  level 0: normal 0.000324  roughness 0.000446  ao 0.000192
+a5399 acg_concrete010  nxy_rough_ao  10x10    8.6 s  level 0: normal 0.000407  roughness 0.000658  ao 0.000252
+a5400 acg_concrete010  nxy_rough_ao  12x12    9.1 s  level 0: normal 0.000475  roughness 0.000870  ao 0.000301
+=== 13 of 30: Snow011  (2026-12-06 23:36:30)
+a5401 acg_snow011      color         4x4      4.3 s  level 0: color 0.000006
+a5402 acg_snow011      color         5x5      4.4 s  level 0: color 0.000022
+a5403 acg_snow011      color         6x6      5.1 s  level 0: color 0.000050
+a5404 acg_snow011      color         8x8      6.4 s  level 0: color 0.000132
+a5405 acg_snow011      color         10x10    7.3 s  level 0: color 0.000234
+a5406 acg_snow011      color         12x12    7.9 s  level 0: color 0.000349
+a5407 acg_snow011      normal        4x4      7.3 s  level 0: normal 0.000113
+a5408 acg_snow011      normal        5x5      6.3 s  level 0: normal 0.000405
+a5409 acg_snow011      normal        6x6      6.3 s  level 0: normal 0.000768
+a5410 acg_snow011      normal        8x8      6.9 s  level 0: normal 0.001476
+a5411 acg_snow011      normal        10x10    7.7 s  level 0: normal 0.002091
+a5412 acg_snow011      normal        12x12    8.3 s  level 0: normal 0.002600
+a5413 acg_snow011      packed_rg0    4x4      6.3 s  level 0: ao 0.000107  roughness 0.000111
+a5414 acg_snow011      packed_rg0    5x5      5.5 s  level 0: ao 0.000247  roughness 0.000300
+a5415 acg_snow011      packed_rg0    6x6      5.5 s  level 0: ao 0.000554  roughness 0.000454
+a5416 acg_snow011      packed_rg0    8x8      6.1 s  level 0: ao 0.001441  roughness 0.000684
+a5417 acg_snow011      packed_rg0    10x10    6.9 s  level 0: ao 0.002395  roughness 0.000862
+a5418 acg_snow011      packed_rg0    12x12    7.5 s  level 0: ao 0.003309  roughness 0.001004
+a5419 acg_snow011      packed_la     4x4      7.1 s  level 0: ao 0.000071  roughness 0.000081
+a5420 acg_snow011      packed_la     5x5      6.0 s  level 0: ao 0.000190  roughness 0.000252
+a5421 acg_snow011      packed_la     6x6      5.9 s  level 0: ao 0.000452  roughness 0.000404
+a5422 acg_snow011      packed_la     8x8      6.4 s  level 0: ao 0.001307  roughness 0.000622
+a5423 acg_snow011      packed_la     10x10    7.2 s  level 0: ao 0.002232  roughness 0.000792
+a5424 acg_snow011      packed_la     12x12    7.8 s  level 0: ao 0.003134  roughness 0.000932
+a5425 acg_snow011      color_ao      4x4      6.1 s  level 0: color 0.000068  ao 0.000164
+a5426 acg_snow011      color_ao      5x5      5.6 s  level 0: color 0.000160  ao 0.000437
+a5427 acg_snow011      color_ao      6x6      6.1 s  level 0: color 0.000242  ao 0.000904
+a5428 acg_snow011      color_ao      8x8      7.2 s  level 0: color 0.000398  ao 0.002029
+a5429 acg_snow011      color_ao      10x10    8.0 s  level 0: color 0.000536  ao 0.003168
+a5430 acg_snow011      color_ao      12x12    8.5 s  level 0: color 0.000668  ao 0.004205
+a5431 acg_snow011      color_rough   4x4      5.7 s  level 0: color 0.000028  roughness 0.000068
+a5432 acg_snow011      color_rough   5x5      5.3 s  level 0: color 0.000056  roughness 0.000155
+a5433 acg_snow011      color_rough   6x6      5.8 s  level 0: color 0.000095  roughness 0.000247
+a5434 acg_snow011      color_rough   8x8      7.0 s  level 0: color 0.000191  roughness 0.000417
+a5435 acg_snow011      color_rough   10x10    8.0 s  level 0: color 0.000303  roughness 0.000563
+a5436 acg_snow011      color_rough   12x12    8.6 s  level 0: color 0.000424  roughness 0.000689
+a5437 acg_snow011      nxy_rough     4x4      7.2 s  level 0: normal 0.000185  roughness 0.000642
+a5438 acg_snow011      nxy_rough     5x5      6.4 s  level 0: normal 0.000487  roughness 0.000847
+a5439 acg_snow011      nxy_rough     6x6      6.5 s  level 0: normal 0.000857  roughness 0.000957
+a5440 acg_snow011      nxy_rough     8x8      7.2 s  level 0: normal 0.001598  roughness 0.001109
+a5441 acg_snow011      nxy_rough     10x10    8.1 s  level 0: normal 0.002225  roughness 0.001213
+a5442 acg_snow011      nxy_rough     12x12    8.6 s  level 0: normal 0.002730  roughness 0.001294
+a5443 acg_snow011      nxy_ao        4x4      7.3 s  level 0: normal 0.000649  ao 0.000828
+a5444 acg_snow011      nxy_ao        5x5      6.5 s  level 0: normal 0.001154  ao 0.001451
+a5445 acg_snow011      nxy_ao        6x6      6.5 s  level 0: normal 0.001594  ao 0.002117
+a5446 acg_snow011      nxy_ao        8x8      7.2 s  level 0: normal 0.002340  ao 0.003375
+a5447 acg_snow011      nxy_ao        10x10    8.1 s  level 0: normal 0.002935  ao 0.004351
+a5448 acg_snow011      nxy_ao        12x12    8.7 s  level 0: normal 0.003398  ao 0.005154
+a5449 acg_snow011      nxy_rough_ao  4x4      7.9 s  level 0: normal 0.000870  roughness 0.000535  ao 0.000901
+a5450 acg_snow011      nxy_rough_ao  5x5      7.0 s  level 0: normal 0.001341  roughness 0.000723  ao 0.001537
+a5451 acg_snow011      nxy_rough_ao  6x6      7.1 s  level 0: normal 0.001752  roughness 0.000854  ao 0.002226
+a5452 acg_snow011      nxy_rough_ao  8x8      7.9 s  level 0: normal 0.002474  roughness 0.001035  ao 0.003541
+a5453 acg_snow011      nxy_rough_ao  10x10    8.5 s  level 0: normal 0.003060  roughness 0.001166  ao 0.004549
+a5454 acg_snow011      nxy_rough_ao  12x12    8.9 s  level 0: normal 0.003528  roughness 0.001259  ao 0.005353
+=== 14 of 30: Tiles092  (2026-12-06 23:42:44)
+a5455 acg_tiles092     color         4x4      5.9 s  level 0: color 0.000014
+a5456 acg_tiles092     color         5x5      5.3 s  level 0: color 0.000034
+a5457 acg_tiles092     color         6x6      5.3 s  level 0: color 0.000072
+a5458 acg_tiles092     color         8x8      5.9 s  level 0: color 0.000186
+a5459 acg_tiles092     color         10x10    6.9 s  level 0: color 0.000305
+a5460 acg_tiles092     color         12x12    7.6 s  level 0: color 0.000413
+a5461 acg_tiles092     normal        4x4      7.3 s  level 0: normal 0.000364
+a5462 acg_tiles092     normal        5x5      6.3 s  level 0: normal 0.001383
+a5463 acg_tiles092     normal        6x6      6.2 s  level 0: normal 0.002630
+a5464 acg_tiles092     normal        8x8      6.7 s  level 0: normal 0.004859
+a5465 acg_tiles092     normal        10x10    7.7 s  level 0: normal 0.006592
+a5466 acg_tiles092     normal        12x12    8.5 s  level 0: normal 0.007921
+a5467 acg_tiles092     packed_rg0    4x4      6.1 s  level 0: ao 0.000080  roughness 0.000070
+a5468 acg_tiles092     packed_rg0    5x5      5.6 s  level 0: ao 0.000210  roughness 0.000188
+a5469 acg_tiles092     packed_rg0    6x6      5.7 s  level 0: ao 0.000388  roughness 0.000314
+a5470 acg_tiles092     packed_rg0    8x8      6.3 s  level 0: ao 0.000829  roughness 0.000550
+a5471 acg_tiles092     packed_rg0    10x10    7.1 s  level 0: ao 0.001310  roughness 0.000753
+a5472 acg_tiles092     packed_rg0    12x12    7.6 s  level 0: ao 0.001778  roughness 0.000929
+a5473 acg_tiles092     packed_la     4x4      7.1 s  level 0: ao 0.000050  roughness 0.000052
+a5474 acg_tiles092     packed_la     5x5      6.0 s  level 0: ao 0.000157  roughness 0.000161
+a5475 acg_tiles092     packed_la     6x6      6.0 s  level 0: ao 0.000309  roughness 0.000285
+a5476 acg_tiles092     packed_la     8x8      6.6 s  level 0: ao 0.000720  roughness 0.000514
+a5477 acg_tiles092     packed_la     10x10    7.4 s  level 0: ao 0.001176  roughness 0.000717
+a5478 acg_tiles092     packed_la     12x12    7.9 s  level 0: ao 0.001629  roughness 0.000892
+a5479 acg_tiles092     color_ao      4x4      7.6 s  level 0: color 0.000066  ao 0.000106
+a5480 acg_tiles092     color_ao      5x5      6.6 s  level 0: color 0.000142  ao 0.000299
+a5481 acg_tiles092     color_ao      6x6      6.5 s  level 0: color 0.000226  ao 0.000546
+a5482 acg_tiles092     color_ao      8x8      7.2 s  level 0: color 0.000396  ao 0.001061
+a5483 acg_tiles092     color_ao      10x10    8.1 s  level 0: color 0.000542  ao 0.001564
+a5484 acg_tiles092     color_ao      12x12    8.7 s  level 0: color 0.000667  ao 0.002036
+a5485 acg_tiles092     color_rough   4x4      7.4 s  level 0: color 0.000045  roughness 0.000064
+a5486 acg_tiles092     color_rough   5x5      6.5 s  level 0: color 0.000094  roughness 0.000167
+a5487 acg_tiles092     color_rough   6x6      6.5 s  level 0: color 0.000156  roughness 0.000277
+a5488 acg_tiles092     color_rough   8x8      7.2 s  level 0: color 0.000293  roughness 0.000474
+a5489 acg_tiles092     color_rough   10x10    8.1 s  level 0: color 0.000421  roughness 0.000641
+a5490 acg_tiles092     color_rough   12x12    8.7 s  level 0: color 0.000530  roughness 0.000794
+a5491 acg_tiles092     nxy_rough     4x4      7.2 s  level 0: normal 0.000504  roughness 0.000876
+a5492 acg_tiles092     nxy_rough     5x5      6.2 s  level 0: normal 0.001633  roughness 0.001128
+a5493 acg_tiles092     nxy_rough     6x6      6.2 s  level 0: normal 0.003024  roughness 0.001264
+a5494 acg_tiles092     nxy_rough     8x8      6.9 s  level 0: normal 0.005291  roughness 0.001538
+a5495 acg_tiles092     nxy_rough     10x10    7.9 s  level 0: normal 0.006964  roughness 0.001690
+a5496 acg_tiles092     nxy_rough     12x12    8.6 s  level 0: normal 0.008243  roughness 0.001805
+a5497 acg_tiles092     nxy_ao        4x4      7.2 s  level 0: normal 0.000782  ao 0.001369
+a5498 acg_tiles092     nxy_ao        5x5      6.2 s  level 0: normal 0.001915  ao 0.002084
+a5499 acg_tiles092     nxy_ao        6x6      6.2 s  level 0: normal 0.003298  ao 0.002508
+a5500 acg_tiles092     nxy_ao        8x8      6.9 s  level 0: normal 0.005602  ao 0.003235
+a5501 acg_tiles092     nxy_ao        10x10    7.9 s  level 0: normal 0.007299  ao 0.003762
+a5502 acg_tiles092     nxy_ao        12x12    8.6 s  level 0: normal 0.008592  ao 0.004164
+a5503 acg_tiles092     nxy_rough_ao  4x4      7.2 s  level 0: normal 0.001012  roughness 0.000900  ao 0.001738
+a5504 acg_tiles092     nxy_rough_ao  5x5      6.7 s  level 0: normal 0.002211  roughness 0.001216  ao 0.002417
+a5505 acg_tiles092     nxy_rough_ao  6x6      6.9 s  level 0: normal 0.003655  roughness 0.001333  ao 0.002743
+a5506 acg_tiles092     nxy_rough_ao  8x8      7.6 s  level 0: normal 0.006038  roughness 0.001537  ao 0.003331
+a5507 acg_tiles092     nxy_rough_ao  10x10    8.2 s  level 0: normal 0.007752  roughness 0.001689  ao 0.003791
+a5508 acg_tiles092     nxy_rough_ao  12x12    8.7 s  level 0: normal 0.009021  roughness 0.001797  ao 0.004190
+=== 15 of 30: PavingStones108  (2026-12-06 23:49:05)
+a5509 acg_pavingstones108 color         4x4      6.4 s  level 0: color 0.000094
+a5510 acg_pavingstones108 color         5x5      5.5 s  level 0: color 0.000237
+a5511 acg_pavingstones108 color         6x6      5.5 s  level 0: color 0.000497
+a5512 acg_pavingstones108 color         8x8      6.2 s  level 0: color 0.001211
+a5513 acg_pavingstones108 color         10x10    7.3 s  level 0: color 0.001962
+a5514 acg_pavingstones108 color         12x12    7.9 s  level 0: color 0.002655
+a5515 acg_pavingstones108 normal        4x4      7.3 s  level 0: normal 0.000116
+a5516 acg_pavingstones108 normal        5x5      6.3 s  level 0: normal 0.000414
+a5517 acg_pavingstones108 normal        6x6      6.3 s  level 0: normal 0.000783
+a5518 acg_pavingstones108 normal        8x8      6.9 s  level 0: normal 0.001508
+a5519 acg_pavingstones108 normal        10x10    7.7 s  level 0: normal 0.002125
+a5520 acg_pavingstones108 normal        12x12    8.3 s  level 0: normal 0.002612
+a5521 acg_pavingstones108 packed_rg0    4x4      6.1 s  level 0: ao 0.000056  roughness 0.000054
+a5522 acg_pavingstones108 packed_rg0    5x5      5.5 s  level 0: ao 0.000135  roughness 0.000138
+a5523 acg_pavingstones108 packed_rg0    6x6      5.4 s  level 0: ao 0.000284  roughness 0.000207
+a5524 acg_pavingstones108 packed_rg0    8x8      6.1 s  level 0: ao 0.000673  roughness 0.000312
+a5525 acg_pavingstones108 packed_rg0    10x10    7.0 s  level 0: ao 0.001088  roughness 0.000388
+a5526 acg_pavingstones108 packed_rg0    12x12    7.5 s  level 0: ao 0.001468  roughness 0.000452
+a5527 acg_pavingstones108 packed_la     4x4      7.1 s  level 0: ao 0.000036  roughness 0.000037
+a5528 acg_pavingstones108 packed_la     5x5      6.0 s  level 0: ao 0.000102  roughness 0.000113
+a5529 acg_pavingstones108 packed_la     6x6      5.9 s  level 0: ao 0.000226  roughness 0.000185
+a5530 acg_pavingstones108 packed_la     8x8      6.4 s  level 0: ao 0.000591  roughness 0.000290
+a5531 acg_pavingstones108 packed_la     10x10    7.3 s  level 0: ao 0.000986  roughness 0.000367
+a5532 acg_pavingstones108 packed_la     12x12    7.9 s  level 0: ao 0.001358  roughness 0.000428
+a5533 acg_pavingstones108 color_ao      4x4      7.7 s  level 0: color 0.000279  ao 0.000332
+a5534 acg_pavingstones108 color_ao      5x5      6.5 s  level 0: color 0.000501  ao 0.000916
+a5535 acg_pavingstones108 color_ao      6x6      6.6 s  level 0: color 0.000822  ao 0.001418
+a5536 acg_pavingstones108 color_ao      8x8      7.3 s  level 0: color 0.001604  ao 0.002169
+a5537 acg_pavingstones108 color_ao      10x10    8.2 s  level 0: color 0.002404  ao 0.002687
+a5538 acg_pavingstones108 color_ao      12x12    8.9 s  level 0: color 0.003120  ao 0.003082
+a5539 acg_pavingstones108 color_rough   4x4      7.3 s  level 0: color 0.000162  roughness 0.000239
+a5540 acg_pavingstones108 color_rough   5x5      6.1 s  level 0: color 0.000322  roughness 0.000415
+a5541 acg_pavingstones108 color_rough   6x6      6.2 s  level 0: color 0.000624  roughness 0.000514
+a5542 acg_pavingstones108 color_rough   8x8      7.1 s  level 0: color 0.001377  roughness 0.000635
+a5543 acg_pavingstones108 color_rough   10x10    8.0 s  level 0: color 0.002159  roughness 0.000702
+a5544 acg_pavingstones108 color_rough   12x12    8.6 s  level 0: color 0.002863  roughness 0.000751
+a5545 acg_pavingstones108 nxy_rough     4x4      7.3 s  level 0: normal 0.000163  roughness 0.000428
+a5546 acg_pavingstones108 nxy_rough     5x5      6.3 s  level 0: normal 0.000475  roughness 0.000548
+a5547 acg_pavingstones108 nxy_rough     6x6      6.4 s  level 0: normal 0.000851  roughness 0.000607
+a5548 acg_pavingstones108 nxy_rough     8x8      7.1 s  level 0: normal 0.001609  roughness 0.000695
+a5549 acg_pavingstones108 nxy_rough     10x10    7.9 s  level 0: normal 0.002234  roughness 0.000761
+a5550 acg_pavingstones108 nxy_rough     12x12    8.5 s  level 0: normal 0.002716  roughness 0.000817
+a5551 acg_pavingstones108 nxy_ao        4x4      7.2 s  level 0: normal 0.000366  ao 0.000854
+a5552 acg_pavingstones108 nxy_ao        5x5      6.4 s  level 0: normal 0.000734  ao 0.001312
+a5553 acg_pavingstones108 nxy_ao        6x6      6.5 s  level 0: normal 0.001135  ao 0.001641
+a5554 acg_pavingstones108 nxy_ao        8x8      7.2 s  level 0: normal 0.001927  ao 0.002128
+a5555 acg_pavingstones108 nxy_ao        10x10    8.0 s  level 0: normal 0.002565  ao 0.002497
+a5556 acg_pavingstones108 nxy_ao        12x12    8.5 s  level 0: normal 0.003052  ao 0.002807
+a5557 acg_pavingstones108 nxy_rough_ao  4x4      7.4 s  level 0: normal 0.000485  roughness 0.000384  ao 0.000965
+a5558 acg_pavingstones108 nxy_rough_ao  5x5      6.9 s  level 0: normal 0.000880  roughness 0.000478  ao 0.001363
+a5559 acg_pavingstones108 nxy_rough_ao  6x6      7.0 s  level 0: normal 0.001287  roughness 0.000542  ao 0.001677
+a5560 acg_pavingstones108 nxy_rough_ao  8x8      7.8 s  level 0: normal 0.002073  roughness 0.000613  ao 0.002167
+a5561 acg_pavingstones108 nxy_rough_ao  10x10    8.5 s  level 0: normal 0.002703  roughness 0.000653  ao 0.002532
+a5562 acg_pavingstones108 nxy_rough_ao  12x12    8.9 s  level 0: normal 0.003184  roughness 0.000686  ao 0.002848
+=== 16 of 30: Planks028  (2026-12-06 23:55:28)
+a5563 acg_planks028    color         4x4      5.4 s  level 0: color 0.000015
+a5564 acg_planks028    color         5x5      5.2 s  level 0: color 0.000032
+a5565 acg_planks028    color         6x6      5.6 s  level 0: color 0.000056
+a5566 acg_planks028    color         8x8      6.8 s  level 0: color 0.000112
+a5567 acg_planks028    color         10x10    7.7 s  level 0: color 0.000166
+a5568 acg_planks028    color         12x12    8.3 s  level 0: color 0.000218
+a5569 acg_planks028    normal        4x4      7.2 s  level 0: normal 0.000040
+a5570 acg_planks028    normal        5x5      6.3 s  level 0: normal 0.000104
+a5571 acg_planks028    normal        6x6      6.5 s  level 0: normal 0.000180
+a5572 acg_planks028    normal        8x8      7.4 s  level 0: normal 0.000318
+a5573 acg_planks028    normal        10x10    8.2 s  level 0: normal 0.000428
+a5574 acg_planks028    normal        12x12    8.7 s  level 0: normal 0.000516
+a5575 acg_planks028    packed_rg0    4x4      5.0 s  level 0: ao 0.000011  roughness 0.000006
+a5576 acg_planks028    packed_rg0    5x5      5.2 s  level 0: ao 0.000022  roughness 0.000013
+a5577 acg_planks028    packed_rg0    6x6      5.7 s  level 0: ao 0.000036  roughness 0.000020
+a5578 acg_planks028    packed_rg0    8x8      6.9 s  level 0: ao 0.000067  roughness 0.000037
+a5579 acg_planks028    packed_rg0    10x10    7.8 s  level 0: ao 0.000099  roughness 0.000053
+a5580 acg_planks028    packed_rg0    12x12    8.2 s  level 0: ao 0.000127  roughness 0.000068
+a5581 acg_planks028    packed_la     4x4      6.5 s  level 0: ao 0.000007  roughness 0.000004
+a5582 acg_planks028    packed_la     5x5      6.1 s  level 0: ao 0.000017  roughness 0.000010
+a5583 acg_planks028    packed_la     6x6      6.3 s  level 0: ao 0.000028  roughness 0.000017
+a5584 acg_planks028    packed_la     8x8      7.2 s  level 0: ao 0.000055  roughness 0.000032
+a5585 acg_planks028    packed_la     10x10    8.0 s  level 0: ao 0.000084  roughness 0.000047
+a5586 acg_planks028    packed_la     12x12    8.4 s  level 0: ao 0.000111  roughness 0.000061
+a5587 acg_planks028    color_ao      4x4      5.5 s  level 0: color 0.000032  ao 0.000038
+a5588 acg_planks028    color_ao      5x5      5.3 s  level 0: color 0.000059  ao 0.000069
+a5589 acg_planks028    color_ao      6x6      6.0 s  level 0: color 0.000092  ao 0.000099
+a5590 acg_planks028    color_ao      8x8      7.4 s  level 0: color 0.000160  ao 0.000155
+a5591 acg_planks028    color_ao      10x10    8.4 s  level 0: color 0.000222  ao 0.000205
+a5592 acg_planks028    color_ao      12x12    8.9 s  level 0: color 0.000279  ao 0.000249
+a5593 acg_planks028    color_rough   4x4      4.2 s  level 0: color 0.000023  roughness 0.000021
+a5594 acg_planks028    color_rough   5x5      4.1 s  level 0: color 0.000046  roughness 0.000031
+a5595 acg_planks028    color_rough   6x6      4.7 s  level 0: color 0.000074  roughness 0.000040
+a5596 acg_planks028    color_rough   8x8      6.1 s  level 0: color 0.000136  roughness 0.000056
+a5597 acg_planks028    color_rough   10x10    7.0 s  level 0: color 0.000195  roughness 0.000071
+a5598 acg_planks028    color_rough   12x12    7.7 s  level 0: color 0.000249  roughness 0.000084
+a5599 acg_planks028    nxy_rough     4x4      6.7 s  level 0: normal 0.000065  roughness 0.000046
+a5600 acg_planks028    nxy_rough     5x5      6.4 s  level 0: normal 0.000143  roughness 0.000066
+a5601 acg_planks028    nxy_rough     6x6      6.6 s  level 0: normal 0.000223  roughness 0.000081
+a5602 acg_planks028    nxy_rough     8x8      7.5 s  level 0: normal 0.000372  roughness 0.000105
+a5603 acg_planks028    nxy_rough     10x10    8.3 s  level 0: normal 0.000485  roughness 0.000133
+a5604 acg_planks028    nxy_rough     12x12    8.6 s  level 0: normal 0.000573  roughness 0.000150
+a5605 acg_planks028    nxy_ao        4x4      6.4 s  level 0: normal 0.000086  ao 0.000076
+a5606 acg_planks028    nxy_ao        5x5      6.2 s  level 0: normal 0.000174  ao 0.000109
+a5607 acg_planks028    nxy_ao        6x6      6.4 s  level 0: normal 0.000270  ao 0.000135
+a5608 acg_planks028    nxy_ao        8x8      7.4 s  level 0: normal 0.000429  ao 0.000182
+a5609 acg_planks028    nxy_ao        10x10    8.3 s  level 0: normal 0.000571  ao 0.000231
+a5610 acg_planks028    nxy_ao        12x12    8.6 s  level 0: normal 0.000666  ao 0.000275
+a5611 acg_planks028    nxy_rough_ao  4x4      6.1 s  level 0: normal 0.000131  roughness 0.000051  ao 0.000095
+a5612 acg_planks028    nxy_rough_ao  5x5      5.7 s  level 0: normal 0.000244  roughness 0.000073  ao 0.000125
+a5613 acg_planks028    nxy_rough_ao  6x6      6.6 s  level 0: normal 0.000352  roughness 0.000087  ao 0.000146
+a5614 acg_planks028    nxy_rough_ao  8x8      7.6 s  level 0: normal 0.000509  roughness 0.000116  ao 0.000191
+a5615 acg_planks028    nxy_rough_ao  10x10    8.5 s  level 0: normal 0.000643  roughness 0.000146  ao 0.000243
+a5616 acg_planks028    nxy_rough_ao  12x12    9.1 s  level 0: normal 0.000733  roughness 0.000165  ao 0.000305
+=== 17 of 30: MetalPlates013  (2026-12-07 00:01:40)
+a5617 acg_metalplates013 color         4x4      6.1 s  level 0: color 0.000014
+a5618 acg_metalplates013 color         5x5      5.7 s  level 0: color 0.000030
+a5619 acg_metalplates013 color         6x6      6.1 s  level 0: color 0.000049
+a5620 acg_metalplates013 color         8x8      6.9 s  level 0: color 0.000093
+a5621 acg_metalplates013 color         10x10    7.8 s  level 0: color 0.000137
+a5622 acg_metalplates013 color         12x12    8.4 s  level 0: color 0.000179
+a5623 acg_metalplates013 normal        4x4      6.7 s  level 0: normal 0.000012
+a5624 acg_metalplates013 normal        5x5      6.0 s  level 0: normal 0.000040
+a5625 acg_metalplates013 normal        6x6      6.2 s  level 0: normal 0.000075
+a5626 acg_metalplates013 normal        8x8      6.9 s  level 0: normal 0.000132
+a5627 acg_metalplates013 normal        10x10    7.8 s  level 0: normal 0.000179
+a5628 acg_metalplates013 normal        12x12    8.4 s  level 0: normal 0.000219
+a5629 acg_metalplates013 packed_rg0    4x4      3.0 s  level 0: ao 0.000004  roughness 0.000006
+a5630 acg_metalplates013 packed_rg0    5x5      3.1 s  level 0: ao 0.000007  roughness 0.000022
+a5631 acg_metalplates013 packed_rg0    6x6      4.1 s  level 0: ao 0.000010  roughness 0.000048
+a5632 acg_metalplates013 packed_rg0    8x8      5.9 s  level 0: ao 0.000016  roughness 0.000119
+a5633 acg_metalplates013 packed_rg0    10x10    7.1 s  level 0: ao 0.000023  roughness 0.000205
+a5634 acg_metalplates013 packed_rg0    12x12    7.8 s  level 0: ao 0.000031  roughness 0.000298
+a5635 acg_metalplates013 packed_la     4x4      4.2 s  level 0: ao 0.000004  roughness 0.000003
+a5636 acg_metalplates013 packed_la     5x5      4.3 s  level 0: ao 0.000006  roughness 0.000016
+a5637 acg_metalplates013 packed_la     6x6      5.1 s  level 0: ao 0.000009  roughness 0.000039
+a5638 acg_metalplates013 packed_la     8x8      6.5 s  level 0: ao 0.000014  roughness 0.000102
+a5639 acg_metalplates013 packed_la     10x10    7.6 s  level 0: ao 0.000020  roughness 0.000183
+a5640 acg_metalplates013 packed_la     12x12    8.2 s  level 0: ao 0.000027  roughness 0.000270
+a5641 acg_metalplates013 color_ao      4x4      5.9 s  level 0: color 0.000018  ao 0.000006
+a5642 acg_metalplates013 color_ao      5x5      5.6 s  level 0: color 0.000035  ao 0.000009
+a5643 acg_metalplates013 color_ao      6x6      6.1 s  level 0: color 0.000056  ao 0.000012
+a5644 acg_metalplates013 color_ao      8x8      7.3 s  level 0: color 0.000103  ao 0.000019
+a5645 acg_metalplates013 color_ao      10x10    8.3 s  level 0: color 0.000149  ao 0.000025
+a5646 acg_metalplates013 color_ao      12x12    8.9 s  level 0: color 0.000193  ao 0.000031
+a5647 acg_metalplates013 color_rough   4x4      6.7 s  level 0: color 0.000040  roughness 0.000044
+a5648 acg_metalplates013 color_rough   5x5      6.3 s  level 0: color 0.000069  roughness 0.000086
+a5649 acg_metalplates013 color_rough   6x6      6.8 s  level 0: color 0.000100  roughness 0.000137
+a5650 acg_metalplates013 color_rough   8x8      7.9 s  level 0: color 0.000162  roughness 0.000250
+a5651 acg_metalplates013 color_rough   10x10    8.8 s  level 0: color 0.000218  roughness 0.000367
+a5652 acg_metalplates013 color_rough   12x12    9.5 s  level 0: color 0.000268  roughness 0.000484
+a5653 acg_metalplates013 nxy_rough     4x4      6.6 s  level 0: normal 0.000058  roughness 0.000063
+a5654 acg_metalplates013 nxy_rough     5x5      6.2 s  level 0: normal 0.000100  roughness 0.000099
+a5655 acg_metalplates013 nxy_rough     6x6      6.4 s  level 0: normal 0.000139  roughness 0.000142
+a5656 acg_metalplates013 nxy_rough     8x8      7.4 s  level 0: normal 0.000205  roughness 0.000241
+a5657 acg_metalplates013 nxy_rough     10x10    8.3 s  level 0: normal 0.000263  roughness 0.000332
+a5658 acg_metalplates013 nxy_rough     12x12    8.7 s  level 0: normal 0.000313  roughness 0.000417
+a5659 acg_metalplates013 nxy_ao        4x4      5.6 s  level 0: normal 0.000019  ao 0.000009
+a5660 acg_metalplates013 nxy_ao        5x5      5.5 s  level 0: normal 0.000052  ao 0.000014
+a5661 acg_metalplates013 nxy_ao        6x6      5.9 s  level 0: normal 0.000090  ao 0.000015
+a5662 acg_metalplates013 nxy_ao        8x8      6.9 s  level 0: normal 0.000152  ao 0.000021
+a5663 acg_metalplates013 nxy_ao        10x10    7.8 s  level 0: normal 0.000202  ao 0.000027
+a5664 acg_metalplates013 nxy_ao        12x12    8.4 s  level 0: normal 0.000246  ao 0.000033
+a5665 acg_metalplates013 nxy_rough_ao  4x4      6.5 s  level 0: normal 0.000065  roughness 0.000069  ao 0.000012
+a5666 acg_metalplates013 nxy_rough_ao  5x5      6.0 s  level 0: normal 0.000109  roughness 0.000108  ao 0.000016
+a5667 acg_metalplates013 nxy_rough_ao  6x6      6.5 s  level 0: normal 0.000149  roughness 0.000156  ao 0.000021
+a5668 acg_metalplates013 nxy_rough_ao  8x8      7.5 s  level 0: normal 0.000217  roughness 0.000263  ao 0.000030
+a5669 acg_metalplates013 nxy_rough_ao  10x10    8.6 s  level 0: normal 0.000279  roughness 0.000359  ao 0.000039
+a5670 acg_metalplates013 nxy_rough_ao  12x12    9.1 s  level 0: normal 0.000329  roughness 0.000453  ao 0.000048
+=== 18 of 30: PaintedMetal013  (2026-12-07 00:07:46)
+a5671 acg_paintedmetal013 color         4x4      4.7 s  level 0: color 0.000026
+a5672 acg_paintedmetal013 color         5x5      4.6 s  level 0: color 0.000089
+a5673 acg_paintedmetal013 color         6x6      5.3 s  level 0: color 0.000227
+a5674 acg_paintedmetal013 color         8x8      6.3 s  level 0: color 0.000584
+a5675 acg_paintedmetal013 color         10x10    7.3 s  level 0: color 0.000987
+a5676 acg_paintedmetal013 color         12x12    7.9 s  level 0: color 0.001382
+a5677 acg_paintedmetal013 normal        4x4      7.3 s  level 0: normal 0.000217
+a5678 acg_paintedmetal013 normal        5x5      6.3 s  level 0: normal 0.000930
+a5679 acg_paintedmetal013 normal        6x6      6.2 s  level 0: normal 0.001787
+a5680 acg_paintedmetal013 normal        8x8      6.8 s  level 0: normal 0.003372
+a5681 acg_paintedmetal013 normal        10x10    7.8 s  level 0: normal 0.004504
+a5682 acg_paintedmetal013 normal        12x12    8.5 s  level 0: normal 0.005300
+a5683 acg_paintedmetal013 packed_rg0    4x4      5.7 s  level 0: ao 0.000130  roughness 0.000127
+a5684 acg_paintedmetal013 packed_rg0    5x5      5.3 s  level 0: ao 0.000351  roughness 0.000324
+a5685 acg_paintedmetal013 packed_rg0    6x6      5.6 s  level 0: ao 0.000782  roughness 0.000523
+a5686 acg_paintedmetal013 packed_rg0    8x8      6.4 s  level 0: ao 0.001900  roughness 0.000892
+a5687 acg_paintedmetal013 packed_rg0    10x10    7.2 s  level 0: ao 0.003045  roughness 0.001251
+a5688 acg_paintedmetal013 packed_rg0    12x12    7.7 s  level 0: ao 0.004108  roughness 0.001590
+a5689 acg_paintedmetal013 packed_la     4x4      7.0 s  level 0: ao 0.000075  roughness 0.000090
+a5690 acg_paintedmetal013 packed_la     5x5      6.1 s  level 0: ao 0.000245  roughness 0.000262
+a5691 acg_paintedmetal013 packed_la     6x6      6.1 s  level 0: ao 0.000599  roughness 0.000455
+a5692 acg_paintedmetal013 packed_la     8x8      6.7 s  level 0: ao 0.001647  roughness 0.000817
+a5693 acg_paintedmetal013 packed_la     10x10    7.5 s  level 0: ao 0.002740  roughness 0.001166
+a5694 acg_paintedmetal013 packed_la     12x12    8.0 s  level 0: ao 0.003777  roughness 0.001500
+a5695 acg_paintedmetal013 color_ao      4x4      7.3 s  level 0: color 0.000128  ao 0.000265
+a5696 acg_paintedmetal013 color_ao      5x5      6.4 s  level 0: color 0.000268  ao 0.000634
+a5697 acg_paintedmetal013 color_ao      6x6      6.6 s  level 0: color 0.000454  ao 0.001161
+a5698 acg_paintedmetal013 color_ao      8x8      7.5 s  level 0: color 0.000876  ao 0.002401
+a5699 acg_paintedmetal013 color_ao      10x10    8.4 s  level 0: color 0.001314  ao 0.003631
+a5700 acg_paintedmetal013 color_ao      12x12    8.9 s  level 0: color 0.001731  ao 0.004751
+a5701 acg_paintedmetal013 color_rough   4x4      6.1 s  level 0: color 0.000060  roughness 0.000143
+a5702 acg_paintedmetal013 color_rough   5x5      5.7 s  level 0: color 0.000156  roughness 0.000271
+a5703 acg_paintedmetal013 color_rough   6x6      6.2 s  level 0: color 0.000318  roughness 0.000409
+a5704 acg_paintedmetal013 color_rough   8x8      7.4 s  level 0: color 0.000716  roughness 0.000716
+a5705 acg_paintedmetal013 color_rough   10x10    8.4 s  level 0: color 0.001145  roughness 0.001046
+a5706 acg_paintedmetal013 color_rough   12x12    8.9 s  level 0: color 0.001556  roughness 0.001385
+a5707 acg_paintedmetal013 nxy_rough     4x4      7.2 s  level 0: normal 0.000522  roughness 0.001167
+a5708 acg_paintedmetal013 nxy_rough     5x5      6.3 s  level 0: normal 0.001338  roughness 0.001782
+a5709 acg_paintedmetal013 nxy_rough     6x6      6.4 s  level 0: normal 0.002381  roughness 0.002019
+a5710 acg_paintedmetal013 nxy_rough     8x8      7.2 s  level 0: normal 0.004015  roughness 0.002388
+a5711 acg_paintedmetal013 nxy_rough     10x10    8.1 s  level 0: normal 0.005166  roughness 0.002556
+a5712 acg_paintedmetal013 nxy_rough     12x12    8.8 s  level 0: normal 0.005976  roughness 0.002703
+a5713 acg_paintedmetal013 nxy_ao        4x4      7.2 s  level 0: normal 0.000957  ao 0.001598
+a5714 acg_paintedmetal013 nxy_ao        5x5      6.3 s  level 0: normal 0.001867  ao 0.002676
+a5715 acg_paintedmetal013 nxy_ao        6x6      6.4 s  level 0: normal 0.002908  ao 0.003301
+a5716 acg_paintedmetal013 nxy_ao        8x8      7.1 s  level 0: normal 0.004479  ao 0.004413
+a5717 acg_paintedmetal013 nxy_ao        10x10    8.1 s  level 0: normal 0.005523  ao 0.005340
+a5718 acg_paintedmetal013 nxy_ao        12x12    8.7 s  level 0: normal 0.006248  ao 0.006136
+a5719 acg_paintedmetal013 nxy_rough_ao  4x4      7.6 s  level 0: normal 0.001422  roughness 0.000903  ao 0.001751
+a5720 acg_paintedmetal013 nxy_rough_ao  5x5      6.8 s  level 0: normal 0.002449  roughness 0.001271  ao 0.002470
+a5721 acg_paintedmetal013 nxy_rough_ao  6x6      7.0 s  level 0: normal 0.003526  roughness 0.001435  ao 0.003001
+a5722 acg_paintedmetal013 nxy_rough_ao  8x8      7.8 s  level 0: normal 0.005074  roughness 0.001797  ao 0.004229
+a5723 acg_paintedmetal013 nxy_rough_ao  10x10    8.7 s  level 0: normal 0.006081  roughness 0.002130  ao 0.005237
+a5724 acg_paintedmetal013 nxy_rough_ao  12x12    9.1 s  level 0: normal 0.006790  roughness 0.002418  ao 0.006036
+=== 19 of 30: PavingStones080  (2026-12-07 00:14:08)
+a5725 acg_pavingstones080 color         4x4      5.4 s  level 0: color 0.000014
+a5726 acg_pavingstones080 color         5x5      5.1 s  level 0: color 0.000039
+a5727 acg_pavingstones080 color         6x6      5.2 s  level 0: color 0.000097
+a5728 acg_pavingstones080 color         8x8      5.8 s  level 0: color 0.000287
+a5729 acg_pavingstones080 color         10x10    6.8 s  level 0: color 0.000488
+a5730 acg_pavingstones080 color         12x12    7.4 s  level 0: color 0.000668
+a5731 acg_pavingstones080 normal        4x4      7.3 s  level 0: normal 0.000077
+a5732 acg_pavingstones080 normal        5x5      6.3 s  level 0: normal 0.000229
+a5733 acg_pavingstones080 normal        6x6      6.3 s  level 0: normal 0.000403
+a5734 acg_pavingstones080 normal        8x8      7.0 s  level 0: normal 0.000753
+a5735 acg_pavingstones080 normal        10x10    7.9 s  level 0: normal 0.001063
+a5736 acg_pavingstones080 normal        12x12    8.4 s  level 0: normal 0.001341
+a5737 acg_pavingstones080 packed_rg0    4x4      5.4 s  level 0: ao 0.000027  roughness 0.000025
+a5738 acg_pavingstones080 packed_rg0    5x5      5.4 s  level 0: ao 0.000061  roughness 0.000058
+a5739 acg_pavingstones080 packed_rg0    6x6      5.8 s  level 0: ao 0.000103  roughness 0.000095
+a5740 acg_pavingstones080 packed_rg0    8x8      6.7 s  level 0: ao 0.000196  roughness 0.000181
+a5741 acg_pavingstones080 packed_rg0    10x10    7.6 s  level 0: ao 0.000295  roughness 0.000278
+a5742 acg_pavingstones080 packed_rg0    12x12    8.0 s  level 0: ao 0.000389  roughness 0.000379
+a5743 acg_pavingstones080 packed_la     4x4      7.0 s  level 0: ao 0.000018  roughness 0.000018
+a5744 acg_pavingstones080 packed_la     5x5      6.1 s  level 0: ao 0.000048  roughness 0.000048
+a5745 acg_pavingstones080 packed_la     6x6      6.3 s  level 0: ao 0.000085  roughness 0.000083
+a5746 acg_pavingstones080 packed_la     8x8      7.0 s  level 0: ao 0.000172  roughness 0.000166
+a5747 acg_pavingstones080 packed_la     10x10    7.8 s  level 0: ao 0.000260  roughness 0.000262
+a5748 acg_pavingstones080 packed_la     12x12    8.2 s  level 0: ao 0.000348  roughness 0.000357
+a5749 acg_pavingstones080 color_ao      4x4      7.0 s  level 0: color 0.000042  ao 0.000065
+a5750 acg_pavingstones080 color_ao      5x5      6.2 s  level 0: color 0.000091  ao 0.000149
+a5751 acg_pavingstones080 color_ao      6x6      6.2 s  level 0: color 0.000175  ao 0.000220
+a5752 acg_pavingstones080 color_ao      8x8      7.1 s  level 0: color 0.000394  ao 0.000338
+a5753 acg_pavingstones080 color_ao      10x10    8.1 s  level 0: color 0.000608  ao 0.000438
+a5754 acg_pavingstones080 color_ao      12x12    8.7 s  level 0: color 0.000798  ao 0.000523
+a5755 acg_pavingstones080 color_rough   4x4      7.4 s  level 0: color 0.000049  roughness 0.000065
+a5756 acg_pavingstones080 color_rough   5x5      6.4 s  level 0: color 0.000104  roughness 0.000173
+a5757 acg_pavingstones080 color_rough   6x6      6.4 s  level 0: color 0.000192  roughness 0.000271
+a5758 acg_pavingstones080 color_rough   8x8      7.2 s  level 0: color 0.000411  roughness 0.000424
+a5759 acg_pavingstones080 color_rough   10x10    8.2 s  level 0: color 0.000621  roughness 0.000539
+a5760 acg_pavingstones080 color_rough   12x12    8.8 s  level 0: color 0.000807  roughness 0.000629
+a5761 acg_pavingstones080 nxy_rough     4x4      7.3 s  level 0: normal 0.000145  roughness 0.000225
+a5762 acg_pavingstones080 nxy_rough     5x5      6.5 s  level 0: normal 0.000325  roughness 0.000332
+a5763 acg_pavingstones080 nxy_rough     6x6      6.7 s  level 0: normal 0.000518  roughness 0.000409
+a5764 acg_pavingstones080 nxy_rough     8x8      7.4 s  level 0: normal 0.000892  roughness 0.000544
+a5765 acg_pavingstones080 nxy_rough     10x10    8.3 s  level 0: normal 0.001220  roughness 0.000668
+a5766 acg_pavingstones080 nxy_rough     12x12    8.7 s  level 0: normal 0.001513  roughness 0.000774
+a5767 acg_pavingstones080 nxy_ao        4x4      6.9 s  level 0: normal 0.000161  ao 0.000248
+a5768 acg_pavingstones080 nxy_ao        5x5      6.3 s  level 0: normal 0.000347  ao 0.000368
+a5769 acg_pavingstones080 nxy_ao        6x6      6.5 s  level 0: normal 0.000545  ao 0.000451
+a5770 acg_pavingstones080 nxy_ao        8x8      7.3 s  level 0: normal 0.000937  ao 0.000583
+a5771 acg_pavingstones080 nxy_ao        10x10    8.1 s  level 0: normal 0.001290  ao 0.000709
+a5772 acg_pavingstones080 nxy_ao        12x12    8.5 s  level 0: normal 0.001613  ao 0.000836
+a5773 acg_pavingstones080 nxy_rough_ao  4x4      6.7 s  level 0: normal 0.000243  roughness 0.000251  ao 0.000283
+a5774 acg_pavingstones080 nxy_rough_ao  5x5      6.5 s  level 0: normal 0.000456  roughness 0.000360  ao 0.000393
+a5775 acg_pavingstones080 nxy_rough_ao  6x6      6.9 s  level 0: normal 0.000674  roughness 0.000460  ao 0.000469
+a5776 acg_pavingstones080 nxy_rough_ao  8x8      8.0 s  level 0: normal 0.001080  roughness 0.000635  ao 0.000606
+a5777 acg_pavingstones080 nxy_rough_ao  10x10    8.7 s  level 0: normal 0.001454  roughness 0.000798  ao 0.000728
+a5778 acg_pavingstones080 nxy_rough_ao  12x12    9.0 s  level 0: normal 0.001783  roughness 0.000937  ao 0.000829
+=== 20 of 30: Gravel008  (2026-12-07 00:20:31)
+a5779 acg_gravel008    color         4x4      6.2 s  level 0: color 0.000064
+a5780 acg_gravel008    color         5x5      5.6 s  level 0: color 0.000184
+a5781 acg_gravel008    color         6x6      5.8 s  level 0: color 0.000381
+a5782 acg_gravel008    color         8x8      6.7 s  level 0: color 0.000932
+a5783 acg_gravel008    color         10x10    7.6 s  level 0: color 0.001623
+a5784 acg_gravel008    color         12x12    8.1 s  level 0: color 0.002375
+a5785 acg_gravel008    normal        4x4      7.4 s  level 0: normal 0.000336
+a5786 acg_gravel008    normal        5x5      6.6 s  level 0: normal 0.000886
+a5787 acg_gravel008    normal        6x6      6.8 s  level 0: normal 0.001511
+a5788 acg_gravel008    normal        8x8      7.4 s  level 0: normal 0.003117
+a5789 acg_gravel008    normal        10x10    8.2 s  level 0: normal 0.004811
+a5790 acg_gravel008    normal        12x12    8.7 s  level 0: normal 0.006470
+a5791 acg_gravel008    packed_rg0    4x4      4.7 s  level 0: ao 0.000068  roughness 0.000122
+a5792 acg_gravel008    packed_rg0    5x5      4.7 s  level 0: ao 0.000187  roughness 0.000378
+a5793 acg_gravel008    packed_rg0    6x6      5.3 s  level 0: ao 0.000312  roughness 0.000823
+a5794 acg_gravel008    packed_rg0    8x8      6.1 s  level 0: ao 0.000600  roughness 0.001969
+a5795 acg_gravel008    packed_rg0    10x10    6.9 s  level 0: ao 0.000874  roughness 0.003356
+a5796 acg_gravel008    packed_rg0    12x12    7.5 s  level 0: ao 0.001141  roughness 0.004767
+a5797 acg_gravel008    packed_la     4x4      5.7 s  level 0: ao 0.000050  roughness 0.000073
+a5798 acg_gravel008    packed_la     5x5      5.5 s  level 0: ao 0.000153  roughness 0.000276
+a5799 acg_gravel008    packed_la     6x6      5.9 s  level 0: ao 0.000270  roughness 0.000671
+a5800 acg_gravel008    packed_la     8x8      6.5 s  level 0: ao 0.000526  roughness 0.001801
+a5801 acg_gravel008    packed_la     10x10    7.2 s  level 0: ao 0.000776  roughness 0.003127
+a5802 acg_gravel008    packed_la     12x12    7.7 s  level 0: ao 0.001012  roughness 0.004502
+a5803 acg_gravel008    color_ao      4x4      7.1 s  level 0: color 0.000122  ao 0.000108
+a5804 acg_gravel008    color_ao      5x5      6.4 s  level 0: color 0.000290  ao 0.000237
+a5805 acg_gravel008    color_ao      6x6      6.7 s  level 0: color 0.000535  ao 0.000390
+a5806 acg_gravel008    color_ao      8x8      7.6 s  level 0: color 0.001170  ao 0.000735
+a5807 acg_gravel008    color_ao      10x10    8.5 s  level 0: color 0.001940  ao 0.001102
+a5808 acg_gravel008    color_ao      12x12    8.9 s  level 0: color 0.002748  ao 0.001462
+a5809 acg_gravel008    color_rough   4x4      7.4 s  level 0: color 0.000244  roughness 0.000385
+a5810 acg_gravel008    color_rough   5x5      6.8 s  level 0: color 0.000528  roughness 0.001012
+a5811 acg_gravel008    color_rough   6x6      7.0 s  level 0: color 0.000886  roughness 0.001816
+a5812 acg_gravel008    color_rough   8x8      7.8 s  level 0: color 0.001702  roughness 0.003727
+a5813 acg_gravel008    color_rough   10x10    8.5 s  level 0: color 0.002587  roughness 0.005737
+a5814 acg_gravel008    color_rough   12x12    8.9 s  level 0: color 0.003461  roughness 0.007686
+a5815 acg_gravel008    nxy_rough     4x4      7.4 s  level 0: normal 0.001219  roughness 0.001197
+a5816 acg_gravel008    nxy_rough     5x5      6.8 s  level 0: normal 0.002185  roughness 0.002572
+a5817 acg_gravel008    nxy_rough     6x6      7.1 s  level 0: normal 0.003056  roughness 0.004170
+a5818 acg_gravel008    nxy_rough     8x8      7.9 s  level 0: normal 0.004744  roughness 0.007617
+a5819 acg_gravel008    nxy_rough     10x10    8.7 s  level 0: normal 0.006457  roughness 0.010673
+a5820 acg_gravel008    nxy_rough     12x12    9.2 s  level 0: normal 0.008090  roughness 0.013298
+a5821 acg_gravel008    nxy_ao        4x4      7.2 s  level 0: normal 0.000531  ao 0.000358
+a5822 acg_gravel008    nxy_ao        5x5      6.6 s  level 0: normal 0.001139  ao 0.000642
+a5823 acg_gravel008    nxy_ao        6x6      6.8 s  level 0: normal 0.001822  ao 0.000936
+a5824 acg_gravel008    nxy_ao        8x8      7.7 s  level 0: normal 0.003462  ao 0.001551
+a5825 acg_gravel008    nxy_ao        10x10    8.5 s  level 0: normal 0.005263  ao 0.002183
+a5826 acg_gravel008    nxy_ao        12x12    8.9 s  level 0: normal 0.007043  ao 0.002791
+a5827 acg_gravel008    nxy_rough_ao  4x4      7.9 s  level 0: normal 0.001408  roughness 0.001465  ao 0.000517
+a5828 acg_gravel008    nxy_rough_ao  5x5      7.4 s  level 0: normal 0.002392  roughness 0.002932  ao 0.000811
+a5829 acg_gravel008    nxy_rough_ao  6x6      7.7 s  level 0: normal 0.003275  roughness 0.004583  ao 0.001112
+a5830 acg_gravel008    nxy_rough_ao  8x8      8.6 s  level 0: normal 0.005030  roughness 0.008037  ao 0.001739
+a5831 acg_gravel008    nxy_rough_ao  10x10    9.3 s  level 0: normal 0.006813  roughness 0.011047  ao 0.002341
+a5832 acg_gravel008    nxy_rough_ao  12x12    9.7 s  level 0: normal 0.008517  roughness 0.013640  ao 0.002891
+=== 21 of 30: Ground095A  (2026-12-07 00:27:06)
+a5833 acg_ground095a   color         4x4      3.6 s  level 0: color 0.000002
+a5834 acg_ground095a   color         5x5      3.6 s  level 0: color 0.000004
+a5835 acg_ground095a   color         6x6      4.7 s  level 0: color 0.000009
+a5836 acg_ground095a   color         8x8      5.9 s  level 0: color 0.000019
+a5837 acg_ground095a   color         10x10    6.8 s  level 0: color 0.000029
+a5838 acg_ground095a   color         12x12    7.3 s  level 0: color 0.000040
+a5839 acg_ground095a   normal        4x4      7.1 s  level 0: normal 0.000005
+a5840 acg_ground095a   normal        5x5      6.3 s  level 0: normal 0.000013
+a5841 acg_ground095a   normal        6x6      6.6 s  level 0: normal 0.000022
+a5842 acg_ground095a   normal        8x8      7.6 s  level 0: normal 0.000038
+a5843 acg_ground095a   normal        10x10    8.6 s  level 0: normal 0.000051
+a5844 acg_ground095a   normal        12x12    9.3 s  level 0: normal 0.000064
+a5845 acg_ground095a   packed_rg0    4x4      2.8 s  level 0: ao 0.000006  roughness 0.000006
+a5846 acg_ground095a   packed_rg0    5x5      2.7 s  level 0: ao 0.000011  roughness 0.000028
+a5847 acg_ground095a   packed_rg0    6x6      3.8 s  level 0: ao 0.000016  roughness 0.000091
+a5848 acg_ground095a   packed_rg0    8x8      5.6 s  level 0: ao 0.000022  roughness 0.000265
+a5849 acg_ground095a   packed_rg0    10x10    6.4 s  level 0: ao 0.000023  roughness 0.000430
+a5850 acg_ground095a   packed_rg0    12x12    7.0 s  level 0: ao 0.000025  roughness 0.000555
+a5851 acg_ground095a   packed_la     4x4      4.4 s  level 0: ao 0.000005  roughness 0.000003
+a5852 acg_ground095a   packed_la     5x5      3.8 s  level 0: ao 0.000008  roughness 0.000018
+a5853 acg_ground095a   packed_la     6x6      4.5 s  level 0: ao 0.000012  roughness 0.000067
+a5854 acg_ground095a   packed_la     8x8      6.0 s  level 0: ao 0.000015  roughness 0.000241
+a5855 acg_ground095a   packed_la     10x10    6.9 s  level 0: ao 0.000018  roughness 0.000400
+a5856 acg_ground095a   packed_la     12x12    7.5 s  level 0: ao 0.000020  roughness 0.000527
+a5857 acg_ground095a   color_ao      4x4      3.5 s  level 0: color 0.000003  ao 0.000004
+a5858 acg_ground095a   color_ao      5x5      3.3 s  level 0: color 0.000007  ao 0.000006
+a5859 acg_ground095a   color_ao      6x6      3.9 s  level 0: color 0.000013  ao 0.000007
+a5860 acg_ground095a   color_ao      8x8      5.0 s  level 0: color 0.000025  ao 0.000010
+a5861 acg_ground095a   color_ao      10x10    5.7 s  level 0: color 0.000036  ao 0.000012
+a5862 acg_ground095a   color_ao      12x12    6.2 s  level 0: color 0.000047  ao 0.000014
+a5863 acg_ground095a   color_rough   4x4      4.7 s  level 0: color 0.000015  roughness 0.000036
+a5864 acg_ground095a   color_rough   5x5      3.9 s  level 0: color 0.000033  roughness 0.000061
+a5865 acg_ground095a   color_rough   6x6      4.4 s  level 0: color 0.000042  roughness 0.000134
+a5866 acg_ground095a   color_rough   8x8      5.9 s  level 0: color 0.000052  roughness 0.000317
+a5867 acg_ground095a   color_rough   10x10    6.8 s  level 0: color 0.000061  roughness 0.000475
+a5868 acg_ground095a   color_rough   12x12    7.5 s  level 0: color 0.000070  roughness 0.000596
+a5869 acg_ground095a   nxy_rough     4x4      6.5 s  level 0: normal 0.000032  roughness 0.000042
+a5870 acg_ground095a   nxy_rough     5x5      6.1 s  level 0: normal 0.000056  roughness 0.000110
+a5871 acg_ground095a   nxy_rough     6x6      6.2 s  level 0: normal 0.000074  roughness 0.000202
+a5872 acg_ground095a   nxy_rough     8x8      7.3 s  level 0: normal 0.000094  roughness 0.000412
+a5873 acg_ground095a   nxy_rough     10x10    8.3 s  level 0: normal 0.000101  roughness 0.000596
+a5874 acg_ground095a   nxy_rough     12x12    9.1 s  level 0: normal 0.000107  roughness 0.000729
+a5875 acg_ground095a   nxy_ao        4x4      5.3 s  level 0: normal 0.000007  ao 0.000006
+a5876 acg_ground095a   nxy_ao        5x5      5.4 s  level 0: normal 0.000016  ao 0.000007
+a5877 acg_ground095a   nxy_ao        6x6      6.0 s  level 0: normal 0.000025  ao 0.000008
+a5878 acg_ground095a   nxy_ao        8x8      7.6 s  level 0: normal 0.000041  ao 0.000010
+a5879 acg_ground095a   nxy_ao        10x10    8.7 s  level 0: normal 0.000055  ao 0.000011
+a5880 acg_ground095a   nxy_ao        12x12    9.5 s  level 0: normal 0.000067  ao 0.000013
+a5881 acg_ground095a   nxy_rough_ao  4x4      6.1 s  level 0: normal 0.000037  roughness 0.000058  ao 0.000011
+a5882 acg_ground095a   nxy_rough_ao  5x5      5.7 s  level 0: normal 0.000060  roughness 0.000138  ao 0.000014
+a5883 acg_ground095a   nxy_rough_ao  6x6      6.3 s  level 0: normal 0.000077  roughness 0.000245  ao 0.000015
+a5884 acg_ground095a   nxy_rough_ao  8x8      7.6 s  level 0: normal 0.000094  roughness 0.000463  ao 0.000017
+a5885 acg_ground095a   nxy_rough_ao  10x10    8.7 s  level 0: normal 0.000104  roughness 0.000636  ao 0.000017
+a5886 acg_ground095a   nxy_rough_ao  12x12    9.5 s  level 0: normal 0.000111  roughness 0.000763  ao 0.000019
+=== 22 of 30: PaintedWood006C  (2026-12-07 00:32:36)
+a5887 acg_paintedwood006c color         4x4      5.5 s  level 0: color 0.000016
+a5888 acg_paintedwood006c color         5x5      5.2 s  level 0: color 0.000038
+a5889 acg_paintedwood006c color         6x6      5.7 s  level 0: color 0.000070
+a5890 acg_paintedwood006c color         8x8      6.8 s  level 0: color 0.000145
+a5891 acg_paintedwood006c color         10x10    7.7 s  level 0: color 0.000220
+a5892 acg_paintedwood006c color         12x12    8.2 s  level 0: color 0.000290
+a5893 acg_paintedwood006c normal        4x4      7.2 s  level 0: normal 0.000059
+a5894 acg_paintedwood006c normal        5x5      6.2 s  level 0: normal 0.000209
+a5895 acg_paintedwood006c normal        6x6      6.1 s  level 0: normal 0.000389
+a5896 acg_paintedwood006c normal        8x8      6.6 s  level 0: normal 0.000688
+a5897 acg_paintedwood006c normal        10x10    7.6 s  level 0: normal 0.000902
+a5898 acg_paintedwood006c normal        12x12    8.1 s  level 0: normal 0.001059
+a5899 acg_paintedwood006c packed_rg0    4x4      6.0 s  level 0: ao 0.000025  roughness 0.000019
+a5900 acg_paintedwood006c packed_rg0    5x5      5.6 s  level 0: ao 0.000065  roughness 0.000042
+a5901 acg_paintedwood006c packed_rg0    6x6      5.9 s  level 0: ao 0.000114  roughness 0.000067
+a5902 acg_paintedwood006c packed_rg0    8x8      6.7 s  level 0: ao 0.000220  roughness 0.000113
+a5903 acg_paintedwood006c packed_rg0    10x10    7.5 s  level 0: ao 0.000319  roughness 0.000149
+a5904 acg_paintedwood006c packed_rg0    12x12    7.9 s  level 0: ao 0.000408  roughness 0.000179
+a5905 acg_paintedwood006c packed_la     4x4      7.1 s  level 0: ao 0.000017  roughness 0.000014
+a5906 acg_paintedwood006c packed_la     5x5      6.1 s  level 0: ao 0.000050  roughness 0.000035
+a5907 acg_paintedwood006c packed_la     6x6      6.1 s  level 0: ao 0.000092  roughness 0.000059
+a5908 acg_paintedwood006c packed_la     8x8      6.6 s  level 0: ao 0.000190  roughness 0.000105
+a5909 acg_paintedwood006c packed_la     10x10    7.5 s  level 0: ao 0.000283  roughness 0.000143
+a5910 acg_paintedwood006c packed_la     12x12    8.0 s  level 0: ao 0.000368  roughness 0.000175
+a5911 acg_paintedwood006c color_ao      4x4      5.8 s  level 0: color 0.000050  ao 0.000070
+a5912 acg_paintedwood006c color_ao      5x5      5.7 s  level 0: color 0.000088  ao 0.000161
+a5913 acg_paintedwood006c color_ao      6x6      6.4 s  level 0: color 0.000127  ao 0.000253
+a5914 acg_paintedwood006c color_ao      8x8      7.6 s  level 0: color 0.000210  ao 0.000405
+a5915 acg_paintedwood006c color_ao      10x10    8.5 s  level 0: color 0.000290  ao 0.000517
+a5916 acg_paintedwood006c color_ao      12x12    9.0 s  level 0: color 0.000363  ao 0.000608
+a5917 acg_paintedwood006c color_rough   4x4      4.2 s  level 0: color 0.000025  roughness 0.000024
+a5918 acg_paintedwood006c color_rough   5x5      4.2 s  level 0: color 0.000053  roughness 0.000037
+a5919 acg_paintedwood006c color_rough   6x6      5.1 s  level 0: color 0.000090  roughness 0.000051
+a5920 acg_paintedwood006c color_rough   8x8      7.0 s  level 0: color 0.000171  roughness 0.000078
+a5921 acg_paintedwood006c color_rough   10x10    8.2 s  level 0: color 0.000249  roughness 0.000104
+a5922 acg_paintedwood006c color_rough   12x12    8.8 s  level 0: color 0.000321  roughness 0.000130
+a5923 acg_paintedwood006c nxy_rough     4x4      7.2 s  level 0: normal 0.000099  roughness 0.000200
+a5924 acg_paintedwood006c nxy_rough     5x5      6.3 s  level 0: normal 0.000261  roughness 0.000278
+a5925 acg_paintedwood006c nxy_rough     6x6      6.3 s  level 0: normal 0.000447  roughness 0.000303
+a5926 acg_paintedwood006c nxy_rough     8x8      7.2 s  level 0: normal 0.000768  roughness 0.000321
+a5927 acg_paintedwood006c nxy_rough     10x10    8.0 s  level 0: normal 0.000981  roughness 0.000333
+a5928 acg_paintedwood006c nxy_rough     12x12    8.5 s  level 0: normal 0.001122  roughness 0.000348
+a5929 acg_paintedwood006c nxy_ao        4x4      7.0 s  level 0: normal 0.000134  ao 0.000346
+a5930 acg_paintedwood006c nxy_ao        5x5      6.2 s  level 0: normal 0.000304  ao 0.000466
+a5931 acg_paintedwood006c nxy_ao        6x6      6.2 s  level 0: normal 0.000489  ao 0.000519
+a5932 acg_paintedwood006c nxy_ao        8x8      7.1 s  level 0: normal 0.000811  ao 0.000579
+a5933 acg_paintedwood006c nxy_ao        10x10    7.9 s  level 0: normal 0.001032  ao 0.000644
+a5934 acg_paintedwood006c nxy_ao        12x12    8.4 s  level 0: normal 0.001171  ao 0.000713
+a5935 acg_paintedwood006c nxy_rough_ao  4x4      7.0 s  level 0: normal 0.000202  roughness 0.000201  ao 0.000382
+a5936 acg_paintedwood006c nxy_rough_ao  5x5      6.6 s  level 0: normal 0.000398  roughness 0.000250  ao 0.000463
+a5937 acg_paintedwood006c nxy_rough_ao  6x6      6.8 s  level 0: normal 0.000590  roughness 0.000283  ao 0.000514
+a5938 acg_paintedwood006c nxy_rough_ao  8x8      7.7 s  level 0: normal 0.000902  roughness 0.000313  ao 0.000588
+a5939 acg_paintedwood006c nxy_rough_ao  10x10    8.5 s  level 0: normal 0.001114  roughness 0.000330  ao 0.000667
+a5940 acg_paintedwood006c nxy_rough_ao  12x12    8.9 s  level 0: normal 0.001254  roughness 0.000352  ao 0.000745
+=== 23 of 30: Carpet011  (2026-12-07 00:38:51)
+a5941 acg_carpet011    color         4x4      6.7 s  level 0: color 0.000318
+a5942 acg_carpet011    color         5x5      6.2 s  level 0: color 0.000840
+a5943 acg_carpet011    color         6x6      6.4 s  level 0: color 0.001519
+a5944 acg_carpet011    color         8x8      6.9 s  level 0: color 0.003136
+a5945 acg_carpet011    color         10x10    7.7 s  level 0: color 0.004851
+a5946 acg_carpet011    color         12x12    7.9 s  level 0: color 0.006465
+a5947 acg_carpet011    normal        4x4      7.3 s  level 0: normal 0.001035
+a5948 acg_carpet011    normal        5x5      6.4 s  level 0: normal 0.003315
+a5949 acg_carpet011    normal        6x6      6.2 s  level 0: normal 0.006212
+a5950 acg_carpet011    normal        8x8      6.5 s  level 0: normal 0.011958
+a5951 acg_carpet011    normal        10x10    7.4 s  level 0: normal 0.017003
+a5952 acg_carpet011    normal        12x12    8.0 s  level 0: normal 0.021260
+a5953 acg_carpet011    packed_rg0    4x4      4.2 s  level 0: ao 0.000034  roughness 0.000058
+a5954 acg_carpet011    packed_rg0    5x5      3.7 s  level 0: ao 0.000109  roughness 0.000099
+a5955 acg_carpet011    packed_rg0    6x6      4.3 s  level 0: ao 0.000253  roughness 0.000132
+a5956 acg_carpet011    packed_rg0    8x8      5.9 s  level 0: ao 0.000707  roughness 0.000196
+a5957 acg_carpet011    packed_rg0    10x10    7.1 s  level 0: ao 0.001346  roughness 0.000263
+a5958 acg_carpet011    packed_rg0    12x12    7.6 s  level 0: ao 0.002116  roughness 0.000331
+a5959 acg_carpet011    packed_la     4x4      6.6 s  level 0: ao 0.000025  roughness 0.000040
+a5960 acg_carpet011    packed_la     5x5      5.6 s  level 0: ao 0.000081  roughness 0.000087
+a5961 acg_carpet011    packed_la     6x6      5.7 s  level 0: ao 0.000198  roughness 0.000122
+a5962 acg_carpet011    packed_la     8x8      6.8 s  level 0: ao 0.000592  roughness 0.000180
+a5963 acg_carpet011    packed_la     10x10    7.7 s  level 0: ao 0.001185  roughness 0.000237
+a5964 acg_carpet011    packed_la     12x12    8.0 s  level 0: ao 0.001915  roughness 0.000291
+a5965 acg_carpet011    color_ao      4x4      7.5 s  level 0: color 0.000670  ao 0.000941
+a5966 acg_carpet011    color_ao      5x5      6.9 s  level 0: color 0.001388  ao 0.001681
+a5967 acg_carpet011    color_ao      6x6      7.1 s  level 0: color 0.002230  ao 0.002449
+a5968 acg_carpet011    color_ao      8x8      7.9 s  level 0: color 0.004154  ao 0.004119
+a5969 acg_carpet011    color_ao      10x10    8.2 s  level 0: color 0.006127  ao 0.005962
+a5970 acg_carpet011    color_ao      12x12    7.0 s  level 0: color 0.007917  ao 0.008102
+a5971 acg_carpet011    color_rough   4x4      6.5 s  level 0: color 0.000454  roughness 0.000206
+a5972 acg_carpet011    color_rough   5x5      6.3 s  level 0: color 0.001059  roughness 0.000305
+a5973 acg_carpet011    color_rough   6x6      6.7 s  level 0: color 0.001802  roughness 0.000397
+a5974 acg_carpet011    color_rough   8x8      7.5 s  level 0: color 0.003501  roughness 0.000580
+a5975 acg_carpet011    color_rough   10x10    8.1 s  level 0: color 0.005221  roughness 0.000734
+a5976 acg_carpet011    color_rough   12x12    7.7 s  level 0: color 0.006827  roughness 0.000848
+a5977 acg_carpet011    nxy_rough     4x4      7.2 s  level 0: normal 0.001268  roughness 0.000577
+a5978 acg_carpet011    nxy_rough     5x5      6.2 s  level 0: normal 0.003922  roughness 0.000657
+a5979 acg_carpet011    nxy_rough     6x6      6.1 s  level 0: normal 0.007014  roughness 0.000721
+a5980 acg_carpet011    nxy_rough     8x8      6.5 s  level 0: normal 0.013082  roughness 0.000908
+a5981 acg_carpet011    nxy_rough     10x10    7.3 s  level 0: normal 0.018031  roughness 0.000962
+a5982 acg_carpet011    nxy_rough     12x12    7.9 s  level 0: normal 0.021962  roughness 0.001025
+a5983 acg_carpet011    nxy_ao        4x4      7.3 s  level 0: normal 0.002220  ao 0.003336
+a5984 acg_carpet011    nxy_ao        5x5      6.4 s  level 0: normal 0.004912  ao 0.005900
+a5985 acg_carpet011    nxy_ao        6x6      6.4 s  level 0: normal 0.008021  ao 0.007861
+a5986 acg_carpet011    nxy_ao        8x8      7.0 s  level 0: normal 0.014255  ao 0.010557
+a5987 acg_carpet011    nxy_ao        10x10    7.8 s  level 0: normal 0.019528  ao 0.011764
+a5988 acg_carpet011    nxy_ao        12x12    8.4 s  level 0: normal 0.023767  ao 0.012589
+a5989 acg_carpet011    nxy_rough_ao  4x4      6.8 s  level 0: normal 0.002515  roughness 0.000547  ao 0.004962
+a5990 acg_carpet011    nxy_rough_ao  5x5      6.5 s  level 0: normal 0.005237  roughness 0.000934  ao 0.007476
+a5991 acg_carpet011    nxy_rough_ao  6x6      6.7 s  level 0: normal 0.008478  roughness 0.000903  ao 0.009141
+a5992 acg_carpet011    nxy_rough_ao  8x8      6.2 s  level 0: normal 0.015199  roughness 0.000967  ao 0.010950
+a5993 acg_carpet011    nxy_rough_ao  10x10    6.2 s  level 0: normal 0.020723  roughness 0.000992  ao 0.011673
+a5994 acg_carpet011    nxy_rough_ao  12x12    6.5 s  level 0: normal 0.025064  roughness 0.000974  ao 0.012466
+=== 24 of 30: WoodFloor007  (2026-12-07 00:45:00)
+a5995 acg_woodfloor007 color         4x4      4.8 s  level 0: color 0.000007
+a5996 acg_woodfloor007 color         5x5      5.1 s  level 0: color 0.000013
+a5997 acg_woodfloor007 color         6x6      5.5 s  level 0: color 0.000024
+a5998 acg_woodfloor007 color         8x8      6.6 s  level 0: color 0.000052
+a5999 acg_woodfloor007 color         10x10    7.7 s  level 0: color 0.000087
+a6000 acg_woodfloor007 color         12x12    8.3 s  level 0: color 0.000120
+a6001 acg_woodfloor007 normal        4x4      6.9 s  level 0: normal 0.000018
+a6002 acg_woodfloor007 normal        5x5      6.4 s  level 0: normal 0.000047
+a6003 acg_woodfloor007 normal        6x6      6.7 s  level 0: normal 0.000076
+a6004 acg_woodfloor007 normal        8x8      7.4 s  level 0: normal 0.000126
+a6005 acg_woodfloor007 normal        10x10    8.0 s  level 0: normal 0.000189
+a6006 acg_woodfloor007 normal        12x12    8.3 s  level 0: normal 0.000255
+a6007 acg_woodfloor007 packed_rg0    4x4      2.0 s  level 0: ao 0.000000  roughness 0.000001
+a6008 acg_woodfloor007 packed_rg0    5x5      1.8 s  level 0: ao 0.000001  roughness 0.000003
+a6009 acg_woodfloor007 packed_rg0    6x6      2.2 s  level 0: ao 0.000001  roughness 0.000006
+a6010 acg_woodfloor007 packed_rg0    8x8      3.6 s  level 0: ao 0.000002  roughness 0.000011
+a6011 acg_woodfloor007 packed_rg0    10x10    4.6 s  level 0: ao 0.000005  roughness 0.000024
+a6012 acg_woodfloor007 packed_rg0    12x12    5.6 s  level 0: ao 0.000010  roughness 0.000035
+a6013 acg_woodfloor007 packed_la     4x4      2.8 s  level 0: ao 0.000000  roughness 0.000000
+a6014 acg_woodfloor007 packed_la     5x5      2.8 s  level 0: ao 0.000000  roughness 0.000001
+a6015 acg_woodfloor007 packed_la     6x6      3.7 s  level 0: ao 0.000000  roughness 0.000003
+a6016 acg_woodfloor007 packed_la     8x8      5.4 s  level 0: ao 0.000001  roughness 0.000007
+a6017 acg_woodfloor007 packed_la     10x10    6.7 s  level 0: ao 0.000002  roughness 0.000018
+a6018 acg_woodfloor007 packed_la     12x12    7.4 s  level 0: ao 0.000005  roughness 0.000026
+a6019 acg_woodfloor007 color_ao      4x4      5.0 s  level 0: color 0.000008  ao 0.000001
+a6020 acg_woodfloor007 color_ao      5x5      5.3 s  level 0: color 0.000017  ao 0.000001
+a6021 acg_woodfloor007 color_ao      6x6      5.8 s  level 0: color 0.000028  ao 0.000002
+a6022 acg_woodfloor007 color_ao      8x8      6.9 s  level 0: color 0.000063  ao 0.000007
+a6023 acg_woodfloor007 color_ao      10x10    8.0 s  level 0: color 0.000103  ao 0.000025
+a6024 acg_woodfloor007 color_ao      12x12    8.4 s  level 0: color 0.000145  ao 0.000043
+a6025 acg_woodfloor007 color_rough   4x4      4.7 s  level 0: color 0.000016  roughness 0.000014
+a6026 acg_woodfloor007 color_rough   5x5      4.7 s  level 0: color 0.000029  roughness 0.000028
+a6027 acg_woodfloor007 color_rough   6x6      5.2 s  level 0: color 0.000046  roughness 0.000044
+a6028 acg_woodfloor007 color_rough   8x8      6.8 s  level 0: color 0.000088  roughness 0.000074
+a6029 acg_woodfloor007 color_rough   10x10    8.3 s  level 0: color 0.000134  roughness 0.000110
+a6030 acg_woodfloor007 color_rough   12x12    8.9 s  level 0: color 0.000179  roughness 0.000145
+a6031 acg_woodfloor007 nxy_rough     4x4      6.5 s  level 0: normal 0.000034  roughness 0.000037
+a6032 acg_woodfloor007 nxy_rough     5x5      6.5 s  level 0: normal 0.000069  roughness 0.000047
+a6033 acg_woodfloor007 nxy_rough     6x6      6.7 s  level 0: normal 0.000106  roughness 0.000058
+a6034 acg_woodfloor007 nxy_rough     8x8      7.4 s  level 0: normal 0.000169  roughness 0.000115
+a6035 acg_woodfloor007 nxy_rough     10x10    8.1 s  level 0: normal 0.000251  roughness 0.000213
+a6036 acg_woodfloor007 nxy_rough     12x12    8.3 s  level 0: normal 0.000337  roughness 0.000292
+a6037 acg_woodfloor007 nxy_ao        4x4      5.5 s  level 0: normal 0.000028  ao 0.000002
+a6038 acg_woodfloor007 nxy_ao        5x5      5.7 s  level 0: normal 0.000061  ao 0.000004
+a6039 acg_woodfloor007 nxy_ao        6x6      6.1 s  level 0: normal 0.000096  ao 0.000007
+a6040 acg_woodfloor007 nxy_ao        8x8      6.9 s  level 0: normal 0.000158  ao 0.000012
+a6041 acg_woodfloor007 nxy_ao        10x10    7.4 s  level 0: normal 0.000243  ao 0.000037
+a6042 acg_woodfloor007 nxy_ao        12x12    7.8 s  level 0: normal 0.000342  ao 0.000058
+a6043 acg_woodfloor007 nxy_rough_ao  4x4      6.5 s  level 0: normal 0.000039  roughness 0.000041  ao 0.000007
+a6044 acg_woodfloor007 nxy_rough_ao  5x5      6.5 s  level 0: normal 0.000076  roughness 0.000057  ao 0.000009
+a6045 acg_woodfloor007 nxy_rough_ao  6x6      6.7 s  level 0: normal 0.000116  roughness 0.000070  ao 0.000014
+a6046 acg_woodfloor007 nxy_rough_ao  8x8      7.6 s  level 0: normal 0.000185  roughness 0.000124  ao 0.000016
+a6047 acg_woodfloor007 nxy_rough_ao  10x10    8.1 s  level 0: normal 0.000285  roughness 0.000226  ao 0.000057
+a6048 acg_woodfloor007 nxy_rough_ao  12x12    8.2 s  level 0: normal 0.000385  roughness 0.000300  ao 0.000064
+=== 25 of 30: Wicker011B  (2026-12-07 00:50:36)
+a6049 acg_wicker011b   color         4x4      6.5 s  level 0: color 0.000014
+a6050 acg_wicker011b   color         5x5      6.4 s  level 0: color 0.000031
+a6051 acg_wicker011b   color         6x6      6.9 s  level 0: color 0.000052
+a6052 acg_wicker011b   color         8x8      8.2 s  level 0: color 0.000110
+a6053 acg_wicker011b   color         10x10    9.0 s  level 0: color 0.000179
+a6054 acg_wicker011b   color         12x12    9.4 s  level 0: color 0.000255
+a6055 acg_wicker011b   normal        4x4      7.3 s  level 0: normal 0.000029
+a6056 acg_wicker011b   normal        5x5      6.8 s  level 0: normal 0.000065
+a6057 acg_wicker011b   normal        6x6      7.2 s  level 0: normal 0.000104
+a6058 acg_wicker011b   normal        8x8      8.5 s  level 0: normal 0.000201
+a6059 acg_wicker011b   normal        10x10    9.2 s  level 0: normal 0.000363
+a6060 acg_wicker011b   normal        12x12    9.4 s  level 0: normal 0.000579
+a6061 acg_wicker011b   packed_rg0    4x4      5.4 s  level 0: ao 0.000014  roughness 0.000013
+a6062 acg_wicker011b   packed_rg0    5x5      5.6 s  level 0: ao 0.000029  roughness 0.000028
+a6063 acg_wicker011b   packed_rg0    6x6      6.1 s  level 0: ao 0.000051  roughness 0.000049
+a6064 acg_wicker011b   packed_rg0    8x8      7.5 s  level 0: ao 0.000120  roughness 0.000109
+a6065 acg_wicker011b   packed_rg0    10x10    8.3 s  level 0: ao 0.000212  roughness 0.000185
+a6066 acg_wicker011b   packed_rg0    12x12    8.9 s  level 0: ao 0.000325  roughness 0.000268
+a6067 acg_wicker011b   packed_la     4x4      7.1 s  level 0: ao 0.000009  roughness 0.000010
+a6068 acg_wicker011b   packed_la     5x5      6.6 s  level 0: ao 0.000018  roughness 0.000021
+a6069 acg_wicker011b   packed_la     6x6      7.1 s  level 0: ao 0.000031  roughness 0.000038
+a6070 acg_wicker011b   packed_la     8x8      8.3 s  level 0: ao 0.000072  roughness 0.000087
+a6071 acg_wicker011b   packed_la     10x10    9.2 s  level 0: ao 0.000139  roughness 0.000150
+a6072 acg_wicker011b   packed_la     12x12    9.7 s  level 0: ao 0.000227  roughness 0.000222
+a6073 acg_wicker011b   color_ao      4x4      6.7 s  level 0: color 0.000044  ao 0.000035
+a6074 acg_wicker011b   color_ao      5x5      6.7 s  level 0: color 0.000084  ao 0.000069
+a6075 acg_wicker011b   color_ao      6x6      7.7 s  level 0: color 0.000134  ao 0.000115
+a6076 acg_wicker011b   color_ao      8x8      9.0 s  level 0: color 0.000255  ao 0.000252
+a6077 acg_wicker011b   color_ao      10x10    9.9 s  level 0: color 0.000393  ao 0.000418
+a6078 acg_wicker011b   color_ao      12x12   10.4 s  level 0: color 0.000535  ao 0.000598
+a6079 acg_wicker011b   color_rough   4x4      6.4 s  level 0: color 0.000039  roughness 0.000035
+a6080 acg_wicker011b   color_rough   5x5      6.5 s  level 0: color 0.000070  roughness 0.000068
+a6081 acg_wicker011b   color_rough   6x6      7.5 s  level 0: color 0.000108  roughness 0.000107
+a6082 acg_wicker011b   color_rough   8x8      8.9 s  level 0: color 0.000201  roughness 0.000205
+a6083 acg_wicker011b   color_rough   10x10    9.7 s  level 0: color 0.000301  roughness 0.000315
+a6084 acg_wicker011b   color_rough   12x12   10.2 s  level 0: color 0.000410  roughness 0.000420
+a6085 acg_wicker011b   nxy_rough     4x4      6.6 s  level 0: normal 0.000060  roughness 0.000032
+a6086 acg_wicker011b   nxy_rough     5x5      6.6 s  level 0: normal 0.000118  roughness 0.000053
+a6087 acg_wicker011b   nxy_rough     6x6      7.2 s  level 0: normal 0.000197  roughness 0.000093
+a6088 acg_wicker011b   nxy_rough     8x8      8.5 s  level 0: normal 0.000443  roughness 0.000238
+a6089 acg_wicker011b   nxy_rough     10x10    9.2 s  level 0: normal 0.000820  roughness 0.000443
+a6090 acg_wicker011b   nxy_rough     12x12    9.5 s  level 0: normal 0.001232  roughness 0.000667
+a6091 acg_wicker011b   nxy_ao        4x4      6.4 s  level 0: normal 0.000076  ao 0.000042
+a6092 acg_wicker011b   nxy_ao        5x5      6.4 s  level 0: normal 0.000158  ao 0.000080
+a6093 acg_wicker011b   nxy_ao        6x6      7.1 s  level 0: normal 0.000322  ao 0.000153
+a6094 acg_wicker011b   nxy_ao        8x8      8.5 s  level 0: normal 0.000772  ao 0.000416
+a6095 acg_wicker011b   nxy_ao        10x10    9.2 s  level 0: normal 0.001335  ao 0.000792
+a6096 acg_wicker011b   nxy_ao        12x12    9.7 s  level 0: normal 0.001911  ao 0.001225
+a6097 acg_wicker011b   nxy_rough_ao  4x4      6.1 s  level 0: normal 0.000151  roughness 0.000071  ao 0.000074
+a6098 acg_wicker011b   nxy_rough_ao  5x5      6.0 s  level 0: normal 0.000312  roughness 0.000135  ao 0.000153
+a6099 acg_wicker011b   nxy_rough_ao  6x6      6.7 s  level 0: normal 0.000523  roughness 0.000226  ao 0.000260
+a6100 acg_wicker011b   nxy_rough_ao  8x8      7.9 s  level 0: normal 0.001124  roughness 0.000425  ao 0.000604
+a6101 acg_wicker011b   nxy_rough_ao  10x10    8.3 s  level 0: normal 0.001813  roughness 0.000641  ao 0.001129
+a6102 acg_wicker011b   nxy_rough_ao  12x12    8.6 s  level 0: normal 0.002584  roughness 0.000871  ao 0.001704
+=== 26 of 30: TactilePaving004  (2026-12-07 00:57:39)
+a6103 acg_tactilepaving004 color         4x4      3.9 s  level 0: color 0.000003
+a6104 acg_tactilepaving004 color         5x5      4.4 s  level 0: color 0.000006
+a6105 acg_tactilepaving004 color         6x6      5.3 s  level 0: color 0.000010
+a6106 acg_tactilepaving004 color         8x8      6.8 s  level 0: color 0.000019
+a6107 acg_tactilepaving004 color         10x10    7.5 s  level 0: color 0.000035
+a6108 acg_tactilepaving004 color         12x12    8.3 s  level 0: color 0.000055
+a6109 acg_tactilepaving004 normal        4x4      7.2 s  level 0: normal 0.000016
+a6110 acg_tactilepaving004 normal        5x5      6.6 s  level 0: normal 0.000039
+a6111 acg_tactilepaving004 normal        6x6      6.9 s  level 0: normal 0.000067
+a6112 acg_tactilepaving004 normal        8x8      8.2 s  level 0: normal 0.000124
+a6113 acg_tactilepaving004 normal        10x10    9.0 s  level 0: normal 0.000193
+a6114 acg_tactilepaving004 normal        12x12    9.5 s  level 0: normal 0.000282
+a6115 acg_tactilepaving004 packed_rg0    4x4      5.7 s  level 0: ao 0.000018  roughness 0.000034
+a6116 acg_tactilepaving004 packed_rg0    5x5      5.7 s  level 0: ao 0.000036  roughness 0.000084
+a6117 acg_tactilepaving004 packed_rg0    6x6      6.2 s  level 0: ao 0.000058  roughness 0.000148
+a6118 acg_tactilepaving004 packed_rg0    8x8      7.4 s  level 0: ao 0.000106  roughness 0.000316
+a6119 acg_tactilepaving004 packed_rg0    10x10    8.3 s  level 0: ao 0.000193  roughness 0.000520
+a6120 acg_tactilepaving004 packed_rg0    12x12    8.9 s  level 0: ao 0.000280  roughness 0.000718
+a6121 acg_tactilepaving004 packed_la     4x4      6.9 s  level 0: ao 0.000013  roughness 0.000023
+a6122 acg_tactilepaving004 packed_la     5x5      6.3 s  level 0: ao 0.000028  roughness 0.000065
+a6123 acg_tactilepaving004 packed_la     6x6      6.7 s  level 0: ao 0.000047  roughness 0.000121
+a6124 acg_tactilepaving004 packed_la     8x8      7.6 s  level 0: ao 0.000091  roughness 0.000277
+a6125 acg_tactilepaving004 packed_la     10x10    8.5 s  level 0: ao 0.000173  roughness 0.000467
+a6126 acg_tactilepaving004 packed_la     12x12    9.1 s  level 0: ao 0.000244  roughness 0.000662
+a6127 acg_tactilepaving004 color_ao      4x4      5.3 s  level 0: color 0.000009  ao 0.000015
+a6128 acg_tactilepaving004 color_ao      5x5      5.0 s  level 0: color 0.000017  ao 0.000026
+a6129 acg_tactilepaving004 color_ao      6x6      5.5 s  level 0: color 0.000025  ao 0.000042
+a6130 acg_tactilepaving004 color_ao      8x8      6.7 s  level 0: color 0.000043  ao 0.000079
+a6131 acg_tactilepaving004 color_ao      10x10    7.7 s  level 0: color 0.000081  ao 0.000144
+a6132 acg_tactilepaving004 color_ao      12x12    8.5 s  level 0: color 0.000109  ao 0.000200
+a6133 acg_tactilepaving004 color_rough   4x4      5.4 s  level 0: color 0.000013  roughness 0.000040
+a6134 acg_tactilepaving004 color_rough   5x5      5.1 s  level 0: color 0.000026  roughness 0.000091
+a6135 acg_tactilepaving004 color_rough   6x6      5.9 s  level 0: color 0.000036  roughness 0.000156
+a6136 acg_tactilepaving004 color_rough   8x8      7.4 s  level 0: color 0.000063  roughness 0.000326
+a6137 acg_tactilepaving004 color_rough   10x10    8.5 s  level 0: color 0.000111  roughness 0.000547
+a6138 acg_tactilepaving004 color_rough   12x12    9.3 s  level 0: color 0.000144  roughness 0.000749
+a6139 acg_tactilepaving004 nxy_rough     4x4      7.1 s  level 0: normal 0.000064  roughness 0.000097
+a6140 acg_tactilepaving004 nxy_rough     5x5      6.7 s  level 0: normal 0.000103  roughness 0.000187
+a6141 acg_tactilepaving004 nxy_rough     6x6      7.2 s  level 0: normal 0.000146  roughness 0.000288
+a6142 acg_tactilepaving004 nxy_rough     8x8      8.4 s  level 0: normal 0.000236  roughness 0.000542
+a6143 acg_tactilepaving004 nxy_rough     10x10    9.2 s  level 0: normal 0.000345  roughness 0.000746
+a6144 acg_tactilepaving004 nxy_rough     12x12    9.9 s  level 0: normal 0.000440  roughness 0.000993
+a6145 acg_tactilepaving004 nxy_ao        4x4      6.3 s  level 0: normal 0.000052  ao 0.000062
+a6146 acg_tactilepaving004 nxy_ao        5x5      6.3 s  level 0: normal 0.000074  ao 0.000109
+a6147 acg_tactilepaving004 nxy_ao        6x6      6.8 s  level 0: normal 0.000111  ao 0.000153
+a6148 acg_tactilepaving004 nxy_ao        8x8      8.0 s  level 0: normal 0.000183  ao 0.000326
+a6149 acg_tactilepaving004 nxy_ao        10x10    8.7 s  level 0: normal 0.000276  ao 0.000327
+a6150 acg_tactilepaving004 nxy_ao        12x12    9.5 s  level 0: normal 0.000385  ao 0.000397
+a6151 acg_tactilepaving004 nxy_rough_ao  4x4      6.6 s  level 0: normal 0.000108  roughness 0.000139  ao 0.000114
+a6152 acg_tactilepaving004 nxy_rough_ao  5x5      6.4 s  level 0: normal 0.000153  roughness 0.000256  ao 0.000174
+a6153 acg_tactilepaving004 nxy_rough_ao  6x6      7.1 s  level 0: normal 0.000205  roughness 0.000393  ao 0.000242
+a6154 acg_tactilepaving004 nxy_rough_ao  8x8      8.5 s  level 0: normal 0.000317  roughness 0.000725  ao 0.000438
+a6155 acg_tactilepaving004 nxy_rough_ao  10x10    9.4 s  level 0: normal 0.000432  roughness 0.001042  ao 0.000495
+a6156 acg_tactilepaving004 nxy_rough_ao  12x12   10.1 s  level 0: normal 0.000556  roughness 0.001353  ao 0.000602
+=== 27 of 30: Ground030  (2026-12-07 01:04:14)
+a6157 acg_ground030    color         4x4      6.7 s  level 0: color 0.000058
+a6158 acg_ground030    color         5x5      5.8 s  level 0: color 0.000127
+a6159 acg_ground030    color         6x6      5.8 s  level 0: color 0.000211
+a6160 acg_ground030    color         8x8      6.6 s  level 0: color 0.000393
+a6161 acg_ground030    color         10x10    7.5 s  level 0: color 0.000562
+a6162 acg_ground030    color         12x12    8.2 s  level 0: color 0.000710
+a6163 acg_ground030    normal        4x4      7.4 s  level 0: normal 0.000338
+a6164 acg_ground030    normal        5x5      6.3 s  level 0: normal 0.001254
+a6165 acg_ground030    normal        6x6      6.3 s  level 0: normal 0.002380
+a6166 acg_ground030    normal        8x8      6.9 s  level 0: normal 0.004446
+a6167 acg_ground030    normal        10x10    7.9 s  level 0: normal 0.006108
+a6168 acg_ground030    normal        12x12    8.6 s  level 0: normal 0.007412
+a6169 acg_ground030    packed_rg0    4x4      4.7 s  level 0: ao 0.000019  roughness 0.000025
+a6170 acg_ground030    packed_rg0    5x5      4.6 s  level 0: ao 0.000055  roughness 0.000069
+a6171 acg_ground030    packed_rg0    6x6      5.0 s  level 0: ao 0.000085  roughness 0.000150
+a6172 acg_ground030    packed_rg0    8x8      5.9 s  level 0: ao 0.000121  roughness 0.000356
+a6173 acg_ground030    packed_rg0    10x10    6.9 s  level 0: ao 0.000136  roughness 0.000556
+a6174 acg_ground030    packed_rg0    12x12    7.4 s  level 0: ao 0.000147  roughness 0.000702
+a6175 acg_ground030    packed_la     4x4      6.2 s  level 0: ao 0.000014  roughness 0.000017
+a6176 acg_ground030    packed_la     5x5      5.3 s  level 0: ao 0.000043  roughness 0.000055
+a6177 acg_ground030    packed_la     6x6      5.5 s  level 0: ao 0.000071  roughness 0.000127
+a6178 acg_ground030    packed_la     8x8      6.4 s  level 0: ao 0.000102  roughness 0.000336
+a6179 acg_ground030    packed_la     10x10    7.4 s  level 0: ao 0.000118  roughness 0.000530
+a6180 acg_ground030    packed_la     12x12    8.2 s  level 0: ao 0.000131  roughness 0.000677
+a6181 acg_ground030    color_ao      4x4      6.9 s  level 0: color 0.000085  ao 0.000060
+a6182 acg_ground030    color_ao      5x5      6.3 s  level 0: color 0.000165  ao 0.000106
+a6183 acg_ground030    color_ao      6x6      6.5 s  level 0: color 0.000259  ao 0.000147
+a6184 acg_ground030    color_ao      8x8      7.4 s  level 0: color 0.000456  ao 0.000212
+a6185 acg_ground030    color_ao      10x10    8.2 s  level 0: color 0.000635  ao 0.000262
+a6186 acg_ground030    color_ao      12x12    8.8 s  level 0: color 0.000790  ao 0.000303
+a6187 acg_ground030    color_rough   4x4      6.7 s  level 0: color 0.000139  roughness 0.000139
+a6188 acg_ground030    color_rough   5x5      6.3 s  level 0: color 0.000229  roughness 0.000352
+a6189 acg_ground030    color_rough   6x6      6.5 s  level 0: color 0.000309  roughness 0.000549
+a6190 acg_ground030    color_rough   8x8      7.3 s  level 0: color 0.000466  roughness 0.000814
+a6191 acg_ground030    color_rough   10x10    8.1 s  level 0: color 0.000624  roughness 0.000917
+a6192 acg_ground030    color_rough   12x12    8.6 s  level 0: color 0.000767  roughness 0.000960
+a6193 acg_ground030    nxy_rough     4x4      7.2 s  level 0: normal 0.000432  roughness 0.000875
+a6194 acg_ground030    nxy_rough     5x5      6.2 s  level 0: normal 0.001452  roughness 0.000959
+a6195 acg_ground030    nxy_rough     6x6      6.3 s  level 0: normal 0.002678  roughness 0.000995
+a6196 acg_ground030    nxy_rough     8x8      7.0 s  level 0: normal 0.004796  roughness 0.001080
+a6197 acg_ground030    nxy_rough     10x10    8.0 s  level 0: normal 0.006429  roughness 0.001107
+a6198 acg_ground030    nxy_rough     12x12    8.5 s  level 0: normal 0.007687  roughness 0.001112
+a6199 acg_ground030    nxy_ao        4x4      7.1 s  level 0: normal 0.000439  ao 0.000219
+a6200 acg_ground030    nxy_ao        5x5      6.1 s  level 0: normal 0.001465  ao 0.000317
+a6201 acg_ground030    nxy_ao        6x6      6.2 s  level 0: normal 0.002693  ao 0.000362
+a6202 acg_ground030    nxy_ao        8x8      7.0 s  level 0: normal 0.004822  ao 0.000492
+a6203 acg_ground030    nxy_ao        10x10    7.9 s  level 0: normal 0.006462  ao 0.000588
+a6204 acg_ground030    nxy_ao        12x12    8.6 s  level 0: normal 0.007727  ao 0.000667
+a6205 acg_ground030    nxy_rough_ao  4x4      7.6 s  level 0: normal 0.000521  roughness 0.000893  ao 0.000265
+a6206 acg_ground030    nxy_rough_ao  5x5      6.8 s  level 0: normal 0.001559  roughness 0.000978  ao 0.000419
+a6207 acg_ground030    nxy_rough_ao  6x6      6.9 s  level 0: normal 0.002784  roughness 0.001018  ao 0.000470
+a6208 acg_ground030    nxy_rough_ao  8x8      7.7 s  level 0: normal 0.004936  roughness 0.001077  ao 0.000567
+a6209 acg_ground030    nxy_rough_ao  10x10    8.6 s  level 0: normal 0.006587  roughness 0.001100  ao 0.000651
+a6210 acg_ground030    nxy_rough_ao  12x12    9.1 s  level 0: normal 0.007861  roughness 0.001107  ao 0.000718
+=== 28 of 30: Bricks082C  (2026-12-07 01:10:32)
+a6211 acg_bricks082c   color         4x4      5.7 s  level 0: color 0.000025
+a6212 acg_bricks082c   color         5x5      5.3 s  level 0: color 0.000055
+a6213 acg_bricks082c   color         6x6      5.6 s  level 0: color 0.000101
+a6214 acg_bricks082c   color         8x8      6.6 s  level 0: color 0.000210
+a6215 acg_bricks082c   color         10x10    7.6 s  level 0: color 0.000318
+a6216 acg_bricks082c   color         12x12    8.2 s  level 0: color 0.000414
+a6217 acg_bricks082c   normal        4x4      7.2 s  level 0: normal 0.000049
+a6218 acg_bricks082c   normal        5x5      6.2 s  level 0: normal 0.000175
+a6219 acg_bricks082c   normal        6x6      6.2 s  level 0: normal 0.000328
+a6220 acg_bricks082c   normal        8x8      7.0 s  level 0: normal 0.000596
+a6221 acg_bricks082c   normal        10x10    7.9 s  level 0: normal 0.000806
+a6222 acg_bricks082c   normal        12x12    8.4 s  level 0: normal 0.000970
+a6223 acg_bricks082c   packed_rg0    4x4      5.2 s  level 0: ao 0.000042  roughness 0.000034
+a6224 acg_bricks082c   packed_rg0    5x5      4.8 s  level 0: ao 0.000099  roughness 0.000092
+a6225 acg_bricks082c   packed_rg0    6x6      5.2 s  level 0: ao 0.000219  roughness 0.000131
+a6226 acg_bricks082c   packed_rg0    8x8      6.1 s  level 0: ao 0.000532  roughness 0.000187
+a6227 acg_bricks082c   packed_rg0    10x10    7.0 s  level 0: ao 0.000841  roughness 0.000219
+a6228 acg_bricks082c   packed_rg0    12x12    7.6 s  level 0: ao 0.001098  roughness 0.000244
+a6229 acg_bricks082c   packed_la     4x4      6.9 s  level 0: ao 0.000024  roughness 0.000024
+a6230 acg_bricks082c   packed_la     5x5      5.8 s  level 0: ao 0.000068  roughness 0.000072
+a6231 acg_bricks082c   packed_la     6x6      5.8 s  level 0: ao 0.000163  roughness 0.000112
+a6232 acg_bricks082c   packed_la     8x8      6.4 s  level 0: ao 0.000451  roughness 0.000167
+a6233 acg_bricks082c   packed_la     10x10    7.3 s  level 0: ao 0.000743  roughness 0.000203
+a6234 acg_bricks082c   packed_la     12x12    8.0 s  level 0: ao 0.000996  roughness 0.000231
+a6235 acg_bricks082c   color_ao      4x4      6.8 s  level 0: color 0.000081  ao 0.000115
+a6236 acg_bricks082c   color_ao      5x5      6.3 s  level 0: color 0.000154  ao 0.000306
+a6237 acg_bricks082c   color_ao      6x6      6.6 s  level 0: color 0.000226  ao 0.000509
+a6238 acg_bricks082c   color_ao      8x8      7.5 s  level 0: color 0.000354  ao 0.000888
+a6239 acg_bricks082c   color_ao      10x10    8.4 s  level 0: color 0.000461  ao 0.001202
+a6240 acg_bricks082c   color_ao      12x12    9.0 s  level 0: color 0.000553  ao 0.001445
+a6241 acg_bricks082c   color_rough   4x4      5.7 s  level 0: color 0.000044  roughness 0.000048
+a6242 acg_bricks082c   color_rough   5x5      5.4 s  level 0: color 0.000084  roughness 0.000088
+a6243 acg_bricks082c   color_rough   6x6      6.0 s  level 0: color 0.000139  roughness 0.000120
+a6244 acg_bricks082c   color_rough   8x8      7.3 s  level 0: color 0.000260  roughness 0.000169
+a6245 acg_bricks082c   color_rough   10x10    8.2 s  level 0: color 0.000374  roughness 0.000209
+a6246 acg_bricks082c   color_rough   12x12    8.8 s  level 0: color 0.000475  roughness 0.000242
+a6247 acg_bricks082c   nxy_rough     4x4      6.8 s  level 0: normal 0.000079  roughness 0.000102
+a6248 acg_bricks082c   nxy_rough     5x5      6.3 s  level 0: normal 0.000218  roughness 0.000151
+a6249 acg_bricks082c   nxy_rough     6x6      6.5 s  level 0: normal 0.000378  roughness 0.000174
+a6250 acg_bricks082c   nxy_rough     8x8      7.4 s  level 0: normal 0.000655  roughness 0.000217
+a6251 acg_bricks082c   nxy_rough     10x10    8.3 s  level 0: normal 0.000868  roughness 0.000253
+a6252 acg_bricks082c   nxy_rough     12x12    8.8 s  level 0: normal 0.001034  roughness 0.000284
+a6253 acg_bricks082c   nxy_ao        4x4      7.0 s  level 0: normal 0.000173  ao 0.000307
+a6254 acg_bricks082c   nxy_ao        5x5      6.3 s  level 0: normal 0.000329  ao 0.000529
+a6255 acg_bricks082c   nxy_ao        6x6      6.4 s  level 0: normal 0.000488  ao 0.000723
+a6256 acg_bricks082c   nxy_ao        8x8      7.2 s  level 0: normal 0.000761  ao 0.001048
+a6257 acg_bricks082c   nxy_ao        10x10    8.1 s  level 0: normal 0.000968  ao 0.001299
+a6258 acg_bricks082c   nxy_ao        12x12    8.6 s  level 0: normal 0.001131  ao 0.001508
+a6259 acg_bricks082c   nxy_rough_ao  4x4      6.4 s  level 0: normal 0.000213  roughness 0.000113  ao 0.000383
+a6260 acg_bricks082c   nxy_rough_ao  5x5      6.0 s  level 0: normal 0.000385  roughness 0.000162  ao 0.000607
+a6261 acg_bricks082c   nxy_rough_ao  6x6      6.4 s  level 0: normal 0.000548  roughness 0.000199  ao 0.000802
+a6262 acg_bricks082c   nxy_rough_ao  8x8      7.4 s  level 0: normal 0.000827  roughness 0.000255  ao 0.001137
+a6263 acg_bricks082c   nxy_rough_ao  10x10    8.3 s  level 0: normal 0.001038  roughness 0.000311  ao 0.001395
+a6264 acg_bricks082c   nxy_rough_ao  12x12    8.8 s  level 0: normal 0.001200  roughness 0.000350  ao 0.001616
+=== 29 of 30: Tiles105  (2026-12-07 01:16:48)
+a6265 acg_tiles105     color         4x4      0.9 s  level 0: color 0.000001
+a6266 acg_tiles105     color         5x5      1.0 s  level 0: color 0.000001
+a6267 acg_tiles105     color         6x6      1.2 s  level 0: color 0.000003
+a6268 acg_tiles105     color         8x8      1.6 s  level 0: color 0.000006
+a6269 acg_tiles105     color         10x10    3.1 s  level 0: color 0.000009
+a6270 acg_tiles105     color         12x12    4.2 s  level 0: color 0.000012
+a6271 acg_tiles105     normal        4x4      1.4 s  level 0: normal 0.000013
+a6272 acg_tiles105     normal        5x5      1.6 s  level 0: normal 0.000035
+a6273 acg_tiles105     normal        6x6      2.3 s  level 0: normal 0.000053
+a6274 acg_tiles105     normal        8x8      3.7 s  level 0: normal 0.000085
+a6275 acg_tiles105     normal        10x10    4.7 s  level 0: normal 0.000105
+a6276 acg_tiles105     normal        12x12    5.4 s  level 0: normal 0.000131
+a6277 acg_tiles105     packed_rg0    4x4      0.9 s  level 0: ao 0.000004  roughness 0.000007
+a6278 acg_tiles105     packed_rg0    5x5      1.0 s  level 0: ao 0.000006  roughness 0.000011
+a6279 acg_tiles105     packed_rg0    6x6      1.2 s  level 0: ao 0.000009  roughness 0.000020
+a6280 acg_tiles105     packed_rg0    8x8      1.9 s  level 0: ao 0.000015  roughness 0.000043
+a6281 acg_tiles105     packed_rg0    10x10    2.1 s  level 0: ao 0.000018  roughness 0.000053
+a6282 acg_tiles105     packed_rg0    12x12    2.5 s  level 0: ao 0.000026  roughness 0.000075
+a6283 acg_tiles105     packed_la     4x4      1.0 s  level 0: ao 0.000002  roughness 0.000003
+a6284 acg_tiles105     packed_la     5x5      1.0 s  level 0: ao 0.000003  roughness 0.000007
+a6285 acg_tiles105     packed_la     6x6      1.3 s  level 0: ao 0.000005  roughness 0.000014
+a6286 acg_tiles105     packed_la     8x8      2.6 s  level 0: ao 0.000009  roughness 0.000032
+a6287 acg_tiles105     packed_la     10x10    3.2 s  level 0: ao 0.000011  roughness 0.000043
+a6288 acg_tiles105     packed_la     12x12    3.8 s  level 0: ao 0.000015  roughness 0.000059
+a6289 acg_tiles105     color_ao      4x4      1.1 s  level 0: color 0.000002  ao 0.000003
+a6290 acg_tiles105     color_ao      5x5      1.2 s  level 0: color 0.000004  ao 0.000005
+a6291 acg_tiles105     color_ao      6x6      1.4 s  level 0: color 0.000006  ao 0.000007
+a6292 acg_tiles105     color_ao      8x8      1.8 s  level 0: color 0.000014  ao 0.000016
+a6293 acg_tiles105     color_ao      10x10    3.3 s  level 0: color 0.000016  ao 0.000016
+a6294 acg_tiles105     color_ao      12x12    4.4 s  level 0: color 0.000022  ao 0.000027
+a6295 acg_tiles105     color_rough   4x4      1.3 s  level 0: color 0.000004  roughness 0.000008
+a6296 acg_tiles105     color_rough   5x5      1.4 s  level 0: color 0.000006  roughness 0.000013
+a6297 acg_tiles105     color_rough   6x6      1.7 s  level 0: color 0.000009  roughness 0.000021
+a6298 acg_tiles105     color_rough   8x8      2.7 s  level 0: color 0.000017  roughness 0.000043
+a6299 acg_tiles105     color_rough   10x10    4.1 s  level 0: color 0.000020  roughness 0.000054
+a6300 acg_tiles105     color_rough   12x12    4.8 s  level 0: color 0.000028  roughness 0.000071
+a6301 acg_tiles105     nxy_rough     4x4      1.6 s  level 0: normal 0.000049  roughness 0.000025
+a6302 acg_tiles105     nxy_rough     5x5      1.8 s  level 0: normal 0.000074  roughness 0.000038
+a6303 acg_tiles105     nxy_rough     6x6      2.4 s  level 0: normal 0.000092  roughness 0.000051
+a6304 acg_tiles105     nxy_rough     8x8      3.4 s  level 0: normal 0.000182  roughness 0.000120
+a6305 acg_tiles105     nxy_rough     10x10    4.0 s  level 0: normal 0.000246  roughness 0.000162
+a6306 acg_tiles105     nxy_rough     12x12    4.6 s  level 0: normal 0.000343  roughness 0.000257
+a6307 acg_tiles105     nxy_ao        4x4      1.4 s  level 0: normal 0.000029  ao 0.000015
+a6308 acg_tiles105     nxy_ao        5x5      1.5 s  level 0: normal 0.000055  ao 0.000020
+a6309 acg_tiles105     nxy_ao        6x6      1.9 s  level 0: normal 0.000073  ao 0.000022
+a6310 acg_tiles105     nxy_ao        8x8      2.8 s  level 0: normal 0.000135  ao 0.000038
+a6311 acg_tiles105     nxy_ao        10x10    3.3 s  level 0: normal 0.000169  ao 0.000051
+a6312 acg_tiles105     nxy_ao        12x12    3.8 s  level 0: normal 0.000208  ao 0.000084
+a6313 acg_tiles105     nxy_rough_ao  4x4      1.7 s  level 0: normal 0.000070  roughness 0.000035  ao 0.000019
+a6314 acg_tiles105     nxy_rough_ao  5x5      1.9 s  level 0: normal 0.000102  roughness 0.000046  ao 0.000028
+a6315 acg_tiles105     nxy_rough_ao  6x6      2.4 s  level 0: normal 0.000121  roughness 0.000064  ao 0.000046
+a6316 acg_tiles105     nxy_rough_ao  8x8      3.4 s  level 0: normal 0.000290  roughness 0.000158  ao 0.000127
+a6317 acg_tiles105     nxy_rough_ao  10x10    4.1 s  level 0: normal 0.000289  roughness 0.000210  ao 0.000113
+a6318 acg_tiles105     nxy_rough_ao  12x12    4.6 s  level 0: normal 0.000423  roughness 0.000311  ao 0.000141
+=== 30 of 30: Concrete011  (2026-12-07 01:19:02)
+a6319 acg_concrete011  color         4x4      6.6 s  level 0: color 0.000042
+a6320 acg_concrete011  color         5x5      5.9 s  level 0: color 0.000080
+a6321 acg_concrete011  color         6x6      6.0 s  level 0: color 0.000124
+a6322 acg_concrete011  color         8x8      6.9 s  level 0: color 0.000228
+a6323 acg_concrete011  color         10x10    7.9 s  level 0: color 0.000349
+a6324 acg_concrete011  color         12x12    8.4 s  level 0: color 0.000472
+a6325 acg_concrete011  normal        4x4      7.4 s  level 0: normal 0.000083
+a6326 acg_concrete011  normal        5x5      6.7 s  level 0: normal 0.000216
+a6327 acg_concrete011  normal        6x6      7.0 s  level 0: normal 0.000389
+a6328 acg_concrete011  normal        8x8      7.8 s  level 0: normal 0.000944
+a6329 acg_concrete011  normal        10x10    8.6 s  level 0: normal 0.001573
+a6330 acg_concrete011  normal        12x12    9.0 s  level 0: normal 0.002190
+a6331 acg_concrete011  packed_rg0    4x4      5.0 s  level 0: ao 0.000056  roughness 0.000102
+a6332 acg_concrete011  packed_rg0    5x5      4.9 s  level 0: ao 0.000140  roughness 0.000304
+a6333 acg_concrete011  packed_rg0    6x6      5.4 s  level 0: ao 0.000232  roughness 0.000598
+a6334 acg_concrete011  packed_rg0    8x8      6.4 s  level 0: ao 0.000450  roughness 0.001333
+a6335 acg_concrete011  packed_rg0    10x10    7.3 s  level 0: ao 0.000673  roughness 0.002187
+a6336 acg_concrete011  packed_rg0    12x12    7.9 s  level 0: ao 0.000886  roughness 0.003049
+a6337 acg_concrete011  packed_la     4x4      5.9 s  level 0: ao 0.000040  roughness 0.000064
+a6338 acg_concrete011  packed_la     5x5      5.6 s  level 0: ao 0.000114  roughness 0.000229
+a6339 acg_concrete011  packed_la     6x6      6.0 s  level 0: ao 0.000198  roughness 0.000497
+a6340 acg_concrete011  packed_la     8x8      6.8 s  level 0: ao 0.000400  roughness 0.001203
+a6341 acg_concrete011  packed_la     10x10    7.8 s  level 0: ao 0.000607  roughness 0.002023
+a6342 acg_concrete011  packed_la     12x12    8.2 s  level 0: ao 0.000792  roughness 0.002871
+a6343 acg_concrete011  color_ao      4x4      7.2 s  level 0: color 0.000087  ao 0.000051
+a6344 acg_concrete011  color_ao      5x5      6.7 s  level 0: color 0.000149  ao 0.000099
+a6345 acg_concrete011  color_ao      6x6      7.1 s  level 0: color 0.000222  ao 0.000161
+a6346 acg_concrete011  color_ao      8x8      8.1 s  level 0: color 0.000382  ao 0.000316
+a6347 acg_concrete011  color_ao      10x10    9.1 s  level 0: color 0.000553  ao 0.000496
+a6348 acg_concrete011  color_ao      12x12    9.6 s  level 0: color 0.000723  ao 0.000677
+a6349 acg_concrete011  color_rough   4x4      6.5 s  level 0: color 0.000107  roughness 0.000129
+a6350 acg_concrete011  color_rough   5x5      6.2 s  level 0: color 0.000189  roughness 0.000331
+a6351 acg_concrete011  color_rough   6x6      6.5 s  level 0: color 0.000276  roughness 0.000625
+a6352 acg_concrete011  color_rough   8x8      7.4 s  level 0: color 0.000459  roughness 0.001347
+a6353 acg_concrete011  color_rough   10x10    8.2 s  level 0: color 0.000638  roughness 0.002149
+a6354 acg_concrete011  color_rough   12x12    8.7 s  level 0: color 0.000809  roughness 0.002971
+a6355 acg_concrete011  nxy_rough     4x4      7.2 s  level 0: normal 0.000448  roughness 0.000466
+a6356 acg_concrete011  nxy_rough     5x5      6.7 s  level 0: normal 0.000819  roughness 0.000968
+a6357 acg_concrete011  nxy_rough     6x6      7.1 s  level 0: normal 0.001203  roughness 0.001608
+a6358 acg_concrete011  nxy_rough     8x8      8.1 s  level 0: normal 0.002007  roughness 0.003107
+a6359 acg_concrete011  nxy_rough     10x10    8.9 s  level 0: normal 0.002811  roughness 0.004605
+a6360 acg_concrete011  nxy_rough     12x12    9.5 s  level 0: normal 0.003532  roughness 0.006169
+a6361 acg_concrete011  nxy_ao        4x4      7.1 s  level 0: normal 0.000194  ao 0.000207
+a6362 acg_concrete011  nxy_ao        5x5      6.7 s  level 0: normal 0.000405  ao 0.000367
+a6363 acg_concrete011  nxy_ao        6x6      7.2 s  level 0: normal 0.000655  ao 0.000560
+a6364 acg_concrete011  nxy_ao        8x8      8.2 s  level 0: normal 0.001326  ao 0.000975
+a6365 acg_concrete011  nxy_ao        10x10    9.1 s  level 0: normal 0.002116  ao 0.001438
+a6366 acg_concrete011  nxy_ao        12x12    9.6 s  level 0: normal 0.002890  ao 0.001969
+a6367 acg_concrete011  nxy_rough_ao  4x4      7.6 s  level 0: normal 0.000568  roughness 0.000639  ao 0.000357
+a6368 acg_concrete011  nxy_rough_ao  5x5      7.2 s  level 0: normal 0.000959  roughness 0.001235  ao 0.000574
+a6369 acg_concrete011  nxy_rough_ao  6x6      7.7 s  level 0: normal 0.001373  roughness 0.001966  ao 0.000808
+a6370 acg_concrete011  nxy_rough_ao  8x8      8.8 s  level 0: normal 0.002264  roughness 0.003610  ao 0.001306
+a6371 acg_concrete011  nxy_rough_ao  10x10    9.6 s  level 0: normal 0.003169  roughness 0.005225  ao 0.001815
+a6372 acg_concrete011  nxy_rough_ao  12x12    9.9 s  level 0: normal 0.004024  roughness 0.006853  ao 0.002357
+=== end (2026-12-07 01:25:46). Failed steps: none
