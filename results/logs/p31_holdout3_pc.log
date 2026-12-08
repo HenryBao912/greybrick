@@ -1,0 +1,648 @@
+
+v3c against its parent v3 on the development materials (levels 0 to 5, dB; arm minus parent), and level 4 minus v2
+  tiles101      42.72  43.89  46.54  49.39  51.65  53.50  4.672 bpp  188 s
+                +0.04  +0.01  -0.74  -0.56  -0.27  -0.37  level 4 minus v2 +3.17
+  rock035       32.03  34.88  33.95  38.83  46.40  48.42  4.672 bpp  187 s
+                -0.01  +0.00  -0.35  -0.15  -0.42  -0.51  level 4 minus v2 +11.01
+  hutong2k      34.91  37.94  36.93  41.58  49.84  51.27  4.672 bpp  187 s
+                +0.00  -0.00  -0.42  -0.44  +0.12  -0.29  level 4 minus v2 +9.60
+  ground054     32.11  36.59  39.15  44.36  50.26  52.37  4.672 bpp  187 s
+                -0.01  +0.02  -0.32  -0.31  -0.64  -0.66  level 4 minus v2 +7.89
+  woodfloor051  46.80  48.78  50.71  53.96  58.32  61.08  4.672 bpp  187 s
+                -0.01  +0.02  -0.28  -0.28  -0.73  -1.48  level 4 minus v2 +6.62
+  fabric061     35.22  38.16  41.79  46.67  53.24  56.22  4.672 bpp  187 s
+                +0.01  -0.01  -0.37  -0.62  -1.02  -0.88  level 4 minus v2 +6.54
+  bark012       31.32  34.14  32.04  37.40  43.68  45.96  4.672 bpp  187 s
+                +0.00  +0.01  -0.36  +0.00  -0.79  -0.92  level 4 minus v2 +9.43
+  standin2k     35.43  38.21  37.22  41.77  44.98  47.32  4.672 bpp  187 s
+                -0.00  -0.02  -0.49  -0.62  -1.36  -1.14  level 4 minus v2 +7.37
+a. level 0 minus v3: median +0.00 dB (limit -0.10), least -0.01 dB (limit -0.30): yes
+b. level 4 minus v2: above on 8 of 8 (at least 7), median +7.63 dB (at least +2.0): yes
+c. scored from files, file bits = computed bits, at most 4.70 bpp: yes
+   levels 2 to 5 minus v3, median: -0.36 -0.37 -0.68 -0.77 (no limit: the price of the smaller decoder)
+verdict for v3c: accepted: it goes into the clean test
+
+v3sc against its parent v3s on the development materials (levels 0 to 5, dB; arm minus parent), and level 4 minus v2
+  tiles101      41.77  42.92  46.43  49.26  51.43  53.27  4.660 bpp  167 s
+                -0.15  -0.13  -0.90  -0.78  -0.47  -0.43  level 4 minus v2 +2.96
+  rock035       31.88  34.64  33.84  38.67  46.14  48.11  4.660 bpp  167 s
+                +0.01  +0.00  -0.46  -0.32  -0.47  -0.48  level 4 minus v2 +10.75
+  hutong2k      34.72  37.83  36.94  41.69  49.36  50.96  4.660 bpp  167 s
+                -0.00  -0.01  -0.38  -0.31  -0.60  -0.74  level 4 minus v2 +9.13
+  ground054     32.03  36.22  39.11  44.12  50.45  52.54  4.660 bpp  167 s
+                -0.00  +0.03  -0.36  -0.45  -0.41  -0.24  level 4 minus v2 +8.08
+  woodfloor051  46.56  48.36  50.80  54.12  58.60  61.11  4.660 bpp  167 s
+                +0.01  +0.01  -0.12  -0.26  -0.59  -1.47  level 4 minus v2 +6.90
+  fabric061     34.98  37.92  41.68  46.85  53.14  55.42  4.660 bpp  167 s
+                -0.00  +0.01  -0.44  -0.57  -1.41  -1.41  level 4 minus v2 +6.45
+  bark012       31.13  34.01  31.93  37.41  43.90  46.37  4.660 bpp  167 s
+                +0.00  +0.00  -0.56  -0.22  -0.85  -1.04  level 4 minus v2 +9.65
+  standin2k     35.14  37.91  37.27  42.03  45.57  47.38  4.660 bpp  167 s
+                -0.01  +0.01  -0.33  -0.27  -0.52  -0.90  level 4 minus v2 +7.96
+a. level 0 minus v3s: median -0.00 dB (limit -0.10), least -0.15 dB (limit -0.30): yes
+b. level 4 minus v2: above on 8 of 8 (at least 7), median +8.02 dB (at least +2.0): yes
+c. scored from files, file bits = computed bits, at most 4.70 bpp: yes
+   levels 2 to 5 minus v3s, median: -0.41 -0.31 -0.55 -0.82 (no limit: the price of the smaller decoder)
+verdict for v3sc: accepted: it goes into the clean test
+arms of the clean test: v3c v3sc, and v3 and v2 for comparison
+=== run 1 of 300: p31_ground092b_v3c  (2026-12-07 07:51:08)
+c0536 p31_ground092b_v3c             acg_ground092b 2048  chain bpp  4.672  PSNR by level: 40.17  43.99  45.10  49.45  53.44  54.90    188s
+=== run 2 of 300: p31_ground092b_v3sc  (2026-12-07 07:54:19)
+c0537 p31_ground092b_v3sc            acg_ground092b 2048  chain bpp  4.660  PSNR by level: 40.06  43.73  45.17  49.69  53.60  55.24    167s
+=== run 3 of 300: p31_ground092b_v3  (2026-12-07 07:57:08)
+c0538 p31_ground092b_v3              acg_ground092b 2048  chain bpp  4.692  PSNR by level: 40.16  43.98  45.38  49.66  53.96  55.54    192s
+=== run 4 of 300: p31_ground092b_v2  (2026-12-07 08:00:22)
+c0539 p31_ground092b_v2              acg_ground092b 2048  chain bpp  4.597  PSNR by level: 40.17  43.96  45.05  49.51  45.32  49.22    217s
+=== run 5 of 300: p31_woodsiding003_v3c  (2026-12-07 08:04:01)
+c0540 p31_woodsiding003_v3c          acg_woodsiding003 2048  chain bpp  4.672  PSNR by level: 39.48  41.77  43.24  47.76  51.66  53.30    187s
+=== run 6 of 300: p31_woodsiding003_v3sc  (2026-12-07 08:07:10)
+c0541 p31_woodsiding003_v3sc         acg_woodsiding003 2048  chain bpp  4.660  PSNR by level: 39.32  41.53  43.37  47.91  51.88  53.66    167s
+=== run 7 of 300: p31_woodsiding003_v3  (2026-12-07 08:09:59)
+c0542 p31_woodsiding003_v3           acg_woodsiding003 2048  chain bpp  4.692  PSNR by level: 39.49  41.75  43.54  48.07  53.07  54.91    192s
+=== run 8 of 300: p31_woodsiding003_v2  (2026-12-07 08:13:13)
+c0543 p31_woodsiding003_v2           acg_woodsiding003 2048  chain bpp  4.597  PSNR by level: 39.31  41.55  43.13  48.32  44.69  49.35    217s
+=== run 9 of 300: p31_ground076_v3c  (2026-12-07 08:16:52)
+c0544 p31_ground076_v3c              acg_ground076  2048  chain bpp  4.672  PSNR by level: 28.74  32.74  32.49  38.43  45.23  47.75    187s
+=== run 10 of 300: p31_ground076_v3sc  (2026-12-07 08:20:01)
+c0545 p31_ground076_v3sc             acg_ground076  2048  chain bpp  4.660  PSNR by level: 28.63  32.76  32.38  38.37  46.17  48.34    167s
+=== run 11 of 300: p31_ground076_v3  (2026-12-07 08:22:50)
+c0546 p31_ground076_v3               acg_ground076  2048  chain bpp  4.692  PSNR by level: 28.74  32.76  32.69  38.10  46.55  48.70    192s
+=== run 12 of 300: p31_ground076_v2  (2026-12-07 08:26:04)
+c0547 p31_ground076_v2               acg_ground076  2048  chain bpp  4.597  PSNR by level: 28.71  32.72  32.45  38.10  36.70  41.88    217s
+=== run 13 of 300: p31_planks029s_v3c  (2026-12-07 08:29:44)
+c0548 p31_planks029s_v3c             acg_planks029s 2048  chain bpp  4.672  PSNR by level: 35.23  37.47  40.83  45.15  51.10  52.65    187s
+=== run 14 of 300: p31_planks029s_v3sc  (2026-12-07 08:32:53)
+c0549 p31_planks029s_v3sc            acg_planks029s 2048  chain bpp  4.660  PSNR by level: 34.96  37.00  40.86  45.56  51.11  52.91    167s
+=== run 15 of 300: p31_planks029s_v3  (2026-12-07 08:35:42)
+c0550 p31_planks029s_v3              acg_planks029s 2048  chain bpp  4.692  PSNR by level: 35.23  37.47  41.87  46.17  51.99  53.64    192s
+=== run 16 of 300: p31_planks029s_v2  (2026-12-07 08:38:56)
+c0551 p31_planks029s_v2              acg_planks029s 2048  chain bpp  4.597  PSNR by level: 35.24  37.36  41.09  45.59  45.20  48.73    217s
+=== run 17 of 300: p31_gravel010_v3c  (2026-12-07 08:42:35)
+c0552 p31_gravel010_v3c              acg_gravel010  2048  chain bpp  4.672  PSNR by level: 30.83  33.96  31.65  37.05  45.01  47.45    187s
+=== run 18 of 300: p31_gravel010_v3sc  (2026-12-07 08:45:44)
+c0553 p31_gravel010_v3sc             acg_gravel010  2048  chain bpp  4.660  PSNR by level: 30.64  33.72  31.96  36.94  45.09  47.65    167s
+=== run 19 of 300: p31_gravel010_v3  (2026-12-07 08:48:33)
+c0554 p31_gravel010_v3               acg_gravel010  2048  chain bpp  4.692  PSNR by level: 30.82  33.95  32.28  37.01  45.50  48.32    192s
+=== run 20 of 300: p31_gravel010_v2  (2026-12-07 08:51:47)
+c0555 p31_gravel010_v2               acg_gravel010  2048  chain bpp  4.597  PSNR by level: 30.71  33.91  31.85  36.58  34.48  38.87    217s
+=== run 21 of 300: p31_bricks047_v3c  (2026-12-07 08:55:26)
+c0556 p31_bricks047_v3c              acg_bricks047  2048  chain bpp  4.672  PSNR by level: 32.87  36.25  36.90  41.91  47.60  49.29    187s
+=== run 22 of 300: p31_bricks047_v3sc  (2026-12-07 08:58:35)
+c0557 p31_bricks047_v3sc             acg_bricks047  2048  chain bpp  4.660  PSNR by level: 32.75  36.37  36.91  42.12  47.34  49.17    167s
+=== run 23 of 300: p31_bricks047_v3  (2026-12-07 09:01:25)
+c0558 p31_bricks047_v3               acg_bricks047  2048  chain bpp  4.692  PSNR by level: 32.86  36.21  37.21  42.19  48.36  50.16    192s
+=== run 24 of 300: p31_bricks047_v2  (2026-12-07 09:04:38)
+c0559 p31_bricks047_v2               acg_bricks047  2048  chain bpp  4.597  PSNR by level: 32.82  36.09  36.89  41.83  39.24  43.06    217s
+=== run 25 of 300: p31_rocks024l_v3c  (2026-12-07 09:08:17)
+c0560 p31_rocks024l_v3c              acg_rocks024l  2048  chain bpp  4.672  PSNR by level: 32.95  35.86  34.19  39.53  45.82  47.42    187s
+=== run 26 of 300: p31_rocks024l_v3sc  (2026-12-07 09:11:27)
+c0561 p31_rocks024l_v3sc             acg_rocks024l  2048  chain bpp  4.660  PSNR by level: 32.77  35.74  34.22  39.51  45.81  47.29    167s
+=== run 27 of 300: p31_rocks024l_v3  (2026-12-07 09:14:16)
+c0562 p31_rocks024l_v3               acg_rocks024l  2048  chain bpp  4.692  PSNR by level: 32.95  35.87  34.61  39.59  46.06  47.88    192s
+=== run 28 of 300: p31_rocks024l_v2  (2026-12-07 09:17:30)
+c0563 p31_rocks024l_v2               acg_rocks024l  2048  chain bpp  4.597  PSNR by level: 32.95  35.97  34.20  39.25  34.81  39.90    217s
+=== run 29 of 300: p31_snow006_v3c  (2026-12-07 09:21:09)
+c0564 p31_snow006_v3c                acg_snow006    2048  chain bpp  4.672  PSNR by level: 37.13  40.69  43.57  47.71  54.29  55.87    187s
+=== run 30 of 300: p31_snow006_v3sc  (2026-12-07 09:24:18)
+c0565 p31_snow006_v3sc               acg_snow006    2048  chain bpp  4.660  PSNR by level: 37.13  40.70  43.64  48.05  54.21  55.81    167s
+=== run 31 of 300: p31_snow006_v3  (2026-12-07 09:27:07)
+c0566 p31_snow006_v3                 acg_snow006    2048  chain bpp  4.692  PSNR by level: 37.12  40.71  43.95  48.76  55.06  57.24    192s
+=== run 32 of 300: p31_snow006_v2  (2026-12-07 09:30:21)
+c0567 p31_snow006_v2                 acg_snow006    2048  chain bpp  4.597  PSNR by level: 37.12  40.66  43.53  47.72  46.18  49.67    217s
+=== run 33 of 300: p31_woodfloor066a_v3c  (2026-12-07 09:34:00)
+c0568 p31_woodfloor066a_v3c          acg_woodfloor066a 2048  chain bpp  4.672  PSNR by level: 42.78  45.72  47.94  51.56  56.62  59.38    187s
+=== run 34 of 300: p31_woodfloor066a_v3sc  (2026-12-07 09:37:09)
+c0569 p31_woodfloor066a_v3sc         acg_woodfloor066a 2048  chain bpp  4.660  PSNR by level: 42.59  45.59  48.03  51.87  57.11  60.08    167s
+=== run 35 of 300: p31_woodfloor066a_v3  (2026-12-07 09:39:58)
+c0570 p31_woodfloor066a_v3           acg_woodfloor066a 2048  chain bpp  4.692  PSNR by level: 42.77  45.73  48.10  51.73  56.86  59.64    192s
+=== run 36 of 300: p31_woodfloor066a_v2  (2026-12-07 09:43:12)
+c0571 p31_woodfloor066a_v2           acg_woodfloor066a 2048  chain bpp  4.597  PSNR by level: 42.70  45.74  47.78  51.59  49.95  52.96    217s
+=== run 37 of 300: p31_grass005_v3c  (2026-12-07 09:46:51)
+c0572 p31_grass005_v3c               acg_grass005   2048  chain bpp  4.672  PSNR by level: 26.06  29.95  30.37  35.38  45.15  47.89    187s
+=== run 38 of 300: p31_grass005_v3sc  (2026-12-07 09:50:00)
+c0573 p31_grass005_v3sc              acg_grass005   2048  chain bpp  4.660  PSNR by level: 25.98  29.60  30.33  35.80  45.33  47.75    167s
+=== run 39 of 300: p31_grass005_v3  (2026-12-07 09:52:49)
+c0574 p31_grass005_v3                acg_grass005   2048  chain bpp  4.692  PSNR by level: 26.07  29.95  30.68  35.75  45.28  48.37    192s
+=== run 40 of 300: p31_grass005_v2  (2026-12-07 09:56:03)
+c0575 p31_grass005_v2                acg_grass005   2048  chain bpp  4.597  PSNR by level: 26.04  29.97  30.37  35.73  37.56  42.62    217s
+=== run 41 of 300: p31_ground015_v3c  (2026-12-07 09:59:42)
+c0576 p31_ground015_v3c              acg_ground015  2048  chain bpp  4.672  PSNR by level: 32.79  34.33  34.41  39.08  45.48  47.97    187s
+=== run 42 of 300: p31_ground015_v3sc  (2026-12-07 10:02:52)
+c0577 p31_ground015_v3sc             acg_ground015  2048  chain bpp  4.660  PSNR by level: 32.68  34.26  34.59  39.07  45.79  48.45    167s
+=== run 43 of 300: p31_ground015_v3  (2026-12-07 10:05:41)
+c0578 p31_ground015_v3               acg_ground015  2048  chain bpp  4.692  PSNR by level: 32.80  34.33  34.82  39.27  46.01  48.73    192s
+=== run 44 of 300: p31_ground015_v2  (2026-12-07 10:08:54)
+c0579 p31_ground015_v2               acg_ground015  2048  chain bpp  4.597  PSNR by level: 33.01  34.50  34.60  39.14  37.23  42.33    217s
+=== run 45 of 300: p31_concrete010_v3c  (2026-12-07 10:12:33)
+c0580 p31_concrete010_v3c            acg_concrete010 2048  chain bpp  4.672  PSNR by level: 42.21  45.44  45.61  49.55  54.99  57.00    187s
+=== run 46 of 300: p31_concrete010_v3sc  (2026-12-07 10:15:43)
+c0581 p31_concrete010_v3sc           acg_concrete010 2048  chain bpp  4.660  PSNR by level: 41.77  44.56  45.73  49.80  55.43  57.50    167s
+=== run 47 of 300: p31_concrete010_v3  (2026-12-07 10:18:32)
+c0582 p31_concrete010_v3             acg_concrete010 2048  chain bpp  4.692  PSNR by level: 42.22  45.46  45.93  49.82  55.72  58.03    192s
+=== run 48 of 300: p31_concrete010_v2  (2026-12-07 10:21:45)
+c0583 p31_concrete010_v2             acg_concrete010 2048  chain bpp  4.597  PSNR by level: 42.12  45.31  45.53  49.44  47.41  51.00    217s
+=== run 49 of 300: p31_snow011_v3c  (2026-12-07 10:25:24)
+c0584 p31_snow011_v3c                acg_snow011    2048  chain bpp  4.672  PSNR by level: 34.94  37.90  36.75  41.68  48.75  50.47    187s
+=== run 50 of 300: p31_snow011_v3sc  (2026-12-07 10:28:34)
+c0585 p31_snow011_v3sc               acg_snow011    2048  chain bpp  4.660  PSNR by level: 34.83  37.74  36.64  41.75  48.38  50.35    167s
+=== run 51 of 300: p31_snow011_v3  (2026-12-07 10:31:23)
+c0586 p31_snow011_v3                 acg_snow011    2048  chain bpp  4.692  PSNR by level: 34.94  37.88  37.02  41.82  48.89  50.88    192s
+=== run 52 of 300: p31_snow011_v2  (2026-12-07 10:34:37)
+c0587 p31_snow011_v2                 acg_snow011    2048  chain bpp  4.597  PSNR by level: 34.95  37.83  36.57  41.51  38.83  43.15    217s
+=== run 53 of 300: p31_tiles092_v3c  (2026-12-07 10:38:16)
+c0588 p31_tiles092_v3c               acg_tiles092   2048  chain bpp  4.672  PSNR by level: 30.56  33.98  34.00  38.90  46.57  48.09    187s
+=== run 54 of 300: p31_tiles092_v3sc  (2026-12-07 10:41:25)
+c0589 p31_tiles092_v3sc              acg_tiles092   2048  chain bpp  4.660  PSNR by level: 30.41  33.94  34.06  39.23  46.58  48.20    167s
+=== run 55 of 300: p31_tiles092_v3  (2026-12-07 10:44:15)
+c0590 p31_tiles092_v3                acg_tiles092   2048  chain bpp  4.692  PSNR by level: 30.55  33.98  34.53  39.02  47.02  48.76    192s
+=== run 56 of 300: p31_tiles092_v2  (2026-12-07 10:47:28)
+c0591 p31_tiles092_v2                acg_tiles092   2048  chain bpp  4.597  PSNR by level: 30.52  34.04  34.03  39.17  36.66  41.50    217s
+=== run 57 of 300: p31_pavingstones108_v3c  (2026-12-07 10:51:07)
+c0592 p31_pavingstones108_v3c        acg_pavingstones108 2048  chain bpp  4.672  PSNR by level: 31.97  35.51  36.39  41.29  48.44  51.34    187s
+=== run 58 of 300: p31_pavingstones108_v3sc  (2026-12-07 10:54:17)
+c0593 p31_pavingstones108_v3sc       acg_pavingstones108 2048  chain bpp  4.660  PSNR by level: 31.81  35.48  36.40  41.46  48.62  51.22    167s
+=== run 59 of 300: p31_pavingstones108_v3  (2026-12-07 10:57:06)
+c0594 p31_pavingstones108_v3         acg_pavingstones108 2048  chain bpp  4.692  PSNR by level: 31.97  35.51  36.68  41.55  49.11  51.76    192s
+=== run 60 of 300: p31_pavingstones108_v2  (2026-12-07 11:00:20)
+c0595 p31_pavingstones108_v2         acg_pavingstones108 2048  chain bpp  4.597  PSNR by level: 31.92  35.59  36.43  41.16  41.44  44.89    217s
+=== run 61 of 300: p31_planks028_v3c  (2026-12-07 11:03:59)
+c0596 p31_planks028_v3c              acg_planks028  2048  chain bpp  4.672  PSNR by level: 41.06  43.33  45.11  48.78  53.54  55.68    187s
+=== run 62 of 300: p31_planks028_v3sc  (2026-12-07 11:07:08)
+c0597 p31_planks028_v3sc             acg_planks028  2048  chain bpp  4.660  PSNR by level: 40.78  42.98  45.13  48.82  53.63  55.76    167s
+=== run 63 of 300: p31_planks028_v3  (2026-12-07 11:09:57)
+c0598 p31_planks028_v3               acg_planks028  2048  chain bpp  4.692  PSNR by level: 41.04  43.34  45.45  49.07  53.95  56.82    192s
+=== run 64 of 300: p31_planks028_v2  (2026-12-07 11:13:11)
+c0599 p31_planks028_v2               acg_planks028  2048  chain bpp  4.597  PSNR by level: 41.05  43.24  45.01  48.47  47.85  50.99    217s
+=== run 65 of 300: p31_metalplates013_v3c  (2026-12-07 11:16:50)
+c0600 p31_metalplates013_v3c         acg_metalplates013 2048  chain bpp  4.672  PSNR by level: 40.97  43.83  42.88  47.64  51.76  53.42    187s
+=== run 66 of 300: p31_metalplates013_v3sc  (2026-12-07 11:20:00)
+c0601 p31_metalplates013_v3sc        acg_metalplates013 2048  chain bpp  4.660  PSNR by level: 40.70  43.48  42.92  47.47  51.32  52.95    167s
+=== run 67 of 300: p31_metalplates013_v3  (2026-12-07 11:22:49)
+c0602 p31_metalplates013_v3          acg_metalplates013 2048  chain bpp  4.692  PSNR by level: 40.99  43.86  43.14  47.72  51.42  53.32    192s
+=== run 68 of 300: p31_metalplates013_v2  (2026-12-07 11:26:02)
+c0603 p31_metalplates013_v2          acg_metalplates013 2048  chain bpp  4.597  PSNR by level: 41.05  44.00  42.68  47.22  41.53  45.79    217s
+=== run 69 of 300: p31_paintedmetal013_v3c  (2026-12-07 11:29:42)
+c0604 p31_paintedmetal013_v3c        acg_paintedmetal013 2048  chain bpp  4.672  PSNR by level: 30.80  34.97  35.85  40.41  47.78  49.86    187s
+=== run 70 of 300: p31_paintedmetal013_v3sc  (2026-12-07 11:32:51)
+c0605 p31_paintedmetal013_v3sc       acg_paintedmetal013 2048  chain bpp  4.660  PSNR by level: 30.70  34.99  35.84  40.58  47.46  49.30    167s
+=== run 71 of 300: p31_paintedmetal013_v3  (2026-12-07 11:35:40)
+c0606 p31_paintedmetal013_v3         acg_paintedmetal013 2048  chain bpp  4.692  PSNR by level: 30.80  34.98  36.08  40.58  48.20  50.31    192s
+=== run 72 of 300: p31_paintedmetal013_v2  (2026-12-07 11:38:54)
+c0607 p31_paintedmetal013_v2         acg_paintedmetal013 2048  chain bpp  4.597  PSNR by level: 30.78  35.26  35.74  40.60  39.02  43.15    217s
+=== run 73 of 300: p31_pavingstones080_v3c  (2026-12-07 11:42:33)
+c0608 p31_pavingstones080_v3c        acg_pavingstones080 2048  chain bpp  4.672  PSNR by level: 36.01  39.34  39.15  43.81  49.92  51.67    187s
+=== run 74 of 300: p31_pavingstones080_v3sc  (2026-12-07 11:45:43)
+c0609 p31_pavingstones080_v3sc       acg_pavingstones080 2048  chain bpp  4.660  PSNR by level: 35.79  39.05  39.06  43.87  49.82  51.62    167s
+=== run 75 of 300: p31_pavingstones080_v3  (2026-12-07 11:48:32)
+c0610 p31_pavingstones080_v3         acg_pavingstones080 2048  chain bpp  4.692  PSNR by level: 36.00  39.33  39.52  44.37  50.97  52.72    192s
+=== run 76 of 300: p31_pavingstones080_v2  (2026-12-07 11:51:46)
+c0611 p31_pavingstones080_v2         acg_pavingstones080 2048  chain bpp  4.597  PSNR by level: 35.99  39.33  38.95  43.82  40.61  45.08    218s
+=== run 77 of 300: p31_gravel008_v3c  (2026-12-07 11:55:26)
+c0612 p31_gravel008_v3c              acg_gravel008  2048  chain bpp  4.672  PSNR by level: 30.50  33.14  29.65  34.49  42.02  44.38    187s
+=== run 78 of 300: p31_gravel008_v3sc  (2026-12-07 11:58:35)
+c0613 p31_gravel008_v3sc             acg_gravel008  2048  chain bpp  4.660  PSNR by level: 30.36  32.93  29.63  34.29  41.61  44.67    167s
+=== run 79 of 300: p31_gravel008_v3  (2026-12-07 12:01:24)
+c0614 p31_gravel008_v3               acg_gravel008  2048  chain bpp  4.692  PSNR by level: 30.50  33.13  30.07  34.63  41.81  44.92    192s
+=== run 80 of 300: p31_gravel008_v2  (2026-12-07 12:04:38)
+c0615 p31_gravel008_v2               acg_gravel008  2048  chain bpp  4.597  PSNR by level: 30.47  32.97  29.52  34.14  31.34  35.68    217s
+=== run 81 of 300: p31_ground095a_v3c  (2026-12-07 12:08:18)
+c0616 p31_ground095a_v3c             acg_ground095a 2048  chain bpp  4.672  PSNR by level: 44.49  47.73  48.47  51.98  54.38  56.17    187s
+=== run 82 of 300: p31_ground095a_v3sc  (2026-12-07 12:11:27)
+c0617 p31_ground095a_v3sc            acg_ground095a 2048  chain bpp  4.660  PSNR by level: 44.31  47.21  48.62  52.12  54.45  56.35    167s
+=== run 83 of 300: p31_ground095a_v3  (2026-12-07 12:14:16)
+c0618 p31_ground095a_v3              acg_ground095a 2048  chain bpp  4.692  PSNR by level: 44.49  47.71  48.74  52.03  54.66  56.57    192s
+=== run 84 of 300: p31_ground095a_v2  (2026-12-07 12:17:30)
+c0619 p31_ground095a_v2              acg_ground095a 2048  chain bpp  4.597  PSNR by level: 44.37  47.37  48.32  51.85  46.89  50.36    217s
+=== run 85 of 300: p31_paintedwood006c_v3c  (2026-12-07 12:21:09)
+c0620 p31_paintedwood006c_v3c        acg_paintedwood006c 2048  chain bpp  4.672  PSNR by level: 38.64  42.04  42.99  47.26  53.40  55.47    187s
+=== run 86 of 300: p31_paintedwood006c_v3sc  (2026-12-07 12:24:18)
+c0621 p31_paintedwood006c_v3sc       acg_paintedwood006c 2048  chain bpp  4.660  PSNR by level: 38.49  41.71  43.05  47.54  54.10  56.38    167s
+=== run 87 of 300: p31_paintedwood006c_v3  (2026-12-07 12:27:07)
+c0622 p31_paintedwood006c_v3         acg_paintedwood006c 2048  chain bpp  4.692  PSNR by level: 38.65  42.03  43.24  47.59  54.09  56.73    192s
+=== run 88 of 300: p31_paintedwood006c_v2  (2026-12-07 12:30:21)
+c0623 p31_paintedwood006c_v2         acg_paintedwood006c 2048  chain bpp  4.597  PSNR by level: 38.64  42.07  43.00  47.19  47.10  50.64    217s
+=== run 89 of 300: p31_carpet011_v3c  (2026-12-07 12:34:00)
+c0624 p31_carpet011_v3c              acg_carpet011  2048  chain bpp  4.672  PSNR by level: 28.34  30.54  28.54  34.35  47.07  48.75    187s
+=== run 90 of 300: p31_carpet011_v3sc  (2026-12-07 12:37:09)
+c0625 p31_carpet011_v3sc             acg_carpet011  2048  chain bpp  4.660  PSNR by level: 28.10  30.44  28.67  34.32  46.57  48.39    167s
+=== run 91 of 300: p31_carpet011_v3  (2026-12-07 12:39:58)
+c0626 p31_carpet011_v3               acg_carpet011  2048  chain bpp  4.692  PSNR by level: 28.33  30.52  28.98  34.45  46.75  49.11    192s
+=== run 92 of 300: p31_carpet011_v2  (2026-12-07 12:43:12)
+c0627 p31_carpet011_v2               acg_carpet011  2048  chain bpp  4.597  PSNR by level: 28.36  30.54  28.80  34.06  35.93  41.66    227s
+=== run 93 of 300: p31_woodfloor007_v3c  (2026-12-07 12:47:02)
+c0628 p31_woodfloor007_v3c           acg_woodfloor007 2048  chain bpp  4.672  PSNR by level: 43.44  45.55  48.15  52.14  56.32  58.70    199s
+=== run 94 of 300: p31_woodfloor007_v3sc  (2026-12-07 12:50:23)
+c0629 p31_woodfloor007_v3sc          acg_woodfloor007 2048  chain bpp  4.660  PSNR by level: 43.41  45.73  48.20  52.45  56.15  59.11    176s
+=== run 95 of 300: p31_woodfloor007_v3  (2026-12-07 12:53:22)
+c0630 p31_woodfloor007_v3            acg_woodfloor007 2048  chain bpp  4.692  PSNR by level: 43.44  45.53  48.36  52.69  57.19  60.58    204s
+=== run 96 of 300: p31_woodfloor007_v2  (2026-12-07 12:56:48)
+c0631 p31_woodfloor007_v2            acg_woodfloor007 2048  chain bpp  4.597  PSNR by level: 43.52  45.93  48.02  51.74  49.84  52.85    229s
+=== run 97 of 300: p31_wicker011b_v3c  (2026-12-07 13:00:39)
+c0632 p31_wicker011b_v3c             acg_wicker011b 2048  chain bpp  4.672  PSNR by level: 39.14  40.36  42.75  45.53  49.18  51.01    199s
+=== run 98 of 300: p31_wicker011b_v3sc  (2026-12-07 13:04:00)
+c0633 p31_wicker011b_v3sc            acg_wicker011b 2048  chain bpp  4.660  PSNR by level: 38.68  39.85  42.65  45.37  48.80  50.78    175s
+=== run 99 of 300: p31_wicker011b_v3  (2026-12-07 13:06:58)
+c0634 p31_wicker011b_v3              acg_wicker011b 2048  chain bpp  4.692  PSNR by level: 39.15  40.37  43.41  46.30  50.04  51.99    203s
+=== run 100 of 300: p31_wicker011b_v2  (2026-12-07 13:10:23)
+c0635 p31_wicker011b_v2              acg_wicker011b 2048  chain bpp  4.597  PSNR by level: 39.11  40.35  42.49  45.19  42.31  45.52    218s
+=== run 101 of 300: p31_tactilepaving004_v3c  (2026-12-07 13:14:03)
+c0636 p31_tactilepaving004_v3c       acg_tactilepaving004 2048  chain bpp  4.672  PSNR by level: 43.37  45.23  46.81  49.72  52.36  54.07    195s
+=== run 102 of 300: p31_tactilepaving004_v3sc  (2026-12-07 13:17:21)
+c0637 p31_tactilepaving004_v3sc      acg_tactilepaving004 2048  chain bpp  4.660  PSNR by level: 43.20  44.80  46.91  49.86  52.41  53.84    175s
+=== run 103 of 300: p31_tactilepaving004_v3  (2026-12-07 13:20:18)
+c0638 p31_tactilepaving004_v3        acg_tactilepaving004 2048  chain bpp  4.692  PSNR by level: 43.37  45.22  47.80  50.84  53.34  55.26    204s
+=== run 104 of 300: p31_tactilepaving004_v2  (2026-12-07 13:23:44)
+c0639 p31_tactilepaving004_v2        acg_tactilepaving004 2048  chain bpp  4.597  PSNR by level: 43.39  45.06  46.97  49.80  47.35  50.24    228s
+=== run 105 of 300: p31_ground030_v3c  (2026-12-07 13:27:34)
+c0640 p31_ground030_v3c              acg_ground030  2048  chain bpp  4.672  PSNR by level: 32.19  35.80  36.86  41.90  49.08  51.27    197s
+=== run 106 of 300: p31_ground030_v3sc  (2026-12-07 13:30:53)
+c0641 p31_ground030_v3sc             acg_ground030  2048  chain bpp  4.660  PSNR by level: 32.09  35.56  36.81  42.10  49.53  51.24    172s
+=== run 107 of 300: p31_ground030_v3  (2026-12-07 13:33:48)
+c0642 p31_ground030_v3               acg_ground030  2048  chain bpp  4.692  PSNR by level: 32.16  35.78  37.20  42.00  50.13  51.69    206s
+=== run 108 of 300: p31_ground030_v2  (2026-12-07 13:37:17)
+c0643 p31_ground030_v2               acg_ground030  2048  chain bpp  4.597  PSNR by level: 32.19  35.92  36.83  41.99  40.39  45.38    225s
+=== run 109 of 300: p31_bricks082c_v3c  (2026-12-07 13:41:03)
+c0644 p31_bricks082c_v3c             acg_bricks082c 2048  chain bpp  4.672  PSNR by level: 36.18  39.90  40.26  45.47  49.61  51.41    195s
+=== run 110 of 300: p31_bricks082c_v3sc  (2026-12-07 13:44:21)
+c0645 p31_bricks082c_v3sc            acg_bricks082c 2048  chain bpp  4.660  PSNR by level: 36.02  39.69  40.24  45.62  49.86  51.63    172s
+=== run 111 of 300: p31_bricks082c_v3  (2026-12-07 13:47:15)
+c0646 p31_bricks082c_v3              acg_bricks082c 2048  chain bpp  4.692  PSNR by level: 36.19  39.91  40.55  45.73  50.23  52.16    199s
+=== run 112 of 300: p31_bricks082c_v2  (2026-12-07 13:50:36)
+c0647 p31_bricks082c_v2              acg_bricks082c 2048  chain bpp  4.597  PSNR by level: 36.28  40.16  40.12  45.30  41.70  45.45    224s
+=== run 113 of 300: p31_tiles105_v3c  (2026-12-07 13:54:23)
+c0648 p31_tiles105_v3c               acg_tiles105   2048  chain bpp  4.672  PSNR by level: 49.40  51.83  56.29  59.33  62.97  64.57    195s
+=== run 114 of 300: p31_tiles105_v3sc  (2026-12-07 13:57:41)
+c0649 p31_tiles105_v3sc              acg_tiles105   2048  chain bpp  4.660  PSNR by level: 48.96  50.80  56.37  59.22  62.33  63.40    172s
+=== run 115 of 300: p31_tiles105_v3  (2026-12-07 14:00:35)
+c0650 p31_tiles105_v3                acg_tiles105   2048  chain bpp  4.692  PSNR by level: 49.36  51.75  55.91  59.00  62.23  63.68    200s
+=== run 116 of 300: p31_tiles105_v2  (2026-12-07 14:03:57)
+c0651 p31_tiles105_v2                acg_tiles105   2048  chain bpp  4.597  PSNR by level: 49.43  51.83  56.52  59.56  56.03  58.78    224s
+=== run 117 of 300: p31_concrete011_v3c  (2026-12-07 14:07:43)
+c0652 p31_concrete011_v3c            acg_concrete011 2048  chain bpp  4.672  PSNR by level: 35.90  37.46  34.67  38.72  42.06  44.86    195s
+=== run 118 of 300: p31_concrete011_v3sc  (2026-12-07 14:11:00)
+c0653 p31_concrete011_v3sc           acg_concrete011 2048  chain bpp  4.660  PSNR by level: 35.59  37.23  34.68  38.69  42.26  44.78    172s
+=== run 119 of 300: p31_concrete011_v3  (2026-12-07 14:13:54)
+c0654 p31_concrete011_v3             acg_concrete011 2048  chain bpp  4.692  PSNR by level: 35.90  37.43  35.03  39.00  42.81  45.31    199s
+=== run 120 of 300: p31_concrete011_v2  (2026-12-07 14:17:15)
+c0655 p31_concrete011_v2             acg_concrete011 2048  chain bpp  4.597  PSNR by level: 35.84  37.38  34.46  38.42  31.37  35.19    223s
+=== run 121 of 300: p31_ground092b_v3c_seed1  (2026-12-07 14:21:01)
+c0656 p31_ground092b_v3c_seed1       acg_ground092b 2048  chain bpp  4.672  PSNR by level: 40.15  43.94  44.99  49.30  53.12  54.47    194s
+=== run 122 of 300: p31_ground092b_v3sc_seed1  (2026-12-07 14:24:17)
+c0657 p31_ground092b_v3sc_seed1      acg_ground092b 2048  chain bpp  4.660  PSNR by level: 40.05  43.78  45.00  49.14  53.13  54.67    171s
+=== run 123 of 300: p31_ground092b_v3_seed1  (2026-12-07 14:27:11)
+c0658 p31_ground092b_v3_seed1        acg_ground092b 2048  chain bpp  4.692  PSNR by level: 40.16  43.94  45.37  49.69  53.96  55.56    199s
+=== run 124 of 300: p31_woodsiding003_v3c_seed1  (2026-12-07 14:30:32)
+c0659 p31_woodsiding003_v3c_seed1    acg_woodsiding003 2048  chain bpp  4.672  PSNR by level: 39.39  41.51  43.34  48.13  52.31  53.83    194s
+=== run 125 of 300: p31_woodsiding003_v3sc_seed1  (2026-12-07 14:33:48)
+c0660 p31_woodsiding003_v3sc_seed1   acg_woodsiding003 2048  chain bpp  4.660  PSNR by level: 39.28  41.46  43.30  47.94  52.32  53.77    172s
+=== run 126 of 300: p31_woodsiding003_v3_seed1  (2026-12-07 14:36:42)
+c0661 p31_woodsiding003_v3_seed1     acg_woodsiding003 2048  chain bpp  4.692  PSNR by level: 39.38  41.48  43.75  47.98  52.71  54.59    199s
+=== run 127 of 300: p31_ground076_v3c_seed1  (2026-12-07 14:40:04)
+c0662 p31_ground076_v3c_seed1        acg_ground076  2048  chain bpp  4.672  PSNR by level: 28.74  32.70  32.56  38.16  46.19  48.28    195s
+=== run 128 of 300: p31_ground076_v3sc_seed1  (2026-12-07 14:43:20)
+c0663 p31_ground076_v3sc_seed1       acg_ground076  2048  chain bpp  4.660  PSNR by level: 28.64  32.45  32.48  38.23  45.52  47.72    172s
+=== run 129 of 300: p31_ground076_v3_seed1  (2026-12-07 14:46:14)
+c0664 p31_ground076_v3_seed1         acg_ground076  2048  chain bpp  4.692  PSNR by level: 28.74  32.73  32.65  38.38  46.65  48.97    199s
+=== run 130 of 300: p31_planks029s_v3c_seed1  (2026-12-07 14:49:35)
+c0665 p31_planks029s_v3c_seed1       acg_planks029s 2048  chain bpp  4.672  PSNR by level: 35.39  37.51  41.37  45.81  51.60  53.33    195s
+=== run 131 of 300: p31_planks029s_v3sc_seed1  (2026-12-07 14:52:52)
+c0666 p31_planks029s_v3sc_seed1      acg_planks029s 2048  chain bpp  4.660  PSNR by level: 35.04  37.13  40.92  45.15  51.25  52.74    171s
+=== run 132 of 300: p31_planks029s_v3_seed1  (2026-12-07 14:55:45)
+c0667 p31_planks029s_v3_seed1        acg_planks029s 2048  chain bpp  4.692  PSNR by level: 35.39  37.50  41.83  46.20  51.97  53.69    191s
+=== run 133 of 300: p31_gravel010_v3c_seed1  (2026-12-07 14:58:58)
+c0668 p31_gravel010_v3c_seed1        acg_gravel010  2048  chain bpp  4.672  PSNR by level: 30.80  33.95  31.86  36.98  45.44  47.63    192s
+=== run 134 of 300: p31_gravel010_v3sc_seed1  (2026-12-07 15:02:12)
+c0669 p31_gravel010_v3sc_seed1       acg_gravel010  2048  chain bpp  4.660  PSNR by level: 30.64  33.86  31.92  36.70  44.81  46.96    172s
+=== run 135 of 300: p31_gravel010_v3_seed1  (2026-12-07 15:05:06)
+c0670 p31_gravel010_v3_seed1         acg_gravel010  2048  chain bpp  4.692  PSNR by level: 30.80  33.95  32.22  37.08  45.47  47.72    201s
+=== run 136 of 300: p31_bricks047_v3c_seed1  (2026-12-07 15:08:30)
+c0671 p31_bricks047_v3c_seed1        acg_bricks047  2048  chain bpp  4.672  PSNR by level: 32.85  36.47  36.94  42.16  47.46  49.32    195s
+=== run 137 of 300: p31_bricks047_v3sc_seed1  (2026-12-07 15:11:47)
+c0672 p31_bricks047_v3sc_seed1       acg_bricks047  2048  chain bpp  4.660  PSNR by level: 32.68  36.05  36.95  42.16  47.85  49.83    172s
+=== run 138 of 300: p31_bricks047_v3_seed1  (2026-12-07 15:14:41)
+c0673 p31_bricks047_v3_seed1         acg_bricks047  2048  chain bpp  4.692  PSNR by level: 32.86  36.48  37.32  42.34  48.46  50.28    199s
+=== run 139 of 300: p31_rocks024l_v3c_seed1  (2026-12-07 15:18:01)
+c0674 p31_rocks024l_v3c_seed1        acg_rocks024l  2048  chain bpp  4.672  PSNR by level: 32.93  35.94  34.12  39.43  45.80  47.47    194s
+=== run 140 of 300: p31_rocks024l_v3sc_seed1  (2026-12-07 15:21:18)
+c0675 p31_rocks024l_v3sc_seed1       acg_rocks024l  2048  chain bpp  4.660  PSNR by level: 32.73  35.71  34.23  39.38  45.75  47.39    167s
+=== run 141 of 300: p31_rocks024l_v3_seed1  (2026-12-07 15:24:07)
+c0676 p31_rocks024l_v3_seed1         acg_rocks024l  2048  chain bpp  4.692  PSNR by level: 32.94  35.97  34.57  39.74  46.30  48.11    194s
+=== run 142 of 300: p31_snow006_v3c_seed1  (2026-12-07 15:27:23)
+c0677 p31_snow006_v3c_seed1          acg_snow006    2048  chain bpp  4.672  PSNR by level: 37.11  40.87  43.72  48.61  54.27  55.89    193s
+=== run 143 of 300: p31_snow006_v3sc_seed1  (2026-12-07 15:30:38)
+c0678 p31_snow006_v3sc_seed1         acg_snow006    2048  chain bpp  4.660  PSNR by level: 37.06  40.66  43.55  47.76  54.11  55.47    170s
+=== run 144 of 300: p31_snow006_v3_seed1  (2026-12-07 15:33:30)
+c0679 p31_snow006_v3_seed1           acg_snow006    2048  chain bpp  4.692  PSNR by level: 37.13  40.83  43.72  47.81  54.83  56.65    198s
+=== run 145 of 300: p31_woodfloor066a_v3c_seed1  (2026-12-07 15:36:50)
+c0680 p31_woodfloor066a_v3c_seed1    acg_woodfloor066a 2048  chain bpp  4.672  PSNR by level: 42.73  45.63  47.87  51.43  57.01  59.60    194s
+=== run 146 of 300: p31_woodfloor066a_v3sc_seed1  (2026-12-07 15:40:06)
+c0681 p31_woodfloor066a_v3sc_seed1   acg_woodfloor066a 2048  chain bpp  4.660  PSNR by level: 42.58  45.58  47.63  51.38  55.84  57.79    170s
+=== run 147 of 300: p31_woodfloor066a_v3_seed1  (2026-12-07 15:42:58)
+c0682 p31_woodfloor066a_v3_seed1     acg_woodfloor066a 2048  chain bpp  4.692  PSNR by level: 42.74  45.63  48.46  52.19  57.52  60.57    198s
+=== run 148 of 300: p31_grass005_v3c_seed1  (2026-12-07 15:46:18)
+c0683 p31_grass005_v3c_seed1         acg_grass005   2048  chain bpp  4.672  PSNR by level: 26.07  29.76  30.46  35.50  45.45  48.30    196s
+=== run 149 of 300: p31_grass005_v3sc_seed1  (2026-12-07 15:49:37)
+c0684 p31_grass005_v3sc_seed1        acg_grass005   2048  chain bpp  4.660  PSNR by level: 25.91  29.52  30.38  35.75  45.11  47.99    175s
+=== run 150 of 300: p31_grass005_v3_seed1  (2026-12-07 15:52:35)
+c0685 p31_grass005_v3_seed1          acg_grass005   2048  chain bpp  4.692  PSNR by level: 26.05  29.75  30.66  35.80  45.69  48.47    202s
+=== run 151 of 300: p31_ground015_v3c_seed1  (2026-12-07 15:55:58)
+c0686 p31_ground015_v3c_seed1        acg_ground015  2048  chain bpp  4.672  PSNR by level: 32.99  34.50  34.72  39.12  45.80  48.46    196s
+=== run 152 of 300: p31_ground015_v3sc_seed1  (2026-12-07 15:59:17)
+c0687 p31_ground015_v3sc_seed1       acg_ground015  2048  chain bpp  4.660  PSNR by level: 32.68  34.30  34.67  39.23  45.92  48.38    173s
+=== run 153 of 300: p31_ground015_v3_seed1  (2026-12-07 16:02:12)
+c0688 p31_ground015_v3_seed1         acg_ground015  2048  chain bpp  4.692  PSNR by level: 32.99  34.50  34.90  39.38  46.35  48.79    201s
+=== run 154 of 300: p31_concrete010_v3c_seed1  (2026-12-07 16:05:35)
+c0689 p31_concrete010_v3c_seed1      acg_concrete010 2048  chain bpp  4.672  PSNR by level: 42.14  45.26  45.71  49.64  55.31  57.62    197s
+=== run 155 of 300: p31_concrete010_v3sc_seed1  (2026-12-07 16:08:54)
+c0690 p31_concrete010_v3sc_seed1     acg_concrete010 2048  chain bpp  4.660  PSNR by level: 41.85  45.02  45.80  49.71  55.25  57.56    169s
+=== run 156 of 300: p31_concrete010_v3_seed1  (2026-12-07 16:11:45)
+c0691 p31_concrete010_v3_seed1       acg_concrete010 2048  chain bpp  4.692  PSNR by level: 42.15  45.29  46.08  50.14  55.98  59.03    195s
+=== run 157 of 300: p31_snow011_v3c_seed1  (2026-12-07 16:15:02)
+c0692 p31_snow011_v3c_seed1          acg_snow011    2048  chain bpp  4.672  PSNR by level: 34.94  37.91  36.74  41.66  48.73  50.79    195s
+=== run 158 of 300: p31_snow011_v3sc_seed1  (2026-12-07 16:18:19)
+c0693 p31_snow011_v3sc_seed1         acg_snow011    2048  chain bpp  4.660  PSNR by level: 34.74  37.62  36.68  41.66  48.00  49.85    172s
+=== run 159 of 300: p31_snow011_v3_seed1  (2026-12-07 16:21:13)
+c0694 p31_snow011_v3_seed1           acg_snow011    2048  chain bpp  4.692  PSNR by level: 34.94  37.91  36.99  41.83  48.82  50.77    200s
+=== run 160 of 300: p31_tiles092_v3c_seed1  (2026-12-07 16:24:35)
+c0695 p31_tiles092_v3c_seed1         acg_tiles092   2048  chain bpp  4.672  PSNR by level: 30.55  33.98  34.13  38.95  46.80  48.48    195s
+=== run 161 of 300: p31_tiles092_v3sc_seed1  (2026-12-07 16:27:52)
+c0696 p31_tiles092_v3sc_seed1        acg_tiles092   2048  chain bpp  4.660  PSNR by level: 30.37  33.88  34.09  38.89  46.67  48.11    172s
+=== run 162 of 300: p31_tiles092_v3_seed1  (2026-12-07 16:30:46)
+c0697 p31_tiles092_v3_seed1          acg_tiles092   2048  chain bpp  4.692  PSNR by level: 30.55  33.97  34.50  39.29  47.16  48.71    207s
+=== run 163 of 300: p31_pavingstones108_v3c_seed1  (2026-12-07 16:34:15)
+c0698 p31_pavingstones108_v3c_seed1  acg_pavingstones108 2048  chain bpp  4.672  PSNR by level: 31.96  35.64  36.35  41.18  48.74  51.16    203s
+=== run 164 of 300: p31_pavingstones108_v3sc_seed1  (2026-12-07 16:37:41)
+c0699 p31_pavingstones108_v3sc_seed1 acg_pavingstones108 2048  chain bpp  4.660  PSNR by level: 31.81  35.39  36.33  41.36  48.72  51.27    179s
+=== run 165 of 300: p31_pavingstones108_v3_seed1  (2026-12-07 16:40:41)
+c0700 p31_pavingstones108_v3_seed1   acg_pavingstones108 2048  chain bpp  4.692  PSNR by level: 31.97  35.61  36.64  41.26  48.74  51.31    203s
+=== run 166 of 300: p31_planks028_v3c_seed1  (2026-12-07 16:44:06)
+c0701 p31_planks028_v3c_seed1        acg_planks028  2048  chain bpp  4.672  PSNR by level: 41.02  43.21  45.14  48.85  53.45  55.94    198s
+=== run 167 of 300: p31_planks028_v3sc_seed1  (2026-12-07 16:47:27)
+c0702 p31_planks028_v3sc_seed1       acg_planks028  2048  chain bpp  4.660  PSNR by level: 40.71  42.89  45.02  48.60  53.45  55.77    173s
+=== run 168 of 300: p31_planks028_v3_seed1  (2026-12-07 16:50:21)
+c0703 p31_planks028_v3_seed1         acg_planks028  2048  chain bpp  4.692  PSNR by level: 41.02  43.20  45.58  49.21  54.24  56.61    200s
+=== run 169 of 300: p31_metalplates013_v3c_seed1  (2026-12-07 16:53:44)
+c0704 p31_metalplates013_v3c_seed1   acg_metalplates013 2048  chain bpp  4.672  PSNR by level: 41.01  43.81  42.94  47.59  51.36  52.90    196s
+=== run 170 of 300: p31_metalplates013_v3sc_seed1  (2026-12-07 16:57:02)
+c0705 p31_metalplates013_v3sc_seed1  acg_metalplates013 2048  chain bpp  4.660  PSNR by level: 40.73  43.61  42.81  47.52  50.62  52.46    172s
+=== run 171 of 300: p31_metalplates013_v3_seed1  (2026-12-07 16:59:56)
+c0706 p31_metalplates013_v3_seed1    acg_metalplates013 2048  chain bpp  4.692  PSNR by level: 41.01  43.82  43.19  47.77  51.73  53.48    197s
+=== run 172 of 300: p31_paintedmetal013_v3c_seed1  (2026-12-07 17:03:15)
+c0707 p31_paintedmetal013_v3c_seed1  acg_paintedmetal013 2048  chain bpp  4.672  PSNR by level: 30.80  34.97  35.87  40.41  47.81  49.58    192s
+=== run 173 of 300: p31_paintedmetal013_v3sc_seed1  (2026-12-07 17:06:30)
+c0708 p31_paintedmetal013_v3sc_seed1 acg_paintedmetal013 2048  chain bpp  4.660  PSNR by level: 30.65  35.02  35.80  40.59  47.64  49.48    170s
+=== run 174 of 300: p31_paintedmetal013_v3_seed1  (2026-12-07 17:09:22)
+c0709 p31_paintedmetal013_v3_seed1   acg_paintedmetal013 2048  chain bpp  4.692  PSNR by level: 30.80  34.98  36.14  40.74  48.18  50.35    197s
+=== run 175 of 300: p31_pavingstones080_v3c_seed1  (2026-12-07 17:12:40)
+c0710 p31_pavingstones080_v3c_seed1  acg_pavingstones080 2048  chain bpp  4.672  PSNR by level: 35.99  39.32  39.14  44.00  49.25  51.21    193s
+=== run 176 of 300: p31_pavingstones080_v3sc_seed1  (2026-12-07 17:15:56)
+c0711 p31_pavingstones080_v3sc_seed1 acg_pavingstones080 2048  chain bpp  4.660  PSNR by level: 35.82  39.09  39.04  43.79  49.93  51.58    171s
+=== run 177 of 300: p31_pavingstones080_v3_seed1  (2026-12-07 17:18:49)
+c0712 p31_pavingstones080_v3_seed1   acg_pavingstones080 2048  chain bpp  4.692  PSNR by level: 35.98  39.31  39.51  44.43  50.28  52.16    199s
+=== run 178 of 300: p31_gravel008_v3c_seed1  (2026-12-07 17:22:09)
+c0713 p31_gravel008_v3c_seed1        acg_gravel008  2048  chain bpp  4.672  PSNR by level: 30.51  33.07  29.65  34.33  41.12  43.91    195s
+=== run 179 of 300: p31_gravel008_v3sc_seed1  (2026-12-07 17:25:26)
+c0714 p31_gravel008_v3sc_seed1       acg_gravel008  2048  chain bpp  4.660  PSNR by level: 30.31  32.84  29.72  34.19  41.34  44.07    170s
+=== run 180 of 300: p31_gravel008_v3_seed1  (2026-12-07 17:28:19)
+c0715 p31_gravel008_v3_seed1         acg_gravel008  2048  chain bpp  4.692  PSNR by level: 30.49  33.10  29.97  34.37  43.06  45.91    194s
+=== run 181 of 300: p31_ground095a_v3c_seed1  (2026-12-07 17:31:35)
+c0716 p31_ground095a_v3c_seed1       acg_ground095a 2048  chain bpp  4.672  PSNR by level: 44.38  47.05  48.62  52.17  54.37  55.96    187s
+=== run 182 of 300: p31_ground095a_v3sc_seed1  (2026-12-07 17:34:44)
+c0717 p31_ground095a_v3sc_seed1      acg_ground095a 2048  chain bpp  4.660  PSNR by level: 44.26  46.99  48.60  52.02  54.32  55.94    171s
+=== run 183 of 300: p31_ground095a_v3_seed1  (2026-12-07 17:37:37)
+c0718 p31_ground095a_v3_seed1        acg_ground095a 2048  chain bpp  4.692  PSNR by level: 44.38  47.05  48.82  52.06  54.90  56.81    201s
+=== run 184 of 300: p31_paintedwood006c_v3c_seed1  (2026-12-07 17:41:00)
+c0719 p31_paintedwood006c_v3c_seed1  acg_paintedwood006c 2048  chain bpp  4.672  PSNR by level: 38.67  41.89  43.02  47.32  53.99  56.29    194s
+=== run 185 of 300: p31_paintedwood006c_v3sc_seed1  (2026-12-07 17:44:16)
+c0720 p31_paintedwood006c_v3sc_seed1 acg_paintedwood006c 2048  chain bpp  4.660  PSNR by level: 38.56  41.68  42.90  47.13  53.81  56.28    169s
+=== run 186 of 300: p31_paintedwood006c_v3_seed1  (2026-12-07 17:47:07)
+c0721 p31_paintedwood006c_v3_seed1   acg_paintedwood006c 2048  chain bpp  4.692  PSNR by level: 38.68  41.89  43.33  47.67  54.34  56.90    197s
+=== run 187 of 300: p31_carpet011_v3c_seed1  (2026-12-07 17:50:26)
+c0722 p31_carpet011_v3c_seed1        acg_carpet011  2048  chain bpp  4.672  PSNR by level: 28.36  30.62  28.63  34.24  46.90  48.63    193s
+=== run 188 of 300: p31_carpet011_v3sc_seed1  (2026-12-07 17:53:41)
+c0723 p31_carpet011_v3sc_seed1       acg_carpet011  2048  chain bpp  4.660  PSNR by level: 28.15  30.46  28.56  34.47  46.13  48.89    170s
+=== run 189 of 300: p31_carpet011_v3_seed1  (2026-12-07 17:56:33)
+c0724 p31_carpet011_v3_seed1         acg_carpet011  2048  chain bpp  4.692  PSNR by level: 28.35  30.61  28.98  34.29  46.98  49.53    197s
+=== run 190 of 300: p31_woodfloor007_v3c_seed1  (2026-12-07 17:59:51)
+c0725 p31_woodfloor007_v3c_seed1     acg_woodfloor007 2048  chain bpp  4.672  PSNR by level: 43.59  45.76  48.17  52.44  56.34  58.90    194s
+=== run 191 of 300: p31_woodfloor007_v3sc_seed1  (2026-12-07 18:03:08)
+c0726 p31_woodfloor007_v3sc_seed1    acg_woodfloor007 2048  chain bpp  4.660  PSNR by level: 43.43  45.57  48.15  52.42  55.82  58.68    170s
+=== run 192 of 300: p31_woodfloor007_v3_seed1  (2026-12-07 18:06:00)
+c0727 p31_woodfloor007_v3_seed1      acg_woodfloor007 2048  chain bpp  4.692  PSNR by level: 43.59  45.77  48.37  52.69  57.00  60.58    199s
+=== run 193 of 300: p31_wicker011b_v3c_seed1  (2026-12-07 18:09:21)
+c0728 p31_wicker011b_v3c_seed1       acg_wicker011b 2048  chain bpp  4.672  PSNR by level: 39.23  40.44  42.72  45.57  48.96  50.92    195s
+=== run 194 of 300: p31_wicker011b_v3sc_seed1  (2026-12-07 18:12:38)
+c0729 p31_wicker011b_v3sc_seed1      acg_wicker011b 2048  chain bpp  4.660  PSNR by level: 38.63  39.83  42.42  45.10  48.52  50.80    171s
+=== run 195 of 300: p31_wicker011b_v3_seed1  (2026-12-07 18:15:31)
+c0730 p31_wicker011b_v3_seed1        acg_wicker011b 2048  chain bpp  4.692  PSNR by level: 39.23  40.43  43.47  46.33  49.99  51.86    197s
+=== run 196 of 300: p31_tactilepaving004_v3c_seed1  (2026-12-07 18:18:50)
+c0731 p31_tactilepaving004_v3c_seed1 acg_tactilepaving004 2048  chain bpp  4.672  PSNR by level: 43.34  45.00  47.18  50.13  52.38  54.06    193s
+=== run 197 of 300: p31_tactilepaving004_v3sc_seed1  (2026-12-07 18:22:06)
+c0732 p31_tactilepaving004_v3sc_seed1 acg_tactilepaving004 2048  chain bpp  4.660  PSNR by level: 42.79  44.46  47.13  50.09  52.03  53.70    170s
+=== run 198 of 300: p31_tactilepaving004_v3_seed1  (2026-12-07 18:24:57)
+c0733 p31_tactilepaving004_v3_seed1  acg_tactilepaving004 2048  chain bpp  4.692  PSNR by level: 43.33  44.97  47.83  50.95  53.49  55.47    198s
+=== run 199 of 300: p31_ground030_v3c_seed1  (2026-12-07 18:28:17)
+c0734 p31_ground030_v3c_seed1        acg_ground030  2048  chain bpp  4.672  PSNR by level: 32.19  35.74  36.67  41.82  49.50  51.48    194s
+=== run 200 of 300: p31_ground030_v3sc_seed1  (2026-12-07 18:31:33)
+c0735 p31_ground030_v3sc_seed1       acg_ground030  2048  chain bpp  4.660  PSNR by level: 32.10  35.77  36.68  41.87  48.78  50.74    170s
+=== run 201 of 300: p31_ground030_v3_seed1  (2026-12-07 18:34:26)
+c0736 p31_ground030_v3_seed1         acg_ground030  2048  chain bpp  4.692  PSNR by level: 32.18  35.76  37.10  42.16  49.71  52.23    198s
+=== run 202 of 300: p31_bricks082c_v3c_seed1  (2026-12-07 18:37:46)
+c0737 p31_bricks082c_v3c_seed1       acg_bricks082c 2048  chain bpp  4.672  PSNR by level: 36.25  39.99  40.28  45.48  49.60  51.67    193s
+=== run 203 of 300: p31_bricks082c_v3sc_seed1  (2026-12-07 18:41:01)
+c0738 p31_bricks082c_v3sc_seed1      acg_bricks082c 2048  chain bpp  4.660  PSNR by level: 36.11  39.81  40.31  45.43  49.84  51.69    170s
+=== run 204 of 300: p31_bricks082c_v3_seed1  (2026-12-07 18:43:53)
+c0739 p31_bricks082c_v3_seed1        acg_bricks082c 2048  chain bpp  4.692  PSNR by level: 36.25  39.99  40.65  45.87  50.43  52.41    199s
+=== run 205 of 300: p31_tiles105_v3c_seed1  (2026-12-07 18:47:14)
+c0740 p31_tiles105_v3c_seed1         acg_tiles105   2048  chain bpp  4.672  PSNR by level: 49.46  51.57  56.03  58.78  61.91  62.86    195s
+=== run 206 of 300: p31_tiles105_v3sc_seed1  (2026-12-07 18:50:31)
+c0741 p31_tiles105_v3sc_seed1        acg_tiles105   2048  chain bpp  4.660  PSNR by level: 48.40  50.46  55.82  58.60  61.52  63.23    171s
+=== run 207 of 300: p31_tiles105_v3_seed1  (2026-12-07 18:53:24)
+c0742 p31_tiles105_v3_seed1          acg_tiles105   2048  chain bpp  4.692  PSNR by level: 48.41  50.16  57.12  60.15  63.98  65.66    198s
+=== run 208 of 300: p31_concrete011_v3c_seed1  (2026-12-07 18:56:44)
+c0743 p31_concrete011_v3c_seed1      acg_concrete011 2048  chain bpp  4.672  PSNR by level: 35.92  37.48  34.71  38.70  42.34  44.76    193s
+=== run 209 of 300: p31_concrete011_v3sc_seed1  (2026-12-07 18:59:59)
+c0744 p31_concrete011_v3sc_seed1     acg_concrete011 2048  chain bpp  4.660  PSNR by level: 35.55  37.04  34.69  38.69  42.16  44.63    170s
+=== run 210 of 300: p31_concrete011_v3_seed1  (2026-12-07 19:02:51)
+c0745 p31_concrete011_v3_seed1       acg_concrete011 2048  chain bpp  4.692  PSNR by level: 35.93  37.52  34.97  39.01  42.80  45.16    197s
+=== run 211 of 300: p31_ground092b_v3c_seed2  (2026-12-07 19:06:10)
+c0746 p31_ground092b_v3c_seed2       acg_ground092b 2048  chain bpp  4.672  PSNR by level: 40.14  44.12  45.13  49.46  53.42  55.26    193s
+=== run 212 of 300: p31_ground092b_v3sc_seed2  (2026-12-07 19:09:25)
+c0747 p31_ground092b_v3sc_seed2      acg_ground092b 2048  chain bpp  4.660  PSNR by level: 40.02  43.91  45.27  49.56  53.55  55.24    170s
+=== run 213 of 300: p31_ground092b_v3_seed2  (2026-12-07 19:12:18)
+c0748 p31_ground092b_v3_seed2        acg_ground092b 2048  chain bpp  4.692  PSNR by level: 40.13  44.13  45.21  49.71  53.35  54.82    199s
+=== run 214 of 300: p31_woodsiding003_v3c_seed2  (2026-12-07 19:15:39)
+c0749 p31_woodsiding003_v3c_seed2    acg_woodsiding003 2048  chain bpp  4.672  PSNR by level: 39.45  41.49  43.11  47.88  52.26  53.62    195s
+=== run 215 of 300: p31_woodsiding003_v3sc_seed2  (2026-12-07 19:18:55)
+c0750 p31_woodsiding003_v3sc_seed2   acg_woodsiding003 2048  chain bpp  4.660  PSNR by level: 39.37  41.66  43.03  47.57  52.16  53.17    171s
+=== run 216 of 300: p31_woodsiding003_v3_seed2  (2026-12-07 19:21:48)
+c0751 p31_woodsiding003_v3_seed2     acg_woodsiding003 2048  chain bpp  4.692  PSNR by level: 39.45  41.52  43.66  48.13  52.52  54.26    199s
+=== run 217 of 300: p31_ground076_v3c_seed2  (2026-12-07 19:25:09)
+c0752 p31_ground076_v3c_seed2        acg_ground076  2048  chain bpp  4.672  PSNR by level: 28.74  32.78  32.53  38.12  45.98  48.22    195s
+=== run 218 of 300: p31_ground076_v3sc_seed2  (2026-12-07 19:28:26)
+c0753 p31_ground076_v3sc_seed2       acg_ground076  2048  chain bpp  4.660  PSNR by level: 28.67  32.75  32.49  38.01  45.83  48.06    170s
+=== run 219 of 300: p31_ground076_v3_seed2  (2026-12-07 19:31:19)
+c0754 p31_ground076_v3_seed2         acg_ground076  2048  chain bpp  4.692  PSNR by level: 28.74  32.74  32.72  38.20  46.60  48.51    199s
+=== run 220 of 300: p31_planks029s_v3c_seed2  (2026-12-07 19:34:40)
+c0755 p31_planks029s_v3c_seed2       acg_planks029s 2048  chain bpp  4.672  PSNR by level: 35.40  37.55  40.86  45.38  51.19  53.04    195s
+=== run 221 of 300: p31_planks029s_v3sc_seed2  (2026-12-07 19:37:57)
+c0756 p31_planks029s_v3sc_seed2      acg_planks029s 2048  chain bpp  4.660  PSNR by level: 35.03  37.15  41.11  45.56  51.37  53.02    171s
+=== run 222 of 300: p31_planks029s_v3_seed2  (2026-12-07 19:40:50)
+c0757 p31_planks029s_v3_seed2        acg_planks029s 2048  chain bpp  4.692  PSNR by level: 35.45  37.54  41.86  46.12  51.71  53.73    198s
+=== run 223 of 300: p31_gravel010_v3c_seed2  (2026-12-07 19:44:10)
+c0758 p31_gravel010_v3c_seed2        acg_gravel010  2048  chain bpp  4.672  PSNR by level: 30.79  33.95  31.80  36.95  44.49  47.27    193s
+=== run 224 of 300: p31_gravel010_v3sc_seed2  (2026-12-07 19:47:26)
+c0759 p31_gravel010_v3sc_seed2       acg_gravel010  2048  chain bpp  4.660  PSNR by level: 30.66  33.77  31.85  37.05  45.09  47.81    171s
+=== run 225 of 300: p31_gravel010_v3_seed2  (2026-12-07 19:50:18)
+c0760 p31_gravel010_v3_seed2         acg_gravel010  2048  chain bpp  4.692  PSNR by level: 30.79  33.96  32.26  37.02  45.52  48.02    198s
+=== run 226 of 300: p31_bricks047_v3c_seed2  (2026-12-07 19:53:38)
+c0761 p31_bricks047_v3c_seed2        acg_bricks047  2048  chain bpp  4.672  PSNR by level: 32.85  36.28  37.08  41.98  47.67  49.55    193s
+=== run 227 of 300: p31_bricks047_v3sc_seed2  (2026-12-07 19:56:53)
+c0762 p31_bricks047_v3sc_seed2       acg_bricks047  2048  chain bpp  4.660  PSNR by level: 32.73  36.16  36.93  41.88  47.53  49.24    171s
+=== run 228 of 300: p31_bricks047_v3_seed2  (2026-12-07 19:59:46)
+c0763 p31_bricks047_v3_seed2         acg_bricks047  2048  chain bpp  4.692  PSNR by level: 32.85  36.30  37.35  42.21  48.26  50.13    198s
+=== run 229 of 300: p31_rocks024l_v3c_seed2  (2026-12-07 20:03:06)
+c0764 p31_rocks024l_v3c_seed2        acg_rocks024l  2048  chain bpp  4.672  PSNR by level: 32.96  35.91  34.20  39.44  45.78  47.43    194s
+=== run 230 of 300: p31_rocks024l_v3sc_seed2  (2026-12-07 20:06:23)
+c0765 p31_rocks024l_v3sc_seed2       acg_rocks024l  2048  chain bpp  4.660  PSNR by level: 32.70  35.67  34.23  39.45  45.80  47.32    171s
+=== run 231 of 300: p31_rocks024l_v3_seed2  (2026-12-07 20:09:16)
+c0766 p31_rocks024l_v3_seed2         acg_rocks024l  2048  chain bpp  4.692  PSNR by level: 32.96  35.92  34.64  39.46  46.22  47.87    199s
+=== run 232 of 300: p31_snow006_v3c_seed2  (2026-12-07 20:12:36)
+c0767 p31_snow006_v3c_seed2          acg_snow006    2048  chain bpp  4.672  PSNR by level: 37.18  40.67  43.72  48.71  54.58  56.30    194s
+=== run 233 of 300: p31_snow006_v3sc_seed2  (2026-12-07 20:15:53)
+c0768 p31_snow006_v3sc_seed2         acg_snow006    2048  chain bpp  4.660  PSNR by level: 37.13  40.50  43.74  48.49  54.39  56.17    170s
+=== run 234 of 300: p31_snow006_v3_seed2  (2026-12-07 20:18:44)
+c0769 p31_snow006_v3_seed2           acg_snow006    2048  chain bpp  4.692  PSNR by level: 37.18  40.65  43.88  48.51  54.93  56.76    198s
+=== run 235 of 300: p31_woodfloor066a_v3c_seed2  (2026-12-07 20:22:04)
+c0770 p31_woodfloor066a_v3c_seed2    acg_woodfloor066a 2048  chain bpp  4.672  PSNR by level: 42.75  45.85  48.07  51.68  57.02  59.24    192s
+=== run 236 of 300: p31_woodfloor066a_v3sc_seed2  (2026-12-07 20:25:19)
+c0771 p31_woodfloor066a_v3sc_seed2   acg_woodfloor066a 2048  chain bpp  4.660  PSNR by level: 42.62  45.67  47.94  51.69  57.77  60.33    170s
+=== run 237 of 300: p31_woodfloor066a_v3_seed2  (2026-12-07 20:28:10)
+c0772 p31_woodfloor066a_v3_seed2     acg_woodfloor066a 2048  chain bpp  4.692  PSNR by level: 42.75  45.84  48.32  52.05  57.17  59.29    196s
+=== run 238 of 300: p31_grass005_v3c_seed2  (2026-12-07 20:31:28)
+c0773 p31_grass005_v3c_seed2         acg_grass005   2048  chain bpp  4.672  PSNR by level: 26.07  29.82  30.40  35.77  45.29  47.82    192s
+=== run 239 of 300: p31_grass005_v3sc_seed2  (2026-12-07 20:34:42)
+c0774 p31_grass005_v3sc_seed2        acg_grass005   2048  chain bpp  4.660  PSNR by level: 25.93  29.58  30.49  35.66  45.32  47.68    173s
+=== run 240 of 300: p31_grass005_v3_seed2  (2026-12-07 20:37:37)
+c0775 p31_grass005_v3_seed2          acg_grass005   2048  chain bpp  4.692  PSNR by level: 26.07  29.83  30.70  35.88  45.57  48.66    200s
+=== run 241 of 300: p31_ground015_v3c_seed2  (2026-12-07 20:40:59)
+c0776 p31_ground015_v3c_seed2        acg_ground015  2048  chain bpp  4.672  PSNR by level: 32.88  34.51  34.48  39.15  45.51  48.27    195s
+=== run 242 of 300: p31_ground015_v3sc_seed2  (2026-12-07 20:44:15)
+c0777 p31_ground015_v3sc_seed2       acg_ground015  2048  chain bpp  4.660  PSNR by level: 32.68  34.52  34.67  39.13  45.49  47.87    172s
+=== run 243 of 300: p31_ground015_v3_seed2  (2026-12-07 20:47:10)
+c0778 p31_ground015_v3_seed2         acg_ground015  2048  chain bpp  4.692  PSNR by level: 32.87  34.53  34.92  39.26  46.31  48.86    199s
+=== run 244 of 300: p31_concrete010_v3c_seed2  (2026-12-07 20:50:30)
+c0779 p31_concrete010_v3c_seed2      acg_concrete010 2048  chain bpp  4.672  PSNR by level: 42.08  45.17  45.64  49.58  55.42  57.65    187s
+=== run 245 of 300: p31_concrete010_v3sc_seed2  (2026-12-07 20:53:39)
+c0780 p31_concrete010_v3sc_seed2     acg_concrete010 2048  chain bpp  4.660  PSNR by level: 41.74  44.78  45.65  49.52  55.50  57.69    170s
+=== run 246 of 300: p31_concrete010_v3_seed2  (2026-12-07 20:56:31)
+c0781 p31_concrete010_v3_seed2       acg_concrete010 2048  chain bpp  4.692  PSNR by level: 42.08  45.17  45.88  49.81  55.77  58.54    200s
+=== run 247 of 300: p31_snow011_v3c_seed2  (2026-12-07 20:59:53)
+c0782 p31_snow011_v3c_seed2          acg_snow011    2048  chain bpp  4.672  PSNR by level: 34.88  37.89  36.76  41.64  48.03  49.91    195s
+=== run 248 of 300: p31_snow011_v3sc_seed2  (2026-12-07 21:03:10)
+c0783 p31_snow011_v3sc_seed2         acg_snow011    2048  chain bpp  4.660  PSNR by level: 34.77  37.62  36.68  41.66  48.76  50.55    172s
+=== run 249 of 300: p31_snow011_v3_seed2  (2026-12-07 21:06:04)
+c0784 p31_snow011_v3_seed2           acg_snow011    2048  chain bpp  4.692  PSNR by level: 34.88  37.89  36.99  41.74  48.79  50.88    200s
+=== run 250 of 300: p31_tiles092_v3c_seed2  (2026-12-07 21:09:26)
+c0785 p31_tiles092_v3c_seed2         acg_tiles092   2048  chain bpp  4.672  PSNR by level: 30.55  34.11  34.10  39.10  46.59  48.33    195s
+=== run 251 of 300: p31_tiles092_v3sc_seed2  (2026-12-07 21:12:43)
+c0786 p31_tiles092_v3sc_seed2        acg_tiles092   2048  chain bpp  4.660  PSNR by level: 30.41  33.92  34.21  39.01  46.86  48.50    171s
+=== run 252 of 300: p31_tiles092_v3_seed2  (2026-12-07 21:15:36)
+c0787 p31_tiles092_v3_seed2          acg_tiles092   2048  chain bpp  4.692  PSNR by level: 30.55  34.12  34.55  39.53  47.04  48.79    192s
+=== run 253 of 300: p31_pavingstones108_v3c_seed2  (2026-12-07 21:18:50)
+c0788 p31_pavingstones108_v3c_seed2  acg_pavingstones108 2048  chain bpp  4.672  PSNR by level: 31.93  35.49  36.34  41.10  48.18  50.94    192s
+=== run 254 of 300: p31_pavingstones108_v3sc_seed2  (2026-12-07 21:22:04)
+c0789 p31_pavingstones108_v3sc_seed2 acg_pavingstones108 2048  chain bpp  4.660  PSNR by level: 31.81  35.30  36.43  41.35  48.81  51.22    172s
+=== run 255 of 300: p31_pavingstones108_v3_seed2  (2026-12-07 21:24:58)
+c0790 p31_pavingstones108_v3_seed2   acg_pavingstones108 2048  chain bpp  4.692  PSNR by level: 31.93  35.49  36.65  41.51  48.87  51.60    200s
+=== run 256 of 300: p31_planks028_v3c_seed2  (2026-12-07 21:28:19)
+c0791 p31_planks028_v3c_seed2        acg_planks028  2048  chain bpp  4.672  PSNR by level: 40.96  43.22  45.01  48.55  53.57  55.74    195s
+=== run 257 of 300: p31_planks028_v3sc_seed2  (2026-12-07 21:31:36)
+c0792 p31_planks028_v3sc_seed2       acg_planks028  2048  chain bpp  4.660  PSNR by level: 40.75  42.87  45.10  48.63  53.92  56.21    172s
+=== run 258 of 300: p31_planks028_v3_seed2  (2026-12-07 21:34:30)
+c0793 p31_planks028_v3_seed2         acg_planks028  2048  chain bpp  4.692  PSNR by level: 40.96  43.21  45.57  49.07  54.12  56.50    194s
+=== run 259 of 300: p31_metalplates013_v3c_seed2  (2026-12-07 21:37:46)
+c0794 p31_metalplates013_v3c_seed2   acg_metalplates013 2048  chain bpp  4.672  PSNR by level: 40.98  43.96  42.95  47.47  51.49  53.11    187s
+=== run 260 of 300: p31_metalplates013_v3sc_seed2  (2026-12-07 21:40:55)
+c0795 p31_metalplates013_v3sc_seed2  acg_metalplates013 2048  chain bpp  4.660  PSNR by level: 40.83  43.70  42.99  47.80  51.38  53.01    167s
+=== run 261 of 300: p31_metalplates013_v3_seed2  (2026-12-07 21:43:44)
+c0796 p31_metalplates013_v3_seed2    acg_metalplates013 2048  chain bpp  4.692  PSNR by level: 40.98  43.99  43.22  47.79  51.65  53.26    192s
+=== run 262 of 300: p31_paintedmetal013_v3c_seed2  (2026-12-07 21:46:58)
+c0797 p31_paintedmetal013_v3c_seed2  acg_paintedmetal013 2048  chain bpp  4.672  PSNR by level: 30.81  35.02  35.85  40.38  47.68  49.38    187s
+=== run 263 of 300: p31_paintedmetal013_v3sc_seed2  (2026-12-07 21:50:07)
+c0798 p31_paintedmetal013_v3sc_seed2 acg_paintedmetal013 2048  chain bpp  4.660  PSNR by level: 30.66  34.86  35.80  40.61  48.01  49.63    167s
+=== run 264 of 300: p31_paintedmetal013_v3_seed2  (2026-12-07 21:52:56)
+c0799 p31_paintedmetal013_v3_seed2   acg_paintedmetal013 2048  chain bpp  4.692  PSNR by level: 30.80  35.06  36.13  40.66  48.35  50.27    192s
+=== run 265 of 300: p31_pavingstones080_v3c_seed2  (2026-12-07 21:56:10)
+c0800 p31_pavingstones080_v3c_seed2  acg_pavingstones080 2048  chain bpp  4.672  PSNR by level: 36.00  39.28  39.21  44.00  49.97  51.51    187s
+=== run 266 of 300: p31_pavingstones080_v3sc_seed2  (2026-12-07 21:59:19)
+c0801 p31_pavingstones080_v3sc_seed2 acg_pavingstones080 2048  chain bpp  4.660  PSNR by level: 35.83  39.05  39.28  43.86  50.00  51.65    167s
+=== run 267 of 300: p31_pavingstones080_v3_seed2  (2026-12-07 22:02:08)
+c0802 p31_pavingstones080_v3_seed2   acg_pavingstones080 2048  chain bpp  4.692  PSNR by level: 35.99  39.27  39.56  44.23  50.24  52.29    192s
+=== run 268 of 300: p31_gravel008_v3c_seed2  (2026-12-07 22:05:23)
+c0803 p31_gravel008_v3c_seed2        acg_gravel008  2048  chain bpp  4.672  PSNR by level: 30.48  33.06  29.74  34.16  41.66  44.59    187s
+=== run 269 of 300: p31_gravel008_v3sc_seed2  (2026-12-07 22:08:32)
+c0804 p31_gravel008_v3sc_seed2       acg_gravel008  2048  chain bpp  4.660  PSNR by level: 30.30  32.87  29.67  34.42  41.34  44.16    168s
+=== run 270 of 300: p31_gravel008_v3_seed2  (2026-12-07 22:11:21)
+c0805 p31_gravel008_v3_seed2         acg_gravel008  2048  chain bpp  4.692  PSNR by level: 30.48  33.02  30.13  34.49  41.90  44.79    192s
+=== run 271 of 300: p31_ground095a_v3c_seed2  (2026-12-07 22:14:36)
+c0806 p31_ground095a_v3c_seed2       acg_ground095a 2048  chain bpp  4.672  PSNR by level: 44.45  47.31  48.51  52.06  54.36  56.04    187s
+=== run 272 of 300: p31_ground095a_v3sc_seed2  (2026-12-07 22:17:45)
+c0807 p31_ground095a_v3sc_seed2      acg_ground095a 2048  chain bpp  4.660  PSNR by level: 44.40  47.42  48.51  52.27  54.71  56.33    168s
+=== run 273 of 300: p31_ground095a_v3_seed2  (2026-12-07 22:20:34)
+c0808 p31_ground095a_v3_seed2        acg_ground095a 2048  chain bpp  4.692  PSNR by level: 44.45  47.30  48.87  52.42  54.76  56.78    192s
+=== run 274 of 300: p31_paintedwood006c_v3c_seed2  (2026-12-07 22:23:48)
+c0809 p31_paintedwood006c_v3c_seed2  acg_paintedwood006c 2048  chain bpp  4.672  PSNR by level: 38.68  41.97  42.92  47.05  53.28  55.59    187s
+=== run 275 of 300: p31_paintedwood006c_v3sc_seed2  (2026-12-07 22:26:58)
+c0810 p31_paintedwood006c_v3sc_seed2 acg_paintedwood006c 2048  chain bpp  4.660  PSNR by level: 38.56  41.71  43.01  47.46  53.88  56.03    167s
+=== run 276 of 300: p31_paintedwood006c_v3_seed2  (2026-12-07 22:29:47)
+c0811 p31_paintedwood006c_v3_seed2   acg_paintedwood006c 2048  chain bpp  4.692  PSNR by level: 38.68  41.97  43.26  47.82  54.25  55.95    192s
+=== run 277 of 300: p31_carpet011_v3c_seed2  (2026-12-07 22:33:01)
+c0812 p31_carpet011_v3c_seed2        acg_carpet011  2048  chain bpp  4.672  PSNR by level: 28.34  30.61  28.74  34.22  45.88  48.10    187s
+=== run 278 of 300: p31_carpet011_v3sc_seed2  (2026-12-07 22:36:10)
+c0813 p31_carpet011_v3sc_seed2       acg_carpet011  2048  chain bpp  4.660  PSNR by level: 28.07  30.37  28.71  34.11  46.97  48.91    167s
+=== run 279 of 300: p31_carpet011_v3_seed2  (2026-12-07 22:38:59)
+c0814 p31_carpet011_v3_seed2         acg_carpet011  2048  chain bpp  4.692  PSNR by level: 28.35  30.58  28.93  34.42  46.72  48.59    192s
+=== run 280 of 300: p31_woodfloor007_v3c_seed2  (2026-12-07 22:42:14)
+c0815 p31_woodfloor007_v3c_seed2     acg_woodfloor007 2048  chain bpp  4.672  PSNR by level: 43.56  45.82  48.24  52.43  55.91  58.86    187s
+=== run 281 of 300: p31_woodfloor007_v3sc_seed2  (2026-12-07 22:45:23)
+c0816 p31_woodfloor007_v3sc_seed2    acg_woodfloor007 2048  chain bpp  4.660  PSNR by level: 43.41  45.76  48.17  52.55  56.31  59.41    167s
+=== run 282 of 300: p31_woodfloor007_v3_seed2  (2026-12-07 22:48:12)
+c0817 p31_woodfloor007_v3_seed2      acg_woodfloor007 2048  chain bpp  4.692  PSNR by level: 43.56  45.82  48.27  52.48  56.89  60.49    192s
+=== run 283 of 300: p31_wicker011b_v3c_seed2  (2026-12-07 22:51:26)
+c0818 p31_wicker011b_v3c_seed2       acg_wicker011b 2048  chain bpp  4.672  PSNR by level: 39.25  40.44  42.64  45.25  48.65  50.57    187s
+=== run 284 of 300: p31_wicker011b_v3sc_seed2  (2026-12-07 22:54:35)
+c0819 p31_wicker011b_v3sc_seed2      acg_wicker011b 2048  chain bpp  4.660  PSNR by level: 38.67  39.91  42.53  45.22  49.12  51.02    167s
+=== run 285 of 300: p31_wicker011b_v3_seed2  (2026-12-07 22:57:24)
+c0820 p31_wicker011b_v3_seed2        acg_wicker011b 2048  chain bpp  4.692  PSNR by level: 39.24  40.41  43.38  46.16  49.72  51.76    192s
+=== run 286 of 300: p31_tactilepaving004_v3c_seed2  (2026-12-07 23:00:38)
+c0821 p31_tactilepaving004_v3c_seed2 acg_tactilepaving004 2048  chain bpp  4.672  PSNR by level: 43.53  45.26  47.24  50.19  52.51  53.93    187s
+=== run 287 of 300: p31_tactilepaving004_v3sc_seed2  (2026-12-07 23:03:47)
+c0822 p31_tactilepaving004_v3sc_seed2 acg_tactilepaving004 2048  chain bpp  4.660  PSNR by level: 42.98  44.61  47.41  50.38  52.59  54.25    167s
+=== run 288 of 300: p31_tactilepaving004_v3_seed2  (2026-12-07 23:06:36)
+c0823 p31_tactilepaving004_v3_seed2  acg_tactilepaving004 2048  chain bpp  4.692  PSNR by level: 43.59  45.36  47.78  50.74  53.34  55.04    193s
+=== run 289 of 300: p31_ground030_v3c_seed2  (2026-12-07 23:09:51)
+c0824 p31_ground030_v3c_seed2        acg_ground030  2048  chain bpp  4.672  PSNR by level: 32.18  35.60  36.60  42.06  49.48  51.21    188s
+=== run 290 of 300: p31_ground030_v3sc_seed2  (2026-12-07 23:13:01)
+c0825 p31_ground030_v3sc_seed2       acg_ground030  2048  chain bpp  4.660  PSNR by level: 32.07  35.50  36.75  41.90  49.08  51.23    168s
+=== run 291 of 300: p31_ground030_v3_seed2  (2026-12-07 23:15:50)
+c0826 p31_ground030_v3_seed2         acg_ground030  2048  chain bpp  4.692  PSNR by level: 32.18  35.60  37.12  42.03  50.02  51.88    193s
+=== run 292 of 300: p31_bricks082c_v3c_seed2  (2026-12-07 23:19:05)
+c0827 p31_bricks082c_v3c_seed2       acg_bricks082c 2048  chain bpp  4.672  PSNR by level: 36.22  39.93  40.26  45.72  49.83  51.58    187s
+=== run 293 of 300: p31_bricks082c_v3sc_seed2  (2026-12-07 23:22:14)
+c0828 p31_bricks082c_v3sc_seed2      acg_bricks082c 2048  chain bpp  4.660  PSNR by level: 36.07  39.71  40.32  45.43  49.71  51.79    167s
+=== run 294 of 300: p31_bricks082c_v3_seed2  (2026-12-07 23:25:03)
+c0829 p31_bricks082c_v3_seed2        acg_bricks082c 2048  chain bpp  4.692  PSNR by level: 36.22  39.93  40.62  45.67  50.22  52.45    192s
+=== run 295 of 300: p31_tiles105_v3c_seed2  (2026-12-07 23:28:17)
+c0830 p31_tiles105_v3c_seed2         acg_tiles105   2048  chain bpp  4.672  PSNR by level: 49.68  52.16  55.77  58.52  61.15  62.44    187s
+=== run 296 of 300: p31_tiles105_v3sc_seed2  (2026-12-07 23:31:26)
+c0831 p31_tiles105_v3sc_seed2        acg_tiles105   2048  chain bpp  4.660  PSNR by level: 48.85  50.97  55.59  58.14  60.86  61.66    167s
+=== run 297 of 300: p31_tiles105_v3_seed2  (2026-12-07 23:34:15)
+c0832 p31_tiles105_v3_seed2          acg_tiles105   2048  chain bpp  4.692  PSNR by level: 49.69  52.20  56.70  59.14  62.26  63.56    192s
+=== run 298 of 300: p31_concrete011_v3c_seed2  (2026-12-07 23:37:29)
+c0833 p31_concrete011_v3c_seed2      acg_concrete011 2048  chain bpp  4.672  PSNR by level: 35.89  37.45  34.74  38.55  41.98  44.55    187s
+=== run 299 of 300: p31_concrete011_v3sc_seed2  (2026-12-07 23:40:38)
+c0834 p31_concrete011_v3sc_seed2     acg_concrete011 2048  chain bpp  4.660  PSNR by level: 35.65  37.15  34.76  38.66  42.14  44.45    167s
+=== run 300 of 300: p31_concrete011_v3_seed2  (2026-12-07 23:43:27)
+c0835 p31_concrete011_v3_seed2       acg_concrete011 2048  chain bpp  4.692  PSNR by level: 35.90  37.48  34.95  39.03  42.65  45.27    192s
+=== end (2026-12-07 23:46:42). Failed steps: none
