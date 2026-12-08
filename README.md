@@ -40,6 +40,8 @@ Against ASTC, codec A needs about half the memory for the same quality, and that
 
 The memory ratio uses the cheapest real ASTC mix that reaches codec A's quality, and that mix is then a little above it (0.03 to 1.05 dB on the eight). On a straight line between ASTC mixes, at exactly the same quality, the ratio on the eight is 1.13x to 2.63x, median 2.17x.
 
+Plain ASTC is not the only alternative for the size of a download. Basis Universal stores ASTC blocks with entropy coding and unpacks them to standard ASTC on the device. On the 30 materials of the second clean test, with the best mix of layouts, block sizes and quality settings for each material, Basis needs 1.17 to 4.07 times the size of a v3 file for the same level-0 PSNR, 2.20 times at the median, and more on all 30. At this quality it makes an ASTC download 15% smaller at the median. The measure is PSNR, and the lossy step of Basis is made for a perceptual one ([`results/figures/basis_table.md`](results/figures/basis_table.md), `experiments/p32_basis.py`).
+
 The five layouts, with the numbers for each: [`results/figures/astc_layouts_table.md`](results/figures/astc_layouts_table.md). With the one layout that an earlier version of this table used, the numbers on the eight are 2.30x and +4.74 dB.
 
 Full table of the eight with run ids: [`results/figures/headline_table.md`](results/figures/headline_table.md). The long comparison, row by row, with the limits of each number: [`docs/astc-vs-ours.md`](docs/astc-vs-ours.md).
