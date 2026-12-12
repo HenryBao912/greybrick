@@ -28,6 +28,7 @@ public class CodecFile
     public int farFrom;         // v2: mip levels from this one up use the far decoder (0: one decoder)
     public int weightsFar;      // v2: index in `weights` of the far decoder's first weight
     public int layer1Start;     // v2: the bit of the stream where layer 1 of the grids starts
+    public int layer0FineFrom;  // v3c: grids of layer 0 from this one on have twice the resolution (0: none, a v2 file)
 
     public double Bpp { get { return (latentBytes + weightBytes) * 8.0 / ((double)size * size); } }
     // GPU memory of the latents and the weights as uploaded: 4 bytes per uint of `packed` and per weight.
@@ -35,10 +36,18 @@ public class CodecFile
 
     // The two parts of header.json this loader needs. Other fields are ignored.
     [Serializable] class Header { public Config cfg; public int size; public string weight_mode; public bool mip_chain; public bool layered; }
-    [Serializable] class Config { public int ch; public int bits; public int low_bits; public int[] hidden; public Layer[] layers; public int far_from; public bool center; public bool out_norm; }
+    [Serializable] class Config { public int ch; public int bits; public int low_bits; public int[] hidden; public int[] hidden_far; public Layer[] layers; public int far_from; public bool center; public bool out_norm; }
     // One layer of grids of a v2 file: grid j is size >> (2j + shift) on a side; ch latents per cell; bits per latent
     // in the first grid and low_bits in the smaller grids; blend: the decoder reads a bilinear blend of the 4 cells.
-    [Serializable] public class Layer { public int shift; public int ch; public int bits; public int low_bits; public bool blend; }
+    // fine_from (v3 files; 0 when the header does not have it): the grids from this one on have twice the side, so
+    // a cell of them covers half as many texels. fine_bits: their bits per latent, if not low_bits.
+    [Serializable] public class Layer { public int shift; public int ch; public int bits; public int low_bits; public bool blend; public int fine_from; public int fine_bits; }
+
+    // Cells per side of grid j of a layer.
+    public static int Side(int size, Layer layer, int j)
+    {
+        return Math.Max(1, size >> (2 * j + layer.shift - (layer.fine_from > 0 && j >= layer.fine_from ? 1 : 0)));
+    }
 
     public static CodecFile Load(string folder)
     {
@@ -143,6 +152,11 @@ public class CodecFile
         f.farFrom = header.cfg.far_from;
         if (f.layers == null || f.layers.Length < 1) throw new InvalidDataException("a layered file without layers");
         if (header.cfg.center || header.cfg.out_norm) throw new InvalidDataException("the options center and out_norm are not supported");
+        // A far decoder of another size than the near one (v3, v3s, v3sc) is not in the shader.
+        int[] far = header.cfg.hidden_far;
+        if (far != null && far.Length > 0 && !System.Linq.Enumerable.SequenceEqual(far, f.hidden))
+            throw new InvalidDataException("a far decoder of another size than the near decoder is not supported");
+        f.layer0FineFrom = f.layers[0].fine_from;
         f.channels = f.layers[0].ch;
         f.bits = f.layers[0].bits;
         f.lowBits = f.layers[0].low_bits;
@@ -160,10 +174,11 @@ public class CodecFile
             Layer layer = f.layers[l];
             if (l == 1) f.layer1Start = (int)streamBits;
             int low = layer.low_bits > 0 ? layer.low_bits : layer.bits;
+            if (layer.fine_bits > 0 && layer.fine_bits != low) throw new InvalidDataException("finer grids with their own bit depth are not supported");
             long cells = 0;
             for (int j = 0; j < grids; j++)
             {
-                int side = Math.Max(1, f.size >> (2 * j + layer.shift));
+                int side = Side(f.size, layer, j);
                 if (l == 0) { f.gridSize[j] = side; f.gridOffset[j] = (int)cells; }
                 streamBits += (long)side * side * layer.ch * (j == 0 ? layer.bits : low);
                 cells += (long)side * side;
@@ -186,11 +201,11 @@ public class CodecFile
         if (expected != near.Length) throw new InvalidDataException("weights.bin has an unexpected size");
         if (f.farFrom > 0)
         {
-            float[] far = ReadHalves(Path.Combine(folder, "weights_far.bin"), out farBytes);
-            if (far.Length != near.Length) throw new InvalidDataException("weights_far.bin has an unexpected size");
-            f.weights = new float[near.Length + far.Length];
+            float[] farWeights = ReadHalves(Path.Combine(folder, "weights_far.bin"), out farBytes);
+            if (farWeights.Length != near.Length) throw new InvalidDataException("weights_far.bin has an unexpected size");
+            f.weights = new float[near.Length + farWeights.Length];
             near.CopyTo(f.weights, 0);
-            far.CopyTo(f.weights, near.Length);
+            farWeights.CopyTo(f.weights, near.Length);
             f.weightsFar = near.Length;
         }
         else f.weights = near;
@@ -198,11 +213,16 @@ public class CodecFile
         return f;
     }
 
-    // True if this v2 file has the shape that CodecDecodeV2.hlsl has written into it (the frozen v2 recipe).
+    // "v3c" for a file with the finer grids, "v2" for a layered file without them, "first" for the first recipe.
+    public string Recipe { get { return !layered ? "first" : layer0FineFrom > 0 ? "v3c" : "v2"; } }
+
+    // True if this layered file has the shape that CodecDecodeV2.hlsl has written into it: the frozen v2 recipe, or
+    // v3c, which is v2 with finer grids in layer 0 from grid 2 on (mip levels 4 and smaller).
     public bool IsFrozenV2()
     {
         return layered && size == 2048 && levels == 12 && inputs == 52 && farFrom == 2
             && hidden.Length == 3 && hidden[0] == 64 && hidden[1] == 48 && hidden[2] == 32 && layers.Length == 2
+            && (layers[0].fine_from == 0 || layers[0].fine_from == 2) && layers[1].fine_from == 0
             && layers[0].shift == 1 && layers[0].ch == 6 && layers[0].bits == 2 && layers[0].low_bits == 4 && !layers[0].blend
             && layers[1].shift == 2 && layers[1].ch == 4 && layers[1].bits == 4 && layers[1].low_bits == 8 && layers[1].blend;
     }

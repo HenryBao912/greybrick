@@ -54,6 +54,23 @@ public static class CacheCheck
         Check("Codec A, texel cache, ASTC", "texel_cache_astc_check_v2", "mode 7 (texel cache with ASTC 4x4 tiles) with the v2 file", false);
     }
 
+    // The two checks with the v3c file of the wall (scripts/unity_export.py v3c).
+    //   Unity -batchmode -projectPath unity -executeMethod CacheCheck.RunV3c -quit
+    //   Unity -batchmode -projectPath unity -executeMethod CacheCheck.RunCompressedV3c -quit
+    [MenuItem("Demo/Cache Check, v3c")]
+    public static void RunV3c()
+    {
+        Demo.Codec = "hutong_wall_v3c";
+        Check("Codec A, texel cache", "texel_cache_check_v3c", "mode 6 (texel cache) with the v3c file", true);
+    }
+
+    [MenuItem("Demo/Cache Check, ASTC cache, v3c")]
+    public static void RunCompressedV3c()
+    {
+        Demo.Codec = "hutong_wall_v3c";
+        Check("Codec A, texel cache, ASTC", "texel_cache_astc_check_v3c", "mode 7 (texel cache with ASTC 4x4 tiles) with the v3c file", false);
+    }
+
     static void Check(string modeName, string recordName, string what, bool exact)
     {
         EditorSceneManager.OpenScene(SceneBuilder.ScenePath);

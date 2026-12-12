@@ -24,6 +24,11 @@ The run is logged in results/unity_runs.jsonl.
 The second recipe, v2, of the hutong wall: its file into unity/Assets/StreamingAssets/hutong_wall_v2/ and the PyTorch
 decode into unity/Reference/v2/, for the check Assets/Editor/V2Check.cs.
 
+    .venv/bin/python scripts/unity_export.py v3c [FOLDER]    default: out/p34_hutong2k_v3c (experiments/p34_v3c_shader.py)
+
+The same for v3c (v2 with finer grids for mip levels 4 and smaller; the same file format and the same shader):
+into unity/Assets/StreamingAssets/hutong_wall_v3c/ and unity/Reference/v3c/, for the check V2Check.RunV3c.
+
 The second scene (Assets/Scenes/Materials.unity) shows up to eight materials at once. This mode writes what it loads
 into unity/Assets/StreamingAssets/materials/<material>/ (about 60 MB, not in git): the codec A file of each of the
 eight headline materials (out/p12_6_chain_<key>_d2, seed 0) and its ASTC baseline of the same quality, astc_same_quality/
@@ -142,14 +147,16 @@ def main(folder):
             name, a["blocks"], a["bytes"], a["bytes"] * 8 / model.size ** 2, a["recorded_chain_bpp"], a["recorded_psnr_levels"][0]))
 
 
-def export_v2(folder):
+def export_v2(folder, recipe="v2"):
     """A v2 file (ntc/mip_layers_container.py) of the hutong wall for the Unity project, and what its check compares with.
+    recipe "v3c": a v3c file, into hutong_wall_v3c/ and unity/Reference/v3c/. Its finer grids have the bit depth of the
+    other smaller grids, so the stream of bits is built in the same way.
 
     Into unity/Assets/StreamingAssets/hutong_wall_v2/: header.json, latents.bin, weights.bin, weights_far.bin, byte for byte.
     Into unity/Reference/v2/: export_check.json and the PyTorch decode of every level (decode_level{k}.u8, not in git).
     The original mip chain is the one of hutong_wall/original (the main export writes it)."""
     from ntc import mip_layers_container
-    dest, ref = STREAMING + "_v2", os.path.join(REFERENCE, "v2")
+    dest, ref = STREAMING + "_" + recipe, os.path.join(REFERENCE, recipe)
     os.makedirs(dest, exist_ok=True)
     os.makedirs(ref, exist_ok=True)
     files = ["header.json", "latents.bin", "weights.bin", "weights_far.bin"]
@@ -158,6 +165,11 @@ def export_v2(folder):
     sizes = {name: os.path.getsize(os.path.join(dest, name)) for name in files}
     model = mip_layers_container.load(folder)
     assert "hutong_wall" in model.cfg["material"], "the Unity scene shows the hutong wall"
+    fine = [layer.get("fine_from") for layer in model.layers]
+    assert (fine[0] is not None) == (recipe == "v3c") and not any(fine[1:]), "%s is not a %s file" % (folder, recipe)
+    assert all((layer.get("fine_bits") or layer.get("low_bits") or layer["bits"]) == (layer.get("low_bits") or layer["bits"])
+               for layer in model.layers), "the Unity shader reads the finer grids with low_bits"
+    assert model.cfg.get("hidden_far") in (None, model.cfg["hidden"]), "the Unity shader has one decoder size"
     # What Unity must hold after loading, computed from the model and not from the file's bytes: the stream of bits
     # (for each layer the first grid, then the smaller grids; a cell is its latents, highest bit first), cut into
     # uints with the first bit highest, and one more uint of zeros at the end.
@@ -186,11 +198,11 @@ def export_v2(folder):
              "source_run_psnr_levels": [m["psnr_all"] for m in source["mips"]]}
     with open(os.path.join(ref, "export_check.json"), "w") as f:
         json.dump(check, f, indent=1)
-    run_id = log_unity_run({"name": "export_v2", "source_folder": folder, "file_bytes": sizes, "check": check,
+    run_id = log_unity_run({"name": "export_" + recipe, "source_folder": folder, "file_bytes": sizes, "check": check,
                             "reference_decode": "PyTorch CPU, LayeredMipCodec.decode_level(k) for every level"})
     print(run_id, "copied to", dest)
-    print("  codec A v2: %d bytes = %.4f bpp; level 0 PSNR %.4f dB (%s: %.4f)" % (
-        counted, check["bpp"], psnr_levels[0], source["run_id"], source["psnr_all"]))
+    print("  codec A %s: %d bytes = %.4f bpp; level 0 PSNR %.4f dB (%s: %.4f)" % (
+        recipe, counted, check["bpp"], psnr_levels[0], source["run_id"], source["psnr_all"]))
 
 
 # The eight materials of the headline table, in its order: key of the trained file, name of the material.
@@ -273,6 +285,9 @@ if __name__ == "__main__":
         sys.exit(0)
     if len(sys.argv) > 1 and sys.argv[1] == "v2":
         export_v2(sys.argv[2] if len(sys.argv) > 2 else "out/p22_hutong2k_v2")
+        sys.exit(0)
+    if len(sys.argv) > 1 and sys.argv[1] == "v3c":
+        export_v2(sys.argv[2] if len(sys.argv) > 2 else "out/p34_hutong2k_v3c", recipe="v3c")
         sys.exit(0)
     if len(sys.argv) > 1 and sys.argv[1] in ("materials", "materials_v2"):
         export_materials(sys.argv[2] if len(sys.argv) > 2 else ".", v2=sys.argv[1] == "materials_v2")

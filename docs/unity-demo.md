@@ -592,6 +592,48 @@ So on the phone the two recipes cost the same within what two pairs can show, an
 - One seed per material. The Unity timing has no GPU clock control, and the Mac was in use.
 - The v2 decoder in Unity is not tuned for speed.
 
+## The recipe v3c in Unity
+
+v3c is v2 with finer grids for mip levels 4 and smaller: from the third pair of levels on, the grids of the first layer have twice the side. Its decoder is v2's at every level (64,48,32). So the wall scene reads a v3c file with the v2 decoder and one new value. The file here is the hutong wall, seed 0, trained on the Mac with the frozen loop (r2378): 4.672 bpp for the chain, 34.92 dB at level 0, and 49.62 dB at level 4 where the v2 file has 40.21.
+
+### What is new in the code
+
+- `CodecFile.cs` reads `fine_from` of a layer and gives the grid sides from it. It accepts a file as v3c when the first layer has `fine_from: 2` and the rest is v2. It refuses a file whose second decoder has another size than the first, so it does not read v3, v3s or v3sc.
+- `CodecDecodeV2.hlsl` has one new uniform, `Layer0FineFrom` (0 = v2). A cell of a finer grid can cover half a texel, so the decoder now counts positions in half texels, with integers. For a v2 file it computes the same cells as before.
+- The wall scene takes the file with `-codec hutong_wall_v3c`. `scripts/unity_export.py v3c` writes it and the PyTorch decode for the check (u0094).
+
+### Checks
+
+1. **Loader (u0096).** The stream of latent bits (604,025 `uint`s), the 16,688 weights and the 2,449,472 counted bytes equal what Python computed from the trained model.
+2. **Decoder against PyTorch (u0096).** All 12 levels, every value: 696 of 44,739,240 values differ, each by 1 of 255; levels 6 to 11 are identical. Levels 0 to 5 against the original: 34.9208, 37.9814, 36.9603, 41.5403, 49.6164 and 51.018 dB in Unity, the same as in PyTorch (u0094, u0097).
+3. **Texel cache (u0098, u0099).** Complete views against decode at load: largest difference 1 of 255 (RGBA8 cache), no pixel on a coarser level. The moving-camera rows give the same tiles decoded and the same shares on a coarser level as v2 (u0075, u0076). The ASTC cache is 51.95 dB from decode at load in the wall view (v2: 51.91).
+4. **Decode in every pixel (u0100).** The per-pixel mode against decode at load, three views at 1920x1080: largest difference 1 of 255.
+5. **v2 after the change (u0095).** Loader and decoder give the same counts and scores as u0078, value for value (821 values differ from PyTorch).
+
+### Timing on the Mac (built player, 1920x1080)
+
+The wall scene, two runs per recipe in one session, in the order v2, v3c, v3c, v2 (u0101 to u0104), ms per frame:
+
+| | v2 | v3c |
+|---|---|---|
+| Decode at load, all 12 levels | 58 to 76 | 60 to 72 |
+| Per pixel, level 0 | 157, 149 | 155, 152 |
+| Per pixel, between two mip levels | 311, 292 | 313, 293 |
+| Texel cache, still | 0.236, 0.343 | 0.350, 0.214 |
+| Texel cache, moving | 0.293, 0.362 | 0.341, 0.327 |
+| ASTC texel cache, moving | 0.301, 0.361 | 0.358, 0.306 |
+
+In the heavy rows (decode in every pixel) v3c and v2 are within 2% in each pair of runs that followed each other. The rows under 1 ms show no difference that these runs can carry: the second run of v3c is below the second run of v2, and the first is above the first. The Mac was in use for a part of the session, and the rows that do not use the codec moved too (ASTC of the same size, still: 0.116 and 0.188 ms in the two v2 runs).
+
+In the Metal benchmark v3c costs what v2 costs (`experiments/p34_v3c_shader.py`, r2459 to r2538): the least frame time of the two is within 0.1% in all four scenes.
+
+### Not done, v3c
+
+- The many-material scene has no v3c set (the six other development materials have no v3c file on this Mac). Not on the phone.
+- The timing above is two runs per recipe on a Mac that was in use for a part of the session.
+- v3, v3s and v3sc need a second decoder size in the shader.
+- The check of the ASTC cache logs `Graphics.CopyTexture called with negative destination coordinate` six times in the editor. This is a defect of mode 7 that was known before v3c: a tile can get a slot and lose it in the same step. The check passes with it.
+
 ## What I found on the way
 
 - **Unity refuses integer textures for sampling here** (`R16_UInt`, `R32_UInt`; u0020). The latents go in a `uint` buffer (结构化缓冲区). That is also the simpler choice: codec A never needs hardware filtering of the latents, because the decoder reads the four neighbours itself.
@@ -704,6 +746,17 @@ for n in 1 2 4 8; do for c in 628 1256 2512; do
   last=""; [ $n = 8 ] && [ $c = 2512 ] && last="-memfinish"
   $A -memory cache -astc-cache -n $n -capacity $c -memrows /tmp/memrows_astc.jsonl $last -runlog "$L"
 done; done
+```
+
+The v3c file of the wall. The export needs the trained file `out/p34_hutong2k_v3c` (`KEY=hutong2k ARMS=v3c .venv/bin/python experiments/p34_v3c_shader.py train`).
+
+```
+.venv/bin/python scripts/unity_export.py v3c
+$U -batchmode -projectPath unity -executeMethod V2Check.RunV3c -quit
+$U -batchmode -projectPath unity -executeMethod QualityCheck.RunV3c -quit
+$U -batchmode -projectPath unity -executeMethod CacheCheck.RunV3c -quit
+$U -batchmode -projectPath unity -executeMethod CacheCheck.RunCompressedV3c -quit
+$U -batchmode -projectPath unity -executeMethod Shots.CheckV3c -quit
 ```
 
 `AstcEncodeCheck.Run` empties `unity/Build/astc_check/` first, so run `Level0` after it. `AstcEncodeCheck.Mixed` prints the cost of 8 tiles of one material against 8 tiles of 8 materials to the Unity log and logs nothing.

@@ -8,17 +8,31 @@ using UnityEngine;
 // Also a check of the per-pixel mode: its picture must equal the picture of the decoded textures
 // (same texels, same filtering), up to rounding. Logged in results/unity_runs.jsonl.
 //   Unity -batchmode -projectPath unity -executeMethod Shots.Run -quit
+// CheckV3c is only the check, with the v3c file of the wall (scripts/unity_export.py v3c). It writes no picture.
+//   Unity -batchmode -projectPath unity -executeMethod Shots.CheckV3c -quit
 public static class Shots
 {
     [MenuItem("Demo/Save Pictures")]
     public static void Run()
+    {
+        Render(true, "per_pixel_picture_check");
+    }
+
+    [MenuItem("Demo/Per-pixel Check, v3c")]
+    public static void CheckV3c()
+    {
+        Demo.Codec = "hutong_wall_v3c";
+        Render(false, "per_pixel_picture_check_v3c");
+    }
+
+    static void Render(bool save, string recordName)
     {
         EditorSceneManager.OpenScene(SceneBuilder.ScenePath);
         var demo = Object.FindFirstObjectByType<Demo>();
         demo.Load();
         Camera camera = Camera.main;
         string folder = Path.GetFullPath(Path.Combine(Application.dataPath, "../../results/figures/unity"));
-        Directory.CreateDirectory(folder);
+        if (save) Directory.CreateDirectory(folder);
 
         var target = new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         var picture = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
@@ -42,7 +56,7 @@ public static class Shots
                 RenderTexture.active = target;
                 picture.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
                 RenderTexture.active = null;
-                File.WriteAllBytes(Path.Combine(folder, names[p] + "_" + (s + 1) + ".png"), picture.EncodeToPNG());
+                if (save) File.WriteAllBytes(Path.Combine(folder, names[p] + "_" + (s + 1) + ".png"), picture.EncodeToPNG());
 
                 byte[] pixels = picture.GetRawTextureData();
                 if (demo.sets[s].name == "Codec A") decodedAtLoad = (byte[])pixels.Clone();
@@ -59,8 +73,8 @@ public static class Shots
                 }
             }
         }
-        string id = RunLog.Append("per_pixel_picture_check",
-            "\"what\": \"1920x1080 picture of the per-pixel mode against the picture of codec A decoded at load, 8-bit RGB values\", "
+        string id = RunLog.Append(recordName,
+            "\"codec_file\": \"" + Demo.Codec + "\", \"what\": \"1920x1080 picture of the per-pixel mode against the picture of codec A decoded at load, 8-bit RGB values\", "
             + "\"views\": [" + string.Join(", ", checks) + "]");
         Debug.Log("Shots logged the per-pixel check as " + id);
         camera.targetTexture = null;
@@ -70,6 +84,6 @@ public static class Shots
             if (set.weights != null) set.weights.Release();
             if (set.cache != null) set.cache.Release();
         }
-        Debug.Log("Shots saved to " + folder);
+        if (save) Debug.Log("Shots saved to " + folder);
     }
 }

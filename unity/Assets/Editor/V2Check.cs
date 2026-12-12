@@ -15,6 +15,9 @@ using UnityEngine;
 //      of each includes the compile of its shader variant.
 // Run from the menu (Demo > V2 Check) or in batch mode:
 //   Unity -batchmode -projectPath unity -executeMethod V2Check.Run -quit
+// RunV3c does the same three steps with the v3c file of the wall (scripts/unity_export.py v3c; the reference is
+// unity/Reference/v3c). v3c is v2 with finer grids for mip levels 4 and smaller, read by the same shader.
+//   Unity -batchmode -projectPath unity -executeMethod V2Check.RunV3c -quit
 public static class V2Check
 {
     const int ScoredLevels = 6;
@@ -32,14 +35,26 @@ public static class V2Check
     [MenuItem("Demo/V2 Check")]
     public static void Run()
     {
-        string folder = Path.Combine(Application.streamingAssetsPath, "hutong_wall_v2");
+        Check("v2");
+    }
+
+    [MenuItem("Demo/V3c Check")]
+    public static void RunV3c()
+    {
+        Check("v3c");
+    }
+
+    static void Check(string recipe)
+    {
+        string folder = Path.Combine(Application.streamingAssetsPath, "hutong_wall_" + recipe);
         string firstFolder = Path.Combine(Application.streamingAssetsPath, "hutong_wall");
-        string reference = Path.Combine(Application.dataPath, "../Reference/v2");
+        string reference = Path.Combine(Application.dataPath, "../Reference/" + recipe);
         var decodeShader = AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/Shaders/CodecDecode.compute");
         var copy = new Material(Shader.Find("Hidden/CopyLevel"));
 
         // 1. The loader.
         CodecFile file = CodecFile.Load(folder);
+        if (file.Recipe != recipe) throw new Exception(folder + " is a " + file.Recipe + " file, not " + recipe);
         var want = JsonUtility.FromJson<Expected>(File.ReadAllText(Path.Combine(reference, "export_check.json")));
         bool wordsMatch = file.packed.Length == want.words && Hash(file.packed) == want.words_sha256;
         bool weightsMatch = file.weights.Length == want.weights && Hash(file.weights) == want.weights_sha256;
@@ -59,7 +74,7 @@ public static class V2Check
         }
 
         // 2. The decoder.
-        var set = new MaterialSet { name = "Codec A v2", color = decoded[0], normal = decoded[1], mask = decoded[2] };
+        var set = new MaterialSet { name = "Codec A " + recipe, color = decoded[0], normal = decoded[1], mask = decoded[2] };
         var psnr = new List<string>();
         var againstPyTorch = new List<string>();
         long differ = 0, values = 0;
@@ -80,22 +95,23 @@ public static class V2Check
         foreach (RenderTexture t in decoded) t.Release();
         bool ok = wordsMatch && weightsMatch && bytesMatch && largest <= 1;   // more than one 8-bit step is not rounding
 
-        string id = RunLog.Append("v2_check",
+        string id = RunLog.Append(recipe + "_check",
             "\"device\": \"" + SystemInfo.graphicsDeviceName + "\""
             + ", \"words\": " + file.packed.Length + ", \"words_match\": " + (wordsMatch ? "true" : "false")
             + ", \"weights\": " + file.weights.Length + ", \"weights_match\": " + (weightsMatch ? "true" : "false")
             + ", \"counted_bytes\": " + counted + ", \"bytes_match\": " + (bytesMatch ? "true" : "false")
             + ", \"bpp\": " + RunLog.Num(file.Bpp, "F6") + ", \"gpu_bytes\": " + file.GpuBytes
             + ", \"inputs\": " + file.inputs + ", \"layer1_start_bit\": " + file.layer1Start + ", \"weights_far\": " + file.weightsFar
+            + ", \"layer0_fine_from\": " + file.layer0FineFrom
             + ", \"psnr_levels\": [" + string.Join(", ", psnr) + "]"
             + ", \"values\": " + values + ", \"differ_from_pytorch\": " + differ + ", \"max_abs\": " + largest
             + ", \"against_pytorch\": [" + string.Join(", ", againstPyTorch) + "]"
             + ", \"decode_ms_in_editor_first_recipe\": [" + RunLog.Num(firstMs[0], "F1") + ", " + RunLog.Num(firstMs[1], "F1") + "]"
             + ", \"decode_ms_in_editor_v2\": [" + RunLog.Num(v2Ms[0], "F1") + ", " + RunLog.Num(v2Ms[1], "F1") + "]"
             + ", \"first_recipe_gpu_bytes\": " + firstFile.GpuBytes);
-        Debug.Log("V2Check " + id + ": words " + wordsMatch + ", weights " + weightsMatch + ", bytes " + bytesMatch
+        Debug.Log("V2Check " + recipe + " " + id + ": words " + wordsMatch + ", weights " + weightsMatch + ", bytes " + bytesMatch
             + ", " + differ + " of " + values + " values differ from PyTorch, largest " + largest
             + "; decode at load " + RunLog.Num(v2Ms[1], "F1") + " ms (first recipe " + RunLog.Num(firstMs[1], "F1") + " ms)");
-        if (!ok) throw new Exception("V2Check failed, see " + id);
+        if (!ok) throw new Exception("V2Check " + recipe + " failed, see " + id);
     }
 }

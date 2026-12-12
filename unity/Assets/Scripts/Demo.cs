@@ -45,7 +45,8 @@ public class Demo : MonoBehaviour
     public void Load()
     {
         folder = Path.Combine(Application.streamingAssetsPath, "hutong_wall");
-        // The codec A file of the wall. "hutong_wall" is the first recipe; "hutong_wall_v2" the second (v2).
+        // The codec A file of the wall. "hutong_wall" is the first recipe; "hutong_wall_v2" the second (v2);
+        // "hutong_wall_v3c" is v3c (v2 with finer grids for the small mip levels).
         // A built player takes it from the command line (-codec hutong_wall_v2), a check from the field Codec.
         string given = RunLog.Argument("-codec");
         if (given != null) Codec = given;

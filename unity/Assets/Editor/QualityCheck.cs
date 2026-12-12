@@ -30,6 +30,14 @@ public static class QualityCheck
         Check("hutong_wall_v2", "../Reference/v2", "quality_check_v2");
     }
 
+    // And with the v3c file of the wall (scripts/unity_export.py v3c). Its scores go to hutong_wall_v3c/quality.json.
+    //   Unity -batchmode -projectPath unity -executeMethod QualityCheck.RunV3c -quit
+    [MenuItem("Demo/Quality Check, v3c")]
+    public static void RunV3c()
+    {
+        Check("hutong_wall_v3c", "../Reference/v3c", "quality_check_v3c");
+    }
+
     static void Check(string codec, string referenceFolder, string recordName)
     {
         string folder = Path.Combine(Application.streamingAssetsPath, "hutong_wall");

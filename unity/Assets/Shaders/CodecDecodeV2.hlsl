@@ -6,6 +6,8 @@
 //   4. a small MLP, 52 -> 64 -> 48 -> 32 -> 8. Mip levels 0 and 1 use one set of weights ("near"),
 //      levels 2 and smaller use a second set of the same shape ("far").
 // The multiply count per texel is the same as the first recipe's (7,424 without the one-hot inputs).
+// It also reads a v3c file: v2 with finer grids in layer 0 for mip levels 4 and smaller ("fine_from": 2 in the
+// header). The network is the same, so only the grid sizes and the cell size change (Layer0FineFrom).
 
 // Network shape. CodecDecoder.cs refuses a file that does not match.
 #define CODEC_IN 52      // 4 cells x 6 latents + 4 blended latents + 12 position values + 12 mip levels
@@ -25,6 +27,7 @@ StructuredBuffer<float> Weights;
 int TextureSize;   // level-0 texels per side (2048)
 int Layer1Start;   // the bit of Cells where layer 1 of the grids starts
 int WeightsFar;    // index in Weights of the far decoder's first weight
+int Layer0FineFrom;   // v3c: grids of layer 0 from this one on have twice the resolution (0: none, a v2 file)
 
 // n bits (1 to 32) that start at bit `offset` of the stream, as a number.
 uint ReadBits(int offset, int n)
@@ -36,38 +39,42 @@ uint ReadBits(int offset, int n)
 }
 
 // A layer's grid j serves mip levels 2j and 2j+1. Its side is TextureSize / 2^(2j + shift), at least 1.
-int LayerSide(int shift, int j)
+// fine: grids from this one on have twice that side (0: none).
+int LayerSide(int shift, int j, int fine)
 {
-    return max(1, TextureSize >> (2 * j + shift));
+    return max(1, TextureSize >> (2 * j + shift - ((fine > 0 && j >= fine) ? 1 : 0)));
 }
 
 // The 4 cells of one layer around texel t of mip level `level`, packed, in the order top-left, top-right,
 // bottom-left, bottom-right. shift, ch, bits, low: the layer (cell size, latents per cell, bits per latent in the
 // first grid and in the smaller grids). start: the bit of Cells where the layer starts.
+// fine: grids from this one on have twice the resolution (0: none).
 // latentBits: bits per latent in this grid. frac: where the texel centre lies between the 4 cells (for a blend).
-void ReadLayer(int2 t, int level, int shift, int ch, int bits, int low, int start,
+void ReadLayer(int2 t, int level, int shift, int ch, int bits, int low, int start, int fine,
                out uint code[4], out int latentBits, out float2 frac)
 {
     int j = level / 2;
-    // A cell covers c x c texels of this level: 2^shift on the even level of the pair, half of that on the odd one.
-    int c = (level % 2) == 1 ? (1 << (shift - 1)) : (1 << shift);
-    int side = LayerSide(shift, j);
+    // A cell covers c x c texels of this level: 2^shift on the even level of the pair, half of that on the odd one,
+    // and half again in a finer grid. That can be half a texel, so the code holds q = 2c, which is an integer.
+    int q = (level % 2) == 1 ? (1 << shift) : (1 << (shift + 1));
+    if (fine > 0 && j >= fine) q >>= 1;
+    int side = LayerSide(shift, j, fine);
     // Top-left of the 4 cells around the texel centre: floor((t + 0.5) / c - 0.5), in integers.
-    int nx = 2 * t.x + 1 - c, ny = 2 * t.y + 1 - c;        // never below 1 - c, so the floor is -1 when negative
-    int x0 = nx < 0 ? -1 : nx / (2 * c);
-    int y0 = ny < 0 ? -1 : ny / (2 * c);
+    int nx = 4 * t.x + 2 - q, ny = 4 * t.y + 2 - q;        // never below 2 - q, so the floor is -1 when negative
+    int x0 = nx < 0 ? -1 : nx / (2 * q);
+    int y0 = ny < 0 ? -1 : ny / (2 * q);
     int xa = clamp(x0, 0, side - 1), xb = clamp(x0 + 1, 0, side - 1);
     int ya = clamp(y0, 0, side - 1), yb = clamp(y0 + 1, 0, side - 1);
-    frac = float2(nx - x0 * 2 * c, ny - y0 * 2 * c) / float(2 * c);
+    frac = float2(nx - x0 * 2 * q, ny - y0 * 2 * q) / float(2 * q);
 
     // Where grid j starts in the stream: the first grid at `bits` per latent, then the smaller grids at `low`.
     int first = start;
     latentBits = bits;
     if (j > 0)
     {
-        int side0 = LayerSide(shift, 0);
+        int side0 = LayerSide(shift, 0, fine);
         int before = 0;                                     // cells of the smaller grids before grid j
-        [loop] for (int i = 1; i < j; i++) before += LayerSide(shift, i) * LayerSide(shift, i);
+        [loop] for (int i = 1; i < j; i++) before += LayerSide(shift, i, fine) * LayerSide(shift, i, fine);
         first = start + side0 * side0 * ch * bits + before * ch * low;
         latentBits = low;
     }
@@ -107,13 +114,13 @@ void DecodeTexel(int2 t, int level, out float result[CODEC_OUT])
     int c, n;
 
     // 1. Layer 0: 6 latents per cell, 2 bits (4 in the smaller grids). The 4 cells go in side by side.
-    ReadLayer(t, level, 1, 6, 2, 4, 0, code, latentBits, frac);
+    ReadLayer(t, level, 1, 6, 2, 4, 0, Layer0FineFrom, code, latentBits, frac);
     [loop] for (c = 0; c < 4; c++)
         [loop] for (n = 0; n < 6; n++) x[6 * c + n] = Latent(code[c], n, 6, latentBits);
 
     // 2. Layer 1: 4 latents per cell, 4 bits (8 in the smaller grids), half the resolution of layer 0.
     // The 4 cells are blended, as a bilinear texture read would do.
-    ReadLayer(t, level, 2, 4, 4, 8, Layer1Start, code, latentBits, frac);
+    ReadLayer(t, level, 2, 4, 4, 8, Layer1Start, 0, code, latentBits, frac);
     [loop] for (n = 0; n < 4; n++)
     {
         float top = Latent(code[0], n, 4, latentBits) * (1.0 - frac.x) + Latent(code[1], n, 4, latentBits) * frac.x;

@@ -49,7 +49,7 @@ public static class CodecDecoder
         return targets;
     }
 
-    // The shaders have the network shape written into them: CodecDecode.hlsl the first recipe, CodecDecodeV2.hlsl v2.
+    // The shaders have the network shape written into them: CodecDecode.hlsl the first recipe, CodecDecodeV2.hlsl v2 and v3c.
     public static void CheckShape(CodecFile file)
     {
         bool first = !file.layered && file.inputs == 56 && file.levels == 12 && file.channels == 8
@@ -67,6 +67,7 @@ public static class CodecDecoder
         shader.SetInt("LowBits", file.lowBits);
         shader.SetInt("Layer1Start", file.layer1Start);
         shader.SetInt("WeightsFar", file.weightsFar);
+        shader.SetInt("Layer0FineFrom", file.layer0FineFrom);
         if (file.layered) shader.EnableKeyword("CODEC_V2"); else shader.DisableKeyword("CODEC_V2");
     }
 
@@ -78,6 +79,7 @@ public static class CodecDecoder
         material.SetInt("LowBits", file.lowBits);
         material.SetInt("Layer1Start", file.layer1Start);
         material.SetInt("WeightsFar", file.weightsFar);
+        material.SetInt("Layer0FineFrom", file.layer0FineFrom);
         if (file.layered) material.EnableKeyword("CODEC_V2"); else material.DisableKeyword("CODEC_V2");
     }
 
