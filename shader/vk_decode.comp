@@ -1,0 +1,118 @@
+// P35: the decoder of codec A (v2, v3c, v3sc, v3, v3s) as a Vulkan compute shader. A port of shader/v2_bench.swift.
+// One invocation decodes one texel of one mip level and writes its 8 channels to two RGBA8 textures.
+// It is compiled one time per mip level: experiments/p35_vulkan_decode.py gives every constant of the file and of the
+// level with -D, so nothing about the file is read at run time but the latents and the weights.
+//
+// Constants (all integers):
+//   HALF          1: the decoder runs in 16-bit floats (the precision of the stored weights), 0: in 32-bit floats
+//   LVL           the mip level; SIZE: its side in texels
+//   IN            inputs of the decoder; LAT: how many of them are latents; NL: layers of grids (1 or 2)
+//   DA, DB, DC    hidden layers of the decoder of this level (DC = 0: two hidden layers); WBASE: where its weights
+//                 start in the weight buffer, in scalars (the near decoder is first, then the far one)
+//   Ln_CH, Ln_B   channels and bits per channel of layer n's grid for this level; Ln_BLEND; Ln_AT: its first input
+//   Ln_Q          twice the side of a grid cell in texels of this level (a cell can be half a texel: P27, fine grids)
+//   Ln_GW         side of the grid; Ln_FIRST: 1 = the grid is in `first` (16-bit codes), 0 = in `rest` (32-bit codes)
+//   Ln_OFF        where the grid starts in that buffer, in codes
+//
+// What one decode does (the same steps as LayeredMipCodec.features and decode_feats in ntc/mip_layers.py):
+//   for each layer of grids: the 4 latent vectors around the texel, side by side (concat) or as one bilinear blend
+//   12 positional values (triangle waves), the one-hot level
+//   the MLP, HardGELU, 8 outputs rounded to 8 bits
+#version 460
+#extension GL_EXT_shader_16bit_storage : require
+#if HALF
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+#define REAL float16_t
+#define RVEC4 f16vec4
+#else
+#define REAL float
+#define RVEC4 vec4
+#endif
+
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(std430, set = 0, binding = 0) readonly buffer Weights { RVEC4 w4[]; };      // rows of 4 weights; a bias is 4-aligned too
+layout(std430, set = 0, binding = 1) readonly buffer First { uint16_t first[]; };   // the grids of mip levels 0 and 1
+layout(std430, set = 0, binding = 2) readonly buffer Rest { uint rest[]; };         // the smaller grids
+layout(rgba8, set = 0, binding = 3) uniform writeonly image2D outA;                 // channels 0 to 3 of this level
+layout(rgba8, set = 0, binding = 4) uniform writeonly image2D outB;                 // channels 4 to 7
+
+float xs[IN];
+
+float tri(float t) { return 2.0 * abs(2.0 * (t - floor(t)) - 1.0) - 1.0; }
+RVEC4 hard_gelu4(RVEC4 x) { return x * clamp(x / REAL(3.0) + REAL(0.5), REAL(0.0), REAL(1.0)); }
+int floor_div(int a, int b) { return a >= 0 ? a / b : -((-a + b - 1) / b); }
+
+// One layer of grids for texel t. Writes its inputs to xs[AT...]: 4 x CH values (concat) or CH values (blend).
+#define LAYER(NAME, CH, B, BLEND, AT, Q, GW, FIRST, OFF) \
+void NAME(ivec2 t) { \
+    int nx = 4 * t.x + 2 - (Q), ny = 4 * t.y + 2 - (Q); \
+    int x0 = floor_div(nx, 2 * (Q)), y0 = floor_div(ny, 2 * (Q));       /* floor((t + 0.5) / c - 0.5), c = Q / 2 */ \
+    int xa = clamp(x0, 0, (GW) - 1), xb = clamp(x0 + 1, 0, (GW) - 1); \
+    int ya = clamp(y0, 0, (GW) - 1), yb = clamp(y0 + 1, 0, (GW) - 1); \
+    ivec2 corner[4] = ivec2[4](ivec2(xa, ya), ivec2(xb, ya), ivec2(xa, yb), ivec2(xb, yb)); \
+    float v[4][CH]; \
+    float scale = 1.0 / float((1 << (B)) - 1); \
+    for (int i = 0; i < 4; i++) { \
+        int idx = (OFF) + corner[i].y * (GW) + corner[i].x; \
+        uint code = ((FIRST) != 0) ? uint(first[idx]) : rest[idx]; \
+        for (int ch = 0; ch < (CH); ch++) v[i][ch] = float((code >> uint(ch * (B))) & uint((1 << (B)) - 1)) * scale; \
+    } \
+    if ((BLEND) != 0) { \
+        float fx = float(nx - x0 * 2 * (Q)) / float(2 * (Q)), fy = float(ny - y0 * 2 * (Q)) / float(2 * (Q)); \
+        for (int ch = 0; ch < (CH); ch++) \
+            xs[(AT) + ch] = (v[0][ch] * (1.0 - fx) + v[1][ch] * fx) * (1.0 - fy) + (v[2][ch] * (1.0 - fx) + v[3][ch] * fx) * fy; \
+    } else { \
+        for (int i = 0; i < 4; i++) \
+            for (int ch = 0; ch < (CH); ch++) xs[(AT) + i * (CH) + ch] = v[i][ch]; \
+    } \
+}
+
+LAYER(layer0, L0_CH, L0_B, L0_BLEND, L0_AT, L0_Q, L0_GW, L0_FIRST, L0_OFF)
+#if NL > 1
+LAYER(layer1, L1_CH, L1_B, L1_BLEND, L1_AT, L1_Q, L1_GW, L1_FIRST, L1_OFF)
+#endif
+
+// One Linear layer: weights (NO x NI, row-major) then bias (NO), from scalar offset BASE of this decoder. ACT: HardGELU.
+#define DENSE(NI, NO, ACT, BASE, X, Y) \
+    for (int j4 = 0; j4 < (NO) / 4; j4++) { \
+        RVEC4 s = w4[(WBASE + (BASE) + (NO) * (NI)) / 4 + j4]; \
+        for (int n = 0; n < 4; n++) { \
+            REAL d = REAL(0.0); \
+            int row = (WBASE + (BASE)) / 4 + (4 * j4 + n) * ((NI) / 4); \
+            for (int i = 0; i < (NI) / 4; i++) d += dot(w4[row + i], X[i]); \
+            s[n] += d; \
+        } \
+        Y[j4] = ((ACT) != 0) ? hard_gelu4(s) : s; \
+    }
+
+void main() {
+    ivec2 t = ivec2(gl_GlobalInvocationID.xy);
+    if (t.x >= SIZE || t.y >= SIZE) return;
+    for (int i = 0; i < IN; i++) xs[i] = 0.0;
+    layer0(t);
+#if NL > 1
+    layer1(t);
+#endif
+    float period = 8.0;
+    for (int s = 0; s < 3; s++) {                             // positional encoding inside the level
+        float tx = float(t.x) / period, ty = float(t.y) / period;
+        xs[LAT + 4 * s] = tri(tx); xs[LAT + 4 * s + 1] = tri(tx + 0.25);
+        xs[LAT + 4 * s + 2] = tri(ty); xs[LAT + 4 * s + 3] = tri(ty + 0.25);
+        period *= 0.5;
+    }
+    xs[LAT + 12 + LVL] = 1.0;                                 // one-hot level, as in the Metal shader
+    RVEC4 x[IN / 4];
+    for (int i = 0; i < IN / 4; i++) x[i] = RVEC4(xs[4 * i], xs[4 * i + 1], xs[4 * i + 2], xs[4 * i + 3]);
+    RVEC4 h1[DA / 4], h2[DB / 4], o[2];
+    DENSE(IN, DA, 1, 0, x, h1)
+    DENSE(DA, DB, 1, DA * IN + DA, h1, h2)
+#if DC > 0
+    RVEC4 h3[DC / 4];
+    DENSE(DB, DC, 1, DA * IN + DA + DB * DA + DB, h2, h3)
+    DENSE(DC, 8, 0, DA * IN + DA + DB * DA + DB + DC * DB + DC, h3, o)
+#else
+    DENSE(DB, 8, 0, DA * IN + DA + DB * DA + DB, h2, o)
+#endif
+    imageStore(outA, t, floor(clamp(vec4(o[0]), 0.0, 1.0) * 255.0 + 0.5) / 255.0);     // an 8-bit texel
+    imageStore(outB, t, floor(clamp(vec4(o[1]), 0.0, 1.0) * 255.0 + 0.5) / 255.0);
+}
