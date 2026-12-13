@@ -1,0 +1,187 @@
+> /root/RTXNTC/bin/linux-x64/ntc-cli --loadManifest out/p35_rtxntc/inputs/manifest.json --compress --bitsPerPixel 3.75 --trainingSteps 100000 --randomSeed 1 --gdeflate none --decompress --saveCompressed out/p35_rtxntc/rock035_b3.75_seed1.ntc
+Using NVIDIA GeForce RTX 4090 with CUDA API. Compute capability 8.9
+Selected latent shape for 3.750 bpp: --gridSizeScale 4 --numFeatures 12
+Loaded image 'ao_00.png': 2048x2048 pixels, 1 channels.
+Loaded image 'roughness_00.png': 2048x2048 pixels, 1 channels.
+Loaded image 'color_00.png': 2048x2048 pixels, 3 channels.
+Loaded image 'normal_00.png': 2048x2048 pixels, 3 channels.
+Loaded image 'ao_07.png': 16x16 pixels.
+Loaded image 'roughness_06.png': 32x32 pixels.
+Loaded image 'roughness_05.png': 64x64 pixels.
+Loaded image 'normal_06.png': 32x32 pixels.
+Loaded image 'normal_10.png': 2x2 pixels.
+Loaded image 'ao_05.png': 64x64 pixels.
+Loaded image 'roughness_11.png': 1x1 pixels.
+Loaded image 'color_11.png': 1x1 pixels.
+Loaded image 'ao_11.png': 1x1 pixels.
+Loaded image 'roughness_07.png': 16x16 pixels.
+Loaded image 'ao_06.png': 32x32 pixels.
+Loaded image 'roughness_10.png': 2x2 pixels.
+Loaded image 'color_10.png': 2x2 pixels.
+Loaded image 'color_05.png': 64x64 pixels.
+Loaded image 'color_06.png': 32x32 pixels.
+Loaded image 'ao_09.png': 4x4 pixels.
+Loaded image 'normal_08.png': 8x8 pixels.
+Loaded image 'ao_10.png': 2x2 pixels.
+Loaded image 'color_08.png': 8x8 pixels.
+Loaded image 'normal_09.png': 4x4 pixels.
+Loaded image 'roughness_08.png': 8x8 pixels.
+Loaded image 'normal_05.png': 64x64 pixels.
+Loaded image 'color_07.png': 16x16 pixels.
+Loaded image 'normal_07.png': 16x16 pixels.
+Loaded image 'roughness_04.png': 128x128 pixels.
+Loaded image 'ao_04.png': 128x128 pixels.
+Loaded image 'color_09.png': 4x4 pixels.
+Loaded image 'color_04.png': 128x128 pixels.
+Loaded image 'normal_04.png': 128x128 pixels.
+Loaded image 'roughness_03.png': 256x256 pixels.
+Loaded image 'ao_03.png': 256x256 pixels.
+Loaded image 'color_03.png': 256x256 pixels.
+Loaded image 'normal_03.png': 256x256 pixels.
+Loaded image 'roughness_02.png': 512x512 pixels.
+Loaded image 'ao_02.png': 512x512 pixels.
+Loaded image 'roughness_09.png': 4x4 pixels.
+Loaded image 'ao_08.png': 8x8 pixels.
+Loaded image 'normal_11.png': 1x1 pixels.
+Loaded image 'roughness_01.png': 1024x1024 pixels.
+Loaded image 'color_02.png': 512x512 pixels.
+Loaded image 'normal_02.png': 512x512 pixels.
+Loaded image 'ao_01.png': 1024x1024 pixels.
+Loaded image 'color_01.png': 1024x1024 pixels.
+Loaded image 'normal_01.png': 1024x1024 pixels.
+Training: 1000 steps, 0.1033 ms/step, intermediate PSNR: 23.71 dB
+Training: 2000 steps, 0.0978 ms/step, intermediate PSNR: 24.32 dB
+Training: 3000 steps, 0.0981 ms/step, intermediate PSNR: 24.52 dB
+Training: 4000 steps, 0.0981 ms/step, intermediate PSNR: 24.82 dB
+Training: 5000 steps, 0.0983 ms/step, intermediate PSNR: 24.99 dB
+Training: 6000 steps, 0.0984 ms/step, intermediate PSNR: 25.22 dB
+Training: 7000 steps, 0.0985 ms/step, intermediate PSNR: 25.28 dB
+Training: 8000 steps, 0.0986 ms/step, intermediate PSNR: 25.23 dB
+Training: 9000 steps, 0.0988 ms/step, intermediate PSNR: 25.46 dB
+Training: 10000 steps, 0.0989 ms/step, intermediate PSNR: 25.57 dB
+Training: 11000 steps, 0.0990 ms/step, intermediate PSNR: 25.64 dB
+Training: 12000 steps, 0.0990 ms/step, intermediate PSNR: 25.91 dB
+Training: 13000 steps, 0.0991 ms/step, intermediate PSNR: 25.84 dB
+Training: 14000 steps, 0.0992 ms/step, intermediate PSNR: 26.04 dB
+Training: 15000 steps, 0.0994 ms/step, intermediate PSNR: 26.06 dB
+Training: 16000 steps, 0.0993 ms/step, intermediate PSNR: 26.19 dB
+Training: 17000 steps, 0.0995 ms/step, intermediate PSNR: 26.23 dB
+Training: 18000 steps, 0.0995 ms/step, intermediate PSNR: 26.22 dB
+Training: 19000 steps, 0.0996 ms/step, intermediate PSNR: 26.38 dB
+Training: 20000 steps, 0.0996 ms/step, intermediate PSNR: 26.24 dB
+Training: 21000 steps, 0.0996 ms/step, intermediate PSNR: 26.26 dB
+Training: 22000 steps, 0.0996 ms/step, intermediate PSNR: 26.36 dB
+Training: 23000 steps, 0.0997 ms/step, intermediate PSNR: 26.40 dB
+Training: 24000 steps, 0.0996 ms/step, intermediate PSNR: 26.45 dB
+Training: 25000 steps, 0.0997 ms/step, intermediate PSNR: 26.45 dB
+Training: 26000 steps, 0.0997 ms/step, intermediate PSNR: 26.49 dB
+Training: 27000 steps, 0.0998 ms/step, intermediate PSNR: 26.62 dB
+Training: 28000 steps, 0.0997 ms/step, intermediate PSNR: 26.47 dB
+Training: 29000 steps, 0.0997 ms/step, intermediate PSNR: 26.66 dB
+Training: 30000 steps, 0.0998 ms/step, intermediate PSNR: 26.68 dB
+Training: 31000 steps, 0.0999 ms/step, intermediate PSNR: 26.70 dB
+Training: 32000 steps, 0.0997 ms/step, intermediate PSNR: 26.69 dB
+Training: 33000 steps, 0.0998 ms/step, intermediate PSNR: 26.74 dB
+Training: 34000 steps, 0.0998 ms/step, intermediate PSNR: 26.75 dB
+Training: 35000 steps, 0.0998 ms/step, intermediate PSNR: 26.81 dB
+Training: 36000 steps, 0.0998 ms/step, intermediate PSNR: 26.88 dB
+Training: 37000 steps, 0.0999 ms/step, intermediate PSNR: 26.88 dB
+Training: 38000 steps, 0.1000 ms/step, intermediate PSNR: 26.91 dB
+Training: 39000 steps, 0.1000 ms/step, intermediate PSNR: 26.88 dB
+Training: 40000 steps, 0.0999 ms/step, intermediate PSNR: 26.97 dB
+Training: 41000 steps, 0.1000 ms/step, intermediate PSNR: 27.04 dB
+Training: 42000 steps, 0.0999 ms/step, intermediate PSNR: 27.01 dB
+Training: 43000 steps, 0.1000 ms/step, intermediate PSNR: 27.20 dB
+Training: 44000 steps, 0.0999 ms/step, intermediate PSNR: 27.17 dB
+Training: 45000 steps, 0.1000 ms/step, intermediate PSNR: 27.26 dB
+Training: 46000 steps, 0.0999 ms/step, intermediate PSNR: 27.27 dB
+Training: 47000 steps, 0.1000 ms/step, intermediate PSNR: 27.31 dB
+Training: 48000 steps, 0.0999 ms/step, intermediate PSNR: 27.36 dB
+Training: 49000 steps, 0.1000 ms/step, intermediate PSNR: 27.37 dB
+Training: 50000 steps, 0.0999 ms/step, intermediate PSNR: 27.44 dB
+Training: 51000 steps, 0.1001 ms/step, intermediate PSNR: 27.48 dB
+Training: 52000 steps, 0.1000 ms/step, intermediate PSNR: 27.51 dB
+Training: 53000 steps, 0.1000 ms/step, intermediate PSNR: 27.71 dB
+Training: 54000 steps, 0.1000 ms/step, intermediate PSNR: 27.61 dB
+Training: 55000 steps, 0.1001 ms/step, intermediate PSNR: 27.69 dB
+Training: 56000 steps, 0.1000 ms/step, intermediate PSNR: 27.80 dB
+Training: 57000 steps, 0.1003 ms/step, intermediate PSNR: 27.83 dB
+Training: 58000 steps, 0.1004 ms/step, intermediate PSNR: 27.89 dB
+Training: 59000 steps, 0.1004 ms/step, intermediate PSNR: 27.97 dB
+Training: 60000 steps, 0.1003 ms/step, intermediate PSNR: 27.96 dB
+Training: 61000 steps, 0.1004 ms/step, intermediate PSNR: 28.16 dB
+Training: 62000 steps, 0.1004 ms/step, intermediate PSNR: 28.15 dB
+Training: 63000 steps, 0.1005 ms/step, intermediate PSNR: 28.27 dB
+Training: 64000 steps, 0.1003 ms/step, intermediate PSNR: 28.25 dB
+Training: 65000 steps, 0.1005 ms/step, intermediate PSNR: 28.30 dB
+Training: 66000 steps, 0.1004 ms/step, intermediate PSNR: 28.32 dB
+Training: 67000 steps, 0.1005 ms/step, intermediate PSNR: 28.38 dB
+Training: 68000 steps, 0.1004 ms/step, intermediate PSNR: 28.53 dB
+Training: 69000 steps, 0.1005 ms/step, intermediate PSNR: 28.54 dB
+Training: 70000 steps, 0.1004 ms/step, intermediate PSNR: 28.64 dB
+Training: 71000 steps, 0.1005 ms/step, intermediate PSNR: 28.76 dB
+Training: 72000 steps, 0.1003 ms/step, intermediate PSNR: 28.73 dB
+Training: 73000 steps, 0.1005 ms/step, intermediate PSNR: 28.80 dB
+Training: 74000 steps, 0.1005 ms/step, intermediate PSNR: 28.90 dB
+Training: 75000 steps, 0.1005 ms/step, intermediate PSNR: 28.97 dB
+Training: 76000 steps, 0.1003 ms/step, intermediate PSNR: 29.05 dB
+Training: 77000 steps, 0.1005 ms/step, intermediate PSNR: 29.05 dB
+Training: 78000 steps, 0.1005 ms/step, intermediate PSNR: 29.10 dB
+Training: 79000 steps, 0.1005 ms/step, intermediate PSNR: 29.13 dB
+Training: 80000 steps, 0.1004 ms/step, intermediate PSNR: 29.11 dB
+Training: 81000 steps, 0.1005 ms/step, intermediate PSNR: 29.31 dB
+Training: 82000 steps, 0.1004 ms/step, intermediate PSNR: 29.40 dB
+Training: 83000 steps, 0.1006 ms/step, intermediate PSNR: 29.35 dB
+Training: 84000 steps, 0.1004 ms/step, intermediate PSNR: 29.51 dB
+Training: 85000 steps, 0.1005 ms/step, intermediate PSNR: 29.40 dB
+Training: 86000 steps, 0.1004 ms/step, intermediate PSNR: 29.54 dB
+Training: 87000 steps, 0.1005 ms/step, intermediate PSNR: 29.56 dB
+Training: 88000 steps, 0.1004 ms/step, intermediate PSNR: 29.71 dB
+Training: 89000 steps, 0.1006 ms/step, intermediate PSNR: 29.63 dB
+Training: 90000 steps, 0.1005 ms/step, intermediate PSNR: 29.67 dB
+Training: 91000 steps, 0.1005 ms/step, intermediate PSNR: 29.78 dB
+Training: 92000 steps, 0.1003 ms/step, intermediate PSNR: 29.69 dB
+Training: 93000 steps, 0.1005 ms/step, intermediate PSNR: 29.81 dB
+Training: 94000 steps, 0.1004 ms/step, intermediate PSNR: 29.75 dB
+Training: 95000 steps, 0.1005 ms/step, intermediate PSNR: 29.80 dB
+Training: 96000 steps, 0.0818 ms/step, intermediate PSNR: 29.76 dB
+Training: 97000 steps, 0.0875 ms/step, intermediate PSNR: 29.70 dB
+Training: 98000 steps, 0.0875 ms/step, intermediate PSNR: 29.79 dB
+Training: 99000 steps, 0.0863 ms/step, intermediate PSNR: 29.78 dB
+Training: 100000 steps, 0.0863 ms/step, intermediate PSNR: 29.86 dB
+CUDA decompression time: 2.069 ms
+Overall PSNR (INT8 weights): 29.78 dB
+MIP  0  PSNR: 29.10 dB
+MIP  1  PSNR: 33.15 dB
+MIP  2  PSNR: 31.36 dB
+MIP  3  PSNR: 36.68 dB
+MIP  4  PSNR: 38.10 dB
+MIP  5  PSNR: 37.64 dB
+MIP  6  PSNR: 39.24 dB
+MIP  7  PSNR: 33.80 dB
+MIP  8  PSNR: 38.36 dB
+MIP  9  PSNR: 43.57 dB
+MIP 10  PSNR: 44.37 dB
+MIP 11  PSNR: 46.53 dB
+CUDA decompression time: 1.849 ms
+Overall PSNR (FP8 weights): 29.66 dB
+Per-texture PSNR:
+  color     : 33.72 dB [ 34.24 33.68 33.31 ]
+  normal    : 26.45 dB [ 25.38 25.26 30.39 ]
+  roughness : 33.93 dB [ 33.93 ]
+  ao        : 37.41 dB [ 37.41 ]
+MIP  0  PSNR: 28.98 dB
+MIP  1  PSNR: 33.00 dB
+MIP  2  PSNR: 31.32 dB
+MIP  3  PSNR: 36.47 dB
+MIP  4  PSNR: 37.89 dB
+MIP  5  PSNR: 37.49 dB
+MIP  6  PSNR: 39.04 dB
+MIP  7  PSNR: 33.70 dB
+MIP  8  PSNR: 38.52 dB
+MIP  9  PSNR: 41.07 dB
+MIP 10  PSNR: 41.10 dB
+MIP 11  PSNR: 36.92 dB
+Saved 'out/p35_rtxntc/rock035_b3.75_seed1.ntc'
+File size: 2119976 bytes, 3.03 bits per pixel.
+
