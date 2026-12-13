@@ -17,7 +17,7 @@ Two things surprised me:
 - My own test set flattered me. On the eight materials I developed on, the codec looked level with RTXNTC. On 30 materials it had never seen, it lost.
 - Less data on disk is not less GPU memory. The files are half the size of ASTC, but in the Unity scene the texel cache takes the saving back with up to eight materials.
 
-The next goal was to beat RTXNTC. On the 30-material benchmark it is 0.8 dB ahead of this codec at the same memory, and the loss is on the easy materials. A second recipe, v2, came out of that work. In a clean test on 14 materials that no method had seen, v2 is above RTXNTC on 13 and level on one, by 1.3 dB at the median. On the 30 benchmark materials it is above on 25 of 30, by 1.1 dB at the median. On six surfaces of my own scene, which come from other sources, it is above ASTC on all six and above RTXNTC on five. v2 costs the same to decode on the laptop and the iPhone, and it runs in the Unity scenes. A third recipe, v3, fixes the one place where v2 was still behind: the small mip levels. In a second clean test, on 30 other new materials, v3 is above RTXNTC at level 0 on 25, by 1.2 dB at the median, and above at mip level 4 on all 30. Two cheaper arms of v3 then won a third clean test, on 30 more new materials: v3c has the decode cost of v2 at every level and is above RTXNTC on 28 of 30. The engine numbers below are the first recipe unless a line says v2 or v3.
+The next goal was to beat RTXNTC. On the 30-material benchmark it is 0.8 dB ahead of this codec at the same memory, and the loss is on the easy materials. A second recipe, v2, came out of that work. In a clean test on 14 materials that no method had seen, v2 is above RTXNTC on 13 and level on one, by 1.3 dB at the median. On the 30 benchmark materials it is above on 25 of 30, by 1.1 dB at the median. On six surfaces of my own scene, which come from other sources, it is above ASTC on all six and above RTXNTC on five. v2 costs the same to decode on the laptop and the iPhone, and it runs in the Unity scenes. A third recipe, v3, fixes the one place where v2 was still behind: the small mip levels. In a second clean test, on 30 other new materials, v3 is above RTXNTC at level 0 on 25, by 1.2 dB at the median, and above at mip level 4 on all 30. Two cheaper arms of v3 then won a third clean test, on 30 more new materials: v3c has the decode cost of v2 at every level and is above RTXNTC on 28 of 30. The engine numbers below are the first recipe unless a line says v2, v3 or v3c.
 
 The code, the tables and the figures call the main design "codec A". "Codec B" is a second design, kept as a negative result.
 
@@ -183,7 +183,7 @@ The limits:
 
 - RTXNTC is better on four of the 30 with v3: WoodFloor059 (-1.04 dB), WoodFloor021 (-0.72), Bamboo002B (-1.59) and Bamboo001A (-0.72). All four are easy materials with a regular pattern, as on the benchmark.
 - The larger decoder of the small levels makes those levels slower to decode (the table above). v3c, below, does not have it.
-- No engine reads a v3 file yet. The Metal benchmark and the phone app do. The Unity scenes are v2 and the first recipe.
+- Unity does not read v3 or v3s files, because their small levels need a second decoder size. It reads v3c files ([below](#the-same-result-with-the-decode-cost-of-v2-v3c-and-v3sc)). The Metal benchmark and the phone app read v3 and v3s.
 - RTXNTC had one seed and its default training. When I ran RTXNTC with the same seed on another GPU, level 0 moved by up to 0.4 dB and levels 4 and 5 by up to 1.5 dB (`results/rtxntc_int8_runs_pod.jsonl`). The level-4 margin of v3 is several times that.
 - At level 0 the seeds of v3 differ by 0.01 to 0.18 dB (median 0.06) on the 30.
 - The 30 are from ambientCG again: one source, one resolution, one set of four maps.
@@ -217,10 +217,23 @@ The price of the smaller decoder is small. At levels 0 and 1, v3c is equal to v3
 
 So v3c is the recipe I would use: the level-0 quality of v2 and v3, the mip level 4 of v3 within 0.6 dB, the decode cost of v2 at every level, and a file that is a little smaller than v3's. v3sc is the choice when decode time counts more than 0.2 dB.
 
+The decode cost of v3c and v3sc, measured in the same Metal decoder as v3 (`experiments/p34_v3c_shader.py`). M5 Pro, half precision, trained files of Rock035, the mean of two run orders. What I expected was written in the script before the first run: v3c within 3% of v2 in every scene, and v3sc equal to v3s at levels 0 and 1.
+
+| M5 Pro | v2 | v3c | v3sc | v3 | v3s |
+|---|---|---|---|---|---|
+| Every texel of level 0 at 2048x2048 | 11.27 ms | 11.27 ms | 6.81 ms | 11.28 ms | 6.80 ms |
+| 1080p, every pixel between levels 0 and 1 | 51.9 ms | 50.8 ms | 31.5 ms | 51.0 ms | 32.3 ms |
+| 1080p, every pixel between levels 1 and 2 | 53.1 ms | 51.1 ms | 46.1 ms | 86.0 ms | 73.0 ms |
+| 1080p, a ground plane, trilinear | 43.1 ms | 42.4 ms | 37.3 ms | 70.4 ms | 62.8 ms |
+
+v3c costs what v2 costs. It is within 3% of v2 in three scenes, and 3.8% below it in the fourth, where one v2 record was high. By the least frame time of each record, v3c is within 0.1% of v2 in all four scenes. (For v2 that least time is the same within 0.1% in this run, in the first run and in the v3 timing above.) v3sc costs what v3s costs at levels 0 and 1, and it is below v2 in every scene. I expected 41 to 42 ms for v3sc between levels 1 and 2. It is 46 ms. In every record, every texel is within 1 step of 255 of the PyTorch decode.
+
+The table is the second of two runs (records r2459 to r2538). In the first run (r2379 to r2458) other programs were open on the Mac, and its two run orders differ by up to 20%. It is kept. In it too, v3c is not slower than v2 by more than 3% in any scene.
+
 The limits:
 
 - RTXNTC is better than every recipe on two of these 30: Wicker011B (-1.26 dB with v3c) and TactilePaving004 (-0.21).
-- v3c and v3sc were not timed in a shader. Their decoders have the shapes that were timed in v2 and v3s, and the Metal decoder reads their files.
+- v3c and v3sc are timed on the laptop only, with one material, and the Mac was not fully idle in either run. They are not timed on the phone.
 - At level 0 the seeds of v3c differ by 0.00 to 0.28 dB (median 0.04) on the 30.
 - These 30 are from ambientCG too.
 
@@ -273,6 +286,7 @@ The compute decoder was checked against the PyTorch decode on every value of eve
 - **New materials pop in**, and there is no anisotropic filtering.
 - **On an iPhone 17 Pro Max** the scene holds 120 Hz with ASTC textures and with the cache. In GPU time the cache costs 3.1 to 7.8 times ASTC with a still camera and 3.4 to 10.9 times with a moving one.
 - **The second recipe, v2, runs in both scenes too.** Its decoder matches PyTorch (821 of 44,739,240 values differ, each by 1 of 255). On the iPhone it holds 120 Hz and costs the same as the first recipe when the two run in both orders. On the laptop it costs 4% to 17% more frame time in the walk with eight materials, because its Unity shader is not tuned. For the quality of v2, ASTC needs 53.8 MB for eight materials, so the small cache (43.6 MB) is now below ASTC. The large cache is still twice ASTC.
+- **v3c runs in the wall scene.** The v2 decoder reads it with one new value. It matches PyTorch (696 of 44,739,240 values differ, each by 1 of 255), and its mip level 4 is 49.62 dB where the v2 file of the same wall has 40.21. Decode in every pixel costs the same as v2 in the built player: 155 and 152 ms at level 0, against 157 and 149 ms. The scene with eight materials has no v3c files yet.
 
 The same section with all its numbers and limits: [`docs/engine-summary.md`](docs/engine-summary.md). The full write-up with every check and timing: [`docs/unity-demo.md`](docs/unity-demo.md). The phone table: [`results/figures/unity_phone_table.md`](results/figures/unity_phone_table.md).
 
@@ -293,7 +307,7 @@ Part of the gain is that ASTC compresses each texture alone, while one set of la
 - Quality is PSNR and normal angle, with an SSIM check at one rate. No perceptual metric.
 - ASTC has the six square block sizes only (not the eight non-square ones), and the same block size on every mip level. RTXNTC has one seed and its default settings.
 - The eight development materials are not a held-out test. The grid and the decoder were tuned on the hutong wall. The later choices (the mip chain, the second decoder, decay 2 against decay 4) were compared on all eight before the headline recipe was fixed: about 12 training runs on each ambientCG material and more on the stand-in bricks. The 30 benchmark materials are held out, but they are from one source (ambientCG), at one resolution, with one set of four maps.
-- v2 runs in Metal and in both Unity scenes, but its Unity shader is not tuned for speed, and the screenshots and most Unity numbers here are the first recipe. It has one seed per material in the Unity set. v3 runs in the Metal benchmark and in the phone app only.
+- v2 runs in Metal and in both Unity scenes, but its Unity shader is not tuned for speed, and the screenshots and most Unity numbers here are the first recipe. It has one seed per material in the Unity set. v3c runs in the Metal benchmark and in the Unity wall scene. v3 and v3s run in the Metal benchmark and the phone app, and v3sc in the Metal benchmark. None of these three runs in Unity.
 - Why the headline recipe loses to RTXNTC on the easy materials is not proven. The changes of v2 were chosen in runs on two development materials and then checked on the other six, and that is the evidence.
 - Codec B (latents stored as ASTC so the hardware can filter them) only ties ASTC. It is kept as a negative result, with two other side results, at the end of `docs/astc-vs-ours.md`.
 
@@ -309,14 +323,14 @@ python -m venv .venv
 for t in tests/test_*.py; do .venv/bin/python $t; done
 ```
 
-Compress one material with a full mip chain, then decode it from the files and score it:
+Compress one material with the recipe I recommend, v3c, then decode it from the files and score every mip level:
 
 ```
-.venv/bin/python compress.py --material textures/standin_bricks/material.json --target-bpp 4.57 --mips
+.venv/bin/python compress.py --material textures/standin_bricks/material.json --recipe v3c
 .venv/bin/python evaluate.py
 ```
 
-For a first try in a few seconds, add `--size 512 --steps 3000`.
+The recipe fixes the rate (4.67 bits per pixel for the chain at 2048x2048) and is the config of the third clean test, value for value (`tests/test_recipes.py` checks it). It trains for 96,000 steps: about 33 minutes on the M5 Pro, a few minutes on an RTX 4080, where it uses the faster training loop. `--recipe v2` gives the recipe before it, and `--target-bpp 4.57 --mips` the first recipe. For a first try in a few seconds, add `--size 512 --steps 3000`.
 
 The runs behind the headline table, the ASTC layouts, the 30-material benchmark and the figures: [`docs/reproduce.md`](docs/reproduce.md). Every run appends one line to a record file in `results/`, and the tables name the runs by id.
 

@@ -1,6 +1,10 @@
 """Compress one material. Example:
 
+    .venv/bin/python compress.py --material textures/hutong_wall/material.json --recipe v3c
     .venv/bin/python compress.py --material textures/hutong_wall/material.json --target-bpp 4.0 --out out/
+
+--recipe names a frozen recipe of the clean tests (ntc/presets.py, RECIPES): v3c is the one the README recommends,
+v2 the one before it. A recipe fixes the rate (v3c: 4.672 bpp for the chain at 2048x2048), so it takes no --target-bpp.
 
 Writes out/<material>_<codec>_<bpp>/ (header.json, latents, weights.bin), then decodes FROM THOSE
 FILES and prints size and quality, so the printed numbers describe what is on disk.
@@ -36,10 +40,29 @@ def compress_mips(args):
         folder, rec["bits"] // 8, rec["bpp"], rec["seconds"]))
 
 
+def compress_recipe(args):
+    """A frozen recipe (ntc/presets.py): train, write the files, decode every level from the files, log one row."""
+    from ntc.mip_run import run_mip
+    cfg = presets.recipe(args.recipe, cuda=torch.cuda.is_available())
+    name = "%s_%s" % (material_tag(args.material), args.recipe)
+    folder = os.path.join(args.out, name)
+    cfg.update({"name": "cli_" + name, "material": args.material, "size": args.size, "seed": args.seed,
+                "save_folder": folder})
+    if args.steps:
+        cfg["steps"] = args.steps
+    rec = run_mip(cfg)
+    print("wrote %s: %d bytes counted (%.3f bpp for the whole chain), compression time %.0f s" % (
+        folder, rec["bits"] // 8, rec["bpp"], rec["seconds"]))
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--material", required=True, help="path to a material.json")
-    p.add_argument("--target-bpp", type=float, required=True, help="total bits per pixel for the whole material")
+    p.add_argument("--recipe", choices=sorted(presets.RECIPES), default=None,
+                   help="a frozen recipe of the clean tests, with a full mip chain (v3c is the recommended one); "
+                        "the rate is part of the recipe")
+    p.add_argument("--target-bpp", type=float, default=None, help="total bits per pixel for the whole material")
+    p.add_argument("--seed", type=int, default=0, help="with --recipe: the training seed (the clean tests used 0, 1, 2)")
     p.add_argument("--out", default="out/")
     p.add_argument("--codec", choices=["A", "B"], default="A")
     p.add_argument("--decoder", choices=["quality", "mobile"], default="quality")
@@ -56,6 +79,12 @@ def main():
                    help="with --mips: how fast the sampling share falls per level. 4 = every texel equally often (best level 0), "
                         "2 = far levels sampled more (P12.2: better rendered view, about 0.3 dB less on level 0)")
     args = p.parse_args()
+    if args.recipe:
+        if args.target_bpp is not None or args.mips or args.two_decoders or args.codec != "A":
+            p.error("--recipe fixes the codec and the rate: leave out --target-bpp, --mips, --two-decoders and --codec")
+        return compress_recipe(args)
+    if args.target_bpp is None:
+        p.error("give --recipe or --target-bpp")
     if args.two_decoders and (args.codec != "A" or args.decoder != "quality"):
         p.error("--two-decoders needs codec A with the quality decoder")
     if args.mips:

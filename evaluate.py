@@ -20,7 +20,7 @@ def evaluate_folder(folder):
     cfg = header["cfg"]
     ref = load_material(cfg["material"], cfg.get("size"))[0]
     if header.get("mip_chain"):
-        return evaluate_chain(folder, ref)
+        return evaluate_chain(folder, ref, header.get("layered", False))
     model = container.load(folder)
     h, w, _ = ref.shape
     bits = container.stored_bits(folder)
@@ -33,12 +33,14 @@ def evaluate_folder(folder):
             res["psnr_roughness"], res["psnr_ao"], res["normal_angle_deg"]))
 
 
-def evaluate_chain(folder, ref):
-    """A folder written by compress.py --mips: score every level against the reference mips."""
-    from ntc import mip_container
+def evaluate_chain(folder, ref, layered=False):
+    """A folder written by compress.py --mips or --recipe: score every level against the reference mips.
+    layered: a file of the layered codec (v2, v3c; ntc/mip_layers_container.py), which has its own file parts."""
+    from ntc import mip_container, mip_layers_container
     from ntc.mips import build_mips
-    model = mip_container.load(folder)
-    bits = container.stored_bits(folder)
+    files = mip_layers_container if layered else mip_container
+    model = files.load(folder)
+    bits = files.stored_bits(folder) if layered else container.stored_bits(folder)
     h, w, _ = ref.shape
     print("%s\n  %dx%d  %d bytes  %.3f bpp (full mip chain)" % (folder, w, h, bits // 8, metrics.bpp(bits, h, w)))
     for use_aux in ([False, True] if model.aux is not None else [False]):  # two decoders: score the file with each
