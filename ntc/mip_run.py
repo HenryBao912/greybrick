@@ -77,6 +77,7 @@ def train_mips_fast(model, mips, cfg):
     steps = cfg["steps"]
     freeze_step = int(steps * cfg["freeze_at"]) if cfg.get("freeze_at") else -1
     ste_step = int(steps * cfg["ste_from"]) if cfg.get("ste_from") else -1
+    q8_step = int(steps * cfg["q8"]["from"]) if cfg.get("q8") else -1   # P36c: the 8-bit decoders of P36b, as in train_mips
 
     def one_step(lr_grid_now):
         # The random numbers are drawn in the order of train_mips: x, y, then the noise of each layer.
@@ -102,6 +103,9 @@ def train_mips_fast(model, mips, cfg):
         if step == ste_step:
             model.ste = True
             recorded = None
+        if step == q8_step:
+            model.q8 = q8.calibrate(model)                          # the cuts of the hidden layers, measured one time
+            recorded = None
         if not graph:
             opt.param_groups[0]["lr"] = cfg["lr_mlp"] * scale
             one_step(cfg["lr_grid"] * scale)
@@ -125,8 +129,6 @@ def train_mips_fast(model, mips, cfg):
 
 def train_mips(model, mips, cfg):
     if cfg.get("fast") or cfg.get("fast_adam") or cfg.get("fast_graph"):   # P23. Off by default: the code below is the frozen v2.
-        if cfg.get("q8"):
-            raise ValueError('cfg["q8"] is in the plain loop only: the fast loop replays a recorded step')
         return train_mips_fast(model, mips, cfg)
     dev = model.table.device
     target = torch.cat([torch.from_numpy(m.reshape(-1, 8)) for m in mips]).to(dev).float() / 255.0

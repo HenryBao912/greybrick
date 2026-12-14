@@ -150,60 +150,69 @@ def q8_layers(data, far, hmax, dims, whole=False):
     return out
 
 
-def check():
+def check_file(label, name, folder, data, spv, original, size, log):
+    """The shader check of one 8-bit file (also used by experiments/p36c_q8_dev.py). original: level 0 of the
+    material as bytes. Returns the line that goes into the log."""
     from v2_shader_bench import export as export_data
+    q8_cfg = json.load(open(os.path.join(folder, "header.json")))["cfg"]["q8"]
+    hmax, whole = q8_cfg["hmax"], bool(q8_cfg.get("whole"))
+    if not os.path.exists(os.path.join(data, "meta.json")):
+        export_data(folder, data)                         # latents and weights for the shader, as for every other file
+    p35.FILES[label], p35.RECIPES = (folder, data), [label]
+    p35.export()                                          # py_chain.u8: the PyTorch decode of every level (8-bit scheme)
+    meta = p35.meta_of(label)
+    dims = [[meta["in_dim"]] + list(meta["hidden"]) + [8], [meta["in_dim"]] + list(meta["hidden_far"]) + [8]]
+    blob, base = b"", []
+    for far in (0, 1):
+        base.append(len(blob) // 4)
+        for w_q, b_q, scale, inv, zero in q8_layers(data, bool(far), hmax[far], dims[far], whole):
+            blob += w_q.tobytes() + b_q.astype("<i4").tobytes() + scale.astype("<f4").tobytes() + np.array([inv, zero, 0, 0], "<f4").tobytes()
+    open(os.path.join(data, "i8_src.bin"), "wb").write(blob)
+    os.makedirs(spv, exist_ok=True)
+    for k in range(meta["n_levels"]):
+        d = p35.defines(label, "float", k)
+        del d["HALF"], d["WBASE"]
+        far = int(k >= meta["far_from"])
+        d.update({"FAR": far, "MODE": 2, "QBASE": base[far]})
+        subprocess.run(["glslangValidator", "-V", "--target-env", "vulkan1.3", "-S", "comp", "--quiet"]
+                       + ["-D%s=%d" % kv for kv in d.items()] + [p36.SHADER, "-o", os.path.join(spv, "level_%d.spv" % k)], check=True)
+    out = os.path.join(data, "vk_i8.u8")
+    r = subprocess.run([p35.BINARY, data, spv, "float", str(meta["size"]), str(meta["n_levels"]), "3", out, os.path.join(data, "i8_src.bin")],
+                       capture_output=True, text=True, env=p35.vk_env())
+    if r.returncode != 0:
+        raise RuntimeError("vk_bench %s: %s" % (label, (r.stderr or r.stdout).strip()))
+    got = np.fromfile(out, np.uint8)
+    os.remove(out)
+    py = np.fromfile(os.path.join(data, "py_chain.u8"), np.uint8)
+    diff = np.abs(got.astype(np.int16) - py.astype(np.int16))
+    level0 = size * size * 8
+    rec = {"name": name, "arm": label, "device": json.loads(r.stdout.strip().splitlines()[-1])["device"],
+           "psnr_shader_to_pytorch": p36.psnr(got, py), "share_equal": float((diff == 0).mean()),
+           "share_within_1": float((diff <= 1).mean()), "max_diff": int(diff.max()),
+           "level0_psnr_shader": p36.psnr(got[:level0], original), "level0_psnr_pytorch": p36.psnr(py[:level0], original)}
+    rec["passed"] = rec["psnr_shader_to_pytorch"] >= 50.0
+    os.makedirs(os.path.dirname(log), exist_ok=True)
+    with open(log, "a", newline="\n") as f:
+        f.write(json.dumps(rec) + "\n")
+    print("%-6s shader (%s) against PyTorch: %.2f dB, %.4f%% equal, largest difference %d: %s. Level 0 against the original: "
+          "shader %.3f dB, PyTorch %.3f dB" % (label, rec["device"], rec["psnr_shader_to_pytorch"], 100 * rec["share_equal"], rec["max_diff"],
+                                              "passed" if rec["passed"] else "CHECK FAILED", rec["level0_psnr_shader"], rec["level0_psnr_pytorch"]), flush=True)
+    return rec
+
+
+def level0_of(material, size):
     from ntc.data import load_material
     from ntc.mips import build_mips
-    original = np.asarray(build_mips(load_material(MATERIAL, SIZE)[0])[0], np.uint8).ravel()
-    os.makedirs(os.path.dirname(CHECK_LOG), exist_ok=True)
+    return np.asarray(build_mips(load_material(material, size)[0])[0], np.uint8).ravel()
+
+
+def check():
+    original = level0_of(MATERIAL, SIZE)
     for arm in ASKED:
-        folder, data = folder_of(arm), data_of(arm)
-        if not os.path.exists(os.path.join(folder, "header.json")):
+        if not os.path.exists(os.path.join(folder_of(arm), "header.json")):
             print("no file for %s" % arm)
             continue
-        q8_cfg = json.load(open(os.path.join(folder, "header.json")))["cfg"]["q8"]
-        hmax, whole = q8_cfg["hmax"], bool(q8_cfg.get("whole"))
-        if not os.path.exists(os.path.join(data, "meta.json")):
-            export_data(folder, data)                         # latents and weights for the shader, as for every other file
-        p35.FILES[arm], p35.RECIPES = (folder, data), [arm]
-        p35.export()                                          # py_chain.u8: the PyTorch decode of every level (8-bit scheme)
-        meta = p35.meta_of(arm)
-        dims = [[meta["in_dim"]] + list(meta["hidden"]) + [8], [meta["in_dim"]] + list(meta["hidden_far"]) + [8]]
-        blob, base = b"", []
-        for far in (0, 1):
-            base.append(len(blob) // 4)
-            for w_q, b_q, scale, inv, zero in q8_layers(data, bool(far), hmax[far], dims[far], whole):
-                blob += w_q.tobytes() + b_q.astype("<i4").tobytes() + scale.astype("<f4").tobytes() + np.array([inv, zero, 0, 0], "<f4").tobytes()
-        open(os.path.join(data, "i8_src.bin"), "wb").write(blob)
-        spv = os.path.join("out/p36b_spv", arm)
-        os.makedirs(spv, exist_ok=True)
-        for k in range(meta["n_levels"]):
-            d = p35.defines(arm, "float", k)
-            del d["HALF"], d["WBASE"]
-            far = int(k >= meta["far_from"])
-            d.update({"FAR": far, "MODE": 2, "QBASE": base[far]})
-            subprocess.run(["glslangValidator", "-V", "--target-env", "vulkan1.3", "-S", "comp", "--quiet"]
-                           + ["-D%s=%d" % kv for kv in d.items()] + [p36.SHADER, "-o", os.path.join(spv, "level_%d.spv" % k)], check=True)
-        out = os.path.join(data, "vk_i8.u8")
-        r = subprocess.run([p35.BINARY, data, spv, "float", str(meta["size"]), str(meta["n_levels"]), "3", out, os.path.join(data, "i8_src.bin")],
-                           capture_output=True, text=True, env=p35.vk_env())
-        if r.returncode != 0:
-            raise RuntimeError("vk_bench %s: %s" % (arm, (r.stderr or r.stdout).strip()))
-        got = np.fromfile(out, np.uint8)
-        os.remove(out)
-        py = np.fromfile(os.path.join(data, "py_chain.u8"), np.uint8)
-        diff = np.abs(got.astype(np.int16) - py.astype(np.int16))
-        level0 = SIZE * SIZE * 8
-        rec = {"name": name_of(arm), "arm": arm, "device": json.loads(r.stdout.strip().splitlines()[-1])["device"],
-               "psnr_shader_to_pytorch": p36.psnr(got, py), "share_equal": float((diff == 0).mean()),
-               "share_within_1": float((diff <= 1).mean()), "max_diff": int(diff.max()),
-               "level0_psnr_shader": p36.psnr(got[:level0], original), "level0_psnr_pytorch": p36.psnr(py[:level0], original)}
-        rec["passed"] = rec["psnr_shader_to_pytorch"] >= 50.0
-        with open(CHECK_LOG, "a", newline="\n") as f:
-            f.write(json.dumps(rec) + "\n")
-        print("%-6s shader (%s) against PyTorch: %.2f dB, %.4f%% equal, largest difference %d: %s. Level 0 against the original: "
-              "shader %.3f dB, PyTorch %.3f dB" % (arm, rec["device"], rec["psnr_shader_to_pytorch"], 100 * rec["share_equal"], rec["max_diff"],
-                                                  "passed" if rec["passed"] else "CHECK FAILED", rec["level0_psnr_shader"], rec["level0_psnr_pytorch"]), flush=True)
+        check_file(arm, name_of(arm), folder_of(arm), data_of(arm), os.path.join("out/p36b_spv", arm), original, SIZE, CHECK_LOG)
 
 
 def table():

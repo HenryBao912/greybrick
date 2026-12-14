@@ -115,6 +115,22 @@ def test_fast_training_is_the_normal_training_on_the_cpu():
                 assert abs(e - f) < 0.01 * e, (extra, keys, err, err_fast)
 
 
+def test_fast_training_with_8_bit_decoders_is_the_normal_one():
+    """P36c: cfg["q8"] in the fast loop. The switch is at the same step, the cuts of the hidden layers are measured in
+    the same way, and after 20 steps (rounding in the loop makes a small difference grow) the result is the same."""
+    extra = {"q8": {"from": 0.5}}
+    normal, err = train(extra, steps=20)
+    for keys in ({"fast": True}, {"fast": True, "fast_adam": True}):
+        fast, err_fast = train({**extra, **keys}, steps=20)
+        assert fast.q8 is not None and len(fast.q8) == 2
+        for a, b in zip(normal.q8, fast.q8):
+            assert np.allclose(a, b, rtol=1e-3), (keys, normal.q8, fast.q8)
+        for t, u in zip(normal.tables, fast.tables):
+            assert float((t - u).detach().abs().mean()) < 1e-3, keys
+        for e, f in zip(err, err_fast):
+            assert abs(e - f) < 0.01 * e, (keys, err, err_fast)
+
+
 def test_keys_need_each_other():
     for keys in ({"fast_adam": True}, {"fast": True, "fast_graph": True}):
         try:
