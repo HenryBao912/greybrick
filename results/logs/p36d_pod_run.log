@@ -1,0 +1,65 @@
+=== the two rounds, start Mon Dec 14 10:32:07 UTC 2026
+0 %, 29, 19.37 W
+round e: codec A, then RTXNTC
+k0081 p36d_vk_chain_half_e          3.813 ms (least 3.759)  0.682 ns per texel   60.19 dB against its reference, level 0 32.102 dB: reported
+k0082 p36d_vk_level0_half_e         2.832 ms (least 2.784)  0.675 ns per texel   60.15 dB against its reference, level 0 32.102 dB: reported
+k0083 p36d_vk_chain_float_e         4.174 ms (least 4.157)  0.746 ns per texel   96.09 dB against its reference, level 0 32.103 dB: passed
+k0084 p36d_vk_level0_float_e        3.124 ms (least 3.105)  0.745 ns per texel   96.12 dB against its reference, level 0 32.103 dB: passed
+k0085 p36d_vk_chain_cvi8_e          0.577 ms (least 0.567)  0.103 ns per texel   75.88 dB against its reference, level 0 30.820 dB: passed
+k0086 p36d_vk_level0_cvi8_e         0.436 ms (least 0.435)  0.104 ns per texel   76.65 dB against its reference, level 0 30.820 dB: passed
+k0087 p36d_vk_chain_cvi8t_e         0.582 ms (least 0.581)  0.104 ns per texel   80.68 dB against its reference, level 0 31.736 dB: passed
+k0088 p36d_vk_level0_cvi8t_e        0.434 ms (least 0.433)  0.104 ns per texel   81.51 dB against its reference, level 0 31.736 dB: passed
+k0089 p36d_vk_chain_i8t_e           2.546 ms (least 2.413)  0.455 ns per texel   80.68 dB against its reference, level 0 31.736 dB: passed
+k0090 p36d_vk_level0_i8t_e          1.904 ms (least 1.806)  0.454 ns per texel   81.51 dB against its reference, level 0 31.736 dB: passed
+k0091 p36d_rtxntc_b3.75_chain_coopvec_e     0.293 ms  0.052 ns per texel  level 0 PSNR 28.98 dB
+k0092 p36d_rtxntc_b3.75_chain_int8_e        1.136 ms  0.203 ns per texel  level 0 PSNR 29.06 dB
+k0093 p36d_rtxntc_b3.75_level0_coopvec_e    0.216 ms  0.051 ns per texel  level 0 PSNR 28.98 dB
+k0094 p36d_rtxntc_b3.75_level0_int8_e       0.852 ms  0.203 ns per texel  level 0 PSNR 29.06 dB
+round f: RTXNTC, then codec A
+k0095 p36d_rtxntc_b3.75_chain_coopvec_f     0.293 ms  0.052 ns per texel  level 0 PSNR 28.98 dB
+k0096 p36d_rtxntc_b3.75_chain_int8_f        1.135 ms  0.203 ns per texel  level 0 PSNR 29.06 dB
+k0097 p36d_rtxntc_b3.75_level0_coopvec_f    0.216 ms  0.051 ns per texel  level 0 PSNR 28.98 dB
+k0098 p36d_rtxntc_b3.75_level0_int8_f       0.853 ms  0.203 ns per texel  level 0 PSNR 29.06 dB
+k0099 p36d_vk_chain_half_f          3.791 ms (least 3.738)  0.678 ns per texel   60.19 dB against its reference, level 0 32.102 dB: reported
+k0100 p36d_vk_level0_half_f         2.832 ms (least 2.774)  0.675 ns per texel   60.15 dB against its reference, level 0 32.102 dB: reported
+k0101 p36d_vk_chain_float_f         4.189 ms (least 4.162)  0.749 ns per texel   96.09 dB against its reference, level 0 32.103 dB: passed
+k0102 p36d_vk_level0_float_f        3.288 ms (least 3.116)  0.784 ns per texel   96.12 dB against its reference, level 0 32.103 dB: passed
+k0103 p36d_vk_chain_cvi8_f          0.583 ms (least 0.580)  0.104 ns per texel   75.88 dB against its reference, level 0 30.820 dB: passed
+k0104 p36d_vk_level0_cvi8_f         0.435 ms (least 0.433)  0.104 ns per texel   76.65 dB against its reference, level 0 30.820 dB: passed
+k0105 p36d_vk_chain_cvi8t_f         0.584 ms (least 0.580)  0.104 ns per texel   80.68 dB against its reference, level 0 31.736 dB: passed
+k0106 p36d_vk_level0_cvi8t_f        0.436 ms (least 0.434)  0.104 ns per texel   81.51 dB against its reference, level 0 31.736 dB: passed
+k0107 p36d_vk_chain_i8t_f           2.547 ms (least 2.415)  0.455 ns per texel   80.68 dB against its reference, level 0 31.736 dB: passed
+k0108 p36d_vk_level0_i8t_f          1.908 ms (least 1.903)  0.455 ns per texel   81.51 dB against its reference, level 0 31.736 dB: passed
+=== table
+method  way      work      order e   order f   mean ms   ns/texel  check
+ours    cvi8     chain       0.577     0.583     0.580      0.104  75.88 dB against its reference, level 0 30.820 dB
+ours    cvi8t    chain       0.582     0.584     0.583      0.104  80.68 dB against its reference, level 0 31.736 dB
+ours    float    chain       4.174     4.189     4.182      0.748  96.09 dB against its reference, level 0 32.103 dB
+ours    half     chain       3.813     3.791     3.802      0.680  60.19 dB against its reference, level 0 32.102 dB
+ours    i8t      chain       2.546     2.547     2.547      0.455  80.68 dB against its reference, level 0 31.736 dB
+rtxntc  coopvec  chain       0.293     0.293     0.293      0.052  level 0 28.98 dB against the input
+rtxntc  int8     chain       1.136     1.135     1.135      0.203  level 0 29.06 dB against the input
+ours    cvi8     level 0     0.436     0.435     0.435      0.104  76.65 dB against its reference, level 0 30.820 dB
+ours    cvi8t    level 0     0.434     0.436     0.435      0.104  81.51 dB against its reference, level 0 31.736 dB
+ours    float    level 0     3.124     3.288     3.206      0.764  96.12 dB against its reference, level 0 32.103 dB
+ours    half     level 0     2.832     2.832     2.832      0.675  60.15 dB against its reference, level 0 32.102 dB
+ours    i8t      level 0     1.904     1.908     1.906      0.454  81.51 dB against its reference, level 0 31.736 dB
+rtxntc  coopvec  level 0     0.216     0.216     0.216      0.051  level 0 28.98 dB against the input
+rtxntc  int8     level 0     0.852     0.853     0.853      0.203  level 0 29.06 dB against the input
+
+the whole chain
+R1: the trained file, cvi8t 0.583 ms; RTXNTC's fastest way (coopvec) 0.293 ms; ratio 1.99: codec A is slower   <- the rule
+R2: cvi8t 0.583 ms against cvi8 (not trained) 0.580 ms, ratio 1.01: training does not change the speed   <- the rule
+the plain shader with the float file (half) 3.802 ms: 6.5 times the time of cvi8t
+without matrix hardware: the trained file i8t 2.547 ms, RTXNTC without CoopVec 1.135 ms, ratio 2.24
+this session against P36a: half 3.802 ms (P36a 3.95), cvi8 0.580 ms (P36a 0.58), rtxntc 0.293 ms (P36a 0.30)
+
+level 0 alone
+R1: the trained file, cvi8t 0.435 ms; RTXNTC's fastest way (coopvec) 0.216 ms; ratio 2.01: codec A is slower
+R2: cvi8t 0.435 ms against cvi8 (not trained) 0.435 ms, ratio 1.00: training does not change the speed
+the plain shader with the float file (half) 2.832 ms: 6.5 times the time of cvi8t
+without matrix hardware: the trained file i8t 1.906 ms, RTXNTC without CoopVec 0.853 ms, ratio 2.24
+
+level 0 against the original, from the records: the float file 32.10 dB, the trained 8-bit file (r2541) 31.74 dB
+41f10c322130febb5647b23be9464e5619cf067eafefb871b885fa6f89ec38dc  /root/p36d_results.tgz
+P36D_EXIT 0 Mon Dec 14 10:33:34 UTC 2026. Copy back: /root/p36d_results.tgz and the logs of both steps. Then terminate the pod.
