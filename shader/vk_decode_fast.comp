@@ -1,0 +1,272 @@
+// P36: four other ways to run the decoder of codec A in a Vulkan compute shader, next to shader/vk_decode.comp (P35).
+// The latents, the positional values and the one-hot level are read exactly as in vk_decode.comp (the same code).
+// Only the network differs. MODE picks it:
+//
+//   0  nomlp   no network. The 8 outputs are sums of the inputs, so that every input is still read. This is the cost
+//              of all that is not the network: latents, positions, the write to the textures.
+//   1  cv      the network through cooperative vectors (GL_NV_cooperative_vector): one coopVecMatMulAddNV per layer.
+//              The vectors are 16-bit floats. WT is the type of the stored weights and of the multiply:
+//                WT = gl_ComponentTypeFloat16NV      the weights of the file, as they are (the quality of the file)
+//                WT = gl_ComponentTypeFloatE4M3NV    weights and layer inputs rounded to 8-bit floats (not trained for it)
+//              ROWMAJOR = 1: the matrix is row-major in the buffer. ROWMAJOR = 0: the driver's "inferencing optimal"
+//              layout, which shader/vk_bench.cpp makes with vkConvertCooperativeVectorMatrixNV.
+//   2  i8      8-bit integer weights and 8-bit integer values between the layers, with packed dot products
+//              (GL_EXT_integer_dot_product). No cooperative vectors. Not trained for it.
+//   3  cvi8    the same numbers as i8, through cooperative vectors (8-bit integer matrix, 32-bit integer result).
+//
+// The 8-bit scheme of modes 2 and 3 (experiments/p36_fast_decode.py makes the numbers and a numpy copy of this code):
+//   input code       q = roundEven(x * 127), x in [-1, 1]
+//   a layer          acc[j] = bias_q[j] + sum_i w_q[j][i] * q[i]        (32-bit integers)
+//                    y[j]   = acc[j] * scale[j]                         (scale[j] = step of row j * step of the inputs)
+//   a hidden layer   h = HardGELU(y),  q_next = clamp(roundEven(h * inv_step), -127, 127)
+//   the last layer   the outputs are y
+//
+// Constants: all those of vk_decode.comp but HALF and WBASE, and:
+//   MODE, FAR (1: this level uses the far decoder)
+//   mode 1: WT, ROWMAJOR.  Modes 1 and 3 get the byte offsets of the matrices, biases and scales in the weight buffer
+//           as specialization constants (vk_bench.cpp sets them after the conversion): id FAR * 4 + layer for a
+//           matrix, 16 + FAR * 4 + layer for a bias, 32 + FAR * 4 + layer for the scales of mode 3.
+//   mode 2: QBASE, where the decoder of this level starts in the weight buffer, in 32-bit words. A layer is stored as
+//           rows of packed weights (NO x NI / 4 words), bias_q (NO), scale (NO), then inv_step and 3 unused words.
+#version 460
+#extension GL_EXT_shader_16bit_storage : require
+#if MODE == 1
+#extension GL_NV_cooperative_vector : require
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+#elif MODE == 2
+#extension GL_EXT_integer_dot_product : require
+#elif MODE == 3
+#extension GL_NV_cooperative_vector : require
+#endif
+
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(std430, set = 0, binding = 0) readonly buffer Weights { uint wb[]; };        // see the modes above
+layout(std430, set = 0, binding = 1) readonly buffer First { uint16_t first[]; };   // the grids of mip levels 0 and 1
+layout(std430, set = 0, binding = 2) readonly buffer Rest { uint rest[]; };         // the smaller grids
+layout(rgba8, set = 0, binding = 3) uniform writeonly image2D outA;                 // channels 0 to 3 of this level
+layout(rgba8, set = 0, binding = 4) uniform writeonly image2D outB;                 // channels 4 to 7
+
+#if MODE == 1 || MODE == 3
+layout(constant_id = FAR * 4 + 0) const uint M0 = 0;
+layout(constant_id = FAR * 4 + 1) const uint M1 = 0;
+layout(constant_id = FAR * 4 + 2) const uint M2 = 0;
+layout(constant_id = FAR * 4 + 3) const uint M3 = 0;
+layout(constant_id = 16 + FAR * 4 + 0) const uint B0 = 0;
+layout(constant_id = 16 + FAR * 4 + 1) const uint B1 = 0;
+layout(constant_id = 16 + FAR * 4 + 2) const uint B2 = 0;
+layout(constant_id = 16 + FAR * 4 + 3) const uint B3 = 0;
+layout(constant_id = 32 + FAR * 4 + 0) const uint S0 = 0;
+layout(constant_id = 32 + FAR * 4 + 1) const uint S1 = 0;
+layout(constant_id = 32 + FAR * 4 + 2) const uint S2 = 0;
+layout(constant_id = 32 + FAR * 4 + 3) const uint S3 = 0;
+#endif
+
+float xs[IN];
+
+float tri(float t) { return 2.0 * abs(2.0 * (t - floor(t)) - 1.0) - 1.0; }
+int floor_div(int a, int b) { return a >= 0 ? a / b : -((-a + b - 1) / b); }
+
+// ---- the inputs: the same code as in vk_decode.comp -----------------------------------------------------------------
+#define LAYER(NAME, CH, B, BLEND, AT, Q, GW, FIRST, OFF) \
+void NAME(ivec2 t) { \
+    int nx = 4 * t.x + 2 - (Q), ny = 4 * t.y + 2 - (Q); \
+    int x0 = floor_div(nx, 2 * (Q)), y0 = floor_div(ny, 2 * (Q));       /* floor((t + 0.5) / c - 0.5), c = Q / 2 */ \
+    int xa = clamp(x0, 0, (GW) - 1), xb = clamp(x0 + 1, 0, (GW) - 1); \
+    int ya = clamp(y0, 0, (GW) - 1), yb = clamp(y0 + 1, 0, (GW) - 1); \
+    ivec2 corner[4] = ivec2[4](ivec2(xa, ya), ivec2(xb, ya), ivec2(xa, yb), ivec2(xb, yb)); \
+    float v[4][CH]; \
+    float scale = 1.0 / float((1 << (B)) - 1); \
+    for (int i = 0; i < 4; i++) { \
+        int idx = (OFF) + corner[i].y * (GW) + corner[i].x; \
+        uint code = ((FIRST) != 0) ? uint(first[idx]) : rest[idx]; \
+        for (int ch = 0; ch < (CH); ch++) v[i][ch] = float((code >> uint(ch * (B))) & uint((1 << (B)) - 1)) * scale; \
+    } \
+    if ((BLEND) != 0) { \
+        float fx = float(nx - x0 * 2 * (Q)) / float(2 * (Q)), fy = float(ny - y0 * 2 * (Q)) / float(2 * (Q)); \
+        for (int ch = 0; ch < (CH); ch++) \
+            xs[(AT) + ch] = (v[0][ch] * (1.0 - fx) + v[1][ch] * fx) * (1.0 - fy) + (v[2][ch] * (1.0 - fx) + v[3][ch] * fx) * fy; \
+    } else { \
+        for (int i = 0; i < 4; i++) \
+            for (int ch = 0; ch < (CH); ch++) xs[(AT) + i * (CH) + ch] = v[i][ch]; \
+    } \
+}
+
+LAYER(layer0, L0_CH, L0_B, L0_BLEND, L0_AT, L0_Q, L0_GW, L0_FIRST, L0_OFF)
+#if NL > 1
+LAYER(layer1, L1_CH, L1_B, L1_BLEND, L1_AT, L1_Q, L1_GW, L1_FIRST, L1_OFF)
+#endif
+
+void inputs(ivec2 t) {
+    for (int i = 0; i < IN; i++) xs[i] = 0.0;
+    layer0(t);
+#if NL > 1
+    layer1(t);
+#endif
+    float period = 8.0;
+    for (int s = 0; s < 3; s++) {                             // positional encoding inside the level
+        float tx = float(t.x) / period, ty = float(t.y) / period;
+        xs[LAT + 4 * s] = tri(tx); xs[LAT + 4 * s + 1] = tri(tx + 0.25);
+        xs[LAT + 4 * s + 2] = tri(ty); xs[LAT + 4 * s + 3] = tri(ty + 0.25);
+        period *= 0.5;
+    }
+    xs[LAT + 12 + LVL] = 1.0;                                 // one-hot level
+}
+
+void store(ivec2 t, vec4 a, vec4 b) {                         // 8-bit texels, rounded as in vk_decode.comp
+    imageStore(outA, t, floor(clamp(a, 0.0, 1.0) * 255.0 + 0.5) / 255.0);
+    imageStore(outB, t, floor(clamp(b, 0.0, 1.0) * 255.0 + 0.5) / 255.0);
+}
+
+#if DC > 0
+#define LAST DC
+#else
+#define LAST DB
+#endif
+
+// ---- mode 1: cooperative vectors, 16-bit float vectors ---------------------------------------------------------------
+#if MODE == 1
+#define F16 float16_t
+#define STRIDE(K) (ROWMAJOR != 0 ? uint((((K) * 2 + 15) / 16) * 16) : 0u)    /* a row-major row starts at a multiple of 16 bytes */
+#define LAYOUT (ROWMAJOR != 0 ? gl_CooperativeVectorMatrixLayoutRowMajorNV : gl_CooperativeVectorMatrixLayoutInferencingOptimalNV)
+#define MATMUL(Y, X, NO, NI, MOFF, BOFF) \
+    coopVecMatMulAddNV(Y, X, WT, wb, MOFF, WT, wb, BOFF, gl_ComponentTypeFloat16NV, NO, NI, LAYOUT, false, STRIDE(NI))
+// HardGELU: x * clamp(x / 3 + 0.5, 0, 1). The constants are vectors that are filled by component.
+#define HARDGELU(V, N) { \
+    coopvecNV<F16, N> half_, zero_, one_; \
+    for (int i_ = 0; i_ < (N); i_++) { half_[i_] = F16(0.5); zero_[i_] = F16(0.0); one_[i_] = F16(1.0); } \
+    V = V * clamp(V * F16(1.0 / 3.0) + half_, zero_, one_); }
+
+void main() {
+    ivec2 t = ivec2(gl_GlobalInvocationID.xy);
+    if (t.x >= SIZE || t.y >= SIZE) return;
+    inputs(t);
+    coopvecNV<F16, IN> x;
+    for (int i = 0; i < IN; i++) x[i] = F16(xs[i]);
+    coopvecNV<F16, DA> h1;
+    MATMUL(h1, x, DA, IN, M0, B0);
+    HARDGELU(h1, DA)
+    coopvecNV<F16, DB> h2;
+    MATMUL(h2, h1, DB, DA, M1, B1);
+    HARDGELU(h2, DB)
+    coopvecNV<F16, 8> o;
+#if DC > 0
+    coopvecNV<F16, DC> h3;
+    MATMUL(h3, h2, DC, DB, M2, B2);
+    HARDGELU(h3, DC)
+    MATMUL(o, h3, 8, DC, M3, B3);
+#else
+    MATMUL(o, h2, 8, DB, M2, B2);
+#endif
+    store(t, vec4(float(o[0]), float(o[1]), float(o[2]), float(o[3])), vec4(float(o[4]), float(o[5]), float(o[6]), float(o[7])));
+}
+#endif
+
+// ---- mode 2: packed 8-bit dot products ----------------------------------------------------------------------------------
+#if MODE == 2
+#define BLOCK(NI, NO) ((NO) * ((NI) / 4) + 2 * (NO) + 4)       /* words of one stored layer */
+// One layer. X: NI / 4 words of 4 codes. Hidden layer: Y gets NO / 4 words of codes. Last layer: Y gets NO floats.
+#define QDENSE(NI, NO, IS_LAST, BASE, X, Y) { \
+    int w0_ = QBASE + (BASE), b0_ = w0_ + (NO) * ((NI) / 4), s0_ = b0_ + (NO); \
+    float inv_ = uintBitsToFloat(wb[s0_ + (NO)]); \
+    for (int j4_ = 0; j4_ < (NO) / 4; j4_++) { \
+        ivec4 acc_; \
+        vec4 sc_; \
+        for (int n_ = 0; n_ < 4; n_++) { \
+            int j_ = 4 * j4_ + n_; \
+            int a_ = int(wb[b0_ + j_]); \
+            for (int i_ = 0; i_ < (NI) / 4; i_++) a_ += dotPacked4x8EXT(int(wb[w0_ + j_ * ((NI) / 4) + i_]), int(X[i_])); \
+            acc_[n_] = a_; \
+            sc_[n_] = uintBitsToFloat(wb[s0_ + j_]); \
+        } \
+        vec4 y_ = vec4(acc_) * sc_; \
+        if ((IS_LAST) != 0) { \
+            for (int n_ = 0; n_ < 4; n_++) Y[4 * j4_ + n_] = floatBitsToUint(y_[n_]); \
+        } else { \
+            vec4 h_ = y_ * clamp(y_ * (1.0 / 3.0) + 0.5, 0.0, 1.0); \
+            ivec4 q_ = ivec4(clamp(roundEven(h_ * inv_), -127.0, 127.0)); \
+            Y[j4_] = uint(q_.x & 255) | (uint(q_.y & 255) << 8) | (uint(q_.z & 255) << 16) | (uint(q_.w & 255) << 24); \
+        } \
+    } }
+
+void main() {
+    ivec2 t = ivec2(gl_GlobalInvocationID.xy);
+    if (t.x >= SIZE || t.y >= SIZE) return;
+    inputs(t);
+    uint x[IN / 4];
+    for (int i = 0; i < IN / 4; i++) {
+        ivec4 q = ivec4(clamp(roundEven(vec4(xs[4 * i], xs[4 * i + 1], xs[4 * i + 2], xs[4 * i + 3]) * 127.0), -127.0, 127.0));
+        x[i] = uint(q.x & 255) | (uint(q.y & 255) << 8) | (uint(q.z & 255) << 16) | (uint(q.w & 255) << 24);
+    }
+    uint h1[DA / 4], h2[DB / 4], o[8];
+    QDENSE(IN, DA, 0, 0, x, h1)
+    QDENSE(DA, DB, 0, BLOCK(IN, DA), h1, h2)
+#if DC > 0
+    uint h3[DC / 4];
+    QDENSE(DB, DC, 0, BLOCK(IN, DA) + BLOCK(DA, DB), h2, h3)
+    QDENSE(DC, 8, 1, BLOCK(IN, DA) + BLOCK(DA, DB) + BLOCK(DB, DC), h3, o)
+#else
+    QDENSE(DB, 8, 1, BLOCK(IN, DA) + BLOCK(DA, DB), h2, o)
+#endif
+    store(t, vec4(uintBitsToFloat(o[0]), uintBitsToFloat(o[1]), uintBitsToFloat(o[2]), uintBitsToFloat(o[3])),
+          vec4(uintBitsToFloat(o[4]), uintBitsToFloat(o[5]), uintBitsToFloat(o[6]), uintBitsToFloat(o[7])));
+}
+#endif
+
+// ---- mode 3: the 8-bit scheme through cooperative vectors -----------------------------------------------------------
+#if MODE == 3
+// A layer: the float vector X holds codes (the driver rounds them to 8-bit integers, to the nearest even, and clamps).
+// SOFF: the byte offset of the NO scales; inv_step is the word after them.
+#define QMATMUL(Y, X, NO, NI, MOFF, BOFF, SOFF) { \
+    coopvecNV<int, NO> acc_; \
+    coopVecMatMulAddNV(acc_, X, gl_ComponentTypeSignedInt8NV, wb, MOFF, gl_ComponentTypeSignedInt8NV, wb, BOFF, \
+                       gl_ComponentTypeSignedInt32NV, NO, NI, gl_CooperativeVectorMatrixLayoutInferencingOptimalNV, false, 0u); \
+    coopvecNV<float, NO> sc_; \
+    coopVecLoadNV(sc_, wb, SOFF); \
+    Y = coopvecNV<float, NO>(acc_) * sc_; }
+#define QHARDGELU(V, N, SOFF) { \
+    coopvecNV<float, N> half_, zero_, one_; \
+    for (int i_ = 0; i_ < (N); i_++) { half_[i_] = 0.5; zero_[i_] = 0.0; one_[i_] = 1.0; } \
+    V = (V * clamp(V * (1.0 / 3.0) + half_, zero_, one_)) * uintBitsToFloat(wb[(SOFF) / 4u + uint(N)]); }
+
+void main() {
+    ivec2 t = ivec2(gl_GlobalInvocationID.xy);
+    if (t.x >= SIZE || t.y >= SIZE) return;
+    inputs(t);
+    coopvecNV<float, IN> x;
+    for (int i = 0; i < IN; i++) x[i] = xs[i] * 127.0;
+    coopvecNV<float, DA> h1;
+    QMATMUL(h1, x, DA, IN, M0, B0, S0)
+    QHARDGELU(h1, DA, S0)
+    coopvecNV<float, DB> h2;
+    QMATMUL(h2, h1, DB, DA, M1, B1, S1)
+    QHARDGELU(h2, DB, S1)
+    coopvecNV<float, 8> o;
+#if DC > 0
+    coopvecNV<float, DC> h3;
+    QMATMUL(h3, h2, DC, DB, M2, B2, S2)
+    QHARDGELU(h3, DC, S2)
+    QMATMUL(o, h3, 8, DC, M3, B3, S3)
+#else
+    QMATMUL(o, h2, 8, DB, M2, B2, S2)
+#endif
+    store(t, vec4(o[0], o[1], o[2], o[3]), vec4(o[4], o[5], o[6], o[7]));
+}
+#endif
+
+// ---- mode 0: no network -------------------------------------------------------------------------------------------------
+#if MODE == 0
+void main() {
+    ivec2 t = ivec2(gl_GlobalInvocationID.xy);
+    if (t.x >= SIZE || t.y >= SIZE) return;
+    inputs(t);
+    vec4 a = vec4(0.0), b = vec4(0.0);
+    for (int i = 0; i < IN / 8; i++) {
+        a += vec4(xs[8 * i], xs[8 * i + 1], xs[8 * i + 2], xs[8 * i + 3]);
+        b += vec4(xs[8 * i + 4], xs[8 * i + 5], xs[8 * i + 6], xs[8 * i + 7]);
+    }
+#if (IN / 4) % 2 == 1
+    a += vec4(xs[IN - 4], xs[IN - 3], xs[IN - 2], xs[IN - 1]);
+#endif
+    store(t, a * 0.25, b * 0.25);
+}
+#endif

@@ -14,9 +14,23 @@
 //   OUT_FILE     the decoded levels after the last pass: level 0 first, 8 bytes per texel
 // Prints one JSON line: the median, the least and the largest time of FRAMES passes after 10 warm-up passes.
 // Env VK_BENCH_DEVICE: index of the GPU (default: the first discrete GPU, or the first GPU).
+//
+// P36 (shader/vk_decode_fast.comp): two more arguments, WEIGHT_FILE and LAYOUT_FILE. Without them nothing changes.
+//   out/vk_bench DATA_FOLDER SPV_FOLDER half|float SIZE LEVELS FRAMES OUT_FILE WEIGHT_FILE [LAYOUT_FILE]
+//   WEIGHT_FILE  goes into the weight buffer in place of near/far (the 8-bit weights of mode 2, or the source of a layout)
+//   LAYOUT_FILE  for cooperative vectors (VK_NV_cooperative_vector). Text lines, made by experiments/p36_fast_decode.py:
+//                  M <id> <type> <rows> <cols> <offset> <layout>   a row-major matrix at <offset> of WEIGHT_FILE.
+//                     <type>: 0 = 16-bit float, 3 = 8-bit integer, 1000491002 = 8-bit float E4M3 (VkComponentTypeKHR).
+//                     <layout>: 0 = it stays row-major, each row at a multiple of 16 bytes; 2 = the driver's
+//                     "inferencing optimal" layout, made here with vkConvertCooperativeVectorMatrixNV.
+//                  B <id> <offset> <bytes>                         bytes that are copied (biases, scales)
+//                The weight buffer is built from these, a matrix at a multiple of 64 bytes, a B block at a multiple of
+//                16. The byte offset of each one is given to the shaders as the specialization constant <id>.
+//   out/vk_bench caps    prints what the GPU says about cooperative vectors and integer dot products, and stops.
 #include <vulkan/vulkan.h>
 
 #include <algorithm>
+#include <cstddef>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -45,6 +59,54 @@ static bool has_ext(const std::vector<VkExtensionProperties>& list, const char* 
     return false;
 }
 
+// VK_NV_cooperative_vector, declared here so that the file compiles with Vulkan headers that are older than the
+// extension (the headers of Ubuntu 24.04). The functions come from the driver by name. With new headers, the
+// static_asserts below compare these declarations with the real ones.
+static const int GB_STYPE_COOPVEC_FEATURES = 1000491000, GB_STYPE_COOPVEC_PROPERTIES = 1000491002, GB_STYPE_COOPVEC_CONVERT = 1000491004;
+struct GbCoopVecFeatures { VkStructureType sType; void* pNext; VkBool32 cooperativeVector; VkBool32 cooperativeVectorTraining; };
+struct GbCoopVecProperties {
+    VkStructureType sType; void* pNext;
+    uint32_t inputType, inputInterpretation, matrixInterpretation, biasInterpretation, resultType;
+    VkBool32 transpose;
+};
+union GbAddress { uint64_t deviceAddress; void* hostAddress; };
+struct GbCoopVecConvert {
+    VkStructureType sType; const void* pNext;
+    size_t srcSize; GbAddress srcData; size_t* pDstSize; GbAddress dstData;
+    uint32_t srcComponentType, dstComponentType, numRows, numColumns;
+    uint32_t srcLayout; size_t srcStride; uint32_t dstLayout; size_t dstStride;
+};
+typedef VkResult (VKAPI_PTR *GbGetCoopVecProperties)(VkPhysicalDevice, uint32_t*, GbCoopVecProperties*);
+typedef VkResult (VKAPI_PTR *GbConvertCoopVecMatrix)(VkDevice, const GbCoopVecConvert*);
+typedef void (VKAPI_PTR *GbCmdConvertCoopVecMatrix)(VkCommandBuffer, uint32_t, const GbCoopVecConvert*);
+#ifdef VK_NV_cooperative_vector
+static_assert(sizeof(GbCoopVecFeatures) == sizeof(VkPhysicalDeviceCooperativeVectorFeaturesNV), "features");
+static_assert(sizeof(GbCoopVecProperties) == sizeof(VkCooperativeVectorPropertiesNV), "properties");
+static_assert(offsetof(GbCoopVecProperties, transpose) == offsetof(VkCooperativeVectorPropertiesNV, transpose), "properties");
+static_assert(sizeof(GbCoopVecConvert) == sizeof(VkConvertCooperativeVectorMatrixInfoNV), "convert");
+static_assert(offsetof(GbCoopVecConvert, pDstSize) == offsetof(VkConvertCooperativeVectorMatrixInfoNV, pDstSize), "convert");
+static_assert(offsetof(GbCoopVecConvert, srcComponentType) == offsetof(VkConvertCooperativeVectorMatrixInfoNV, srcComponentType), "convert");
+static_assert(offsetof(GbCoopVecConvert, srcStride) == offsetof(VkConvertCooperativeVectorMatrixInfoNV, srcStride), "convert");
+static_assert(offsetof(GbCoopVecConvert, dstStride) == offsetof(VkConvertCooperativeVectorMatrixInfoNV, dstStride), "convert");
+static_assert(GB_STYPE_COOPVEC_FEATURES == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV, "sType");
+static_assert(GB_STYPE_COOPVEC_PROPERTIES == VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV, "sType");
+static_assert(GB_STYPE_COOPVEC_CONVERT == VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV, "sType");
+#endif
+// VK_KHR_shader_integer_dot_product (core in Vulkan 1.3), declared for the same reason.
+struct GbDotProductFeatures { VkStructureType sType; void* pNext; VkBool32 shaderIntegerDotProduct; };
+static const int GB_STYPE_DOT_PRODUCT_FEATURES = 1000280000;
+#ifdef VK_VERSION_1_3
+static_assert(sizeof(GbDotProductFeatures) == sizeof(VkPhysicalDeviceShaderIntegerDotProductFeatures), "dot product");
+static_assert(GB_STYPE_DOT_PRODUCT_FEATURES == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_FEATURES, "sType");
+#endif
+
+static size_t component_bytes(uint32_t type) {
+    if (type == 0) return 2;                               // VK_COMPONENT_TYPE_FLOAT16_KHR
+    if (type == 3 || type == 1000491002u) return 1;        // SINT8, FLOAT_E4M3
+    fprintf(stderr, "layout file: component type %u is not known here\n", type);
+    exit(1);
+}
+
 struct Gpu {
     VkPhysicalDevice phys;
     VkDevice dev;
@@ -62,12 +124,12 @@ static uint32_t memory_type(const Gpu& g, uint32_t bits, VkMemoryPropertyFlags w
 
 struct Buffer { VkBuffer buf; VkDeviceMemory mem; VkDeviceSize size; };
 
-static Buffer make_buffer(const Gpu& g, VkDeviceSize size, VkBufferUsageFlags usage, VkMemoryPropertyFlags props) {
+static Buffer make_buffer(const Gpu& g, VkDeviceSize size, VkBufferUsageFlags usage, VkMemoryPropertyFlags props, bool address = false) {
     Buffer b{};
     b.size = size;
     VkBufferCreateInfo ci{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO};
     ci.size = size;
-    ci.usage = usage;
+    ci.usage = usage | (address ? VK_BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT : 0);
     ci.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
     chk(vkCreateBuffer(g.dev, &ci, nullptr, &b.buf), "vkCreateBuffer");
     VkMemoryRequirements req;
@@ -75,6 +137,9 @@ static Buffer make_buffer(const Gpu& g, VkDeviceSize size, VkBufferUsageFlags us
     VkMemoryAllocateInfo ai{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
     ai.allocationSize = req.size;
     ai.memoryTypeIndex = memory_type(g, req.memoryTypeBits, props);
+    VkMemoryAllocateFlagsInfo flags{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_FLAGS_INFO};
+    flags.flags = VK_MEMORY_ALLOCATE_DEVICE_ADDRESS_BIT;
+    if (address) ai.pNext = &flags;
     chk(vkAllocateMemory(g.dev, &ai, nullptr, &b.mem), "vkAllocateMemory");
     chk(vkBindBufferMemory(g.dev, b.buf, b.mem, 0), "vkBindBufferMemory");
     return b;
@@ -103,7 +168,7 @@ static void submit_wait(const Gpu& g, VkCommandBuffer cmd) {
 }
 
 // The data goes into GPU memory (device local), through a staging buffer, as an engine loads a texture.
-static Buffer upload(const Gpu& g, const std::vector<char>& data) {
+static Buffer upload(const Gpu& g, const std::vector<char>& data, bool address = false) {
     VkDeviceSize size = std::max<size_t>(data.size(), 16);
     Buffer staging = make_buffer(g, size, VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
                                  VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
@@ -113,7 +178,7 @@ static Buffer upload(const Gpu& g, const std::vector<char>& data) {
     memcpy(p, data.data(), data.size());
     vkUnmapMemory(g.dev, staging.mem);
     Buffer b = make_buffer(g, size, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT,
-                           VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
+                           VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, address);
     VkCommandBuffer cmd = begin_once(g);
     VkBufferCopy region{0, 0, size};
     vkCmdCopyBuffer(cmd, staging.buf, b.buf, 1, &region);
@@ -160,14 +225,19 @@ static Image make_image(const Gpu& g, uint32_t size, uint32_t levels) {
 }
 
 int main(int argc, char** argv) {
-    if (argc < 8) {
-        fprintf(stderr, "usage: vk_bench DATA_FOLDER SPV_FOLDER half|float SIZE LEVELS FRAMES OUT_FILE\n");
+    bool caps = argc == 2 && !strcmp(argv[1], "caps");
+    if (argc < 8 && !caps) {
+        fprintf(stderr, "usage: vk_bench DATA_FOLDER SPV_FOLDER half|float SIZE LEVELS FRAMES OUT_FILE [WEIGHT_FILE [LAYOUT_FILE]]\n"
+                        "       vk_bench caps\n");
         return 1;
     }
-    std::string data = argv[1], spv = argv[2], real = argv[3], out_file = argv[7];
+    std::string data = caps ? "" : argv[1], spv = caps ? "" : argv[2], real = caps ? "float" : argv[3], out_file = caps ? "" : argv[7];
+    std::string weight_file = argc > 8 ? argv[8] : "", layout_file = argc > 9 ? argv[9] : "";
+    bool fast = caps || !weight_file.empty();                   // P36: a newer Vulkan and more features, if the GPU has them
+    bool coop = !layout_file.empty();
     bool half = real == "half";
-    uint32_t size = uint32_t(atoi(argv[4])), levels = uint32_t(atoi(argv[5]));
-    int frames = atoi(argv[6]);
+    uint32_t size = caps ? 0 : uint32_t(atoi(argv[4])), levels = caps ? 0 : uint32_t(atoi(argv[5]));
+    int frames = caps ? 0 : atoi(argv[6]);
     const int warm = 10;
 
     // ---- instance and device -------------------------------------------------------------------------------------
@@ -183,7 +253,7 @@ int main(int argc, char** argv) {
     }
     VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO};
     app.pApplicationName = "greybrick vk_bench";
-    app.apiVersion = VK_API_VERSION_1_2;
+    app.apiVersion = fast ? VK_MAKE_API_VERSION(0, 1, 3, 0) : VK_API_VERSION_1_2;
     ici.pApplicationInfo = &app;
     ici.enabledExtensionCount = uint32_t(iext.size());
     ici.ppEnabledExtensionNames = iext.data();
@@ -231,11 +301,66 @@ int main(int argc, char** argv) {
     std::vector<const char*> dext;
     if (has_ext(dexts, "VK_KHR_portability_subset")) dext.push_back("VK_KHR_portability_subset");
 
+    // P36: what the GPU has for the other ways of vk_decode_fast.comp. Nothing here is asked for without WEIGHT_FILE.
+    bool api13 = props.apiVersion >= VK_MAKE_API_VERSION(0, 1, 3, 0);
+    bool has_coop = has_ext(dexts, "VK_NV_cooperative_vector");
+    bool has_dot_ext = has_ext(dexts, "VK_KHR_shader_integer_dot_product");
+    GbDotProductFeatures dot{VkStructureType(GB_STYPE_DOT_PRODUCT_FEATURES)};
+    GbCoopVecFeatures cv{VkStructureType(GB_STYPE_COOPVEC_FEATURES)};
+    if (fast) {
+        VkPhysicalDeviceFeatures2 q{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
+        if (api13 || has_dot_ext) { q.pNext = &dot; vkGetPhysicalDeviceFeatures2(g.phys, &q); dot.pNext = nullptr; }
+        if (has_coop) { q.pNext = &cv; vkGetPhysicalDeviceFeatures2(g.phys, &q); cv.pNext = nullptr; }
+    }
+    if (caps) {
+        printf("device: %s, Vulkan %u.%u.%u, driver %u\n", props.deviceName, VK_VERSION_MAJOR(props.apiVersion),
+               VK_VERSION_MINOR(props.apiVersion), VK_VERSION_PATCH(props.apiVersion), props.driverVersion);
+        printf("16-bit float arithmetic: %d, Vulkan memory model: %d, integer dot product: %d\n", int(have12.shaderFloat16),
+               int(have12.vulkanMemoryModel), int(dot.shaderIntegerDotProduct));
+        printf("VK_NV_cooperative_vector: %d, VK_EXT_cooperative_vector: %d, feature cooperativeVector: %d\n", int(has_coop),
+               int(has_ext(dexts, "VK_EXT_cooperative_vector")), int(cv.cooperativeVector));
+        auto get = GbGetCoopVecProperties(vkGetInstanceProcAddr(inst, "vkGetPhysicalDeviceCooperativeVectorPropertiesNV"));
+        if (has_coop && get) {
+            uint32_t count = 0;
+            get(g.phys, &count, nullptr);
+            std::vector<GbCoopVecProperties> list(count);
+            for (auto& p : list) { p.sType = VkStructureType(GB_STYPE_COOPVEC_PROPERTIES); p.pNext = nullptr; }
+            get(g.phys, &count, list.data());
+            printf("cooperative vector combinations (input type, input read as, matrix, bias, result, transpose): %u\n", count);
+            for (auto& p : list)
+                printf("  %u %u %u %u %u %u\n", p.inputType, p.inputInterpretation, p.matrixInterpretation, p.biasInterpretation,
+                       p.resultType, unsigned(p.transpose));
+            printf("  (0 = 16-bit float, 1 = 32-bit float, 3 = 8-bit integer, 5 = 32-bit integer, 9 = 32-bit unsigned,\n"
+                   "   1000491000 = packed 8-bit integers, 1000491002 = E4M3, 1000491003 = E5M2)\n");
+        } else {
+            printf("the list of cooperative vector combinations is not available\n");
+        }
+        return 0;
+    }
+    if (coop && !(has_coop && cv.cooperativeVector)) { fprintf(stderr, "the GPU has no cooperative vectors (VK_NV_cooperative_vector)\n"); return 1; }
+    if (fast && !have12.shaderFloat16 && half) { fprintf(stderr, "the GPU has no 16-bit float arithmetic in shaders\n"); return 1; }
+
     VkPhysicalDeviceVulkan12Features f12{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES};
     f12.shaderFloat16 = half ? VK_TRUE : VK_FALSE;
     VkPhysicalDeviceVulkan11Features f11{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_FEATURES};
     f11.storageBuffer16BitAccess = VK_TRUE;
     f11.pNext = &f12;
+    if (fast) {
+        f12.vulkanMemoryModel = coop ? have12.vulkanMemoryModel : VK_FALSE;
+        f12.bufferDeviceAddress = coop ? have12.bufferDeviceAddress : VK_FALSE;       // for the conversion on the GPU
+        void** tail = &f12.pNext;
+        if (dot.shaderIntegerDotProduct) {
+            if (!api13) dext.push_back("VK_KHR_shader_integer_dot_product");
+            *tail = &dot;
+            tail = &dot.pNext;
+        }
+        if (coop) {
+            dext.push_back("VK_NV_cooperative_vector");
+            cv.cooperativeVectorTraining = VK_FALSE;
+            *tail = &cv;
+            tail = &cv.pNext;
+        }
+    }
     float prio = 1.0f;
     VkDeviceQueueCreateInfo qci{VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO};
     qci.queueFamilyIndex = uint32_t(family);
@@ -256,13 +381,129 @@ int main(int argc, char** argv) {
 
     // ---- the file: weights (near, then far) and latents (layer 0, then layer 1), in GPU memory ---------------------
     std::string ext = half ? ".f16" : ".f32";
-    std::vector<char> weights = read_file(data + "/near" + ext), far = read_file(data + "/far" + ext);
-    weights.insert(weights.end(), far.begin(), far.end());
+    std::vector<char> weights;
+    uint32_t spec[48] = {0};                                    // P36: byte offsets in the weight buffer, for the shaders
+    struct Pending { GbCoopVecConvert ci; size_t size, src_off, dst_off; };
+    std::vector<Pending> pending;                               // matrices that the driver converts
+    std::vector<char> cmd_src;
+    bool use_cmd = false;
+    if (!fast) {
+        std::vector<char> far = read_file(data + "/far" + ext);
+        weights = read_file(data + "/near" + ext);
+        weights.insert(weights.end(), far.begin(), far.end());
+    } else if (!coop) {
+        weights = read_file(weight_file);
+    } else {
+        // Build the weight buffer from the layout file. A row-major matrix is copied row by row. For the driver's
+        // layout, the driver gives the size, and the matrix is converted on the host (vkConvertCooperativeVectorMatrixNV)
+        // or, if that call fails or VK_BENCH_CONVERT=cmd, on the GPU after the upload (vkCmdConvertCooperativeVectorMatrixNV).
+        std::vector<char> src = read_file(weight_file);
+        auto convert = GbConvertCoopVecMatrix(vkGetDeviceProcAddr(g.dev, "vkConvertCooperativeVectorMatrixNV"));
+        use_cmd = getenv("VK_BENCH_CONVERT") && !strcmp(getenv("VK_BENCH_CONVERT"), "cmd");
+        FILE* lf = fopen(layout_file.c_str(), "r");
+        if (!lf) { fprintf(stderr, "cannot read %s\n", layout_file.c_str()); return 1; }
+        char kind;
+        while (fscanf(lf, " %c", &kind) == 1) {
+            unsigned id = 0, type = 0, rows = 0, cols = 0, layout = 0;
+            unsigned long long off = 0, bytes = 0;
+            if (kind == 'B') {
+                if (fscanf(lf, "%u %llu %llu", &id, &off, &bytes) != 3) { fprintf(stderr, "layout file: bad B line\n"); return 1; }
+                weights.resize((weights.size() + 15) / 16 * 16, 0);
+                if (id >= 48 || off + bytes > src.size()) { fprintf(stderr, "layout file: B %u is outside the file\n", id); return 1; }
+                spec[id] = uint32_t(weights.size());
+                weights.insert(weights.end(), src.begin() + long(off), src.begin() + long(off + bytes));
+            } else if (kind == 'M') {
+                if (fscanf(lf, "%u %u %u %u %llu %u", &id, &type, &rows, &cols, &off, &layout) != 6) { fprintf(stderr, "layout file: bad M line\n"); return 1; }
+                size_t elem = component_bytes(type), row_bytes = size_t(cols) * elem;
+                if (id >= 48 || off + rows * row_bytes > src.size()) { fprintf(stderr, "layout file: M %u is outside the file\n", id); return 1; }
+                weights.resize((weights.size() + 63) / 64 * 64, 0);
+                spec[id] = uint32_t(weights.size());
+                if (layout == 0) {                              // row-major: each row at a multiple of 16 bytes
+                    size_t stride = (row_bytes + 15) / 16 * 16;
+                    for (unsigned r = 0; r < rows; r++) {
+                        weights.insert(weights.end(), src.begin() + long(off + r * row_bytes), src.begin() + long(off + (r + 1) * row_bytes));
+                        weights.resize(weights.size() + (stride - row_bytes), 0);
+                    }
+                } else {
+                    if (!convert) { fprintf(stderr, "the driver has no vkConvertCooperativeVectorMatrixNV\n"); return 1; }
+                    Pending pd{};
+                    pd.ci.sType = VkStructureType(GB_STYPE_COOPVEC_CONVERT);
+                    pd.ci.srcSize = rows * row_bytes;
+                    pd.ci.srcComponentType = pd.ci.dstComponentType = type;
+                    pd.ci.numRows = rows;
+                    pd.ci.numColumns = cols;
+                    pd.ci.srcLayout = 0;                        // VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_NV
+                    pd.ci.srcStride = row_bytes;
+                    pd.ci.dstLayout = layout;
+                    pd.ci.dstStride = 0;
+                    pd.ci.pDstSize = &pd.size;
+                    chk(convert(g.dev, &pd.ci), "vkConvertCooperativeVectorMatrixNV (size)");
+                    if (pd.size == 0) { fprintf(stderr, "the driver gave size 0 for matrix %u\n", id); return 1; }
+                    pd.src_off = size_t(off);
+                    pd.dst_off = weights.size();
+                    weights.resize(weights.size() + pd.size, 0);
+                    pending.push_back(pd);
+                    fprintf(stderr, "matrix %u: %u x %u, type %u, %zu bytes -> layout %u, %zu bytes at %zu\n", id, rows, cols, type,
+                            rows * row_bytes, layout, pd.size, pd.dst_off);
+                }
+            } else {
+                fprintf(stderr, "layout file: line kind %c\n", kind);
+                return 1;
+            }
+        }
+        fclose(lf);
+        weights.resize((weights.size() + 63) / 64 * 64 + 64, 0);
+        for (size_t i = 0; !use_cmd && i < pending.size(); i++) {      // on the host
+            Pending& pd = pending[i];
+            size_t n = pd.size;
+            pd.ci.pDstSize = &n;
+            pd.ci.srcData.hostAddress = src.data() + pd.src_off;
+            pd.ci.dstData.hostAddress = weights.data() + pd.dst_off;
+            VkResult r = convert(g.dev, &pd.ci);
+            if (r != VK_SUCCESS) {
+                fprintf(stderr, "vkConvertCooperativeVectorMatrixNV on the host gave VkResult %d: the conversion runs on the GPU\n", int(r));
+                use_cmd = true;
+            }
+        }
+        if (use_cmd) {                                          // the sources, each at a multiple of 64 bytes, for the GPU
+            for (Pending& pd : pending) {
+                cmd_src.resize((cmd_src.size() + 63) / 64 * 64, 0);
+                size_t at = cmd_src.size();
+                cmd_src.insert(cmd_src.end(), src.begin() + long(pd.src_off), src.begin() + long(pd.src_off + pd.ci.srcSize));
+                pd.src_off = at;
+            }
+            cmd_src.resize((cmd_src.size() + 63) / 64 * 64 + 64, 0);
+        }
+        fprintf(stderr, "conversion of %zu matrices: %s\n", pending.size(), use_cmd ? "on the GPU" : "on the host");
+    }
     std::vector<char> first = read_file(data + "/latents0_first.r16"), rest = read_file(data + "/latents0_rest.r32");
     std::vector<char> first1 = read_file(data + "/latents1_first.r16", false), rest1 = read_file(data + "/latents1_rest.r32", false);
     first.insert(first.end(), first1.begin(), first1.end());
     rest.insert(rest.end(), rest1.begin(), rest1.end());
-    Buffer bw = upload(g, weights), bf = upload(g, first), br = upload(g, rest);
+    Buffer bw = upload(g, weights, use_cmd), bf = upload(g, first), br = upload(g, rest);
+    if (use_cmd) {
+        auto cmd_convert = GbCmdConvertCoopVecMatrix(vkGetDeviceProcAddr(g.dev, "vkCmdConvertCooperativeVectorMatrixNV"));
+        if (!cmd_convert || !have12.bufferDeviceAddress) { fprintf(stderr, "the conversion on the GPU is not available\n"); return 1; }
+        Buffer bs = upload(g, cmd_src, true);
+        VkBufferDeviceAddressInfo ainfo{VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_INFO};
+        ainfo.buffer = bs.buf;
+        VkDeviceAddress src_va = vkGetBufferDeviceAddress(g.dev, &ainfo);
+        ainfo.buffer = bw.buf;
+        VkDeviceAddress dst_va = vkGetBufferDeviceAddress(g.dev, &ainfo);
+        std::vector<GbCoopVecConvert> infos;
+        std::vector<size_t> sizes(pending.size());
+        for (size_t i = 0; i < pending.size(); i++) {
+            sizes[i] = pending[i].size;
+            GbCoopVecConvert ci = pending[i].ci;
+            ci.pDstSize = &sizes[i];
+            ci.srcData.deviceAddress = src_va + pending[i].src_off;
+            ci.dstData.deviceAddress = dst_va + pending[i].dst_off;
+            infos.push_back(ci);
+        }
+        VkCommandBuffer c = begin_once(g);
+        cmd_convert(c, uint32_t(infos.size()), infos.data());
+        submit_wait(g, c);
+    }
 
     // ---- the output: two RGBA8 textures with a mip chain, one view per level ----------------------------------------
     Image outs[2] = {make_image(g, size, levels), make_image(g, size, levels)};
@@ -308,6 +549,9 @@ int main(int argc, char** argv) {
     VkDescriptorPool dpool;
     chk(vkCreateDescriptorPool(g.dev, &dpci, nullptr, &dpool), "vkCreateDescriptorPool");
 
+    VkSpecializationMapEntry spec_map[48];
+    for (uint32_t i = 0; i < 48; i++) spec_map[i] = {i, i * 4, 4};
+    VkSpecializationInfo spec_info{48, spec_map, sizeof(spec), spec};
     std::vector<VkPipeline> pipelines(levels);
     std::vector<VkDescriptorSet> sets(levels);
     for (uint32_t k = 0; k < levels; k++) {
@@ -322,6 +566,7 @@ int main(int argc, char** argv) {
         cpci.stage.stage = VK_SHADER_STAGE_COMPUTE_BIT;
         cpci.stage.module = mod;
         cpci.stage.pName = "main";
+        if (coop) cpci.stage.pSpecializationInfo = &spec_info;
         cpci.layout = layout;
         chk(vkCreateComputePipelines(g.dev, VK_NULL_HANDLE, 1, &cpci, nullptr, &pipelines[k]), "vkCreateComputePipelines");
         vkDestroyShaderModule(g.dev, mod, nullptr);

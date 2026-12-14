@@ -75,6 +75,7 @@ LOG = "results/vk_decode_runs.jsonl"
 NTC_WORK = "out/p35_rtxntc"                        # manifest and PNG levels of Rock035 (made on the Mac), .ntc files (pod)
 NTC_RATES = (3.75, 5.0)
 NTC_WAYS = {"coopvec": [], "int8": ["--no-coopVec"]}
+NAME = "p35"                                       # the first part of a record name (P36 runs the RTXNTC rounds again)
 
 
 def meta_of(recipe):
@@ -285,7 +286,7 @@ def rtxntc_round(tag):
                        "--bcFormat", "none", "--no-dithering", "--benchmark", str(FRAMES)] + (["--saveMips"] if levels > 1 else []) + extra
                 r = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
                 out = (r.stdout or "") + (r.stderr or "")
-                name = "p35_rtxntc_b%g_%s_%s_%s" % (rate, "chain" if levels > 1 else "level0", way, tag)
+                name = "%s_rtxntc_b%g_%s_%s_%s" % (NAME, rate, "chain" if levels > 1 else "level0", way, tag)
                 open(os.path.join(NTC_WORK, name + ".log"), "w").write("> %s\n%s" % (" ".join(cmd), out))
                 ms = re.search(r"Median decompression time over (\d+) iterations: ([0-9.]+) ms", out)
                 using = re.search(r"Using (.+) with (\w+) API\. CoopVec \[(\w)\]", out)
