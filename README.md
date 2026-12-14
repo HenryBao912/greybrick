@@ -290,7 +290,26 @@ The shader that was timed decodes the trained file with the same integers. Over 
 
 I tried two changes to the training, each with a rule written before the run. Neither passed. 8-bit arithmetic from the first step is 0.38 dB worse at level 0. Using the whole 8-bit range between the layers gains 0.07 dB at level 0 and 0.22 dB at level 4, which is under the limits of 0.1 dB and 0.3 dB.
 
-This is one development material and one seed, so it is not a result for the codec. The quality comparison with RTXNTC is with float weights, and it is not repeated with this decoder yet.
+**The same recipe on the eight development materials.** One material is not enough, so I ran the float recipe and the 8-bit recipe on all eight, on one rented RTX 4090 (`experiments/p36c_q8_dev.py`, records p0012 to p0035). The rule was written before the first run. The 8-bit recipe is ready for a clean test against RTXNTC if the median loss at level 0 is at most 0.6 dB and no material loses more than 1.25 dB.
+
+| Loss of the 8-bit recipe | Float, level 0 | Loss, level 0 | Loss, level 4 |
+|---|---|---|---|
+| Tiles101 | 42.83 dB | 1.67 dB | 4.02 dB |
+| WoodFloor051 | 46.83 dB | 1.11 dB | 2.48 dB |
+| Fabric061 | 35.21 dB | 0.51 dB | 2.33 dB |
+| Bricks059 | 35.41 dB | 0.40 dB | 1.53 dB |
+| Rock035 | 32.03 dB | 0.33 dB | 1.91 dB |
+| Bark012 | 31.30 dB | 0.30 dB | 0.89 dB |
+| Hutong wall | 34.92 dB | 0.29 dB | 1.76 dB |
+| Ground054 | 32.11 dB | 0.17 dB | 1.23 dB |
+
+The median loss at level 0 is 0.37 dB, and that part of the rule holds. Tiles101 loses 1.67 dB, so the other part does not. By the rule the 8-bit recipe is not ready. I did not change it and run it again.
+
+The loss is largest on the two materials where the float recipe is most exact, and it grows at the small levels on every material. The median is 1.84 dB at level 4 and 2.49 dB at level 5. My guesses were right for five of the eight materials. The other three lost less than I guessed. I expected the wood floor to break the limit and was not sure about Tiles101. The wood floor passed and Tiles101 did not.
+
+The shader check above passed for all 12 trained files (81.0 to 87.5 dB from the PyTorch decode). The float runs on the rented card agree with the records of my PC within 0.11 dB at level 0. Tiles101 and Rock035 are means of three seeds, and the others have one seed.
+
+These are development materials, so this is not a result for the codec. The quality comparison with RTXNTC is with float weights, and it is not repeated with this decoder.
 
 So a renderer cannot sample this codec per pixel the way it samples ASTC. The repo has three ways around that:
 
