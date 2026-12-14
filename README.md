@@ -260,6 +260,21 @@ The second recipe, v2, costs the same to decode. Its shader reads two grids and 
 
 **Against RTXNTC on the same GPU.** On an RTX 4090, with both codecs as Vulkan compute shaders and the same work (every texel of a 2048 chain decoded one time into textures, GPU timestamps, 100 passes, two run orders), codec A v3c takes 3.76 ms and RTXNTC takes 0.29 ms. RTXNTC is 12.9 times faster. Without NVIDIA's cooperative vectors it takes 1.13 ms, which is 3.3 times faster. The two decoders have the same size (8,192 multiplies for each texel), so the difference is how the multiplies run: RTXNTC stores 8-bit weights and uses the GPU's matrix hardware, and codec A runs float dot products in a plain shader. I expected 1.5 to 4 times and wrote that down before the run (`experiments/p35_vulkan_decode.py`, records k0001 to k0040).
 
+**Where the gap comes from.** I then ran the same v3c file through five other versions of the decoder on an RTX 4090, to see which part of RTXNTC's design makes it fast (`experiments/p36_fast_decode.py`, records k0041 to k0080). The work and the timer are the same. In this session the plain shader takes 3.95 ms and RTXNTC takes 0.30 ms.
+
+| Decoder of codec A | Whole chain | Against RTXNTC |
+|---|---|---|
+| Plain shader, 16-bit floats (the one above) | 3.95 ms | 13.0 times slower |
+| Cooperative vectors, the same 16-bit weights | 3.65 ms | 12.0 times slower |
+| Cooperative vectors, 8-bit floats | 4.89 ms | 16.1 times slower |
+| Packed 8-bit integer dot products, no cooperative vectors | 2.55 ms | 8.4 times slower |
+| Cooperative vectors, 8-bit integers | 0.58 ms | 1.9 times slower |
+| No network: latents, positions and the write only | 0.06 ms | |
+
+The network is almost all of the cost. Reading the latents takes 2% of the plain shader's time. Cooperative vectors do not help with the float weights of the file. One version is fast: 8-bit integer weights and 8-bit integer values between the layers, through cooperative vectors. It is 6.8 times faster than the plain shader and 1.9 times slower than RTXNTC.
+
+That version is not trained. Its weights are the file's weights rounded to 8 bits, and at level 0 of this material it has 30.82 dB where the file has 32.10 dB. So most of the gap is float arithmetic, and the next step is to train with 8-bit arithmetic and measure what quality is left. Two things I cannot explain yet. The 8-bit float version is slower than the plain shader, and RTXNTC uses the same type and is fast. And my packed integer version is 2.2 times slower than RTXNTC's own (1.17 ms). Most of my guesses before the run were wrong, and they are in the script: I expected cooperative vectors to help with float weights too.
+
 So a renderer cannot sample this codec per pixel the way it samples ASTC. The repo has three ways around that:
 
 - **A texel cache.** Decode each texel once when it comes into view, into an ordinary texture, and let the hardware filter that. At 1080p on the laptop it costs 1.5 times ASTC's sampling with a still camera and 2.2 to 3.5 times with a moving one. On an iPhone 17 Pro Max it costs 1.7 times and 2.3 to 4.0 times, plus about 1 ms of CPU per frame. The price is the cache itself: 22 MB or more of uncompressed texels.
