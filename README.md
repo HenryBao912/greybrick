@@ -286,7 +286,7 @@ That version is not trained. Its weights are the file's weights rounded to 8 bit
 
 Training brings most of the loss back. The fast decoder costs 0.37 dB at level 0 and 1.76 dB at level 4. I guessed 0.05 to 0.3 dB at both levels, so level 4 is far outside my guess. At level 0 the loss comes from the 8-bit weights. At level 4 about half of it comes from the 8-bit values between the layers. The 30.89 dB here is the 30.82 dB above with the cuts of the layers taken from another sample of texels.
 
-The shader that was timed decodes the trained file with the same integers. Over the whole chain its output is 80.8 dB from the PyTorch decode, and the level 0 PSNR is the same to three decimals. That check ran on the Mac with the packed integer version, which uses the same numbers as the cooperative vector version. The trained file is not timed on the RTX 4090 yet. It has the same layers and the same arithmetic as the 0.58 ms version.
+I then timed the trained file on an RTX 4090, in a new session with the untrained version and RTXNTC next to it (`experiments/p36d_trained_decode.py`, records k0081 to k0108). The trained file takes 0.58 ms, the untrained version takes 0.58 ms, and RTXNTC takes 0.29 ms. Training does not change the speed. With a file that is trained for it, the fast decoder is 2.0 times slower than RTXNTC. Over the whole chain the output of the timed shader is 80.7 dB from the PyTorch decode, and its level 0 PSNR is the same as the record to three decimals (31.74 dB). My guesses for this run were right.
 
 I tried two changes to the training, each with a rule written before the run. Neither passed. 8-bit arithmetic from the first step is 0.38 dB worse at level 0. Using the whole 8-bit range between the layers gains 0.07 dB at level 0 and 0.22 dB at level 4, which is under the limits of 0.1 dB and 0.3 dB.
 
@@ -307,7 +307,7 @@ The median loss at level 0 is 0.37 dB, and that part of the rule holds. Tiles101
 
 The loss is largest on the two materials where the float recipe is most exact, and it grows at the small levels on every material. The median is 1.84 dB at level 4 and 2.49 dB at level 5. My guesses were right for five of the eight materials. The other three lost less than I guessed. I expected the wood floor to break the limit and was not sure about Tiles101. The wood floor passed and Tiles101 did not.
 
-The shader check above passed for all 12 trained files (81.0 to 87.5 dB from the PyTorch decode). The float runs on the rented card agree with the records of my PC within 0.11 dB at level 0. Tiles101 and Rock035 are means of three seeds, and the others have one seed.
+A shader check on the Mac, with the packed integer version of the same decoder, passed for all 12 trained files (81.0 to 87.5 dB from the PyTorch decode). The float runs on the rented card agree with the records of my PC within 0.11 dB at level 0. Tiles101 and Rock035 are means of three seeds, and the others have one seed.
 
 These are development materials, so this is not a result for the codec. The quality comparison with RTXNTC is with float weights, and it is not repeated with this decoder.
 
