@@ -1,0 +1,30 @@
+start Mon Dec 14 07:59:19 UTC 2026
+NVIDIA GeForce RTX 4090, 595.112.07, 24564 MiB
+torch 2.15.0+cu132 numpy 2.5.4 pillow 13.0.0 cuda True NVIDIA GeForce RTX 4090
+ok test_torch_decoder_is_the_numpy_copy
+ok test_whole_range_is_the_numpy_copy_with_a_zero_point
+ok test_harden_keeps_the_decoder
+ok test_gradient_reaches_the_weights
+ok test_bits
+ok test_fast_features_and_decode_are_the_normal_ones
+ok test_fast_setup_needs_sorted_levels
+ok test_fast_row_adam_is_lazy_row_adam
+ok test_fast_training_is_the_normal_training_on_the_cpu
+ok test_fast_training_with_8_bit_decoders_is_the_normal_one
+ok test_keys_need_each_other
+ok test_v2_is_the_recipe_of_the_reserve_test
+ok test_v3c_is_the_recipe_of_the_third_clean_test
+ok test_the_fast_loop_is_the_one_of_the_clean_tests
+ok test_a_recipe_is_a_copy
+ok test_one_layer_is_the_headline_codec
+ok test_blend_of_a_flat_grid_is_flat_and_weights_sum_to_one
+ok test_bits_and_inputs_of_two_layers
+ok test_files_roundtrip_two_layers_two_decoders
+ok test_files_roundtrip_far_decoder_of_another_size
+ok test_finer_grids_for_the_small_levels
+=== small runs of both arms (not recorded in the repo)
+r0001 p36c_smoke_v3c                 acg_rock035     256  chain bpp  8.589  PSNR by level: 30.49  33.90  33.68  38.04  45.12  46.63      8s
+r0002 p36c_smoke_v3c8                acg_rock035     256  chain bpp  6.862  PSNR by level: 30.21  33.45  33.16  37.23  42.56  43.45      7s
+smoke: v3c 30.49 dB in 8 s, v3c8 30.21 dB in 7 s; v3c8 has cuts [[2.5368881225585938, 2.0060582160949707, 2.0815653800964355], [2.6685285568237305, 2.3566250801086426, 1.8580414056777954]] and 6.862 bpp against 8.589
+P36C_SMOKE ok
+P36C_SETUP_EXIT 0 Mon Dec 14 08:00:29 UTC 2026. Read the lines above, then: bash scripts/pod_p36c.sh run
