@@ -179,12 +179,14 @@ def int8_layers(far, hmax):
 def sim_i8(feats, layers):
     """The decode of mode 2 and mode 3 for feats (n x IN, float32). Returns n x 8 float32."""
     q = np.clip(np.rint(feats.astype(np.float32) * np.float32(127.0)), -127, 127).astype(np.float64)
-    for w_q, b_q, scale, inv in layers:
+    for layer in layers:
+        w_q, b_q, scale, inv = layer[:4]
+        zero = np.float32(layer[4]) if len(layer) > 4 else np.float32(0.0)   # P36b: the zero point of the codes; 0 in P36a
         acc = q @ w_q.astype(np.float64).T + b_q                     # whole numbers: exact in float64
         y = acc.astype(np.float32) * scale
         if inv == 0:
             return y
-        q = np.clip(np.rint(hard_gelu32(y) * inv), -127, 127).astype(np.float64)
+        q = np.clip(np.rint(hard_gelu32(y) * inv) - zero, -127, 127).astype(np.float64)
 
 
 def sim_cv8(feats, layers):

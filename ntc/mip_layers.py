@@ -28,7 +28,8 @@ Two more switches, both off by default. RTXNTC does both (its source, src/Regres
   cfg["q8"]        (P36b) {"from": 0.5}: from that share of the training steps on, the decoders run with 8-bit integer
                    weights and 8-bit integer values between the layers (ntc/q8.py, the fast decoder of P36a). The
                    cuts of the hidden layers are measured at that step and kept in cfg["q8"]["hmax"]; a file with
-                   that key is decoded with the 8-bit scheme.
+                   that key is decoded with the 8-bit scheme. "whole": True: the values between the layers use the
+                   whole 8-bit range (see ntc/q8.py).
   cfg["out_norm"]  the decoder's output 0..1 means "from the smallest to the largest value of this channel in the
                    material", not "from 0 to 255". The 16 numbers are stored with the weights (set_range, extra_bits).
 """
@@ -97,10 +98,11 @@ class LayeredMipCodec(nn.Module):
         self.register_buffer("out_bias", torch.zeros(8))            # out_norm: smallest value of each channel
         self.aux, self.use_aux = None, False                        # no second decoder here; ntc/mip_run.py asks
         self.q8 = (cfg.get("q8") or {}).get("hmax")                 # None: float decoders. [near, far]: the 8-bit scheme
+        self.q8_whole = bool((cfg.get("q8") or {}).get("whole"))
 
     def run_mlp(self, far, feats):
         mlp = self.mlp_far if far else self.mlp
-        return mlp(feats) if self.q8 is None else q8.forward(mlp, feats, self.q8[int(far)])
+        return mlp(feats) if self.q8 is None else q8.forward(mlp, feats, self.q8[int(far)], self.q8_whole)
 
     @property
     def table(self):

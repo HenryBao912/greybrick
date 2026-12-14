@@ -18,7 +18,9 @@
 //   input code       q = roundEven(x * 127), x in [-1, 1]
 //   a layer          acc[j] = bias_q[j] + sum_i w_q[j][i] * q[i]        (32-bit integers)
 //                    y[j]   = acc[j] * scale[j]                         (scale[j] = step of row j * step of the inputs)
-//   a hidden layer   h = HardGELU(y),  q_next = clamp(roundEven(h * inv_step), -127, 127)
+//   a hidden layer   h = HardGELU(y),  q_next = clamp(roundEven(h * inv_step) - zero, -127, 127)
+//                    zero is 0 in P36a. P36b (second round) can store a zero point, so that the codes cover the whole
+//                    range of HardGELU; the next layer has zero * (the sum of its w_q row) in its bias_q.
 //   the last layer   the outputs are y
 //
 // Constants: all those of vk_decode.comp but HALF and WBASE, and:
@@ -27,7 +29,7 @@
 //           as specialization constants (vk_bench.cpp sets them after the conversion): id FAR * 4 + layer for a
 //           matrix, 16 + FAR * 4 + layer for a bias, 32 + FAR * 4 + layer for the scales of mode 3.
 //   mode 2: QBASE, where the decoder of this level starts in the weight buffer, in 32-bit words. A layer is stored as
-//           rows of packed weights (NO x NI / 4 words), bias_q (NO), scale (NO), then inv_step and 3 unused words.
+//           rows of packed weights (NO x NI / 4 words), bias_q (NO), scale (NO), then inv_step, zero and 2 unused words.
 #version 460
 #extension GL_EXT_shader_16bit_storage : require
 #if MODE == 1
@@ -167,7 +169,7 @@ void main() {
 // One layer. X: NI / 4 words of 4 codes. Hidden layer: Y gets NO / 4 words of codes. Last layer: Y gets NO floats.
 #define QDENSE(NI, NO, IS_LAST, BASE, X, Y) { \
     int w0_ = QBASE + (BASE), b0_ = w0_ + (NO) * ((NI) / 4), s0_ = b0_ + (NO); \
-    float inv_ = uintBitsToFloat(wb[s0_ + (NO)]); \
+    float inv_ = uintBitsToFloat(wb[s0_ + (NO)]), zero_ = uintBitsToFloat(wb[s0_ + (NO) + 1]); \
     for (int j4_ = 0; j4_ < (NO) / 4; j4_++) { \
         ivec4 acc_; \
         vec4 sc_; \
@@ -183,7 +185,7 @@ void main() {
             for (int n_ = 0; n_ < 4; n_++) Y[4 * j4_ + n_] = floatBitsToUint(y_[n_]); \
         } else { \
             vec4 h_ = y_ * clamp(y_ * (1.0 / 3.0) + 0.5, 0.0, 1.0); \
-            ivec4 q_ = ivec4(clamp(roundEven(h_ * inv_), -127.0, 127.0)); \
+            ivec4 q_ = ivec4(clamp(roundEven(h_ * inv_) - zero_, -127.0, 127.0)); \
             Y[j4_] = uint(q_.x & 255) | (uint(q_.y & 255) << 8) | (uint(q_.z & 255) << 16) | (uint(q_.w & 255) << 24); \
         } \
     } }
@@ -215,7 +217,7 @@ void main() {
 // ---- mode 3: the 8-bit scheme through cooperative vectors -----------------------------------------------------------
 #if MODE == 3
 // A layer: the float vector X holds codes (the driver rounds them to 8-bit integers, to the nearest even, and clamps).
-// SOFF: the byte offset of the NO scales; inv_step is the word after them.
+// SOFF: the byte offset of the NO scales; inv_step and zero are the two words after them.
 #define QMATMUL(Y, X, NO, NI, MOFF, BOFF, SOFF) { \
     coopvecNV<int, NO> acc_; \
     coopVecMatMulAddNV(acc_, X, gl_ComponentTypeSignedInt8NV, wb, MOFF, gl_ComponentTypeSignedInt8NV, wb, BOFF, \
@@ -224,9 +226,10 @@ void main() {
     coopVecLoadNV(sc_, wb, SOFF); \
     Y = coopvecNV<float, NO>(acc_) * sc_; }
 #define QHARDGELU(V, N, SOFF) { \
-    coopvecNV<float, N> half_, zero_, one_; \
-    for (int i_ = 0; i_ < (N); i_++) { half_[i_] = 0.5; zero_[i_] = 0.0; one_[i_] = 1.0; } \
-    V = (V * clamp(V * (1.0 / 3.0) + half_, zero_, one_)) * uintBitsToFloat(wb[(SOFF) / 4u + uint(N)]); }
+    coopvecNV<float, N> half_, zero_, one_, point_; \
+    float zp_ = uintBitsToFloat(wb[(SOFF) / 4u + uint(N) + 1u]); \
+    for (int i_ = 0; i_ < (N); i_++) { half_[i_] = 0.5; zero_[i_] = 0.0; one_[i_] = 1.0; point_[i_] = zp_; } \
+    V = (V * clamp(V * (1.0 / 3.0) + half_, zero_, one_)) * uintBitsToFloat(wb[(SOFF) / 4u + uint(N)]) - point_; }
 
 void main() {
     ivec2 t = ivec2(gl_GlobalInvocationID.xy);

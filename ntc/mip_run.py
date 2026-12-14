@@ -225,10 +225,10 @@ def run_mip(cfg):
             model.q8 = q8.calibrate(model)
         cfg["q8"] = {**cfg["q8"], "hmax": model.q8}      # goes into the header: a loaded file decodes with the scheme
         cfg["weight_mode"] = "fp32"
-        q8.harden_(model.mlp, model.q8[0])
+        q8.harden_(model.mlp, model.q8[0], model.q8_whole)
         mlp_bits = q8.bits(model.mlp)
         if getattr(model, "mlp_far", None) is not None:
-            q8.harden_(model.mlp_far, model.q8[1])
+            q8.harden_(model.mlp_far, model.q8[1], model.q8_whole)
             mlp_bits += q8.bits(model.mlp_far)
     else:
         quant.quantize_mlp_(model.mlp, cfg["weight_mode"])

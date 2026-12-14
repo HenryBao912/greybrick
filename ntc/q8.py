@@ -9,6 +9,11 @@ The scheme is the one that shader/vk_decode_fast.comp runs in modes 2 and 3 (the
 hmax is one number per hidden layer: the largest value of that layer on a sample of texels at the moment the 8-bit
 arithmetic is switched on (calibrate). It is stored with the weights.
 
+whole (P36b, second round). HardGELU gives values from -0.375 to hmax, so the codes above use the range -16..127 and
+not -127..127. With whole=True the 255 codes cover -0.375..hmax: the step is (hmax + 0.375) / 254, and the code is
+round(h / step) - z, where z (the zero point) is a whole number that is stored with the layer. The next layer adds
+z * (the sum of its w_q row) to its bias_q, so the shader does one more subtraction and nothing else.
+
 In training, every rounding is a straight-through estimator: the forward pass uses the rounded number, and the
 gradient goes to the full-precision number as if the rounding were not there.
 """
@@ -33,7 +38,19 @@ def layer_numbers(m, step_in):
     return w_q, b_q, step_w
 
 
-def forward(mlp, feats, hmax):
+LOW = -0.375                                              # the least value of HardGELU
+
+
+def codes_of(hmax, whole):
+    """(step, least code, largest code) of the values after a hidden layer, before the zero point is taken off."""
+    if not whole:
+        return hmax / 127.0, -127.0, 127.0
+    step = (hmax - LOW) / 254.0
+    lo = float(round(LOW / step))
+    return step, lo, lo + 254.0
+
+
+def forward(mlp, feats, hmax, whole=False):
     """The decode of one decoder with the 8-bit scheme. hmax: the cut of each hidden layer."""
     x = _ste(feats, torch.round(feats * 127.0).clamp(-127.0, 127.0) / 127.0)
     step_in = 1.0 / 127.0
@@ -46,8 +63,8 @@ def forward(mlp, feats, hmax):
         if i == len(layers) - 1:
             return y
         h = (y * torch.clamp(y / 3.0 + 0.5, 0.0, 1.0)).clamp(max=hmax[i])       # HardGELU of ntc/model.py, then the cut
-        step_h = hmax[i] / 127.0
-        x = _ste(h, torch.round(h / step_h).clamp(-127.0, 127.0) * step_h)
+        step_h, lo, hi = codes_of(hmax[i], whole)
+        x = _ste(h, torch.round(h / step_h).clamp(lo, hi) * step_h)
         step_in = step_h
 
 
@@ -88,7 +105,7 @@ def calibrate(model, per_level=65536, seed=0):
 
 
 @torch.no_grad()
-def harden_(mlp, hmax):
+def harden_(mlp, hmax, whole=False):
     """Overwrite the weights with the values that the stored integers give. forward() of the result reads the same
     integers again, so the file and the trained decoder are the same decoder."""
     step_in = 1.0 / 127.0
@@ -98,7 +115,7 @@ def harden_(mlp, hmax):
         m.weight.copy_(w_q * step_w)
         m.bias.copy_(b_q * step_w.squeeze(1) * step_in)
         if i < len(layers) - 1:
-            step_in = hmax[i] / 127.0
+            step_in = codes_of(hmax[i], whole)[0]
 
 
 def bits(mlp):
