@@ -275,6 +275,23 @@ The network is almost all of the cost. Reading the latents takes 2% of the plain
 
 That version is not trained. Its weights are the file's weights rounded to 8 bits, and at level 0 of this material it has 30.82 dB where the file has 32.10 dB. So most of the gap is float arithmetic, and the next step is to train with 8-bit arithmetic and measure what quality is left. Two things I cannot explain yet. The 8-bit float version is slower than the plain shader, and RTXNTC uses the same type and is fast. And my packed integer version is 2.2 times slower than RTXNTC's own (1.17 ms). Most of my guesses before the run were wrong, and they are in the script: I expected cooperative vectors to help with float weights too.
 
+**What the fast version costs in quality.** I then trained v3c again on the same material, with the 8-bit arithmetic of the fast decoder in the training loop from half of the steps (`experiments/p36b_q8_train.py`, records r2539 to r2543). The file is 4.64 bpp, because the weights are stored as 8 bits.
+
+| v3c on Rock035, 2048x2048 | Level 0 | Level 4 |
+|---|---|---|
+| Float weights (the released recipe) | 32.10 dB | 46.64 dB |
+| The same file rounded to 8 bits, no training | 30.89 dB | 37.30 dB |
+| The same file, its decoders trained on for 10% of a run | 31.50 dB | 42.26 dB |
+| Trained with 8-bit arithmetic from half of the run | 31.74 dB | 44.89 dB |
+
+Training brings most of the loss back. The fast decoder costs 0.37 dB at level 0 and 1.76 dB at level 4. I guessed 0.05 to 0.3 dB at both levels, so level 4 is far outside my guess. At level 0 the loss comes from the 8-bit weights. At level 4 about half of it comes from the 8-bit values between the layers. The 30.89 dB here is the 30.82 dB above with the cuts of the layers taken from another sample of texels.
+
+The shader that was timed decodes the trained file with the same integers. Over the whole chain its output is 80.8 dB from the PyTorch decode, and the level 0 PSNR is the same to three decimals. That check ran on the Mac with the packed integer version, which uses the same numbers as the cooperative vector version. The trained file is not timed on the RTX 4090 yet. It has the same layers and the same arithmetic as the 0.58 ms version.
+
+I tried two changes to the training, each with a rule written before the run. Neither passed. 8-bit arithmetic from the first step is 0.38 dB worse at level 0. Using the whole 8-bit range between the layers gains 0.07 dB at level 0 and 0.22 dB at level 4, which is under the limits of 0.1 dB and 0.3 dB.
+
+This is one development material and one seed, so it is not a result for the codec. The quality comparison with RTXNTC is with float weights, and it is not repeated with this decoder yet.
+
 So a renderer cannot sample this codec per pixel the way it samples ASTC. The repo has three ways around that:
 
 - **A texel cache.** Decode each texel once when it comes into view, into an ordinary texture, and let the hardware filter that. At 1080p on the laptop it costs 1.5 times ASTC's sampling with a still camera and 2.2 to 3.5 times with a moving one. On an iPhone 17 Pro Max it costs 1.7 times and 2.3 to 4.0 times, plus about 1 ms of CPU per frame. The price is the cache itself: 22 MB or more of uncompressed texels.
