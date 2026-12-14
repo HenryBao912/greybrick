@@ -1,0 +1,3 @@
+r2542 p36b_rock035_q8_full0          acg_rock035    2048  chain bpp  4.644  PSNR by level: 31.36  33.89  32.87  37.47  42.64  44.18   1746s
+r2543 p36b_rock035_q8_whole          acg_rock035    2048  chain bpp  4.644  PSNR by level: 31.81  34.50  33.72  38.43  45.11  46.83   1608s
+TRAIN_EXIT 0
