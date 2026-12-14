@@ -25,6 +25,10 @@ Two more switches, both off by default. RTXNTC does both (its source, src/Regres
                    0 and 1, and their training cannot take quality from level 0. It costs one more set of weights.
   cfg["hidden_far"] (P24) the hidden layers of mlp_far, for example [64, 48, 32], when the decoder of levels 0 and 1
                    (cfg["hidden"]) has another size. Without the key mlp_far has cfg["hidden"]. Needs far_from.
+  cfg["q8"]        (P36b) {"from": 0.5}: from that share of the training steps on, the decoders run with 8-bit integer
+                   weights and 8-bit integer values between the layers (ntc/q8.py, the fast decoder of P36a). The
+                   cuts of the hidden layers are measured at that step and kept in cfg["q8"]["hmax"]; a file with
+                   that key is decoded with the 8-bit scheme.
   cfg["out_norm"]  the decoder's output 0..1 means "from the smallest to the largest value of this channel in the
                    material", not "from 0 to 255". The 16 numbers are stored with the weights (set_range, extra_bits).
 """
@@ -32,6 +36,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
+from ntc import q8
 from ntc.metrics import to_u8
 from ntc.mips import make_mlp
 from ntc.model import positional_encoding
@@ -91,6 +96,11 @@ class LayeredMipCodec(nn.Module):
         self.register_buffer("out_scale", torch.ones(8))            # out_norm: largest - smallest value of each channel, 0..1
         self.register_buffer("out_bias", torch.zeros(8))            # out_norm: smallest value of each channel
         self.aux, self.use_aux = None, False                        # no second decoder here; ntc/mip_run.py asks
+        self.q8 = (cfg.get("q8") or {}).get("hmax")                 # None: float decoders. [near, far]: the 8-bit scheme
+
+    def run_mlp(self, far, feats):
+        mlp = self.mlp_far if far else self.mlp
+        return mlp(feats) if self.q8 is None else q8.forward(mlp, feats, self.q8[int(far)])
 
     @property
     def table(self):
@@ -109,16 +119,16 @@ class LayeredMipCodec(nn.Module):
 
     def decode_feats(self, feats):
         if self.mlp_far is None:
-            out = self.mlp(feats)
+            out = self.run_mlp(False, feats)
         else:
             # The level is in the one-hot at the end of the inputs: the first far_from entries are the near levels.
             # Each texel goes through one decoder only: its own.
             near = feats[:, -self.n_levels:][:, :self.far_from].sum(1) > 0.5
             out = torch.empty(feats.shape[0], 8, device=feats.device, dtype=feats.dtype)
             if bool(near.any()):
-                out[near] = self.mlp(feats[near])
+                out[near] = self.run_mlp(False, feats[near])
             if not bool(near.all()):
-                out[~near] = self.mlp_far(feats[~near])
+                out[~near] = self.run_mlp(True, feats[~near])
         return out * self.out_scale + self.out_bias if self.out_norm else out
 
     def forward(self, x, y, k):
@@ -236,11 +246,11 @@ class LayeredMipCodec(nn.Module):
         """decode_feats() for the queries of fast_setup: the first n_near rows are the near levels. No masks, no sync."""
         n = self._fast["n_near"]
         if n == feats.shape[0]:
-            out = self.mlp(feats)
+            out = self.run_mlp(False, feats)
         elif n == 0:
-            out = self.mlp_far(feats)
+            out = self.run_mlp(True, feats)
         else:
-            out = torch.cat([self.mlp(feats[:n]), self.mlp_far(feats[n:])])
+            out = torch.cat([self.run_mlp(False, feats[:n]), self.run_mlp(True, feats[n:])])
         return out * self.out_scale + self.out_bias if self.out_norm else out
 
     @torch.no_grad()

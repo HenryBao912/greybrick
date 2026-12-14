@@ -9,7 +9,7 @@ import time
 
 import torch
 
-from ntc import metrics, mip_container, mip_layers_container, quant
+from ntc import metrics, mip_container, mip_layers_container, q8, quant
 from ntc.astc import astc_material
 from ntc.data import material_tag
 from ntc.lazy_adam import FastRowAdam, LazyRowAdam
@@ -125,6 +125,8 @@ def train_mips_fast(model, mips, cfg):
 
 def train_mips(model, mips, cfg):
     if cfg.get("fast") or cfg.get("fast_adam") or cfg.get("fast_graph"):   # P23. Off by default: the code below is the frozen v2.
+        if cfg.get("q8"):
+            raise ValueError('cfg["q8"] is in the plain loop only: the fast loop replays a recorded step')
         return train_mips_fast(model, mips, cfg)
     dev = model.table.device
     target = torch.cat([torch.from_numpy(m.reshape(-1, 8)) for m in mips]).to(dev).float() / 255.0
@@ -146,6 +148,7 @@ def train_mips(model, mips, cfg):
     # rounded latents and the latents still train (straight-through), in place of the noise.
     freeze_step = int(steps * cfg["freeze_at"]) if cfg.get("freeze_at") else -1
     ste_step = int(steps * cfg["ste_from"]) if cfg.get("ste_from") else -1
+    q8_step = int(steps * cfg["q8"]["from"]) if cfg.get("q8") else -1   # P36b: from here the decoders run in 8-bit integers
     t0 = time.time()
     model.train()
     for step in range(steps):
@@ -154,6 +157,8 @@ def train_mips(model, mips, cfg):
             model.freeze()
         if step == ste_step:
             model.ste = True
+        if step == q8_step:
+            model.q8 = q8.calibrate(model)
         opt.param_groups[0]["lr"] = cfg["lr_mlp"] * scale
         # A random texel inside each query's own level.
         x = torch.minimum((torch.rand(k.shape[0], device=dev) * m_size).long(), m_size - 1)
@@ -199,6 +204,9 @@ def run_mip(cfg):
     model = (LayeredMipCodec if cfg.get("layers") else MipCodec)(cfg, h).to(device())   # layers: ntc/mip_layers.py
     if cfg.get("out_norm"):
         model.set_range(mips)
+    if cfg.get("init_from"):                             # P36b: start from a trained file; its latents stay as they are
+        model.load_state_dict(files.load(cfg["init_from"], device=str(model.table.device)).state_dict())
+        model.freeze()
     # cfg["tf32"] (P27, P29): on a CUDA GPU the matrix products of the TRAINING run with TF32 arithmetic (10-bit mantissas
     # inside the GPU), which is faster. The decoding for the score below runs without it, as for every other file.
     tf32 = bool(cfg.get("tf32")) and torch.cuda.is_available()
@@ -210,11 +218,24 @@ def run_mip(cfg):
     finally:
         if tf32:
             torch.backends.cuda.matmul.allow_tf32, torch.backends.cudnn.allow_tf32 = before
-    quant.quantize_mlp_(model.mlp, cfg["weight_mode"])
-    mlp_bits = quant.mlp_bits(model.mlp, cfg["weight_mode"])
-    if getattr(model, "mlp_far", None) is not None:      # P19: the file holds the second decoder too
-        quant.quantize_mlp_(model.mlp_far, cfg["weight_mode"])
-        mlp_bits += quant.mlp_bits(model.mlp_far, cfg["weight_mode"])
+    if cfg.get("q8"):
+        # P36b: the stored decoder is the 8-bit one. The weights become the values of the stored integers; the count is
+        # 8 bits per weight (ntc/q8.py). The container below keeps them as 32-bit floats, which hold those values exactly.
+        if model.q8 is None:                             # no training step ran after the switch (steps = 0)
+            model.q8 = q8.calibrate(model)
+        cfg["q8"] = {**cfg["q8"], "hmax": model.q8}      # goes into the header: a loaded file decodes with the scheme
+        cfg["weight_mode"] = "fp32"
+        q8.harden_(model.mlp, model.q8[0])
+        mlp_bits = q8.bits(model.mlp)
+        if getattr(model, "mlp_far", None) is not None:
+            q8.harden_(model.mlp_far, model.q8[1])
+            mlp_bits += q8.bits(model.mlp_far)
+    else:
+        quant.quantize_mlp_(model.mlp, cfg["weight_mode"])
+        mlp_bits = quant.mlp_bits(model.mlp, cfg["weight_mode"])
+        if getattr(model, "mlp_far", None) is not None:      # P19: the file holds the second decoder too
+            quant.quantize_mlp_(model.mlp_far, cfg["weight_mode"])
+            mlp_bits += quant.mlp_bits(model.mlp_far, cfg["weight_mode"])
     aux_bits = 0
     if model.aux is not None:
         quant.quantize_mlp_(model.aux, cfg["weight_mode"])
@@ -227,7 +248,11 @@ def run_mip(cfg):
         seconds = time.time() - t_start
         model = files.load(cfg["save_folder"], device=str(model.table.device))
         extra = {"measured_from": "files in " + cfg["save_folder"], "computed_bits": bits}
-        bits = file_bits
+        if cfg.get("q8"):                                # the container holds the 8-bit weights as 32-bit floats
+            extra = {"measured_from": "files in " + cfg["save_folder"] + "; the size is counted with 8-bit weights (ntc/q8.py)",
+                     "container_bits": file_bits}
+        else:
+            bits = file_bits
     decoded = [model.decode_level(k) for k in range(len(mips))]
     rows = level_rows(mips, decoded)
     if model.aux is not None:
