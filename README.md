@@ -1,6 +1,6 @@
 # Greybrick: a small neural texture codec, measured against ASTC
 
-**The same quality as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit.** A research prototype by one person. It is not a shipping SDK.
+**The same quality as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit.** On the same NVIDIA GPU, RTXNTC decodes [13 times faster](#what-it-costs). A research prototype by one person. It is not a shipping SDK.
 
 [![The interactive overview: an exploded drawing of one compressed material and a live comparison with ASTC](docs/figures/overview.png)](https://henrybao912.github.io/greybrick/)
 
