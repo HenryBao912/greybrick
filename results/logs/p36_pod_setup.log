@@ -1,0 +1,39 @@
+start Mon Dec 14 04:07:27 UTC 2026
+NVIDIA GeForce RTX 4090, 595.112.13, 24564 MiB
+LibNTC version: 0.10.1 HEAD-a8dca62
+Tools version:  main-8311b54
+no glslangValidator here; the packed SPIR-V is used for v3c: 12 levels, half and float
+no glslangValidator here; the packed SPIR-V is used for the ways of shader/vk_decode_fast.comp: nomlp cv16 cv16r cv8 cvi8 i8
+=== check (nothing recorded)
+device: NVIDIA GeForce RTX 4090, Vulkan 1.4.329, driver 2497446720
+16-bit float arithmetic: 1, Vulkan memory model: 1, integer dot product: 1
+VK_NV_cooperative_vector: 1, VK_EXT_cooperative_vector: 0, feature cooperativeVector: 1
+cooperative vector combinations (input type, input read as, matrix, bias, result, transpose): 16
+  0 0 0 0 0 1
+  3 3 3 5 5 0
+  5 3 3 5 5 0
+  1 3 3 5 5 0
+  9 1000491000 3 5 5 0
+  7 7 3 5 5 0
+  5 7 3 5 5 0
+  9 1000491001 3 5 5 0
+  7 7 7 5 5 0
+  5 7 7 5 5 0
+  9 1000491001 7 5 5 0
+  3 3 7 5 5 0
+  5 3 7 5 5 0
+  9 1000491000 7 5 5 0
+  0 1000491002 1000491002 0 0 0
+  0 1000491003 1000491003 0 0 0
+  (0 = 16-bit float, 1 = 32-bit float, 3 = 8-bit integer, 5 = 32-bit integer, 9 = 32-bit unsigned,
+   1000491000 = packed 8-bit integers, 1000491002 = E4M3, 1000491003 = E5M2)
+
+half   chain    4.432 ms  against py_chain.u8           60.19 dB, 93.7754% equal, 100.0000% within 1 step, largest difference 2: reported
+float  chain    4.555 ms  against py_chain.u8           96.09 dB, 99.9984% equal, 100.0000% within 1 step, largest difference 1: passed
+nomlp  chain    0.067 ms  against sim_nomlp_chain.u8    85.66 dB, 99.9823% equal, 100.0000% within 1 step, largest difference 1: passed
+cv16   chain    3.726 ms  against py_chain.u8           60.48 dB, 94.1799% equal, 100.0000% within 1 step, largest difference 2: passed
+cv16r  chain    3.703 ms  against py_chain.u8           60.48 dB, 94.1799% equal, 100.0000% within 1 step, largest difference 2: passed
+cv8    chain    4.948 ms  against sim_cv8_chain.u8      50.40 dB, 83.9876% equal, 95.9396% within 1 step, largest difference 47: passed
+cvi8   chain    0.575 ms  against sim_i8_chain.u8       75.88 dB, 99.9817% equal, 99.9894% within 1 step, largest difference 18: passed
+i8     chain    2.563 ms  against sim_i8_chain.u8       75.88 dB, 99.9817% equal, 99.9894% within 1 step, largest difference 18: passed
+P36_SETUP_EXIT 0 Mon Dec 14 04:08:16 UTC 2026. Read the check, then: bash scripts/pod_p36.sh run

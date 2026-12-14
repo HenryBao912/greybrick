@@ -1,0 +1,7 @@
+> /root/RTXNTC/bin/linux-x64/ntc-cli --vk --loadCompressed out/p35_rtxntc/rock035_b3.75_seed1.ntc --decompress --saveImages out/p35_rtxntc/decoded_3.75_coopvec_1_d --imageFormat png --bcFormat none --no-dithering --benchmark 100
+Using NVIDIA GeForce RTX 4090 with Vulkan API. CoopVec [Y], GDeflate [N]
+Median decompression time over 100 iterations: 0.222 ms
+Saved image 'out/p35_rtxntc/decoded_3.75_coopvec_1_d/roughness.png': 2048x2048 pixels, 4 channels.
+Saved image 'out/p35_rtxntc/decoded_3.75_coopvec_1_d/ao.png': 2048x2048 pixels, 4 channels.
+Saved image 'out/p35_rtxntc/decoded_3.75_coopvec_1_d/normal.png': 2048x2048 pixels, 4 channels.
+Saved image 'out/p35_rtxntc/decoded_3.75_coopvec_1_d/color.png': 2048x2048 pixels, 4 channels.
