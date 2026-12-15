@@ -37,6 +37,9 @@ THE RULE, written on 14 Dec 2026 before the first transcode record of v3c and be
             transcode timed on the iPhone.
     SMALL   median from 1.2 to below 1.5. A gain, but it costs 25% more GPU memory and an encode on the device.
     CLOSED  median below 1.2. Codec A is not a download format without its decoder. No iPhone work for this path.
+    (Added on 15 Dec 2026, after the result, from a cross review by Codex: the three lines above gave no word for a
+    median of at least 1.5 with fewer than 6 of 8 above 1. The report code of the rule commit 106f0bc gives SMALL
+    there. The case is not the result: the median is 1.19.)
   Also reported, whatever they show: caps 1.0, 1.5 and 2.0; efforts -fast and -exhaustive; the final quality below
   the direct decode of the file; and, as the upper limit, the file itself against Basis (the measure of P32).
   The limit of the result: development materials, one seed. They favor codec A, so CLOSED or SMALL here is a result,
