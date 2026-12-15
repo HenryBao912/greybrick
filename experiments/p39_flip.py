@@ -118,7 +118,9 @@ Usage, from the repo root (Mac):
                                      a search that stopped goes on from its last line
   p39_flip.py extras                 the secondary scores of the v3c file and of its rival
   p39_flip.py report                 the table and the word of the rule; writes results/figures/flip_table[_holdout3].md
-Env: SET (dev or holdout3), PART (a tag for the Basis record file of `decodes`).
+Env: SET (dev or holdout3), PART (a tag for the Basis record file of `decodes`), BASIS_THREADS (`decodes`: basisu
+     -max_threads, to leave a part of the CPU free; each decode is still compared with its record, so a change of the
+     output by the thread count stops the step).
 """
 import glob
 import json
@@ -268,6 +270,10 @@ def decodes(names):
     import p32_basis as p32
     have, _ = basis_report.load()
     version = p32.run([p32.BASISU, "-version"]).splitlines()[0].strip()
+    if os.environ.get("BASIS_THREADS"):                             # only the encode has many threads
+        plain = p32.run
+        p32.run = lambda args, cwd=None: plain(args[:1] + ["-max_threads", os.environ["BASIS_THREADS"]] + args[1:]
+                                               if args[0] == p32.BASISU and "-effort" in args else args, cwd)
     for material in names or list(materials()):
         todo = [(t, b, q) for t in p32.TEXTURES for b in p32.BLOCKS for q in p32.QUALITIES if not os.path.exists(decode_path(material, t, b, q))]
         if not todo:
