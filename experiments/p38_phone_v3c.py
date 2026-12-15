@@ -52,6 +52,18 @@ WHAT I EXPECT (guesses, written before the run).
   The check passes for every record.
 If a line does not hold, it is reported as it is. No file is trained again and no setting changes to make it hold.
 
+Added on 15 Dec 2026 after the run (records r2545 to r2572, one valid run; its table is
+results/logs/p38_table_run1.log). Git does NOT prove that the rule came first. The phone run started before the
+commit of this file: the first record has the time 19:31:02 and the last 19:37:10, and the commit 3a1108f has
+19:35:07. The text above was written before the run and was not changed after 18:46:47 (the time of the file on
+disk; the app with the list was built at 19:08); the commit holds that text. The
+session that wrote the rule and the table code read no record before the commit, and the code below did not change.
+The records do not say if the cable was disconnected.
+The three lines hold. Guesses: right for the times of v2, for the three lines and their ranges but one, for v3sc in
+full0, for v3s in wall12 and for the check. Wrong: v3sc / v2 in wall12 is 0.842 (the guess was 0.85 to 0.95); order
+b is 8.1 to 9.8% slower than order a for v2 (the guess was 0 to 8%; v3c 2.2 to 5.4%, v3sc and v3s 0.7 to 2.2%); the
+thermal state was "nominal" in every record (the guess was "fair"). The run took a little more than 6 minutes.
+
 Usage, from the repo root (Mac):
   p38_phone_v3c.py data        the shader data of v3c and v3sc (P34's export), then Data/chain of the phone app with the list
   p38_phone_v3c.py mac         the check on the laptop: builds out/phone_bench, runs the chain stage with 5 frames

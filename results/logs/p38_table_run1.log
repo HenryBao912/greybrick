@@ -1,0 +1,57 @@
+P38, run 1: 28 records, r2545 to r2572. iPhone18,2, Version 27.2.1 (Build 24B156)
+valid run: yes
+the check: passed for every record
+thermal states in the order of the records: nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi nomi>nomi
+
+alone, median (the figure of the rule), ms
+recipe scene     order a   order b      mean     / v2
+v2     full0       48.92     53.42     51.17    1.000
+v3c    full0       50.71     53.03     51.87    1.014
+v3sc   full0       30.90     31.34     31.12    0.608
+v3s    full0       31.12     31.47     31.30    0.612
+v2     wall       228.62    251.03    239.83    1.000
+v3c    wall       238.31    251.08    244.70    1.020
+v3sc   wall       148.54    151.84    150.19    0.626
+v3s    wall       153.78    154.88    154.33    0.644
+v2     wall12     234.47    253.53    244.00    1.000
+v3c    wall12     246.90    252.25    249.58    1.023
+v3sc   wall12     203.97    207.03    205.50    0.842
+v3s    wall12     315.76    319.28    317.52    1.301
+warm   full0 43.35  wall 204.76  wall12 223.11
+
+loaded, median, ms
+recipe scene     order a   order b      mean     / v2
+v2     full0       49.59     54.81     52.20    1.000
+v3c    full0       51.22     54.42     52.82    1.012
+v3sc   full0       31.15     31.94     31.54    0.604
+v3s    full0       31.36     32.16     31.76    0.608
+v2     wall       230.77    251.86    241.32    1.000
+v3c    wall       244.56    251.72    248.14    1.028
+v3sc   wall       150.21    152.15    151.18    0.626
+v3s    wall       154.00    155.75    154.88    0.642
+v2     wall12     236.13    254.21    245.17    1.000
+v3c    wall12     248.99    253.07    251.03    1.024
+v3sc   wall12     204.79    207.54    206.17    0.841
+v3s    wall12     318.52    318.95    318.73    1.300
+
+alone, least frame, ms
+recipe scene     order a   order b      mean     / v2
+v2     full0       47.17     51.71     49.44    1.000
+v3c    full0       49.23     51.58     50.40    1.019
+v3sc   full0       29.45     26.52     27.98    0.566
+v3s    full0       26.36     26.96     26.66    0.539
+v2     wall       225.89    247.19    236.54    1.000
+v3c    wall       232.16    246.30    239.23    1.011
+v3sc   wall       143.21    148.21    145.71    0.616
+v3s    wall       150.04    149.91    149.97    0.634
+v2     wall12     227.55    250.65    239.10    1.000
+v3c    wall12     241.33    248.11    244.72    1.024
+v3sc   wall12     199.61    203.14    201.37    0.842
+v3s    wall12     313.12    314.04    313.58    1.312
+
+p38_phone_chain_astc_full0_hardware: alone 1.077 ms, loaded 0.411 ms
+
+THE RULE (alone, median, the mean of the two orders; equal = within 5%)
+line 1  v3c equal to v2: full0 1.014, wall 1.020, wall12 1.023  ->  HOLDS
+line 2  v3sc equal to v3s: full0 0.994, wall 0.973  ->  HOLDS
+line 3  v3sc below v2: full0 0.608, wall 0.626, wall12 0.842  ->  HOLDS
