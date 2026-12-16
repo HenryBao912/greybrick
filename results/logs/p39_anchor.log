@@ -1,0 +1,9 @@
+hutong_wall        v3c level 0 34.916 dB (record p0016)  search 2.3270  P37 2.3270  equal download 30.399 dB  9878 of 12636 mixes read  [three textures, AO and roughness as L+A: 6x6 5x5 8x8q75]
+acg_tiles101       v3c level 0 42.793 dB (record p0012)  search 1.8685  P37 1.8685  equal download 38.434 dB  11649 of 12636 mixes read  [three textures: 4x4 5x5q75 8x8]
+acg_ground054      v3c level 0 32.113 dB (record p0018)  search 1.8829  P37 1.8829  equal download 28.249 dB  6568 of 12636 mixes read  [color+roughness, normal XY+AO: 6x6 5x5]
+acg_woodfloor051   v3c level 0 46.826 dB (record p0020)  search 1.4314  P37 1.4314  equal download 44.901 dB  8192 of 12636 mixes read  [three textures: 6x6 8x8 8x8]
+acg_fabric061      v3c level 0 35.211 dB (record p0022)  search 2.7520  P37 2.7520  equal download 28.918 dB  10127 of 12636 mixes read  [three textures: 6x6 5x5 6x6]
+acg_rock035        v3c level 0 32.095 dB (record p0014)  search 2.2346  P37 2.2346  equal download 26.643 dB  8112 of 12636 mixes read  [three textures: 12x12 4x4 12x12q50]
+acg_bark012        v3c level 0 31.297 dB (record p0024)  search 2.2419  P37 2.2419  equal download 27.024 dB  7123 of 12636 mixes read  [three textures: 6x6 5x5 12x12q50]
+standin_bricks     v3c level 0 35.412 dB (record p0026)  search 1.9513  P37 1.9513  equal download 32.474 dB  7967 of 12636 mixes read  [three textures, AO and roughness as L+A: 8x8 5x5 8x8q75]
+the anchor passed: check 1 ran in `decodes`; check 2 for 8 files; check 3 for 328 mixes, largest difference 0.000000 dB; check 4: median 2.0929

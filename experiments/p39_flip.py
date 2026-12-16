@@ -109,6 +109,25 @@ problems, all taken), before the first FLIP score of a Basis mix or of a v3c fil
   - No specular light where the local normal faces away from the view. The clipped share for each case and each set.
   - The rule of the primary outcome, the lines, the picture and the guesses did not change.
 
+Added on 16 Dec 2026 after the run of A (the report ran one time: results/figures/flip_table.md, log
+results/logs/p39_report.log). All code was in git before the first score (commit 819e5a5; the first target line has
+the time 01:51 on 16 Dec). The anchor passed first: each of the eight figures of P37 again, median 2.0929; check 3
+for 328 mixes, largest difference 0.000000 dB; all 1,296 new decodes equal to their records.
+  The word of the rule for A: SMALL. Median 1.29x, above 1 on 6 of 8, every material has a match. Mean 1.42x.
+  The figures: Tiles101 0.26, WoodFloor051 0.84, Bricks059 1.27, Hutong wall 1.27, Bark012 1.32, Ground054 1.94,
+  Rock035 1.97, Fabric061 2.51. With 0.001 more allowed error the median is 1.29x too.
+  By the rule: no A2, no cache test and no scene until Henry decides.
+  Guesses. Right: SMALL was the more likely word; a lossy Basis setting is in the rival of 5 of 8; at equal download
+  v3c has the lower error on 6 of 8. Wrong: the median (1.29, the guess was 1.3 to 1.9); above 1 on 6 (the guess was
+  7 or 8); the lowest figure is Tiles101 and not WoodFloor051; the clipped share of the brightest case is 4.7% to
+  22.4% (the guess was under 2%).
+  Seen in the records, and a limit of this picture: the one pooled exposure. On the two smooth materials the
+  highlight of case 5 sets it (scale 0.01 for Tiles101 and 0.31 for WoodFloor051; 4.6 to 8.0 for the hutong wall and
+  Rock035), so cases 1 to 4 are near black there and the score is almost the highlight picture alone. In that case
+  v3c is worse than its small rival (Tiles101: 0.183 against 0.158; WoodFloor051: 0.072 against 0.058), and these are
+  the two materials below 1. The rule fixed this exposure before the run and the result stands as it is. What the
+  figure would be with another exposure is not measured.
+
 Usage, from the repo root (Mac):
   p39_flip.py pilot [WORKERS ...]    the time for one mix with 1, 2, 4, 8 workers, on made-up maps (no record)
   p39_flip.py decodes [MATERIAL ...] the level-0 Basis decodes (runs_cache/p39_basis), checked against the records;

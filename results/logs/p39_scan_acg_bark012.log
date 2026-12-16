@@ -1,0 +1,14 @@
+acg_bark012: target 0.124394 (p0024, 31.297 dB, 4.672 bpp), 12636 mixes, 0 lines done, check 3 largest gap 0.000000 dB
+  acg_bark012     0  1.981 bpp  5 cases  0.214952  7.0 s
+  acg_bark012   200  3.215 bpp  5 cases  0.165671  6.4 s
+  acg_bark012   400  3.634 bpp  4 cases  left  5.1 s
+  acg_bark012   600  3.898 bpp  5 cases  0.188425  6.2 s
+  acg_bark012   800  4.262 bpp  5 cases  0.156188  6.1 s
+  acg_bark012  1000  4.599 bpp  5 cases  0.155362  7.0 s
+  acg_bark012  1200  4.808 bpp  5 cases  0.157528  6.7 s
+  acg_bark012  1400  5.110 bpp  4 cases  left  5.0 s
+  acg_bark012  1600  5.404 bpp  5 cases  0.133767  6.3 s
+  acg_bark012  1800  5.676 bpp  4 cases  left  5.2 s
+  acg_bark012  2000  5.899 bpp  5 cases  0.147530  6.9 s
+  acg_bark012  2200  6.124 bpp  4 cases  left  5.0 s
+  acg_bark012  2232  6.155 bpp  5 cases  0.118930  FIRST MATCH  6.2 s
