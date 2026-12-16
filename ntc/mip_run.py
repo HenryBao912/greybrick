@@ -16,6 +16,7 @@ from ntc.lazy_adam import FastRowAdam, LazyRowAdam
 from ntc.mip_layers import LayeredMipCodec
 from ntc.mips import MipCodec, build_mips
 from ntc.run import DEFAULTS, device, get_material, log_run
+from ntc.train import channel_weights
 
 REPORT_LEVELS = 6  # levels 0..5 go into the tables (2048 down to 64); smaller ones have too few texels for PSNR
 
@@ -51,6 +52,8 @@ def train_mips_fast(model, mips, cfg):
     """
     if not hasattr(model, "fast_setup") or model.aux is not None:
         raise ValueError('cfg["fast"] needs cfg["layers"] and no cheap decoder')
+    if cfg.get("map_weights"):
+        raise ValueError('cfg["map_weights"] (P41) is in the plain loop only')
     if not cfg.get("fast") or (cfg.get("fast_graph") and not cfg.get("fast_adam")):
         raise ValueError('cfg["fast_adam"] needs cfg["fast"], and cfg["fast_graph"] needs cfg["fast_adam"]')
     dev = model.table.device
@@ -139,6 +142,8 @@ def train_mips(model, mips, cfg):
     # decoder mostly for the levels it will be used on. Default: 1 for the big decoder, aux_weight for the cheap one.
     lw = cfg.get("level_weights") or {"big": [1.0, 1.0], "aux": [cfg.get("aux_weight", 1.0)] * 2}
     w_big, w_aux = [torch.where(k == 0, lw[name][0], lw[name][1]).float() for name in ("big", "aux")]
+    # P41. map_weights: {"color": 1, "normal": 2, ...}, the loss weight of each map. Default None: every channel weighs 1.
+    w_map = channel_weights(cfg, 8, dev) if cfg.get("map_weights") else None
     lazy = LazyRowAdam(model.grids)
     aux = list(model.aux.parameters()) if model.aux is not None else []
     far = list(model.mlp_far.parameters()) if getattr(model, "mlp_far", None) is not None else []   # P19: the decoder of the small levels
@@ -166,7 +171,8 @@ def train_mips(model, mips, cfg):
         x = torch.minimum((torch.rand(k.shape[0], device=dev) * m_size).long(), m_size - 1)
         y = torch.minimum((torch.rand(k.shape[0], device=dev) * m_size).long(), m_size - 1)
         feats, goal = model.features(x, y, k), target[t_off + y * m_size + x]
-        loss = (w_big * ((decode(feats) - goal) ** 2).mean(1)).mean()
+        err = (decode(feats) - goal) ** 2
+        loss = (w_big * (err if w_map is None else err * w_map).mean(1)).mean()
         if aux:
             # P11: the cheap decoder learns from the same latents. Its weight only sets how much the latents listen to it.
             loss = loss + (w_aux * ((model.aux(feats) - goal) ** 2).mean(1)).mean()
