@@ -1,6 +1,6 @@
 # Greybrick: a small neural texture codec, measured against ASTC
 
-**The same quality as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit.** On the same NVIDIA GPU, RTXNTC decodes [13 times faster](#what-it-costs). A research prototype by one person. It is not a shipping SDK.
+**The same PSNR as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit.** On the same NVIDIA GPU, RTXNTC decodes [13 times faster](#what-it-costs). A research prototype by one person. It is not a shipping SDK.
 
 [![The interactive overview: an exploded drawing of one compressed material and a live comparison with ASTC](docs/figures/overview.png)](https://henrybao912.github.io/greybrick/)
 
@@ -40,7 +40,11 @@ Against ASTC, codec A needs about half the memory for the same quality, and that
 
 The memory ratio uses the cheapest real ASTC mix that reaches codec A's quality, and that mix is then a little above it (0.03 to 1.05 dB on the eight). On a straight line between ASTC mixes, at exactly the same quality, the ratio on the eight is 1.13x to 2.63x, median 2.17x.
 
-Plain ASTC is not the only alternative for the size of a download. Basis Universal stores ASTC blocks with entropy coding and unpacks them to standard ASTC on the device. On the 30 materials of the second clean test, with the best mix of layouts, block sizes and quality settings for each material, Basis needs 1.17 to 4.07 times the size of a v3 file for the same level-0 PSNR, 2.20 times at the median, and more on all 30. At this quality it makes an ASTC download 15% smaller at the median. The measure is PSNR, and the lossy step of Basis is made for a perceptual one ([`results/figures/basis_table.md`](results/figures/basis_table.md), `experiments/p32_basis.py`).
+Plain ASTC is not the only alternative for the size of a download. Basis Universal stores ASTC blocks with entropy coding and unpacks them to standard ASTC on the device. On the 30 materials of the second clean test, with the best mix of layouts, block sizes and quality settings for each material, Basis needs 1.17 to 4.07 times the size of a v3 file for the same level-0 PSNR, 2.20 times at the median, and more on all 30. At this quality it makes an ASTC download 15% smaller at the median ([`results/figures/basis_table.md`](results/figures/basis_table.md), `experiments/p32_basis.py`).
+
+That ratio is by PSNR of the stored maps, and it shrinks when the lit material is scored. I rendered the eight development materials under five light cases and compared the pictures with FLIP, a perceptual measure. There, Basis needs 1.29 times the size of a v3c file at the median, where PSNR gives 2.09 on the same files. The range is 0.26 to 2.51, and Basis is smaller on two of the eight, Tiles101 and WoodFloor051. At equal download size v3c has the lower error on six. My line for going on to new materials was 1.5, so I stopped there. One limit counts against codec A: each material has one exposure, and on the two smooth ones the highlight sets it, so the score there is almost the highlight alone. I did not measure another exposure ([`results/figures/flip_table.md`](results/figures/flip_table.md), `experiments/p39_flip.py`).
+
+The small file also needs its decoder at run time. I tested the other way: decode the v3c file once, encode it to ASTC on the device, and render plain ASTC. With 1.25 times the GPU memory of ASTC at the same quality, the download is only 1.19 times smaller than the best Basis or ASTC download at the median of the eight, by PSNR. My line for a useful gain was 1.2 ([`results/figures/transcode_table.md`](results/figures/transcode_table.md), `experiments/p37_transcode.py`).
 
 The five layouts, with the numbers for each: [`results/figures/astc_layouts_table.md`](results/figures/astc_layouts_table.md). With the one layout that an earlier version of this table used, the numbers on the eight are 2.30x and +4.74 dB.
 
@@ -230,10 +234,20 @@ v3c costs what v2 costs. It is within 3% of v2 in three scenes, and 3.8% below i
 
 The table is the second of two runs (records r2459 to r2538). In the first run (r2379 to r2458) other programs were open on the Mac, and its two run orders differ by up to 20%. It is kept. In it too, v3c is not slower than v2 by more than 3% in any scene.
 
+On an iPhone 17 Pro Max, with the hutong wall, half precision and the mean of two run orders after a warm-up pass (`experiments/p38_phone_v3c.py`, records r2545 to r2572):
+
+| iPhone | v2 | v3c | v3sc | v3s |
+|---|---|---|---|---|
+| Every texel of level 0 at 2048x2048 | 51.2 ms | 51.9 ms | 31.1 ms | 31.3 ms |
+| 1080p, every pixel between levels 0 and 1 | 239.8 ms | 244.7 ms | 150.2 ms | 154.3 ms |
+| 1080p, every pixel between levels 1 and 2 | 244.0 ms | 249.6 ms | 205.5 ms | 317.5 ms |
+
+The result is the same as on the laptop: v3c is within 3% of v2, and v3sc is within 3% of v3s at levels 0 and 1. The phone slows down during a run, by 8% to 10% for v2 between the two orders. I wrote the expected result before the run, but the run started four minutes before I committed it, so the git history does not prove the order.
+
 The limits:
 
 - RTXNTC is better than every recipe on two of these 30: Wicker011B (-1.26 dB with v3c) and TactilePaving004 (-0.21).
-- v3c and v3sc are timed on the laptop only, with one material, and the Mac was not fully idle in either run. They are not timed on the phone.
+- v3c and v3sc are timed with one material on each device, Rock035 on the laptop and the hutong wall on the phone. The Mac was not fully idle in either run. The phone has one run.
 - At level 0 the seeds of v3c differ by 0.00 to 0.28 dB (median 0.04) on the 30.
 - These 30 are from ambientCG too.
 
@@ -357,10 +371,10 @@ Part of the gain is that ASTC compresses each texture alone, while one set of la
 
 - One phone, a high-end one, in two runs of about two minutes at 1080p off screen. No Android device, no mid-range phone, no long session, no power draw. Every other runtime number is from one laptop GPU.
 - The texel cache in Unity is measured with up to eight materials. More than eight, a better encoder for the compressed cache, a rule against pop-in and anisotropic filtering are not done. The Unity scene ran on one iPhone, in one round of about six minutes.
-- Quality is PSNR and normal angle, with an SSIM check at one rate. No perceptual metric.
+- Quality is PSNR and normal angle, with an SSIM check at one rate. The only perceptual test is FLIP against Basis, on the eight development materials with one seed. The comparisons with ASTC and RTXNTC have no perceptual measure.
 - ASTC has the six square block sizes only (not the eight non-square ones), and the same block size on every mip level. RTXNTC has one seed and its default settings.
 - The eight development materials are not a held-out test. The grid and the decoder were tuned on the hutong wall. The later choices (the mip chain, the second decoder, decay 2 against decay 4) were compared on all eight before the headline recipe was fixed: about 12 training runs on each ambientCG material and more on the stand-in bricks. The 30 benchmark materials are held out, but they are from one source (ambientCG), at one resolution, with one set of four maps.
-- v2 runs in Metal and in both Unity scenes, but its Unity shader is not tuned for speed, and the screenshots and most Unity numbers here are the first recipe. It has one seed per material in the Unity set. v3c runs in the Metal benchmark and in the Unity wall scene. v3 and v3s run in the Metal benchmark and the phone app, and v3sc in the Metal benchmark. None of these three runs in Unity.
+- v2 runs in Metal and in both Unity scenes, but its Unity shader is not tuned for speed, and the screenshots and most Unity numbers here are the first recipe. It has one seed per material in the Unity set. v3c runs in the Metal benchmark, the phone app and the Unity wall scene. v3, v3s and v3sc run in the Metal benchmark and the phone app. None of these three runs in Unity.
 - Why the headline recipe loses to RTXNTC on the easy materials is not proven. The changes of v2 were chosen in runs on two development materials and then checked on the other six, and that is the evidence.
 - Codec B (latents stored as ASTC so the hardware can filter them) only ties ASTC. It is kept as a negative result, with two other side results, at the end of `docs/astc-vs-ours.md`.
 
