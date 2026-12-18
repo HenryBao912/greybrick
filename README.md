@@ -257,6 +257,8 @@ Table per material: [`results/figures/holdout3_table.md`](results/figures/holdou
 
 The gain depends on the material. On the benchmark it runs from below ASTC to more than 7x. Two of the eight development materials gain little: the wood floor (WoodFloor051, 1.18x) and the Bricks059 wall (1.43x). The score is the error over all eight channels together, and a single map can be below ASTC: at equal memory that is so on 4 of 32 maps (normal, roughness and AO of the wood floor, roughness of Bricks059). I predicted which materials would gain most from how much their maps repeat each other, and the prediction failed (rank correlation 0.38).
 
+I tried to fix the highlight with the training loss: double weight on the normal, or on the normal and roughness. The wood floor gets 4% and 8% better in the lit picture, and Rock035 gets 3% to 4% worse, so one fixed set of weights is not the answer (`experiments/p41_map_weights.py`, [`results/figures/map_weights_table.md`](results/figures/map_weights_table.md)).
+
 ## What it costs
 
 The 2.2x above is the size of the compressed data. It becomes a saving of GPU memory at run time only if the renderer never holds the decoded textures, and in the engine test below it does not become one with up to eight materials.
