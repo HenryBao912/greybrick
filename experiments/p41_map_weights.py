@@ -38,6 +38,13 @@ WHAT I EXPECT (guesses, written before the runs). n2 is 2% to 6% below w1 on Woo
 HELPS is the most likely word for nr2 and NO for n2; WORKS is possible for nr2 and less likely than not. On Rock035 both
 are 0% to 4% below w1. The PSNR of all maps falls by 0.1 to 0.5 dB.
 
+Added on 17 Dec 2026 after the runs (r2573 to r2577; the table is results/figures/map_weights_table.md, made one time):
+  The words: n2 NO, nr2 NO. On WoodFloor051 both are better (n2 -3.8%, nr2 -7.8%), and nr2 (0.02485) does not reach the
+  line of 0.02421. On Rock035 both are worse (n2 +3.9%, nr2 +3.0%), above the limit of 2%. The check passed (-0.01 dB).
+  By the rule there are no more runs of this idea without a new plan.
+  Guesses. Right: the sizes on WoodFloor051, and NO for n2. Wrong: the word for nr2 (the guess was HELPS), and Rock035
+  (the guess was 0% to 4% better). There the color lost 1.6 to 1.7 dB and the normal got only 0.35 to 0.39 dB.
+
 Usage, from the repo root (Mac):
   p41_map_weights.py train     the five runs, one after the other (about 34 minutes each); a file that is there is skipped
   p41_map_weights.py table     the scores and the words; writes results/figures/map_weights_table.md

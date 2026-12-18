@@ -1,0 +1,5 @@
+r2573 p41_woodfloor051_w1            acg_woodfloor051 2048  chain bpp  4.672  PSNR by level: 46.82  48.87  50.70  53.83  58.22  61.37   1910s
+r2574 p41_woodfloor051_nr2           acg_woodfloor051 2048  chain bpp  4.672  PSNR by level: 46.69  48.88  50.18  53.54  57.73  59.67   1907s
+r2575 p41_rock035_nr2                acg_rock035    2048  chain bpp  4.672  PSNR by level: 31.90  34.65  33.77  38.18  46.05  48.03   1483s
+r2576 p41_woodfloor051_n2            acg_woodfloor051 2048  chain bpp  4.672  PSNR by level: 46.73  48.82  50.58  54.06  57.91  60.56   1487s
+r2577 p41_rock035_n2                 acg_rock035    2048  chain bpp  4.672  PSNR by level: 31.82  34.27  33.79  38.05  46.07  48.03   1489s
