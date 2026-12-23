@@ -1,0 +1,191 @@
+{
+ "match": true,
+ "total_mib": {
+  "avif": 18.486153602600098,
+  "v3sc": 18.6385498046875,
+  "basis": 37.43402841128409
+ },
+ "note_mib": {
+  "avif": 18.49,
+  "v3sc": 18.64,
+  "basis": 37.43
+ },
+ "rows": {
+  "acg_tiles101": {
+   "record": "c0524",
+   "bytes": 1578306,
+   "sse": 140481884,
+   "v3sc_bytes": 2442992,
+   "qualities": [
+    85,
+    55,
+    55,
+    75,
+    55
+   ],
+   "note": [
+    85,
+    55,
+    55,
+    75,
+    55
+   ],
+   "basis_bytes": 4137310.1955566406,
+   "basis_bound": false
+  },
+  "acg_rock035": {
+   "record": "c0527",
+   "bytes": 3012239,
+   "sse": 1433079169,
+   "v3sc_bytes": 2442992,
+   "qualities": [
+    45,
+    65,
+    65,
+    35,
+    15
+   ],
+   "note": [
+    45,
+    65,
+    65,
+    35,
+    15
+   ],
+   "basis_bytes": 5206251.615966797,
+   "basis_bound": false
+  },
+  "hutong_wall": {
+   "record": "c0530",
+   "bytes": 2096097,
+   "sse": 733250328,
+   "v3sc_bytes": 2442992,
+   "qualities": [
+    55,
+    65,
+    65,
+    15,
+    45
+   ],
+   "note": [
+    55,
+    65,
+    65,
+    15,
+    45
+   ],
+   "basis_bytes": 5631871.554443359,
+   "basis_bound": false
+  },
+  "acg_ground054": {
+   "record": "c0531",
+   "bytes": 3076983,
+   "sse": 1331375264,
+   "v3sc_bytes": 2442992,
+   "qualities": [
+    65,
+    55,
+    65,
+    45,
+    15
+   ],
+   "note": [
+    65,
+    55,
+    65,
+    45,
+    15
+   ],
+   "basis_bytes": 4612039.9677734375,
+   "basis_bound": false
+  },
+  "acg_woodfloor051": {
+   "record": "c0532",
+   "bytes": 1799465,
+   "sse": 48173557,
+   "v3sc_bytes": 2442992,
+   "qualities": [
+    95,
+    45,
+    75,
+    65,
+    45
+   ],
+   "note": [
+    95,
+    45,
+    75,
+    65,
+    45
+   ],
+   "basis_bytes": 3162655.3500976562,
+   "basis_bound": false
+  },
+  "acg_fabric061": {
+   "record": "c0533",
+   "bytes": 3446691,
+   "sse": 683876915,
+   "v3sc_bytes": 2442992,
+   "qualities": [
+    75,
+    65,
+    65,
+    35,
+    55
+   ],
+   "note": [
+    75,
+    65,
+    65,
+    35,
+    55
+   ],
+   "basis_bytes": 6740939.515625,
+   "basis_bound": false
+  },
+  "acg_bark012": {
+   "record": "c0534",
+   "bytes": 2571350,
+   "sse": 1672277944,
+   "v3sc_bytes": 2442992,
+   "qualities": [
+    65,
+    55,
+    45,
+    45,
+    35
+   ],
+   "note": [
+    65,
+    55,
+    45,
+    45,
+    35
+   ],
+   "basis_bytes": 5255647.937255859,
+   "basis_bound": false
+  },
+  "standin_bricks": {
+   "record": "c0535",
+   "bytes": 1803006,
+   "sse": 654196631,
+   "v3sc_bytes": 2442992,
+   "qualities": [
+    65,
+    55,
+    55,
+    45,
+    45
+   ],
+   "note": [
+    65,
+    55,
+    55,
+    45,
+    45
+   ],
+   "basis_bytes": 4505707.638671875,
+   "basis_bound": false
+  }
+ }
+}

@@ -122,6 +122,37 @@ above did not change. Bytes at the same PSNR, in the order Ground092B, WoodFloor
            file of 1 kB, and they ruled the means (55% to 70% on one stream). The table is from a second set of points with no
            file below 32 kB. That limit was set after the first table was seen.
 
+CHANGED AFTER THE ONE REVIEW of the rule and the code (Codex, gpt-6.3-astra, read-only: REJECT, ten problems), on 24 Dec
+2026, before the first encode of one of the eight materials with this setup. The ratio, the lines, the materials, "level 0
+only" and the guesses did not change. Where this part is different from the text above, this part is the rule.
+  Search   the coarse grid could stop at a mix that is not the smallest (Codex built a case that is 4.8% too large). Now
+           the first round is every one of the 64 quality steps for every stream, matrix and depth, at speed 3 with tune
+           psnr: over these the search is exact. Then the other speeds and options are encoded at every step within 3 of a
+           chosen step, one at a time from that base, as the pilot compared them: speed 0, speed 4, tune ssim, and the
+           chroma delta-q for color. Combinations of them are not tried. In no cell of the pilot does ssim or the delta-q
+           save as much as 0.1% against the base.
+  Color    identity with 10 bits is 0.486% from the best on Carpet011, so the 0.5% rule sends it into the search too (the
+           table showed 0.5%). Color matrices: identity, BT.709, YCgCo.
+  Restart  the job list of each round is written to results/avif_rounds.jsonl before the round starts, and a round is
+           finished before the next choice. So a stop cannot change the answer.
+  Report   it stops if a required encode is missing, if there is one that is not required, or if a file, its sha256 or the
+           tool version is wrong. The errors are compared as exact integers.
+  Bytes    the v3c download is now every file of its folder, with the header that the reader needs: 2,450,600 to 2,450,615
+           bytes. This is against v3c by 0.05%. v3sc keeps the bytes of its records, because six of its folders are not on
+           this Mac. Level 0 alone: 2,113,840 bytes and the header.
+  Hours    the line of 8 hours chose the speeds and is not a limit for the run. The run ends when nothing new is needed. A
+           search that did not end gives no word.
+  Pilot    the limit of 32 kB is now applied to each file and not to an estimate; the table is made again from the same
+           records. Corrected cells, for the numbers above: the three-plane
+           normal on Ground092B is +1.3% and not -2.7%, so X and Y win there, and both layouts stay in. Speeds 6 and 8 need
+           up to 25% more. The tuning for the eye needs 5% to 15% more at the mean; ssim +0.23% at most on four streams and
+           +0.42% on normal Y. The best speeds of the cells are still 0, 3 and 4.
+  Kept     the conversion to the planes rounds a tie to the even value, and H.273 rounds it away from zero. An encoder is
+           free to choose, both are at the same distance, and on the pilot materials the planes alone differ by 0.1 dB or
+           less at 53 dB (8 bits) and by nothing at 10 bits.
+  Limit    our decode of 10-bit BT.709 color is more exact than that of a stock decoder (Pillow: up to 3 steps off). A
+           developer who uses the stock path gets less from AVIF. This favors AVIF, and the report gives the size of it.
+
 Tool: https://github.com/AOMediaCodec/libavif/releases/tag/v1.4.2, macOS-artifacts.zip, sha256
 41f9a3db7b7697aa4f9c83d5e07a1b2e00f28f23676d3f27698eef766689a6b6; avifenc and avifdec go to tools/avif/ (not in git).
 
@@ -131,10 +162,14 @@ Usage, from the repo root (CPU only; the venv of ~/Projects/neural-texture-demo)
   p42_avif.py plan                 the count of the encodes and the hours, from the times of the pilot
   scripts/avif_report.py check     checks 2 and 6, and what level 0 of a v3c file reads
   scripts/avif_report.py note      check 1
-  p42_avif.py run MATERIAL ...     the main run; results/avif_runs.jsonl. A run that stopped goes on with the same command
+  p42_avif.py run                  the main run on the eight; results/avif_runs.jsonl and results/avif_rounds.jsonl. A run that
+                                   stopped goes on with the same command
   scripts/avif_report.py report    checks 4 and 5, the table and the word of the rule; results/figures/avif_table.md
+  scripts/avif_report.py replay    the word again from the records alone
 Env: WORKERS (default 14), encodes at the same time, each on one thread. P42_CACHE (default runs_cache/p42), for tests.
 """
+import fcntl
+import hashlib
 import json
 import os
 import resource
@@ -152,22 +187,24 @@ from p18_astc_layouts import EIGHT, rebuild_z  # noqa: E402
 from ntc import avif, metrics  # noqa: E402
 
 RUNS, PILOT_RUNS, PILOT_TABLE = "results/avif_runs.jsonl", "results/avif_pilot_runs.jsonl", "results/figures/avif_pilot_table.md"
+ROUNDS = "results/avif_rounds.jsonl"  # one line for each round, written before its first encode
+NOTE_CHECK, CHECKS = "results/avif_note_check.json", "results/avif_checks.json"  # check 1, and checks 2 and 6 (avif_report.py)
 CACHE = os.environ.get("P42_CACHE", "runs_cache/p42")  # the environment, so that the worker processes see it too
+POOL = ProcessPoolExecutor  # a test uses threads, to put a fake encoder or a small image in place
 WORKERS = int(os.environ.get("WORKERS", "14"))
 PILOT_MATERIALS = ["acg_ground092b", "acg_woodfloor066a", "acg_carpet011"]
 GRAY = ["nx", "ny", "rough", "ao"]
-# The result of the pilot, committed before the first encode of one of the eight with it. Each speed, matrix and layout
-# that wins on at least one pilot material is in; tune ssim and the chroma delta-q are within 0.5% of the best, which by
-# the rule sends both into the search.
-#   speeds        avifenc -s of the variants near a chosen step
-#   coarse_speed  the speed of the coarse grid (which has tune psnr and no extra option)
-#   matrices      CICP matrices of the three-plane streams; a gray stream has none
-#   tune, extra   lists for color, normal and gray; an extra is a tuple of -a options, () is none
-SETUP = {"speeds": [0, 3, 4], "coarse_speed": 3, "matrices": {"color": [1, 8], "normal": [0]},
-         "tune": {"color": ["psnr", "ssim"], "normal": ["psnr", "ssim"], "gray": ["psnr", "ssim"]},
-         "extra": {"color": [(), ("enable-chroma-deltaq=1",)], "normal": [()], "gray": [()]}}
+# The result of the pilot, committed before the first encode of one of the eight with it.
+#   matrices          CICP matrices of the three-plane streams; a gray stream has none
+#   base              the setting of the full grid: every step of the quality, for every stream, matrix and depth
+#   one_change        near a chosen step, the base with ONE thing changed, one at a time, as the pilot compared them.
+#   one_change_color  No two changes at the same time (there is no "speed 0 with ssim"). The second list is for color only.
+SETUP = {"matrices": {"color": [0, 1, 8], "normal": [0]},
+         "base": {"speed": 3, "tune": "psnr", "extra": ()},
+         "one_change": [{"speed": 0}, {"speed": 4}, {"tune": "ssim"}],
+         "one_change_color": [{"extra": ("enable-chroma-deltaq=1",)}]}
 DEPTHS = (8, 10)
-COARSE_EVERY, NEAR = 4, 3  # the coarse grid is every 4th step and both ends; then every step within 3 of a chosen one
+NEAR = 3  # after the full grid: every step within 3 of a chosen one
 # A mix is color + (nx and ny with Z rebuilt, or the three-plane normal) + rough + ao.
 STREAMS = ["color", "nx", "ny", "rough", "ao", "normal"]
 
@@ -236,7 +273,12 @@ def one_job(job):
     error = avif.sse(img, avif.decode(part, s["matrix"]))
     os.replace(part, path)
     return {"material": material, "resolution": img.shape[0], "stream": stream, **s, "bytes": size, "sse": error,
-            "seconds": round(seconds, 3), "cpu_seconds": round(cpu_seconds, 3), "file": path}
+            "seconds": round(seconds, 3), "cpu_seconds": round(cpu_seconds, 3), "file": path, "sha256": sha256_of(path)}
+
+
+def sha256_of(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
 
 
 def done_keys(records):
@@ -250,11 +292,12 @@ def slow_first(job):
     return (s["speed"], stream not in ("color", "normal"), -s["quality"])
 
 
-def encode_many(jobs, workers=WORKERS, out=RUNS, prefix="av"):
+def encode_many(jobs, workers=None, out=RUNS, prefix="av"):
     """One job = (material, stream, setting). One record per finished job, written here only. Returns the new records.
 
     A job whose record and file are there is not made again. Two calls on the same file at the same time are not safe.
     """
+    workers = workers or WORKERS
     old = lines(out)
     done = done_keys(old)
     todo = {}
@@ -267,7 +310,7 @@ def encode_many(jobs, workers=WORKERS, out=RUNS, prefix="av"):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     tool, new, failed, n, t0 = avif.version(), [], [], len(old), time.time()
     print("%d jobs with %d workers" % (len(todo), workers), flush=True)
-    with ProcessPoolExecutor(workers) as pool:
+    with POOL(workers) as pool:
         futures = {pool.submit(one_job, job): job for job in sorted(todo.values(), key=slow_first)}
         for f in as_completed(futures):
             if f.exception() is not None:
@@ -369,6 +412,8 @@ def frontier(points):
 def bytes_diff(test, ref):
     """(percent more bytes of `test` than `ref` at the same PSNR, width of the shared PSNR range in dB)."""
     (tp, tb), (rp, rb) = frontier(test), frontier(ref)
+    if len(tp) < 2 or len(rp) < 2:  # one point is not a curve
+        return None, 0.0
     lo, hi = max(tp[0], rp[0]), min(tp[-1], rp[-1])
     if hi <= lo:
         return None, 0.0
@@ -376,12 +421,22 @@ def bytes_diff(test, ref):
     return 100.0 * (np.exp(np.mean(np.interp(x, tp, tb) - np.interp(x, rp, rb))) - 1), hi - lo
 
 
+def percent(d):
+    """Two decimals below 1%: 0.4858% was shown as 0.5%, and a rule used it."""
+    return ("%+.2f%%" if abs(d) < 1 else "%+.1f%%") % d
+
+
+def big_enough(records):
+    """MIN_BYTES on the records themselves: the points were chosen at speed 8, and other settings give other sizes."""
+    return [r for r in records if r["bytes"] >= MIN_BYTES]
+
+
 def table(title, rows, materials):
     out = ["", "### " + title, "", "| setting | " + " | ".join(materials) + " | mean |", "|---|" + "---|" * (len(materials) + 1)]
     for name, cells in rows:
         have = [d for d, _ in cells if d is not None]
-        out.append("| %s | " % name + " | ".join("no shared range" if d is None else "%+.1f%% (%.0f dB)" % (d, w) for d, w in cells)
-                   + " | %s |" % ("%+.1f%%" % np.mean(have) if len(have) == len(cells) else "-"))
+        out.append("| %s | " % name + " | ".join("no shared range" if d is None else "%s (%.0f dB)" % (percent(d), w) for d, w in cells)
+                   + " | %s |" % (percent(np.mean(have)) if len(have) == len(cells) else "-"))
     return out
 
 
@@ -394,13 +449,13 @@ def pilot_report():
         return index[key_of(m, st, setting(q, depth, matrix if st in ("color", "normal") else None, tune, speed, extra))]
 
     def curve(m, st, tune="psnr", qs=None, **kw):
-        return [(psnr_of(r), r["bytes"]) for r in (get(m, st, q, tune=tune, **kw) for q in (qs or points_of(recs, m, st, tune)))]
+        return [(psnr_of(r), r["bytes"]) for r in big_enough(get(m, st, q, tune=tune, **kw) for q in (qs or points_of(recs, m, st, tune)))]
 
     out = ["# The pilot of P42: the setup of AVIF, AVIF against AVIF only", "",
            "Three materials that are not in the eight: %s. Level 0, 2048x2048. Each cell: the bytes of the setting against the reference "
            "at the same PSNR (mean difference of log bytes over the shared PSNR range, linear interpolation of log bytes over PSNR); "
            "in brackets the width of that range. Negative = fewer bytes than the reference. Written by `experiments/p42_avif.py "
-           "pilot-report` from `results/avif_pilot_runs.jsonl` (%d records). No point is below %d bytes."
+           "pilot-report` from `results/avif_pilot_runs.jsonl` (%d records). No file of a curve is below %d bytes; a curve has 2 points or more."
            % (", ".join(mats), len(recs), MIN_BYTES), "",
            "## Part 1: encoder speed (10 bit, color matrix 1, tune psnr, 4 quality points; reference: speed %d)" % SETUP_SPEED]
     speed_q = lambda m, st: four(points_of(recs, m, st))  # noqa: E731
@@ -434,7 +489,7 @@ def pilot_report():
     rows, separate = {0: [], 1: []}, []
     for m in mats:
         ref = images_of(m)["normal"]
-        planes = {st: [get(m, st, q) for q in points_of(recs, m, st)] for st in ("nx", "ny")}
+        planes = {st: big_enough(get(m, st, q) for q in points_of(recs, m, st)) for st in ("nx", "ny")}
         dec = {st: [avif.decode(r["file"]) for r in rs] for st, rs in planes.items()}
         pairs = [(metrics.psnr(ref, np.stack([x, y, rebuild_z(x, y)], -1)), a["bytes"] + b["bytes"])
                  for a, x in zip(planes["nx"], dec["nx"]) for b, y in zip(planes["ny"], dec["ny"])]
@@ -457,16 +512,16 @@ def matrices_of(stream):
     return SETUP["matrices"].get(kind_of(stream), [None])
 
 
+def settings_of(stream):
+    """The base and the base with one change: (speed, tune, extra)."""
+    changes = [{}] + SETUP["one_change"] + (SETUP["one_change_color"] if stream == "color" else [])
+    return [(c["speed"], c["tune"], tuple(c["extra"])) for c in ({**SETUP["base"], **one} for one in changes)]
+
+
 def variants(stream):
-    """Every (depth, matrix, tune, speed, extra) that the search gets near a chosen step of this stream."""
-    kind = kind_of(stream)
-    return [(d, x, t, v, tuple(e)) for d in DEPTHS for x in matrices_of(stream) for t in SETUP["tune"][kind]
-            for v in SETUP["speeds"] for e in SETUP["extra"][kind]]
-
-
-def job_of(material, stream, q, variant):
-    depth, matrix, tune, speed, extra = variant
-    return (material, stream, setting(q, depth, matrix, tune, speed, extra))
+    """Every (depth, matrix, tune, speed, extra) that the search gets near a chosen step of this stream. The first of each
+    depth and matrix is the base."""
+    return [(d, x, tune, speed, extra) for d in DEPTHS for x in matrices_of(stream) for speed, tune, extra in settings_of(stream)]
 
 
 def grid(tune, extra):
@@ -474,64 +529,130 @@ def grid(tune, extra):
     return [q for q in avif.qualities(tune) if q < 100 or not any("deltaq" in e for e in extra)]
 
 
-def coarse_jobs(material):
-    """Every 4th step and both ends, for each stream, matrix and depth, at the coarse speed, tune psnr, no extra option."""
-    g = grid("psnr", ())
-    qs = sorted(set(g[::COARSE_EVERY] + [g[0], g[-1]]))
-    return [job_of(material, stream, q, (d, x, "psnr", SETUP["coarse_speed"], ())) for stream in STREAMS
-            for d in DEPTHS for x in matrices_of(stream) for q in qs]
+def jobs_at(material, stream, q):
+    """The jobs of one step of one stream: every variant that can have it."""
+    return [(material, stream, setting(q, d, x, tune, speed, extra)) for d, x, tune, speed, extra in variants(stream) if q in grid(tune, extra)]
 
 
-def jobs_near(material, results):
-    """Every job that the rule needs near the chosen steps of `results` (= avif_report.solve(material)): for each target,
-    both layouts, each stream of the mix, every variant, the steps within NEAR of the chosen one. No file is read."""
-    jobs = {}
+def full_jobs(material):
+    """The full grid: every step, stream, matrix and depth, at the base setting."""
+    base = SETUP["base"]
+    return [(material, stream, setting(q, d, x, base["tune"], base["speed"], base["extra"])) for stream in STREAMS
+            for d in DEPTHS for x in matrices_of(stream) for q in grid(base["tune"], base["extra"])]
+
+
+def steps_near(results):
+    """{stream: [qualities]} of one material: every step within NEAR of a chosen one of `results` (= avif_report.solve),
+    over the targets and both layouts. tune ssim has the steps of psnr. No file is read."""
+    steps, near = avif.qualities(SETUP["base"]["tune"]), {}
     for result in results:
         for mix in result["layouts"].values():
             if not mix or not mix["choice"]:
                 continue
             for stream, rec in mix["choice"].items():
-                for v in variants(stream):
-                    tune, extra = v[2], v[4]
-                    steps = avif.qualities(tune)  # positions in the whole list; a variant can then drop -q 100
-                    i = min(range(len(steps)), key=lambda k: abs(steps[k] - rec["quality"]))
-                    for q in steps[max(0, i - NEAR):i + NEAR + 1]:
-                        if q in grid(tune, extra):
-                            job = job_of(material, stream, q, v)
-                            jobs[key_of(*job)] = job
-    return list(jobs.values())
+                i = min(range(len(steps)), key=lambda k: abs(steps[k] - rec["quality"]))
+                near.setdefault(stream, set()).update(steps[max(0, i - NEAR):i + NEAR + 1])
+    return {stream: sorted(near[stream]) for stream in STREAMS if stream in near}
+
+
+def read_rounds(path=ROUNDS):
+    """The lines of the rounds file: line 0 is the full grid, then the steps of each round, then {"end": true}."""
+    rounds = lines(path)
+    for n, line in enumerate(rounds):
+        kind = "full_grid" if n == 0 else "end" if "end" in line else "steps"
+        if line.get("round") != n or kind not in line or ("end" in line and n != len(rounds) - 1):
+            raise SystemExit("%s: line %d is not the line of round %d of a run" % (path, n + 1, n))
+    return rounds
+
+
+def required_jobs(rounds):
+    """{key: job} of all the rounds: what the run must have encoded, and nothing else."""
+    jobs = {}
+    for line in rounds:
+        new = [j for m in line["materials"] for j in full_jobs(m)] if line.get("full_grid") else [
+            j for m, of in line.get("steps", {}).items() for stream, qs in of.items() for q in qs for j in jobs_at(m, stream, q)]
+        jobs.update((key_of(*j), j) for j in new)
+    return jobs
+
+
+def add_round(path, rounds, line):
+    """Written and on the disk before the first encode of the round."""
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "a", newline="\n") as f:
+        f.write(json.dumps(line) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+    rounds.append(line)
+
+
+def check_records(records, rounds, path):
+    """Stops on a record that the rounds do not ask for, two different records of one job, or another tool."""
+    need, tool, seen = required_jobs(rounds), avif.version(), {}
+    for r in records:
+        key, got = key_of(r["material"], r["stream"], r), (r["bytes"], r["sse"], r.get("sha256"))
+        if key not in need:
+            raise SystemExit("%s: %s is a job that no round asks for: %s" % (path, r["run_id"], key))
+        if r["tool"] != tool:
+            raise SystemExit("%s: %s is from another tool: %s (this is %s)" % (path, r["run_id"], r["tool"], tool))
+        if seen.setdefault(key, got) != got:
+            raise SystemExit("%s: %s: an other record of the same job has other bytes, error or file: %s" % (path, r["run_id"], key))
+
+
+def check_gate():
+    """The checks that come before the run."""
+    for path, field, stage in ((NOTE_CHECK, "match", "note"), (CHECKS, "passed", "check")):
+        if not os.path.exists(path) or json.load(open(path)).get(field) is not True:
+            raise SystemExit('%s does not say "%s": true. Run scripts/avif_report.py %s first.' % (path, field, stage))
 
 
 def reached(result):
     return any(mix and mix["choice"] for mix in result["layouts"].values())
 
 
-def run(materials=None, runs=RUNS, targets=None):
-    """The coarse grid of all materials, then rounds: solve each material, encode what is missing near its chosen steps,
-    until nothing is missing. All materials share one pool in each round.
-    For a test only: `runs` is another records file, `targets` goes to solve() for a material with no v3c file."""
-    materials = materials or sys.argv[2:]
-    if not materials:
-        raise SystemExit("usage: p42_avif.py run MATERIAL ...   (the eight: %s)" % " ".join(EIGHT))
-    import avif_report
-    encode_many([j for m in materials for j in coarse_jobs(m)], out=runs)
-    pending, round_ = list(materials), 0
-    while pending:
-        round_ += 1
-        jobs = {}
-        for material in pending:
-            results = avif_report.solve(material, targets)
-            for result in results:
-                if not reached(result):
-                    raise SystemExit("%s: no layout reaches the target %s after the coarse grid; nothing near it can be chosen"
-                                     % (material, result["target"]))
-            done = done_keys([r for r in lines(runs) if r["material"] == material])
-            need = [j for j in jobs_near(material, results) if key_of(*j) not in done]
-            print("round %d, %s: %s" % (round_, material, "%d jobs missing" % len(need) if need else "nothing new is needed"), flush=True)
-            if need:
-                jobs[material] = need
-        encode_many([j for need in jobs.values() for j in need], out=runs)
-        pending = list(jobs)  # a material with nothing missing has no new record, so its choice cannot change
+def run(materials=None, runs=RUNS, targets=None, rounds=ROUNDS, checks=True):
+    """The full grid of all materials, then rounds. The steps of a round are fixed in the rounds file before its first
+    encode. A restart reads the file, makes every job of every round in it, and only then calls solve(): so a run that was
+    stopped gives the same rounds, jobs and choice as a run that was not. All materials share one pool in each round.
+    The arguments are for a test only (the main run has none): other materials, files, targets for solve(), no checks."""
+    materials = list(materials or EIGHT)
+    if checks:
+        check_gate()
+    os.makedirs(CACHE, exist_ok=True)
+    with open(os.path.join(CACHE, "run.lock"), "w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            raise SystemExit("another run is at work (%s)" % lock.name)
+        history, records = read_rounds(rounds), lines(runs)
+        if not history:
+            if records:
+                raise SystemExit("%s has records and %s has no round: they are not of one run" % (runs, rounds))
+            add_round(rounds, history, {"round": 0, "full_grid": True, "materials": materials})
+        if history[0]["materials"] != materials:
+            raise SystemExit("%s is a run of other materials: %s" % (rounds, " ".join(history[0]["materials"])))
+        check_records(records, history, runs)
+        import avif_report
+        while True:
+            have = required_jobs(history)
+            encode_many(list(have.values()), out=runs)
+            if "end" in history[-1]:
+                print("the search is complete: %d rounds, %d jobs" % (len(history) - 1, len(have)), flush=True)
+                return
+            pending = history[-1].get("steps", materials)  # no new record of a material: its choice cannot change
+            new = {}
+            for material in [m for m in materials if m in pending]:
+                results = avif_report.solve(material, targets)
+                for result in results:
+                    if not reached(result):
+                        raise SystemExit("%s: no layout reaches the target %s after the full grid; nothing near it can be chosen"
+                                         % (material, result["target"]))
+                of = {stream: [q for q in qs if any(key_of(*j) not in have for j in jobs_at(material, stream, q))]
+                      for stream, qs in steps_near(results).items()}
+                of = {stream: qs for stream, qs in of.items() if qs}
+                if of:
+                    new[material] = of
+                print("round %d, %s: %s" % (len(history), material, "new steps %s" % of if of else "nothing new is needed"), flush=True)
+            add_round(rounds, history, {"round": len(history), "steps": new} if new else {"round": len(history), "end": True})
 
 
 # ---- the plan ---------------------------------------------------------------------------------------------------------
@@ -545,33 +666,31 @@ def plan():
     """Counts and hours for the eight. Reads the pilot records only, no map."""
     recs = lines(PILOT_RUNS)
     wall = {}
-    for s in sorted(set(SETUP["speeds"] + [SETUP["coarse_speed"]])):
+    for s in sorted({speed for st in STREAMS for speed, _, _ in settings_of(st)}):
         for st in SPEED_STREAMS:
             have = [r["seconds"] for m in PILOT_MATERIALS for q in four(points_of(recs, m, st)) for r in recs
                     if (r["material"], r["stream"], r["quality"], r["depth"], r["matrix"], r["tune"], r["speed"], r["extra"])
                     == (m, st, q, 10, ref_matrix(st), "psnr", s, []) and r["workers"] == 14]
             assert have, "the pilot has no time for speed %d, stream %s" % (s, st)
             wall[s, st] = float(np.mean(have))
-    seconds = lambda stream, speed: wall[speed, TIMED_AS[stream]]  # noqa: E731
+    seconds = lambda jobs: sum(wall[s["speed"], TIMED_AS[st]] for _, st, s in jobs)  # noqa: E731
     print("wall seconds of one stream of the pilot (14 workers), used for: color and normal = color, ny = nx, ao = rough")
     for s, st in wall:
         print("  speed %d  %-6s %6.1f s" % (s, st, wall[s, st]))
-    coarse = [j for m in EIGHT for j in coarse_jobs(m)]
-    coarse_s = sum(seconds(st, s["speed"]) for _, st, s in coarse)
-    print("coarse grid: %d jobs (%d per material), %.2f h with %d workers" % (len(coarse), len(coarse) // len(EIGHT), coarse_s / WORKERS / 3600, WORKERS))
-    coarse_keys = {key_of(*j)[1:] for j in coarse_jobs(EIGHT[0])}
+    full = [j for m in EIGHT for j in full_jobs(m)]
+    in_full = {key_of(*j) for j in full}
+    workers = (14, 16)
+    hours = lambda t: ", ".join("%.1f h with %d workers" % (t / w / 3600, w) for w in workers)  # noqa: E731
+    print("full grid: %d jobs (%d per material), %s" % (len(full), len(full) // len(EIGHT), hours(seconds(full))))
     for span in SPANS:
-        n, total = 0.0, 0.0
-        for stream in STREAMS:
-            for v in variants(stream):
-                # the part of the window that the coarse grid has already made: about one step in COARSE_EVERY
-                made = span / COARSE_EVERY if key_of(*job_of("x", stream, 0, v))[1:] in coarse_keys else 0
-                n += span - made
-                total += (span - made) * seconds(stream, v[3])
-        n, total = n * len(EIGHT), total * len(EIGHT)
-        print("refinement, %2d steps of each stream: about %5d jobs, %5.1f h; with the coarse grid %5d jobs, %5.1f h" % (
-            span, round(n), total / WORKERS / 3600, round(n) + len(coarse), (total + coarse_s) / WORKERS / 3600))
-    print("not in the hours: decode and score of each file, loading of the maps, and solve() between the rounds")
+        # a window of `span` steps from the middle of the grid, for each stream; the base jobs in it are in the full grid
+        steps = avif.qualities("psnr")
+        window = steps[len(steps) // 2 - span // 2:][:span]
+        near = [j for m in EIGHT for st in STREAMS for q in window for j in jobs_at(m, st, q) if key_of(*j) not in in_full]
+        print("refinement, %2d steps of each stream: %5d jobs, %s; in all %5d jobs, %s" % (
+            span, len(near), hours(seconds(near)), len(full) + len(near), hours(seconds(full) + seconds(near))))
+    print("not in the hours: decode, score and hash of each file, loading of the maps, and solve() between the rounds. For 16")
+    print("workers the seconds of one job are taken from the pilot with 14 (not measured with 16).")
 
 
 if __name__ == "__main__":
@@ -579,4 +698,6 @@ if __name__ == "__main__":
     actions = {"pilot": pilot, "pilot-report": pilot_report, "plan": plan, "run": run}
     if what not in actions:
         raise SystemExit(__doc__)
+    if what == "run" and sys.argv[2:]:
+        raise SystemExit("run takes no argument: it is one run of the eight materials")
     actions[what]()

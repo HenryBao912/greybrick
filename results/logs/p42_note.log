@@ -1,0 +1,12 @@
+acg_tiles101       c0524  AVIF  1578306 B  qualities 85/55/55/75/55  note 85/55/55/75/55  same
+acg_rock035        c0527  AVIF  3012239 B  qualities 45/65/65/35/15  note 45/65/65/35/15  same
+hutong_wall        c0530  AVIF  2096097 B  qualities 55/65/65/15/45  note 55/65/65/15/45  same
+acg_ground054      c0531  AVIF  3076983 B  qualities 65/55/65/45/15  note 65/55/65/45/15  same
+acg_woodfloor051   c0532  AVIF  1799465 B  qualities 95/45/75/65/45  note 95/45/75/65/45  same
+acg_fabric061      c0533  AVIF  3446691 B  qualities 75/65/65/35/55  note 75/65/65/35/55  same
+acg_bark012        c0534  AVIF  2571350 B  qualities 65/55/45/45/35  note 65/55/45/45/35  same
+standin_bricks     c0535  AVIF  1803006 B  qualities 65/55/55/45/45  note 65/55/55/45/45  same
+avif  18.4862 MiB, the note 18.49 MiB
+v3sc  18.6385 MiB, the note 18.64 MiB
+basis 37.4340 MiB, the note 37.43 MiB
+AVIF is smaller than v3sc on 4 of 8. Check 1: matches

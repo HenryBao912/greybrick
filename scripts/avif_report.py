@@ -1,13 +1,18 @@
 """P42: the exact search over the AVIF encodes, the remake of the note, and the report. The rule: experiments/p42_avif.py.
 
 Usage, from the repo root:
-  avif_report.py check    checks 2 and 6 on the eight v3c files, and that level 0 reads only the first grids and the near decoder
+  avif_report.py check    checks 2 and 6 on the eight v3c files, and that level 0 reads only the first grids and the near
+                          decoder; writes results/avif_checks.json, which the report needs
   avif_report.py note     check 1: the setup of the note of 15 Dec 2026 again (Pillow), writes results/avif_note_check.json
   avif_report.py report   runs only when every material is complete; writes results/avif_report.json and results/figures/avif_table.md
                           (it stops if check 1 did not match; NOTE_EXPLAINED="one line" gives the cause and lets it run)
+                          and results/avif_replay.json (the targets and every pair error that the search asked for)
+  avif_report.py replay   the choices, the bytes, the ratios and the word again from the two JSONL files and the replay
+                          file alone (no .avif, no texture, no v3c file); stops if one number differs from the report
 Reads results/avif_runs.jsonl (experiments/p42_avif.py). All errors are exact integers: sums of squared 8-bit differences.
 """
 import functools
+import hashlib
 import json
 import os
 import sys
@@ -34,9 +39,14 @@ CHANNEL = {"color": slice(0, 3), "nx": 3, "ny": 4, "normal": slice(3, 6), "rough
 RUNS, CACHE, NOTE_CACHE = "results/avif_runs.jsonl", "runs_cache/p42", "runs_cache/p42_note"
 NOTE_OUT, OUT, TABLE = "results/avif_note_check.json", "results/avif_report.json", "results/figures/avif_table.md"
 SC_RUNS = "results/runs_pc.jsonl"
+ROUNDS, REPLAY, CHECKS = "results/avif_rounds.jsonl", "results/avif_replay.json", "results/avif_checks.json"
+# The v3c download is every file that its reader needs; the header counts, as AVIF pays for its containers.
+V3C_FILES = ("header.json", "latents.bin", "weights.bin", "weights_far.bin", "range.bin")
+# What two records of one job may differ in and still be the same result.
+RUN_ONLY = ("run_id", "time", "seconds", "cpu_seconds", "workers")
 SC = {"acg_tiles101": "c0524", "acg_rock035": "c0527", "hutong_wall": "c0530", "acg_ground054": "c0531",
       "acg_woodfloor051": "c0532", "acg_fabric061": "c0533", "acg_bark012": "c0534", "standin_bricks": "c0535"}
-LEVEL0_ONLY = 2113840                                                 # the first grid of each layer and weights.bin
+LEVEL0_ONLY = 2113840                                                 # the first grid of each layer and weights.bin, no header
 NOTE_QUALITIES = (15, 25, 35, 45, 55, 65, 75, 85, 90, 95, 100)
 NOTE_VALUES = {"acg_tiles101": (85, 55, 55, 75, 55), "acg_rock035": (45, 65, 65, 35, 15), "hutong_wall": (55, 65, 65, 15, 45),
                "acg_ground054": (65, 55, 65, 45, 15), "acg_woodfloor051": (95, 45, 75, 65, 45), "acg_fabric061": (75, 65, 65, 35, 55),
@@ -173,7 +183,7 @@ class PairZ:
     def __init__(self, ref, path, decode):
         self.ref, self.path, self.decode = ref, path, decode
         self.kept = json.load(open(path)) if os.path.exists(path) else {}
-        self.images, self.new = {}, 0
+        self.images, self.new, self.used = {}, 0, {}
 
     def table(self, options):
         """The pair_z of best_mix for these options."""
@@ -188,12 +198,14 @@ class PairZ:
         return self.images[record["file"]]
 
     def error(self, a, b):
-        key, of = a["file"] + "|" + b["file"], [a["bytes"], a["sse"], b["bytes"], b["sse"]]
+        key = a["file"] + "|" + b["file"]
+        of = [a["bytes"], a["sse"], a.get("sha256"), b["bytes"], b["sse"], b.get("sha256")]
         if key not in self.kept or self.kept[key][1:] != of:          # a file that was made again gets a new error
             self.kept[key] = [pair_error(self.image(a, 3), self.image(b, 4), self.ref[..., 5])] + of
             self.new += 1
             if self.new % 500 == 0:
                 self.save()
+        self.used[a.get("run_id"), b.get("run_id")] = self.kept[key][0]
         return self.kept[key][0]
 
     def save(self):
@@ -215,12 +227,6 @@ def decode_file(path):
     return avif.decode(path)
 
 
-def jobs_near(material, results):
-    """Every (material, stream, setting) that the rule needs near the chosen steps (experiments/p42_avif.py)."""
-    import p42_avif
-    return p42_avif.jobs_near(material, results)
-
-
 def v3c_record(material):
     return p37.record_of(material)
 
@@ -234,73 +240,202 @@ def v3c_maps(material):
     return p39.decode_v3c(p37.folder_of(material), v3c_record(material), reference(material))
 
 
+def v3c_folder(material):
+    return p37.folder_of(material)
+
+
+def v3c_files(material):
+    folder = v3c_folder(material)
+    return [os.path.join(folder, n) for n in V3C_FILES if os.path.exists(os.path.join(folder, n))]
+
+
+def v3c_bytes(material):
+    return sum(os.path.getsize(path) for path in v3c_files(material))
+
+
+def level0_bytes(material):
+    """What level 0 alone reads, and the header."""
+    return LEVEL0_ONLY + os.path.getsize(os.path.join(v3c_folder(material), "header.json"))
+
+
+def sha_of(path):
+    with open(path, "rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def folder_sha(material):
+    return hashlib.sha256("".join("%s %s\n" % (os.path.basename(p), sha_of(p)) for p in v3c_files(material)).encode()).hexdigest()
+
+
+def write_json(path, data, indent=1):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path + ".tmp", "w", newline="\n") as f:
+        json.dump(data, f, indent=indent)
+    os.replace(path + ".tmp", path)
+
+
 def v3c_target(material, ref, ours=None):
-    """The error of the real decode of the v3c file, kept with the record it belongs to."""
+    """The error of the real decode of the v3c file, kept with its record and with the content of its folder."""
     path, rec = os.path.join(CACHE, "targets.json"), v3c_record(material)
     kept = json.load(open(path)) if os.path.exists(path) else {}
+    now = {"run_id": rec["run_id"], "folder_sha": folder_sha(material)}
     have = kept.get(material)
-    if have and have["run_id"] == rec["run_id"] and ours is None:
+    same = have is not None and {k: have.get(k) for k in now} == now
+    if same and ours is None:
         return have["sse"]
     sse = sse_of(ref, v3c_maps(material)[0] if ours is None else ours)
-    if have and have["run_id"] == rec["run_id"]:
+    if same:
         assert have["sse"] == sse, "%s: the decode has an error of %d, before it was %d" % (material, sse, have["sse"])
-    kept[material] = {"run_id": rec["run_id"], "sse": sse}
-    os.makedirs(CACHE, exist_ok=True)
-    json.dump(kept, open(path + ".tmp", "w"), indent=1)
-    os.replace(path + ".tmp", path)
+    kept[material] = dict(now, sse=sse)
+    write_json(path, kept)
     return sse
 
 
+def setting_key(r):
+    """The order of the records in the search. Of equal results the first wins, so it must not depend on the file."""
+    return (r["quality"], r["depth"], -1 if r["matrix"] is None else r["matrix"], r["tune"], r["speed"], tuple(r.get("extra", ())), r["file"])
+
+
+def options_from(records, material, size):
+    """The records of a material by stream, in the order of the setting. A file written two times counts once."""
+    last = {r["file"]: r for r in records if r["material"] == material and r["resolution"] == size}
+    return {s: sorted((r for r in last.values() if r["stream"] == s), key=setting_key) for s in STREAMS}
+
+
 def options_of(material, size):
-    """The records of a material by stream. A file that was written two times counts with its last record."""
-    last = {r["file"]: r for r in lines(RUNS) if r["material"] == material and r["resolution"] == size}
-    return {s: [r for r in last.values() if r["stream"] == s] for s in STREAMS}
+    return options_from(lines(RUNS), material, size)
 
 
 def pairs_of(material, ref):
     return PairZ(ref, os.path.join(CACHE, material, "z_pairs.json"), decode_file)
 
 
-def solve(material, targets=None):
+def results_of(material, options, z_of, wanted, count):
+    """One result for each (target, integer error, record id, bytes of our file). count: the 8-bit values of the material."""
+    out = []
+    for target, sse, record, size in wanted:
+        got = best_mix(options, z_of, sse)
+        found = got["choice"] is not None
+        out.append(dict(got, material=material, target=target, target_sse=sse, target_psnr=psnr_of(sse, count), record=record,
+                        target_bytes=size, psnr=psnr_of(got["sse"], count) if found else None,
+                        ratio=got["bytes"] / size if found and size else None))
+    return out
+
+
+def solve(material, targets=None, pair=None):
     """For each target the best mix of each layout and the better one. targets: {name: integer error}, for a test of the
     loop on a material with no v3c file (then there is no record, no byte count and no ratio). Without it: v3c and v3sc."""
     ref = reference(material)
     options = options_of(material, ref.shape[0])
-    pair = pairs_of(material, ref)
+    pair = pair or pairs_of(material, ref)
     if targets is None:
         rec, sc = v3c_record(material), sc_record(material)
-        wanted = [("v3c", v3c_target(material, ref), rec), ("v3sc", sse_of_psnr(sc["mips"][0]["psnr_all"], ref.size), sc)]
+        wanted = [("v3c", v3c_target(material, ref), rec["run_id"], v3c_bytes(material)),
+                  ("v3sc", sse_of_psnr(sc["mips"][0]["psnr_all"], ref.size), sc["run_id"], int(sc["bytes"]))]
     else:
-        wanted = [(name, sse, None) for name, sse in targets.items()]
-    out = []
-    for target, sse, record in wanted:
-        got = best_mix(options, pair.table(options), sse)
-        pair.save()
-        found = got["choice"] is not None
-        out.append(dict(got, target=target, target_sse=sse, target_psnr=psnr_of(sse, ref.size),
-                        record=record and record["run_id"], target_bytes=record and int(record["bytes"]),
-                        psnr=psnr_of(got["sse"], ref.size) if found else None,
-                        ratio=got["bytes"] / record["bytes"] if found and record else None))
-    return out
-
-
-def by_depth(material, target_sse):
-    """The bytes of the best mix with only 8-bit files and with only 10-bit files: what the second depth gains."""
-    ref = reference(material)
-    options, pair = options_of(material, ref.shape[0]), pairs_of(material, ref)
-    out = {}
-    for depth in (8, 10):
-        some = {s: [r for r in v if r["depth"] == depth] for s, v in options.items()}
-        out[depth] = best_mix(some, pair.table(some), target_sse)["bytes"]
+        wanted = [(name, sse, None, None) for name, sse in targets.items()]
+    out = results_of(material, options, pair.table(options), wanted, ref.size)
     pair.save()
     return out
 
 
-def unmade(material, results):
-    """The jobs that the rule needs and that have no record or no file."""
+def depth_bytes(options, table_of, target_sse):
+    """The bytes of the best mix with only 8-bit files and with only 10-bit files: what the second depth gains."""
+    out = {}
+    for depth in (8, 10):
+        some = {s: [r for r in v if r["depth"] == depth] for s, v in options.items()}
+        out[str(depth)] = best_mix(some, table_of(some), target_sse)["bytes"]
+    return out
+
+
+# ---- is the run the run of the rule? -----------------------------------------------------------------------------------
+def p42():
     import p42_avif
-    made = {p42_avif.key_of(r["material"], r["stream"], r) for r in lines(RUNS) if r["material"] == material and os.path.exists(r["file"])}
-    return [job for job in jobs_near(material, results) if p42_avif.key_of(*job) not in made]
+    return p42_avif
+
+
+def key_of(material, stream, record):
+    return p42().key_of(material, stream, record)
+
+
+def required_jobs():
+    """{key: job} of every round of the rounds file (experiments/p42_avif.py)."""
+    return p42().required_jobs(p42().read_rounds(ROUNDS))
+
+
+def tool_version():
+    from ntc import avif
+    return avif.version()
+
+
+def stop_if(faults):
+    if faults:
+        more = "" if len(faults) <= 20 else "\n  ... and %d more" % (len(faults) - 20)
+        print("THE REPORT STOPS, nothing is written (%d faults):\n  %s%s" % (len(faults), "\n  ".join(faults[:20]), more))
+        sys.exit(1)
+
+
+def rounds_faults():
+    try:
+        rounds = p42().read_rounds(ROUNDS)                             # line n is round n, the first is the full grid
+    except SystemExit as fault:
+        return [str(fault)]
+    if not rounds or not rounds[-1].get("end"):
+        return ["%s has no end line: the run is not finished" % ROUNDS]
+    if set(rounds[0]["materials"]) != set(SC):
+        return ["%s is not a run of the eight materials: %s" % (ROUNDS, " ".join(rounds[0]["materials"]))]
+    return []
+
+
+def record_faults(records, required):
+    """Exactly one record (or identical copies) for each required job, and no other record."""
+    faults, seen = [], {}
+    for r in records:
+        key = key_of(r["material"], r["stream"], r)
+        same = {k: v for k, v in r.items() if k not in RUN_ONLY}
+        if key not in required:
+            faults.append("record %s is not a required job: %s" % (r["run_id"], key))
+        elif key in seen and seen[key][1] != same:
+            faults.append("records %s and %s are one job with different results" % (seen[key][0], r["run_id"]))
+        seen.setdefault(key, (r["run_id"], same))
+    faults += ["no record for the job %s" % (key,) for key in required if key not in seen]
+    ids = [r["run_id"] for r in records]
+    if len(set(ids)) != len(ids):
+        faults.append("a run_id is in two records")
+    return faults
+
+
+def file_fault(r):
+    if not os.path.exists(r["file"]):
+        return "%s: the file of %s is not there" % (r["file"], r["run_id"])
+    if os.path.getsize(r["file"]) != r["bytes"]:
+        return "%s: %d bytes, record %s has %d" % (r["file"], os.path.getsize(r["file"]), r["run_id"], r["bytes"])
+    if sha_of(r["file"]) != r.get("sha256"):
+        return "%s: the sha256 is not the one of record %s" % (r["file"], r["run_id"])
+
+
+def run_faults():
+    """Everything about the rounds, the records and the files. Nothing is decoded."""
+    faults = rounds_faults()
+    if faults:
+        return faults
+    records = lines(RUNS)
+    faults = record_faults(records, required_jobs())
+    tool = tool_version()
+    faults += ["record %s was made with another tool: %s" % (r["run_id"], r.get("tool")) for r in records if r.get("tool") != tool]
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(8) as pool:                                # thousands of files
+        faults += [f for f in pool.map(file_fault, records) if f]
+    return faults
+
+
+def near_faults(solved):
+    """The final choices ask for no step outside the jobs that were required."""
+    required = required_jobs()
+    outside = [key_of(*job) for m, results in solved.items() for stream, steps in p42().steps_near(results).items()
+               for q in steps for job in p42().jobs_at(m, stream, q)]
+    outside = [k for k in outside if k not in required]
+    return ["the final choices ask for %d jobs that were not required, the first: %s" % (len(outside), outside[0])] if outside else []
 
 
 def check_lossless(material):
@@ -412,19 +547,51 @@ def v3c_score(material, scene, ours):
     return score, errors, head["score"]
 
 
+def check_one(material):
+    """Checks 2 and 6 and the level-0 test for one material. In a worker process: it writes nothing."""
+    import torch
+    torch.set_num_threads(2)                                           # eight workers at the same time
+    ref = reference(material)
+    ours, level0 = v3c_maps(material)
+    score, _, was = v3c_score(material, p39.Scene(ref), ours)
+    size = level0_only(v3c_folder(material))
+    assert size == LEVEL0_ONLY, "%s: level 0 reads %d bytes, the rule has %d" % (material, size, LEVEL0_ONLY)
+    rec, sc = v3c_record(material), sc_record(material)
+    return {"record": rec["run_id"], "level0": level0, "record_level0": rec["mips"][0]["psnr_all"], "sse": sse_of(ref, ours),
+            "flip": score, "flip_p39": was, "level0_only_bytes": size, "level0_unchanged": True, "v3c_bytes": v3c_bytes(material),
+            "v3sc_record": sc["run_id"], "v3sc_sse": sse_of_psnr(sc["mips"][0]["psnr_all"], ref.size), "folder_sha": folder_sha(material)}
+
+
 def check():
-    for material in SC:
-        ref = reference(material)
-        ours, level0 = v3c_maps(material)
-        sse = v3c_target(material, ref, ours)
-        score, _, was = v3c_score(material, p39.Scene(ref), ours)
-        size = level0_only(p37.folder_of(material))
-        assert size == LEVEL0_ONLY, "%s: level 0 reads %d bytes, the rule has %d" % (material, size, LEVEL0_ONLY)
-        rec, sc = v3c_record(material), sc_record(material)
-        print("%-18s %s  level 0 %.6f dB (record %.6f, SSE %d)  FLIP %.7f (P39 %.7f)  level 0 alone %d B, unchanged  v3sc %s SSE %d" % (
-            material, rec["run_id"], level0, rec["mips"][0]["psnr_all"], sse, score, was, size, sc["run_id"],
-            sse_of_psnr(sc["mips"][0]["psnr_all"], ref.size)), flush=True)
-    print("checks 2 and 6 and the level-0 test passed on %d files" % len(SC))
+    from concurrent.futures import ProcessPoolExecutor
+    if os.path.exists(CHECKS):                                         # a check that fails must not leave an old pass
+        os.remove(CHECKS)
+    os.environ["OMP_NUM_THREADS"] = "2"
+    with ProcessPoolExecutor(len(SC)) as pool:
+        rows = dict(zip(SC, pool.map(check_one, SC)))
+    path = os.path.join(CACHE, "targets.json")
+    kept = json.load(open(path)) if os.path.exists(path) else {}
+    for material, r in rows.items():
+        now = {"run_id": r["record"], "folder_sha": r["folder_sha"], "sse": r["sse"]}
+        old = kept.get(material, {})
+        assert old.get("folder_sha") != r["folder_sha"] or old["sse"] == r["sse"], "%s: the decode is not the one of before" % material
+        kept[material] = now
+        print("%-18s %s  level 0 %.6f dB (record %.6f, SSE %d)  FLIP %.7f (P39 %.7f)  level 0 alone %d B, unchanged  v3c %d B  v3sc %s SSE %d" % (
+            material, r["record"], r["level0"], r["record_level0"], r["sse"], r["flip"], r["flip_p39"], r["level0_only_bytes"],
+            r["v3c_bytes"], r["v3sc_record"], r["v3sc_sse"]))
+    write_json(path, kept)
+    write_json(CHECKS, {"passed": True, "materials": rows})
+    print("checks 2 and 6 and the level-0 test passed on %d files; wrote %s" % (len(SC), CHECKS))
+
+
+def checks_faults():
+    if not os.path.exists(CHECKS):
+        return ["%s is not there: run `check`" % CHECKS]
+    done = json.load(open(CHECKS))
+    if done.get("passed") is not True:
+        return ["%s does not say that the checks passed" % CHECKS]
+    return ["%s: the v3c folder is not the one that `check` passed" % m for m in SC
+            if done["materials"].get(m, {}).get("folder_sha") != folder_sha(m)]
 
 
 def chosen_maps(choice, ref):
@@ -436,12 +603,15 @@ def chosen_maps(choice, ref):
     return out
 
 
-def check_files(material, result, ref):
-    """Check 5 on one mix. Returns the 8 maps and, for each three-plane stream, the largest step between Pillow and our
-    decode. The rule bounds the gray streams only."""
+def check_files(material, result, ref, target_sse):
+    """Check 5 on one mix. Returns the 8 maps and, for each three-plane stream, what Pillow gives against our decode: the
+    largest step, and the PSNR that the stream loses with it. The rule bounds the steps of the gray streams only."""
     from PIL import Image
     choice = result["choice"]
     maps = chosen_maps(choice, ref)
+    exact = sse_of(ref, maps)
+    assert exact == result["sse"], "%s: the files give an error of %d, the search %d" % (material, exact, result["sse"])
+    assert exact <= target_sse, "%s: the error %d is above the target %d" % (material, exact, target_sse)
     got = metrics.psnr(ref, maps)
     want = psnr_of(result["sse"], ref.size)
     assert abs(got - want) <= 1e-4, "%s: the files give %.6f dB, the search %.6f dB" % (material, got, want)
@@ -453,7 +623,9 @@ def check_files(material, result, ref):
             other = np.asarray(image.convert("RGB" if s in THREE_PLANES else "L"), np.int16)
         step = int(np.abs(other - maps[..., CHANNEL[s]].astype(np.int16)).max())
         if s in THREE_PLANES:
-            steps[s] = step
+            source = ref[..., CHANNEL[s]]
+            loss = metrics.psnr(source, maps[..., CHANNEL[s]]) - metrics.psnr(source, other.astype(np.uint8))
+            steps[s] = {"step": step, "psnr_loss": loss}
         else:
             assert step <= 1, "%s %s: Pillow is %d steps from our decode" % (material, s, step)
     return maps, steps
@@ -480,6 +652,56 @@ def setting(r):
                                                       "".join(", " + e for e in r.get("extra", ())), r["bytes"])
 
 
+def numbers_of(solved, depths, level0):
+    """The word and every number that comes from the choices. The report writes it, the replay must get the same."""
+    rows = {m: {"v3c": v3c, "v3sc": v3sc, "v3c_by_depth": depths[m], "level0_only_bytes": level0[m]} for m, (v3c, v3sc) in solved.items()}
+    return {"word": word([r["v3c"]["ratio"] for r in rows.values()]),
+            "v3c": figures({m: (r["v3c"]["bytes"], r["v3c"]["target_bytes"]) for m, r in rows.items()}, "v3c"),
+            "v3sc": figures({m: (r["v3sc"]["bytes"], r["v3sc"]["target_bytes"]) for m, r in rows.items()}, "v3sc"),
+            "v3c_level0_only": figures({m: (r["v3c"]["bytes"], level0[m]) for m, r in rows.items()}, "v3c_level0"),
+            "rows": rows}
+
+
+def replay():
+    for path in (RUNS, ROUNDS, REPLAY, OUT):
+        assert os.path.exists(path), "%s is not there" % path
+    kept, report = json.load(open(REPLAY)), json.load(open(OUT))
+    records = lines(RUNS)
+    stop_if(rounds_faults() or record_faults(records, required_jobs()))
+    size = kept["resolution"]
+    by_id = {r["run_id"]: r for r in records}
+    solved, depths = {}, {}
+    for material in SC:
+        options = options_from(records, material, size)
+        pairs = {(x, y): z for x, y, z in kept["pairs"][material]}
+        assert all(x in by_id and y in by_id for x, y in pairs), "%s: a pair of the replay file has no record" % material
+
+        def table_of(some, pairs=pairs, material=material):
+            def z_of(i, j):
+                key = some["nx"][i]["run_id"], some["ny"][j]["run_id"]
+                if key not in pairs:
+                    raise SystemExit("REPLAY FAILS: %s: the search asks for the pair %s, which is not in %s" % (material, key, REPLAY))
+                return pairs[key]
+            return z_of
+        wanted = [(t["target"], t["sse"], t["record"], t["bytes"]) for t in kept["targets"][material]]
+        solved[material] = results_of(material, options, table_of(options), wanted, size * size * 8)
+        depths[material] = depth_bytes(options, table_of, wanted[0][1])
+    again = json.loads(json.dumps(numbers_of(solved, depths, kept["level0_bytes"])))
+    wrong = []
+
+    def compare(a, b, where):
+        if isinstance(a, dict) and isinstance(b, dict) and set(a) <= set(b):
+            for k in a:
+                compare(a[k], b[k], where + "." + str(k))
+        elif a != b:
+            wrong.append("%s: replay %s, report %s" % (where, str(a)[:80], str(b)[:80]))
+    compare(again, report, "report")                                   # the report has more (FLIP, check 1) than the replay
+    if wrong:
+        print("REPLAY FAILS:\n  " + "\n  ".join(wrong[:20]))
+        sys.exit(1)
+    print("replay: the word %s, %d materials, every choice, byte count and ratio is the one of %s" % (again["word"], len(solved), OUT))
+
+
 def cell(mix, stream):
     return setting(mix["choice"][stream]) if stream in mix["choice"] else "-"
 
@@ -496,55 +718,67 @@ def report():
     assert "\n" not in explained, "NOTE_EXPLAINED is one line"
     if not noted["match"] and not explained:
         raise SystemExit("check 1 does not match (%s): the run stops until the cause is known. Then: NOTE_EXPLAINED=\"the cause\"" % NOTE_OUT)
-    solved, gaps, lossless = {}, [], {}
+    stop_if(checks_faults())
+    stop_if(run_faults())
+    solved, pairs, lossless, none = {}, {}, {}, []
     for material in SC:
         lossless[material] = check_lossless(material)
-        solved[material] = solve(material)
-        none = ["%s %s: no mix reaches the target" % (material, r["target"]) for r in solved[material] if r["choice"] is None]
-        if none:
-            gaps += none
-            continue
-        jobs = unmade(material, solved[material])
-        if jobs:
-            gaps.append("%s: %d jobs near the chosen steps have no record or no file, the first: %s" % (material, len(jobs), jobs[0][1:]))
-    if gaps:
-        print("NOT COMPLETE, nothing is written:\n  " + "\n  ".join(gaps))
-        sys.exit(1)
-    rows = {}
+        pairs[material] = pairs_of(material, reference(material))
+        solved[material] = solve(material, pair=pairs[material])
+        none += ["%s %s: no mix reaches the target" % (material, r["target"]) for r in solved[material] if r["choice"] is None]
+    stop_if(none)
+    stop_if(near_faults(solved))
+    extra, depths, level0s = {}, {}, {}
     for material, (v3c, v3sc) in solved.items():
         ref = reference(material)
+        size = ref.shape[0]
         steps, maps = {}, {}
         for result in (v3c, v3sc):
             for layout, mix in result["layouts"].items():              # the bytes of both layouts are in the report
                 if mix:
-                    got, step = check_files(material, mix, ref)
+                    got, step = check_files(material, mix, ref, result["target_sse"])
                     if layout == result["layout"]:
                         maps[result["target"]], steps[result["target"]] = got, step
         ours, level0 = v3c_maps(material)
+        exact = sse_of(ref, ours)
+        assert exact == v3c["target_sse"], "%s: the decode has an error of %d, the search used %d" % (material, exact, v3c["target_sse"])
         scene = p39.Scene(ref)
         score, v3c_cases, _ = v3c_score(material, scene, ours)
         cases = scene.errors(maps["v3c"])
         rival = p39.result(material)
         first = rival["first"]
-        rows[material] = {"v3c": v3c, "v3sc": v3sc, "v3c_level0": level0, "pillow_step": steps, "v3c_by_depth": by_depth(material, v3c["target_sse"]),
-                          "lossless_records": lossless[material],
-                          "flip": {"avif": sum(cases) / len(cases), "avif_cases": cases, "v3c": score, "v3c_cases": v3c_cases,
-                                   "basis": sum(first["errors"]) / len(first["errors"]) if first else None,
-                                   "basis_bytes": first["down"] * ref.shape[0] * ref.shape[1] / 8 if first else None,
-                                   "basis_ratio": rival["figure"], "basis_match": rival["match"]},
-                          "basis_by_psnr": basis_of(material, v3c_record(material))}
-    primary = figures({m: (r["v3c"]["bytes"], r["v3c"]["target_bytes"]) for m, r in rows.items()}, "v3c")
-    second = figures({m: (r["v3sc"]["bytes"], r["v3sc"]["target_bytes"]) for m, r in rows.items()}, "v3sc")
-    alone = figures({m: (r["v3c"]["bytes"], LEVEL0_ONLY) for m, r in rows.items()}, "v3c_level0")
-    the_word = word([r["v3c"]["ratio"] for r in rows.values()])
+        options = options_of(material, size)
+        depths[material] = depth_bytes(options, pairs[material].table, v3c["target_sse"])
+        pairs[material].save()
+        level0s[material] = level0_bytes(material)
+        extra[material] = {"v3c_level0": level0, "pillow": steps, "lossless_records": lossless[material],
+                           "flip": {"avif": sum(cases) / len(cases), "avif_cases": cases, "v3c": score, "v3c_cases": v3c_cases,
+                                    "basis": sum(first["errors"]) / len(first["errors"]) if first else None,
+                                    "basis_bytes": first["down"] * size * size / 8 if first else None,
+                                    "basis_ratio": rival["figure"], "basis_match": rival["match"]},
+                           "basis_by_psnr": basis_of(material, v3c_record(material))}
+    numbers = numbers_of(solved, depths, level0s)
+    primary, second, alone, the_word = (numbers[k] for k in ("v3c", "v3sc", "v3c_level0_only", "word"))
+    rows = {m: dict(numbers["rows"][m], **extra[m]) for m in SC}
     gain = {m: (r["v3sc"]["bytes"], noted["rows"][m]["bytes"]) for m, r in rows.items()}
-    json.dump({"word": the_word, "v3c": primary, "v3sc": second, "v3c_level0_only": alone, "note_check_match": noted["match"],
-               "note_explained": explained or None, "strong_over_note_bytes": sum(a for a, _ in gain.values()) / sum(b for _, b in gain.values()),
-               "rows": rows}, open(OUT, "w", newline="\n"), indent=1)
+    write_json(REPLAY, {"resolution": reference(next(iter(SC))).shape[0], "level0_bytes": level0s,
+                        "targets": {m: [{"target": r["target"], "sse": r["target_sse"], "record": r["record"], "bytes": r["target_bytes"]}
+                                        for r in v] for m, v in solved.items()},
+                        "pairs": {m: [[x, y, z] for (x, y), z in sorted(p.used.items())] for m, p in pairs.items()}}, indent=None)
+    write_json(OUT, dict(numbers, rows=rows, note_check_match=noted["match"], note_explained=explained or None,
+                         strong_over_note_bytes=sum(a for a, _ in gain.values()) / sum(b for _, b in gain.values())))
 
     name = p39.name
     out = ["# P42: AVIF of level 0 against the v3c file, eight development materials, seed 0", "",
            "The word of the rule: **%s**. Median ratio %.3f, above 1 on %d of %d." % (the_word, primary["median"], primary["above"], primary["n"]), "",
+           "Bytes, v3c: every file of its folder, as its reader needs them (latents.bin, weights.bin, weights_far.bin, header.json). "
+           "Bytes, AVIF: the whole .avif files of the streams, containers included. v3sc: the bytes of its records, its header not "
+           "counted (about 0.05%), because six of its eight folders are not on this Mac.", "",
+           "The search is exact over the encodes that were made: all 64 quality steps at speed 3 with tune psnr for each matrix and "
+           "depth, and the other speeds and options within 3 steps of a chosen step. It is not a proof over every AVIF setting; a "
+           "missed setting can only make AVIF smaller.", "",
+           "The AVIF decode uses this repo's floating point color conversion. A stock decoder can lose quality on 10-bit BT.709 "
+           "color (Pillow: up to 3 steps), so this favors AVIF.", "",
            "Ratio = the smallest AVIF download with the same or better level-0 PSNR (8 channels) / the download of our file. "
            "Above 1: our file is smaller. AVIF stores level 0 only. The normal is two gray images with Z rebuilt (layout xy) or "
            "one three-plane image (layout normal). The rule: `experiments/p42_avif.py`."]
@@ -564,9 +798,15 @@ def report():
             "| material | v3c target: xy | normal | 8-bit files only | 10-bit files only | v3sc target: xy | normal |", "|" + "---|" * 7]
     for m, r in rows.items():
         of = lambda key: [count(r[key]["layouts"][k] and r[key]["layouts"][k]["bytes"]) for k in LAYOUTS]  # noqa: E731
-        out.append("| %s | %s |" % (name(m), " | ".join(of("v3c") + [count(r["v3c_by_depth"][d]) for d in (8, 10)] + of("v3sc"))))
-    out += ["", "## If v3c stores level 0 only (%d bytes: a sum of parts, not a file that exists)" % LEVEL0_ONLY, "",
-            "| material | ratio |", "|---|---|"] + ["| %s | %.3f |" % (name(m), r["v3c"]["bytes"] / LEVEL0_ONLY) for m, r in rows.items()]
+        out.append("| %s | %s |" % (name(m), " | ".join(of("v3c") + [count(r["v3c_by_depth"][d]) for d in ("8", "10")] + of("v3sc"))))
+    out += ["", "## Pillow on the chosen color stream (PSNR of color that is lost against our decode; largest step)", "",
+            "| material | v3c target | v3sc target |", "|---|---|---|"]
+    for m, r in rows.items():
+        out.append("| %s | %s |" % (name(m), " | ".join("%.3f dB, %d" % (r["pillow"][t]["color"]["psnr_loss"], r["pillow"][t]["color"]["step"])
+                                                         for t in ("v3c", "v3sc"))))
+    out += ["", "## If v3c stores level 0 only (%d bytes of parts and the header of the folder: not a file that exists)" % LEVEL0_ONLY, "",
+            "| material | bytes | ratio |", "|---|---|---|"] + ["| %s | %d | %.3f |" % (
+                name(m), r["level0_only_bytes"], r["v3c"]["bytes"] / r["level0_only_bytes"]) for m, r in rows.items()]
     out += ["", "Median %.3f, mean %.3f, above 1 on %d of %d, ratio of the summed bytes %.3f." % (
         alone["median"], alone["mean"], alone["above"], alone["n"], alone["summed"])]
     check1 = "it matches" if noted["match"] else "it does not match (`%s`). The cause: %s" % (NOTE_OUT, explained)
@@ -585,7 +825,8 @@ def report():
             name(m), f["avif"], f["v3c"], "no match" if f["basis"] is None else "%.5f" % f["basis"], five(f["avif_cases"]), five(f["v3c_cases"]),
             "" if f["basis_match"] else ">", f["basis_ratio"], ">" if b["bound"] else "", b["ratio"]))
     out += ["", "AVIF has the lower score than v3c on %d of %d." % (sum(r["flip"]["avif"] < r["flip"]["v3c"] for r in rows.values()), len(rows)),
-            "The Basis downloads are whole mip chains; the AVIF download is level 0 only.",
+            "The Basis downloads are whole mip chains; the AVIF download is level 0 only. Both Basis columns are against the counted "
+            "bytes of the v3c record, without its header.",
             "", "## What this test does not say", "",
             "- A GPU cannot sample an AVIF file. The device must unpack it, to plain 8-bit textures or with one more lossy encode.",
             "- No result here is a result about GPU memory, load time or decode cost. It is the size of the download alone.",
@@ -596,12 +837,12 @@ def report():
     os.makedirs(os.path.dirname(TABLE), exist_ok=True)
     open(TABLE, "w", newline="\n").write("\n".join(out) + "\n")
     print("\n".join(out))
-    print("\nwrote %s and %s" % (OUT, TABLE))
+    print("\nwrote %s, %s and %s" % (OUT, TABLE, REPLAY))
 
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else ""
-    actions = {"note": note, "report": report, "check": check}
+    actions = {"note": note, "report": report, "check": check, "replay": replay}
     if what not in actions:
         raise SystemExit(__doc__)
     actions[what]()

@@ -138,145 +138,243 @@ def test_sse_from_psnr():
     raise AssertionError("a PSNR that no integer error gives must stop")
 
 
-def test_completeness_and_check4():
-    """unmade: a job with no record, or with a record and no file. check_lossless: the gray records at quality 100."""
-    import p42_avif
+def test_check4_and_setting_order():
+    """check_lossless on the gray records at quality 100; options_from gives one order, whatever the order of the file."""
+    base = {"material": "m", "resolution": 64, "matrix": None, "tune": "psnr", "speed": 3, "extra": []}
+    recs = [dict(base, stream=s, depth=d, quality=100, sse=0, file=s + str(d)) for s in ("nx", "ny", "rough", "ao") for d in (8, 10)]
+    old = A.RUNS, A.reference
     with tempfile.TemporaryDirectory() as tmp:
-        here = os.path.join(tmp, "a.avif")
-        open(here, "w").write("x")
-        base = {"material": "m", "resolution": 64, "matrix": None, "tune": "psnr", "speed": 3, "extra": []}
-        recs = [dict(base, stream=s, depth=d, quality=100, sse=0, file=here + s + str(d)) for s in ("nx", "ny", "rough", "ao") for d in (8, 10)]
-        for r in recs:
-            open(r["file"], "w").write("x")
-        job = lambda q, **kw: ("m", "nx", dict({k: base[k] for k in ("matrix", "tune", "speed", "extra")}, depth=8, quality=q, **kw))  # noqa: E731
-        old = A.RUNS, A.reference, A.jobs_near
         A.RUNS, A.reference = os.path.join(tmp, "runs.jsonl"), lambda m: np.zeros((64, 64, 8), np.uint8)
         try:
-            write = lambda: open(A.RUNS, "w").write("".join(json.dumps(r) + "\n" for r in recs))  # noqa: E731
-            write()
-            A.jobs_near = lambda m, results: [job(100), job(97), job(100, speed=4), job(100, extra=["x=1"])]
-            assert A.unmade("m", []) == A.jobs_near("m", [])[1:]
-            assert p42_avif.key_of(*job(100)) == p42_avif.key_of("m", "nx", recs[0])
-            os.remove(recs[0]["file"])                                   # a record with no file does not count
-            assert A.unmade("m", [])[0] == job(100)
-            open(recs[0]["file"], "w").write("x")
+            write = lambda some: open(A.RUNS, "w").write("".join(json.dumps(r) + "\n" for r in some))  # noqa: E731
+            write(recs)
             assert A.check_lossless("m") == 8
-            for bad in (dict(recs[3], sse=1), None):
-                keep = recs[3]
-                recs[3] = bad or dict(keep, quality=98)
-                write()
+            for bad in (dict(recs[3], sse=1), dict(recs[3], quality=98)):
+                write(recs[:3] + [bad] + recs[4:])
                 try:
                     A.check_lossless("m")
                     raise RuntimeError("check 4 passed")
                 except AssertionError:
                     pass
-                recs[3] = keep
         finally:
-            A.RUNS, A.reference, A.jobs_near = old
+            A.RUNS, A.reference = old
+    many = [dict(base, stream="color", depth=d, quality=q, matrix=x, speed=v, extra=e, sse=1, file="%d%d%d%d%d" % (d, q, x, v, len(e)))
+            for d in (8, 10) for q in (3, 50) for x in (1, 8) for v in (0, 3) for e in ([], ["a=1"])]
+    want = A.options_from(many, "m", 64)["color"]
+    for seed in range(5):
+        shuffled = list(many)
+        random.Random(seed).shuffle(shuffled)
+        assert A.options_from(shuffled, "m", 64)["color"] == want
+
+
+def stops(function, word):
+    """The function must stop with exit code 1 and say `word`."""
+    said = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(said):
+            function()
+    except SystemExit as stop:
+        text = said.getvalue() + str(stop.code)
+        assert word in text, (word, text[:600])
+        assert stop.code == 1 or isinstance(stop.code, str), stop.code
+        return
+    raise AssertionError("it did not stop: %s" % word)
 
 
 def test_end_to_end():
-    """`note` and then `report` on eight made-up materials of 64x64, with made-up 'AVIF' files (numpy arrays) for the
-    strong setup and real Pillow files of the made-up maps for the note. FLIP runs for real. Nothing of the repo is read."""
+    """`note`, the run of experiments/p42_avif.py with a made-up encoder, `report`, its stops, and `replay`, on eight
+    made-up materials of 64x64. The job functions, the rounds, solve() and FLIP are the real ones. The made-up 'AVIF' files
+    hold nothing: their images are in a dictionary. The note's files are real Pillow files of the made-up maps."""
+    import p42_avif as P
+    from ntc import avif
     rng = np.random.default_rng(3)
     refs, fakes = {}, {}
-    for k, m in enumerate(A.SC):
+    for m in A.SC:
         base = rng.integers(60, 200, (8, 8, 8)).repeat(8, 0).repeat(8, 1)
         maps = np.clip(base + rng.integers(-9, 10, base.shape), 0, 255).astype(np.uint8)
         maps[..., 3:5] = np.clip(128 + rng.integers(-20, 21, (64, 64, 2)), 0, 255).astype(np.uint8)
         maps[..., 5] = A.rebuild_z(maps[..., 3], maps[..., 4])
         refs[m] = maps
     worse = lambda m: np.clip(refs[m].astype(int) + np.random.default_rng(4).integers(-5, 6, refs[m].shape), 0, 255).astype(np.uint8)  # noqa: E731
-    record = lambda m, i: {"run_id": i, "bytes": 9000.0, "bpp": 9000 * 8 / 64 ** 2, "mips": [{"psnr_all": A.metrics.psnr(refs[m], worse(m))}]}  # noqa: E731
+    record = lambda m, i: {"run_id": i, "bytes": 30000, "bpp": 30000 * 8 / 64 ** 2, "mips": [{"psnr_all": A.metrics.psnr(refs[m], worse(m))}]}  # noqa: E731
+    tool = avif.version()
     with tempfile.TemporaryDirectory() as tmp:
-        steps = [10, 20, 30, 40, 50, 100]
-        runs = []
+        folder = lambda m: os.path.join(tmp, "v3c_" + m)  # noqa: E731
         for m in A.SC:
-            for stream in A.STREAMS:
-                source = refs[m][..., A.CHANNEL[stream]]
-                for q, depth in itertools.product(steps, (8, 10)):
-                    noise = 0 if q == 100 else (50 - q) // 8 + (depth == 8)
-                    image = np.clip(source.astype(int) + rng.integers(-noise, noise + 1, source.shape), 0, 255).astype(np.uint8)
-                    path = os.path.join(tmp, "%s_%s_%d_%d" % (m, stream, q, depth))
-                    with open(path, "wb") as f:
-                        f.write(b"x" * (100 * q + depth))
+            os.makedirs(folder(m))
+            for k, part in enumerate(("header.json", "latents.bin", "weights.bin", "weights_far.bin")):
+                open(os.path.join(folder(m), part), "wb").write(part.encode() * (100 if k == 1 else 7))
+
+        def encode_many(jobs, workers=1, out=None, prefix="av"):
+            have = P.done_keys(P.lines(out))
+            with open(out, "a") as log:
+                for m, stream, s in jobs:
+                    key = P.key_of(m, stream, s)
+                    if key in have:
+                        continue
+                    source, q = refs[m][..., A.CHANNEL[stream]], s["quality"]
+                    seed = abs(hash(key)) % 2 ** 32
+                    noise = 0 if q == 100 else (100 - q) // 12 + (s["depth"] == 8)
+                    image = np.clip(source.astype(int) + np.random.default_rng(seed).integers(-noise, noise + 1, source.shape),
+                                    0, 255).astype(np.uint8)
+                    path = os.path.join(tmp, "f%05d" % len(fakes))
+                    open(path, "wb").write(path.encode().ljust(200 + 10 * q + s["depth"] + seed % 7, b"."))
                     fakes[path] = image
-                    runs.append({"material": m, "resolution": 64, "stream": stream, "quality": q, "depth": depth, "matrix": "bt709",
-                                 "tune": "psnr", "speed": 1, "extra": [], "bytes": os.path.getsize(path), "sse": A.sse_of(source, image), "file": path})
-        swap = {"RUNS": os.path.join(tmp, "runs.jsonl"), "CACHE": os.path.join(tmp, "p42"), "NOTE_CACHE": os.path.join(tmp, "note"),
-                "NOTE_OUT": os.path.join(tmp, "note.json"), "OUT": os.path.join(tmp, "report.json"), "TABLE": os.path.join(tmp, "table.md"),
-                "reference": lambda m: refs[m], "decode_file": lambda p: fakes[p],
-                "jobs_near": lambda m, results: [(r["material"], r["stream"], r) for r in runs if r["material"] == m],
-                "v3c_record": lambda m: record(m, "p"), "sc_record": lambda m: record(m, "c"),
-                "v3c_maps": lambda m: (worse(m), A.metrics.psnr(refs[m], worse(m))),
-                "basis_of": lambda m, r: {"bpp": 30.0, "ratio": 2.0, "bound": False}}
-        open(swap["RUNS"], "w").write("".join(json.dumps(r) + "\n" for r in runs))
-        old = {k: getattr(A, k) for k in swap}
-        old_result, old_score, old_files = A.p39.result, A.v3c_score, A.check_files
-        for k, v in swap.items():
-            setattr(A, k, v)
-        A.p39.result = lambda m: {"first": {"errors": [0.1] * 5, "down": 20.0}, "figure": 1.5, "match": True}
+                    log.write(json.dumps(dict(s, run_id="av%05d" % (len(fakes)), material=m, resolution=64, stream=stream, file=path,
+                                              bytes=os.path.getsize(path), sse=A.sse_of(source, image), sha256=A.sha_of(path),
+                                              tool=tool, seconds=1.0, cpu_seconds=1.0, workers=1)) + "\n")
+
+        swap = {k: os.path.join(tmp, v) for k, v in (("RUNS", "runs.jsonl"), ("ROUNDS", "rounds.jsonl"), ("CACHE", "p42"),
+                ("NOTE_CACHE", "note"), ("NOTE_OUT", "note.json"), ("OUT", "report.json"), ("TABLE", "table.md"),
+                ("REPLAY", "replay.json"), ("CHECKS", "checks.json"))}
+        swap.update({"reference": lambda m: refs[m], "decode_file": lambda p: fakes[p], "v3c_folder": folder,
+                     "v3c_record": lambda m: record(m, "p"), "sc_record": lambda m: record(m, "c"),
+                     "v3c_maps": lambda m: (worse(m), A.metrics.psnr(refs[m], worse(m))),
+                     "basis_of": lambda m, r: {"bpp": 30.0, "ratio": 2.0, "bound": False},
+                     # Pillow cannot open the made-up files: check 5 runs on real files in the next test
+                     "check_files": lambda m, mix, ref, target: (A.chosen_maps(mix["choice"], ref),
+                                                                 {"color": {"step": 0, "psnr_loss": 0.0}})})
 
         def score(m, scene, ours):
             e = scene.errors(ours)
             return sum(e) / 5, e, sum(e) / 5
-        A.v3c_score = score
-
-        def files(m, result, ref):                                       # Pillow cannot open the made-up files: check 5 is below
-            return A.chosen_maps(result["choice"], ref), {}
-        A.check_files = files
+        swap["v3c_score"] = score
+        old = {k: getattr(A, k) for k in swap}
+        old_result, old_p = A.p39.result, (P.encode_many, P.CACHE, A.ROUNDS)
+        for k, v in swap.items():
+            setattr(A, k, v)
+        A.p39.result = lambda m: {"first": {"errors": [0.1] * 5, "down": 20.0}, "figure": 1.5, "match": True}
+        P.encode_many, P.CACHE = encode_many, swap["CACHE"]
         try:
             said = io.StringIO()
             with contextlib.redirect_stdout(said):
                 A.note()
-                assert not json.load(open(swap["NOTE_OUT"]))["match"]    # made-up maps cannot give the values of the note
-                os.environ.pop("NOTE_EXPLAINED", None)
-                try:
-                    A.report()
-                    raise RuntimeError("the report ran with a check 1 that does not match")
-                except SystemExit as stop:
-                    assert "NOTE_EXPLAINED" in str(stop)
-                os.environ["NOTE_EXPLAINED"] = "made-up maps"
-                A.jobs_near = lambda m, results: [(m, "nx", dict(runs[0], quality=77))]
-                try:
-                    A.report()
-                    raise RuntimeError("the report ran with a job that is not made")
-                except SystemExit as stop:
-                    assert stop.code == 1 and not os.path.exists(swap["OUT"])
-                A.jobs_near = swap["jobs_near"]
+                P.run(list(A.SC), runs=swap["RUNS"], rounds=swap["ROUNDS"], checks=False)
+            read = lambda path: open(path).read()  # noqa: E731
+            put = lambda path, text: open(path, "w").write(text)  # noqa: E731
+            runs, rounds = read(swap["RUNS"]), read(swap["ROUNDS"])
+            records, history = [json.loads(x) for x in runs.splitlines()], rounds.splitlines()
+            assert len(history) >= 3, "the made-up run has no round after the full grid"
+            checked = {"passed": True, "materials": {m: {"folder_sha": A.folder_sha(m)} for m in A.SC}}
+            put(swap["CHECKS"], json.dumps(checked))
+
+            assert not json.load(open(swap["NOTE_OUT"]))["match"]      # made-up maps cannot give the values of the note
+            os.environ.pop("NOTE_EXPLAINED", None)
+            stops(A.report, "NOTE_EXPLAINED")
+            os.environ["NOTE_EXPLAINED"] = "made-up maps"
+            with contextlib.redirect_stdout(said):
                 A.report()
-                os.environ.pop("NOTE_EXPLAINED")
             made = json.load(open(swap["OUT"]))
+            for x in ("OUT", "TABLE", "REPLAY"):
+                os.rename(swap[x], swap[x] + ".good")
+
+            def refused(word, new_runs=runs, new_rounds=rounds):
+                put(swap["RUNS"], new_runs)
+                put(swap["ROUNDS"], new_rounds)
+                stops(A.report, word)
+                assert not any(os.path.exists(swap[x]) for x in ("OUT", "TABLE", "REPLAY")), word
+                put(swap["RUNS"], runs)
+                put(swap["ROUNDS"], rounds)
+
+            text = lambda some: "".join(json.dumps(r) + "\n" for r in some)  # noqa: E731
+            last = records[-1]
+            refused("no record for the job", new_runs=text(records[1:]))             # a record of the full grid
+            refused("no record for the job", new_runs=text(records[:-1]))            # and one of a later round
+            refused("is not the line of round", new_rounds="\n".join(history[:1] + history[2:]) + "\n")
+            refused("has no end line", new_rounds="\n".join(history[:-1]) + "\n")
+            refused("is not a required job", new_runs=runs + text([dict(last, run_id="x1", speed=8)]))
+            refused("one job with different results", new_runs=runs + text([dict(last, run_id="x2", sse=last["sse"] + 1)]))
+            refused("made with another tool", new_runs=text(records[:-1] + [dict(last, tool="Version: 0")]))
+            data = open(last["file"], "rb").read()
+            for wrong, word in ((data + b".", "bytes, record"), (data[:-1] + b"!", "sha256 is not the one"), (None, "is not there")):
+                os.remove(last["file"]) if wrong is None else open(last["file"], "wb").write(wrong)
+                refused(word)
+                open(last["file"], "wb").write(data)
+            put(swap["CHECKS"], json.dumps({"passed": False}))
+            refused("does not say that the checks passed")
+            put(swap["CHECKS"], json.dumps(checked))
+            header = os.path.join(folder("acg_rock035"), "header.json")
+            was = read(header)
+            put(header, was + " ")
+            refused("is not the one that `check` passed")
+            kept = json.load(open(os.path.join(swap["CACHE"], "targets.json")))["acg_rock035"]
+            A.v3c_maps = lambda m: (refs[m], 99.0)                       # the cache is of the old folder: it is not trusted
+            assert A.v3c_target("acg_rock035", refs["acg_rock035"]) == 0 and kept["sse"] > 0
+            A.v3c_maps = swap["v3c_maps"]
+            put(header, was)
+            assert A.v3c_target("acg_rock035", refs["acg_rock035"]) == kept["sse"]
+
+            # an identical copy of a record passes, and so does another order of the file, with the same report
+            shuffled = records + [dict(last, run_id="x3", seconds=9.0)]
+            random.Random(1).shuffle(shuffled)
+            put(swap["RUNS"], text(shuffled))
+            with contextlib.redirect_stdout(said):
+                A.report()
+            again = json.load(open(swap["OUT"]))
+            copies = {"x3", last["run_id"]}                              # the two records of one job may stand for each other
+            strip = lambda v: json.loads(json.dumps(v), object_hook=lambda d: {k: x for k, x in d.items() if not (  # noqa: E731
+                k == "seconds" or (k == "run_id" and x in copies))})
+            assert strip(again) == strip(made), "the order of the records changed the report"
+            put(swap["RUNS"], runs)
+            os.remove(swap["OUT"])
+            os.rename(swap["OUT"] + ".good", swap["OUT"])
+            os.rename(swap["REPLAY"] + ".good", swap["REPLAY"]) if not os.path.exists(swap["REPLAY"]) else os.replace(
+                swap["REPLAY"] + ".good", swap["REPLAY"])
+
+            assert "not a proof over every AVIF setting" in read(swap["TABLE"])
+            assert made["word"] == A.word([r["v3c"]["ratio"] for r in made["rows"].values()])
             for m in A.SC:
-                for x in A.solve(m):                                     # a second solve reads the kept pair errors
+                row = made["rows"][m]
+                assert row["v3c"]["target_bytes"] == sum(os.path.getsize(os.path.join(folder(m), f)) for f in os.listdir(folder(m)))
+                assert row["level0_only_bytes"] == A.LEVEL0_ONLY + os.path.getsize(os.path.join(folder(m), "header.json"))
+                assert row["v3sc"]["target_bytes"] == 30000
+                with contextlib.redirect_stdout(said):
+                    solved = A.solve(m)
+                for x in solved:
                     assert x["layouts"]["xy"] and x["layouts"]["normal"]
                     for mix in x["layouts"].values():
                         maps = A.chosen_maps(mix["choice"], refs[m])
                         assert A.sse_of(refs[m], maps) == mix["sse"] <= x["target_sse"]
                         assert mix["bytes"] == sum(r["bytes"] for r in mix["choice"].values())
-                    before = made["rows"][m][x["target"]]
-                    assert (before["bytes"], before["sse"], before["choice"], before["layout"]) == (x["bytes"], x["sse"], x["choice"], x["layout"])
-                hook = A.solve(m, {"own": x["target_sse"]})             # the test hook: no record of a codec file is read
-                assert len(hook) == 1 and hook[0]["target"] == "own" and hook[0]["ratio"] is None and hook[0]["choice"] == x["choice"]
-            assert "The word of the rule" in open(swap["TABLE"]).read() and made["word"] == A.word([r["v3c"]["ratio"] for r in made["rows"].values()])
-            # check 5 as it is, on the real Pillow files of the note: it passes, and a wrong number of bytes stops it
-            m = "acg_rock035"
-            options = A.note_records(m, refs[m])
-            choice = {s: options[s][-1] for s in A.LAYOUTS["xy"]}
-            A.decode_file = A.pillow_decode
-            maps = A.chosen_maps(choice, refs[m])
-            result = {"choice": choice, "bytes": sum(r["bytes"] for r in choice.values()), "sse": A.sse_of(refs[m], maps)}
-            old_files(m, result, refs[m])
-            try:
-                old_files(m, dict(result, bytes=result["bytes"] + 1), refs[m])
-                raise RuntimeError("check 5 let a wrong size pass")
-            except AssertionError:
-                pass
+                    assert (row[x["target"]]["bytes"], row[x["target"]]["choice"]) == (x["bytes"], x["choice"])
+                hook = A.solve(m, {"own": solved[0]["target_sse"]})     # the test hook: no record of a codec file is read
+                assert len(hook) == 1 and hook[0]["ratio"] is None and hook[0]["choice"] == solved[0]["choice"]
+
+            # the final choices ask for something that no round asked for: with the full grid alone, the other speeds
+            put(swap["ROUNDS"], history[0] + "\n")
+            assert A.near_faults({m: A.solve(m) for m in list(A.SC)[:1]})
+            put(swap["ROUNDS"], rounds)
+            assert not A.near_faults({m: A.solve(m) for m in A.SC})
+
+            # replay: no image, no .avif, no v3c file
+            def nothing(*args):
+                raise AssertionError("replay read a texture, a file of AVIF or a v3c file")
+            for k in ("reference", "decode_file", "v3c_folder", "v3c_maps", "v3c_record", "sc_record"):
+                setattr(A, k, nothing)
+            for path in fakes:
+                os.remove(path)
+            with contextlib.redirect_stdout(said):
+                A.replay()
+            good, kept = read(swap["OUT"]), read(swap["REPLAY"])
+            for change in (lambda r: r["rows"]["acg_rock035"]["v3c"].update(bytes=r["rows"]["acg_rock035"]["v3c"]["bytes"] + 1),
+                           lambda r: r.update(word="NONE"),
+                           lambda r: r["rows"]["acg_bark012"]["v3c_by_depth"].update({"8": 1})):
+                bad = json.loads(good)
+                change(bad)
+                put(swap["OUT"], json.dumps(bad))
+                stops(A.replay, "REPLAY FAILS")
+            put(swap["OUT"], good)
+            less = json.loads(kept)
+            less["pairs"]["acg_rock035"] = []
+            put(swap["REPLAY"], json.dumps(less))
+            stops(A.replay, "which is not in")
         finally:
+            os.environ.pop("NOTE_EXPLAINED", None)
             for k, v in old.items():
                 setattr(A, k, v)
-            A.p39.result, A.v3c_score, A.check_files = old_result, old_score, old_files
-    print("end to end: note and report ran on made-up maps")
+            A.p39.result = old_result
+            P.encode_many, P.CACHE, A.ROUNDS = old_p
+    print("    end to end: %d made-up records, %d rounds" % (len(records), len(history) - 1))
 
 
 def test_check5_on_real_avif_files():
@@ -300,8 +398,15 @@ def test_check5_on_real_avif_files():
                 choice = {stream: files[stream] for stream in streams}
                 maps = A.chosen_maps(choice, ref)
                 result = {"choice": choice, "bytes": sum(r["bytes"] for r in choice.values()), "sse": A.sse_of(ref, maps)}
-                steps = A.check_files("made up", result, ref)[1]
-            seen.append((depth, matrix, quality, max(steps.values())))
+                steps = A.check_files("made up", result, ref, result["sse"])[1]
+                for wrong, target in ((dict(result, sse=result["sse"] - 1), result["sse"]),
+                                      (dict(result, sse=result["sse"] + 1), result["sse"] + 1), (result, result["sse"] - 1)):
+                    try:
+                        A.check_files("made up", wrong, ref, target)
+                        raise RuntimeError("check 5 let an error pass that is wrong by one")
+                    except AssertionError:
+                        pass
+            seen.append((depth, matrix, quality, max(v["step"] for v in steps.values())))
     print("    Pillow against our decode on the three-plane streams, (depth, matrix, q, largest step): %s" % seen)
 
 
@@ -331,7 +436,7 @@ def time_it():
 
 
 if __name__ == "__main__":
-    for test in (test_search_agrees_with_brute_force, test_word, test_z_table, test_sse_from_psnr, test_completeness_and_check4,
+    for test in (test_search_agrees_with_brute_force, test_word, test_z_table, test_sse_from_psnr, test_check4_and_setting_order,
                  test_end_to_end, test_check5_on_real_avif_files):
         t0 = time.time()
         test()
