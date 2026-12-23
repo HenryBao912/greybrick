@@ -153,6 +153,23 @@ only" and the guesses did not change. Where this part is different from the text
   Limit    our decode of 10-bit BT.709 color is more exact than that of a stock decoder (Pillow: up to 3 steps off). A
            developer who uses the stock path gets less from AVIF. This favors AVIF, and the report gives the size of it.
 
+THE RESULT, added on 24 Dec 2026 after the one run (12,272 encodes, 3 rounds, 00:56 to 06:08) and the one report
+(results/figures/avif_table.md, results/avif_report.json). No setting was added after the first ratio. All six checks passed.
+  The word: LOST. Median ratio 0.774, mean 0.771, 0.386 to 1.134, above 1 on 3 of 8 (Rock035 1.087, Ground054 1.023,
+    Fabric061 1.134). Summed: AVIF 14.41 MiB, v3c 18.70 MiB, ratio 0.771.
+  v3sc     median 0.755, above 1 on the same 3, summed 13.87 against 18.64 MiB. The strong setup needs 25% fewer bytes than
+           the setup of the note in the sum (15% to 50% for one material).
+  Level 0 alone in the v3c file: median 0.897, above 1 on 4 of 8. So the mip levels are about half of the gap and not all of it.
+  FLIP     the AVIF mix has the lower score on 4 of 8 (Tiles101, Rock035, Ground054, Bark012); the median of AVIF / v3c is
+           1.005. AVIF is smaller AND better on Tiles101 and Bark012, v3c is smaller AND better on Fabric061, the other five are
+           split. The mix was chosen by PSNR. Nobody has measured the ratio of the bytes at the same FLIP.
+  The limit about a stock decoder does not touch this result: every chosen color stream is YCgCo, and Pillow reads the
+           chosen files of all eight with the same PSNR as our decode. The decoder of a phone was not tried.
+  Guesses that were right: the word, the median, the count above 1, the step from v3c to v3sc (0.019), the lowest (WoodFloor051)
+           and the highest (Fabric061), 10 bits for color on 8 of 8 and for 28 of 32 gray streams, level 0 alone.
+  Guesses that were wrong: the summed ratio (0.80 to 0.95; it is 0.771), which was too kind to v3c, and FLIP (5 or more of
+           8; it is 4), which was too kind to AVIF. The 10% to 25% of the strong setup is too low for Tiles101, WoodFloor051 and Bricks059.
+
 Tool: https://github.com/AOMediaCodec/libavif/releases/tag/v1.4.2, macOS-artifacts.zip, sha256
 41f9a3db7b7697aa4f9c83d5e07a1b2e00f28f23676d3f27698eef766689a6b6; avifenc and avifdec go to tools/avif/ (not in git).
 
