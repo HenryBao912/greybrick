@@ -46,6 +46,8 @@ That ratio is by PSNR of the stored maps, and it shrinks when the lit material i
 
 The small file also needs its decoder at run time. I tested the other way: decode the v3c file once, encode it to ASTC on the device, and render plain ASTC. With 1.25 times the GPU memory of ASTC at the same quality, the download is only 1.19 times smaller than the best Basis or ASTC download at the median of the eight, by PSNR. My line for a useful gain was 1.2 ([`results/figures/transcode_table.md`](results/figures/transcode_table.md), `experiments/p37_transcode.py`).
 
+For the download alone, AVIF does better: at the same level-0 PSNR it needs 0.77 times the bytes of a v3c file at the median of the eight development materials (0.39 to 1.13), and v3c is smaller on only three of them. AVIF stores only level 0 here, because the device can make the mip levels. A GPU cannot sample an AVIF file, so it must be unpacked first, and this test says nothing about GPU memory ([`results/figures/avif_table.md`](results/figures/avif_table.md), `experiments/p42_avif.py`).
+
 The five layouts, with the numbers for each: [`results/figures/astc_layouts_table.md`](results/figures/astc_layouts_table.md). With the one layout that an earlier version of this table used, the numbers on the eight are 2.30x and +4.74 dB.
 
 Full table of the eight with run ids: [`results/figures/headline_table.md`](results/figures/headline_table.md). The long comparison, row by row, with the limits of each number: [`docs/astc-vs-ours.md`](docs/astc-vs-ours.md).
