@@ -1,0 +1,88 @@
+{
+ "passed": true,
+ "checks": {
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true
+ },
+ "note": {
+  "medians": {
+   "1": 1.4772211198445113,
+   "2": 5.2742714603359495,
+   "3": 4.820426610472083,
+   "4": 1.3874378901125262,
+   "5": 1.9636087026195348
+  },
+  "counts": {
+   "1": 8,
+   "2": 8,
+   "3": 8,
+   "4": 5,
+   "5": 5
+  },
+  "fault": null
+ },
+ "largest_off_db": 9.407440310837956e-05,
+ "noise": {
+  "hutong_wall": {
+   "level0_unchanged": true,
+   "level1_unchanged": true,
+   "level2_changed": true,
+   "passed": true
+  },
+  "acg_tiles101": {
+   "level0_unchanged": true,
+   "level1_unchanged": true,
+   "level2_changed": true,
+   "passed": true
+  },
+  "acg_ground054": {
+   "level0_unchanged": true,
+   "level1_unchanged": true,
+   "level2_changed": true,
+   "passed": true
+  },
+  "acg_woodfloor051": {
+   "level0_unchanged": true,
+   "level1_unchanged": true,
+   "level2_changed": true,
+   "passed": true
+  },
+  "acg_fabric061": {
+   "level0_unchanged": true,
+   "level1_unchanged": true,
+   "level2_changed": true,
+   "passed": true
+  },
+  "acg_rock035": {
+   "level0_unchanged": true,
+   "level1_unchanged": true,
+   "level2_changed": true,
+   "passed": true
+  },
+  "acg_bark012": {
+   "level0_unchanged": true,
+   "level1_unchanged": true,
+   "level2_changed": true,
+   "passed": true
+  },
+  "standin_bricks": {
+   "level0_unchanged": true,
+   "level1_unchanged": true,
+   "level2_changed": true,
+   "passed": true
+  }
+ },
+ "folders": {
+  "hutong_wall": "a5b8ada0e818f86493443df9f0725a8a6233293c603a3a1b4479f2cadbd7ab95",
+  "acg_tiles101": "0dcdf268ab2760e1e8a11ce2f4ecfbb3cdd4990e24fb14c67bfdccd034d87a3a",
+  "acg_ground054": "bd5eab29a9955c9de1a0b612b0735e0c0fd0805b6b2162c1f7c25a5d40585b3f",
+  "acg_woodfloor051": "85b925d2de95fdea3170a1e436eb1bfe44b7246b91ddcc46362b48ed7ec4b4d2",
+  "acg_fabric061": "d79fa2319f10104c27725a10c52123f31e84195152e01c0a030992d99d690ca4",
+  "acg_rock035": "86e2a34964ef8e1c22214249cfce36fd76a61ee4d6409b17ca6c3fccc9e88a73",
+  "acg_bark012": "a288111969358d7154e4cbdaf6161410a463e6f88a989d9073f7228703bf2ae4",
+  "standin_bricks": "0cd9535250e2d9b0d5488533712ab355f674ef8239b16d185a30ec2238419be7"
+ }
+}

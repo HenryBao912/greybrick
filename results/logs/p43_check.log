@@ -1,0 +1,7 @@
+heavy.lock taken 00:33:32
+check 1  PASS  own levels 0 to 5 are within 0.01 dB of the record: largest difference 0.00009 dB
+check 2  PASS  the note again: five medians and five counts: medians +1.48 +5.27 +4.82 +1.39 +1.96 dB (note +1.48 +5.27 +4.82 +1.39 +1.96), made is better on 8 8 8 5 5 (note 8 8 8 5 5)
+check 3  PASS  stored gives the bytes of ntc.mips.build_mips: on 8 files
+check 4  PASS  from the uncompressed level 0 every level is the reference: on 8 files
+check 5  PASS  levels 0 and 1 do not read the later grids or the second decoder: on 8 files
+all checks passed; wrote results/made_mips_checks.json

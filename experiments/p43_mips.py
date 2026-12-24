@@ -84,6 +84,29 @@ levels 0 to 5) and the bytes of P42.
   - Far tiles: one 64x64 tile of level 4 from level 0 takes more than 10 ms on the iPhone, so making far tiles on demand is not
     usable there, and the small levels must stay in memory. If levels 2 and smaller stay as plain 8-bit texels, they take
     more memory than the whole v3c file.
+
+THE RESULT, added on 25 Dec 2026 after the one run (results/made_mips.json, results/figures/made_mips_table.md). All five checks
+passed; the note is made again to two decimals, with the same counts. A second calculation with separate filter and PSNR code
+gives the same 15 gains on three materials (WoodFloor051, Fabric061, Tiles101).
+  The word: NO. The medians are the seen ones (+1.48, +5.27, +4.82, +1.39, +1.96 dB). Two materials lose more than 1 dB:
+    WoodFloor051 -2.26 dB at level 4 and -4.29 at level 5, Fabric061 -2.20 and -3.28. Ground054 loses 0.18 and 0.32 dB, inside the limit.
+    With "light" (gain_each) the word is also NO, with the same two materials.
+  Where they lose: Fabric061 in roughness (-6.9 and -8.4 dB for that map). WoodFloor051 in all four maps, color adds the most error.
+  Levels 1 to 3: made is better on 8 of 8. The smallest gain is +0.74 dB (WoodFloor051, level 3).
+  The size of a loss in absolute terms: the made levels of the two losers are at 51.3 to 56.6 dB, and their level 0 is at 35.2 and
+    46.8 dB. This does not change the word. No picture was compared.
+  From level 1 in place of level 0: medians +4.20, +3.41, +0.66, +1.32 dB for the levels 2 to 5, the same two materials below -1 dB.
+  Size and cost (scripts/p43_cost.py, results/figures/far_tile_cost_table.md): 2,113,840 bytes, 13.7% less. Basis / v3c with level 0
+    only on both sides: 1.81 at the median (whole chains 2.09). One level-4 tile from level 0: 13.8 ms on the iPhone, computed
+    from the measured decode time, without the filter; its own grids: 0.054 ms.
+  Guesses that were right: the word, no loss at levels 1 to 3, "light" within 0.3 dB (0.13 at the most), the size, Basis 1.7 to 1.9,
+    the far tile above 10 ms, levels 2 and smaller as plain texels (2.80 MB) larger than the whole file (2.45 MB).
+  Guesses that were wrong: the largest loss (1.5 to 4 dB; it is 4.29). The losers: I named Fabric061, Ground054 and Hutong wall, and
+    not WoodFloor051; Hutong wall gains on every level. The losses do not come from the normal. Levels 6 and 7: made is better on 6 of 8,
+    not own. From level 1 the median step at level 5 is 0.49 dB, just below my 0.5 to 2.
+  Seen after the result, so an idea and not a result: a file without the grids of levels 2 and 3 only, with the grids from level 4 on
+    and the second decoder, is 2,187,328 bytes, 10.7% less, and has no loss on any of the levels 1 to 5 of these eight. It needs its own rule
+    and held-out materials.
 """
 
 
