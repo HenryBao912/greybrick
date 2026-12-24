@@ -85,3 +85,375 @@ levels 0 to 5) and the bytes of P42.
     usable there, and the small levels must stay in memory. If levels 2 and smaller stay as plain 8-bit texels, they take
     more memory than the whole v3c file.
 """
+
+
+# ---- the code ----------------------------------------------------------------------------------------------------------
+# Usage, from the repo root (Mac, PyTorch on the CPU). WORKERS (default 4) is the number of files decoded at the same time.
+#   p43_mips.py check      checks 1 to 5 on the eight files; writes results/made_mips_checks.json
+#   p43_mips.py run        needs that file with every check passed; writes results/made_mips.json, then the report. One time.
+#   p43_mips.py report     the table from results/made_mips.json alone; writes results/figures/made_mips_table.md
+#   p43_mips.py selftest   small checks with no real file
+import hashlib
+import json
+import os
+import sys
+import time
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+sys.path.insert(0, HERE)
+
+from ntc import metrics, mip_filters as mf                              # noqa: E402
+
+CHECKS, OUT, TABLE = "results/made_mips_checks.json", "results/made_mips.json", "results/figures/made_mips_table.md"
+RECORDS = {"hutong_wall": "p0016", "acg_tiles101": "p0012", "acg_ground054": "p0018", "acg_woodfloor051": "p0020",
+           "acg_fabric061": "p0022", "acg_rock035": "p0014", "acg_bark012": "p0024", "standin_bricks": "p0026"}
+NOTE_MEDIANS = {1: 1.48, 2: 5.27, 3: 4.82, 4: 1.39, 5: 1.96}
+NOTE_COUNTS = {1: 8, 2: 8, 3: 8, 4: 5, 5: 5}
+NAMES_OF_CHECKS = {"1": "own levels 0 to 5 are within 0.01 dB of the record", "2": "the note again: five medians and five counts",
+                   "3": "stored gives the bytes of ntc.mips.build_mips",
+                   "4": "from the uncompressed level 0 every level is the reference",
+                   
+                   "5": "levels 0 and 1 do not read the later grids or the second decoder"}
+MAPS = ("color", "normal", "roughness", "ao")
+
+
+def jobs_of_the_rule():
+    """The eight files of the rule: material, name, folder, record."""
+    import p37_transcode as p37
+    import p39_flip as p39
+    jobs = []
+    for material in p37.KEYS:
+        record = p37.record_of(material)
+        assert record["run_id"] == RECORDS[material] and record["seed"] == 0, "%s: record %s, seed %s; the rule names %s" % (
+            material, record["run_id"], record["seed"], RECORDS[material])
+        jobs.append({"material": material, "name": p39.name(material), "folder": p37.folder_of(material), "record": record})
+    return jobs
+
+
+def reference_of(job):
+    """The reference chain of the repo. A test gives job["level0"] in place of a material."""
+    from ntc.mips import build_mips
+    if "level0" in job:
+        return build_mips(job["level0"])
+    import p39_flip as p39
+    return p39.reference(job["material"])
+
+
+def folder_sha(folder):
+    h = hashlib.sha256()
+    for name in sorted(os.listdir(folder)):
+        path = os.path.join(folder, name)
+        if os.path.isfile(path) and not name.startswith("."):
+            with open(path, "rb") as f:
+                h.update(("%s %s\n" % (name, hashlib.file_digest(f, "sha256").hexdigest())).encode())
+    return h.hexdigest()
+
+
+def load_file(folder):
+    from ntc import mip_layers_container
+    return mip_layers_container.load(folder)
+
+
+def noise_check(folder, before):
+    """Check 5: every table row after the first grid of each layer, and the second decoder, become noise. Levels 0 and 1
+    must not change. Level 2 must change, or the noise reached nothing. before: the decoded levels 0, 1 and 2."""
+    import torch
+    model = load_file(folder)
+    torch.manual_seed(0)
+    with torch.no_grad():
+        for table, parts in zip(model.tables, model.segments):
+            first, end, _ = parts[0]
+            assert first == 0, "the first grid is not the first part of the table"
+            table[end:] = torch.rand_like(table[end:])
+        assert model.mlp_far is not None, "%s has no second decoder" % folder
+        for p in model.mlp_far.parameters():
+            p.copy_(torch.randn_like(p))
+    same = [bool(np.array_equal(model.decode_level(k), before[k])) for k in (0, 1)]
+    reached = not np.array_equal(model.decode_level(2), before[2])
+    return {"level0_unchanged": same[0], "level1_unchanged": same[1], "level2_changed": bool(reached),
+            "passed": all(same) and bool(reached)}
+
+
+def worker_start(threads):
+    import torch
+    torch.set_num_threads(threads)
+
+
+def check_one(job):
+    """The checks that need one file. The gains of this material are for check 2 only: the caller keeps medians and counts."""
+    ref = reference_of(job)
+    model = load_file(job["folder"])
+    own = [model.decode_level(k) for k in range(6)]
+    off = [abs(metrics.psnr(ref[k], own[k]) - job["record"]["mips"][k]["psnr_all"]) for k in range(6)]
+    from ntc.mips import build_mips
+    same = all(len(a) == len(b) and all(x.tobytes() == y.tobytes() and x.shape == y.shape for x, y in zip(a, b))
+               for a, b in ((mf.stored(ref[0]), build_mips(ref[0])), (mf.stored(own[0]), build_mips(own[0]))))
+    path = mf.stored(ref[0])
+    exact = len(path) == len(ref) and all(np.array_equal(a, b) for a, b in zip(path, ref))
+    made = mf.stored(own[0])
+    gain = {k: metrics.psnr(ref[k], made[k]) - metrics.psnr(ref[k], own[k]) for k in mf.WORD_LEVELS}
+    return {"material": job["material"], "folder_sha": folder_sha(job["folder"]), "largest_off": max(off),
+            "same_as_build_mips": same, "reference_again": exact, "noise": noise_check(job["folder"], own[:3]), "gain": gain}
+
+
+def run_all(function, jobs, workers):
+    if workers <= 1:
+        worker_start(min(4, os.cpu_count() or 1))
+        return [function(job) for job in jobs]
+    from concurrent.futures import ProcessPoolExecutor
+    threads = max(1, min(4, (os.cpu_count() or 1) // workers))
+    os.environ["OMP_NUM_THREADS"] = str(threads)
+    with ProcessPoolExecutor(workers, initializer=worker_start, initargs=(threads,)) as pool:
+        return list(pool.map(function, jobs))
+
+
+def write_json(path, data):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path + ".tmp", "w", newline="\n") as f:
+        json.dump(data, f, indent=1, allow_nan=False)
+    os.replace(path + ".tmp", path)
+
+
+def check(jobs=None, workers=None):
+    jobs = jobs if jobs is not None else jobs_of_the_rule()
+    workers = workers or int(os.environ.get("WORKERS", "4"))
+    if os.path.exists(CHECKS):                                          # a check that fails must not leave an old pass
+        os.remove(CHECKS)
+    rows = run_all(check_one, jobs, workers)
+    note_fault, medians, counts = None, {}, {}
+    try:
+        figures = mf.level_figures({r["material"]: r["gain"] for r in rows})
+        medians = {k: figures[k]["median"] for k in mf.WORD_LEVELS}
+        counts = {k: figures[k]["above"] for k in mf.WORD_LEVELS}
+    except ValueError as fault:
+        note_fault = str(fault)
+    note_ok = (note_fault is None and all(round(medians[k], 2) == NOTE_MEDIANS[k] for k in mf.WORD_LEVELS)
+               and all(counts[k] == NOTE_COUNTS[k] for k in mf.WORD_LEVELS))
+    passed = {"1": all(r["largest_off"] <= 0.01 for r in rows), "2": note_ok,
+              "3": all(r["same_as_build_mips"] for r in rows), "4": all(r["reference_again"] for r in rows),
+              "5": all(r["noise"]["passed"] for r in rows)}
+    extra = {"1": "largest difference %.5f dB" % max(r["largest_off"] for r in rows),
+             "2": note_fault or "medians %s dB (note %s), made is better on %s (note %s)" % (
+                 " ".join("%+.2f" % medians[k] for k in mf.WORD_LEVELS), " ".join("%+.2f" % v for v in NOTE_MEDIANS.values()),
+                 " ".join(str(counts[k]) for k in mf.WORD_LEVELS), " ".join(map(str, NOTE_COUNTS.values()))),
+             "3": "on %d files" % len(rows), "4": "on %d files" % len(rows), "5": "on %d files" % len(rows)}
+    for k in sorted(passed):
+        print("check %s  %s  %s: %s" % (k, "PASS" if passed[k] else "FAIL", NAMES_OF_CHECKS[k], extra[k]))
+    write_json(CHECKS, {"passed": all(passed.values()), "checks": passed,
+                        "note": {"medians": medians, "counts": counts, "fault": note_fault},
+                        "largest_off_db": max(r["largest_off"] for r in rows),
+                        "noise": {r["material"]: r["noise"] for r in rows},
+                        "folders": {r["material"]: r["folder_sha"] for r in rows}})
+    print("%s; wrote %s" % ("all checks passed" if all(passed.values()) else "A CHECK FAILED: the run stops", CHECKS))
+    return all(passed.values())
+
+
+def run_one(job):
+    """All numbers of one file. Every level of the file is decoded."""
+    t0 = time.time()
+    ref = reference_of(job)
+    model = load_file(job["folder"])
+    own = [model.decode_level(k) for k in range(model.n_levels)]
+    assert len(own) == len(ref)
+    levels = mf.score(ref, mf.light(ref[0]), own)
+    print("decoded and scored %s in %.0f s" % (job["material"], time.time() - t0), flush=True)    # no time here is a result
+    return {"material": job["material"], "name": job["name"], "record": job["record"]["run_id"], "folder": job["folder"],
+            "levels": levels}
+
+
+def words_of(records):
+    return {"stored": mf.word(mf.gains(records, "stored")), "light_gain_each": mf.word(mf.gains(records, "gain_each"))}
+
+
+def run(jobs=None, workers=None):
+    jobs = jobs if jobs is not None else jobs_of_the_rule()
+    workers = workers or int(os.environ.get("WORKERS", "4"))
+    if os.path.exists(OUT):
+        raise SystemExit("%s is there. The run is one time. After a fault: keep the old file (new name) and report both." % OUT)
+    if not os.path.exists(CHECKS):
+        raise SystemExit("%s is not there: run `check` first" % CHECKS)
+    done = json.load(open(CHECKS))
+    if done.get("passed") is not True:
+        raise SystemExit("%s does not say that every check passed: the run stops" % CHECKS)
+    changed = [j["material"] for j in jobs if done["folders"].get(j["material"]) != folder_sha(j["folder"])]
+    if changed:
+        raise SystemExit("these folders are not the ones that `check` passed: %s" % " ".join(changed))
+    records = {r["material"]: r for r in run_all(run_one, jobs, workers)}
+    write_json(OUT, {"words": words_of(records), "checks": done["checks"], "materials": records})
+    print("wrote", OUT)
+    report()
+
+
+# ---- the report: from the JSON file alone -------------------------------------------------------------------------------
+def num(v, gain=True):
+    """A cell. None is an exact level. A gain below the limit of the rule has a star, so a rounded -1.00 is not read wrong."""
+    if v is None:
+        return "exact"
+    return ("%+.2f" % v + ("*" if v < mf.MIN_GAIN else "")) if gain else "%.2f" % v
+
+
+def md(header, rows):
+    return ["| " + " | ".join(header) + " |", "|" + "|".join(["---"] + ["---:"] * (len(header) - 1)) + "|"] \
+        + ["| " + " | ".join(r) + " |" for r in rows] + [""]
+
+
+def spread(records, key, levels):
+    """One row per level: median, smallest, largest, count above 0, and how many exact cells are not in the numbers."""
+    table, rows = mf.gains(records, key, levels), []
+    for k in levels:
+        all_values = [table[m][k] for m in table]
+        v = [x for x in all_values if x is not None]
+        exact = len(all_values) - len(v)
+        rows.append([str(k)] + ([num(mf.median(v)), num(min(v)), num(max(v)), "%d of %d" % (sum(x > 0 for x in v), len(v))]
+                                if v else ["exact", "exact", "exact", "-"]) + [str(exact)])
+    return md(["level", "median dB", "smallest", "largest", "made better", "exact, left out"], rows)
+
+
+def grid(records, key, levels):
+    table = mf.gains(records, key, levels)
+    return md(["material"] + ["level %d" % k for k in levels],
+              [[r["name"]] + [num(table[m][k]) for k in levels] for m, r in records.items()])
+
+
+def map_values(records, k, key):
+    """{material: gain of one map (or the normal angle) at level k}, None where a side is exact."""
+    return {m: mf.diff(r["levels"][k]["maps"]["made"][key], r["levels"][k]["maps"]["own"][key]) for m, r in records.items()}
+
+
+def map_tables(records):
+    out, rows = [], []
+    for name in MAPS:
+        for k in mf.WORD_LEVELS:
+            v = map_values(records, k, "psnr_" + name)
+            have = {m: x for m, x in v.items() if x is not None}
+            low = min(have, key=have.get) if have else None
+            rows.append([name, str(k)] + ([num(mf.median(have.values())), num(have[low]), records[low]["name"]] if have else
+                                          ["exact", "exact", "-"]) + [str(len(v) - len(have))])
+    out += ["### Gain of each map (PSNR of made minus own, dB)", ""]
+    out += md(["map", "level", "median", "smallest", "material of the smallest", "exact, left out"], rows)
+    out += ["### Mean normal angle in degrees: own / made (smaller is better)", ""]
+    out += md(["material"] + ["level %d" % k for k in mf.WORD_LEVELS],
+              [[r["name"]] + ["%.2f / %.2f" % (r["levels"][k]["maps"]["own"]["normal_angle_deg"],
+                                               r["levels"][k]["maps"]["made"]["normal_angle_deg"]) for k in mf.WORD_LEVELS]
+               for r in records.values()])
+    rows = []
+    for m, r in records.items():
+        for k in mf.WORD_LEVELS:
+            gain = r["levels"][k]["gain"]
+            if not gain < mf.MIN_GAIN:
+                continue
+            own, made = r["levels"][k]["maps"]["own"], r["levels"][k]["maps"]["made"]
+            drop = {n: mf.diff(made["psnr_" + n], own["psnr_" + n]) for n in MAPS}
+            low = min((n for n in MAPS if drop[n] is not None), key=drop.get, default=None)
+
+            def error(side, n):
+                v = side["psnr_" + n]
+                return (0.0 if v is None else 10.0 ** (-v / 10.0)) * (3 if n in ("color", "normal") else 1) / 8.0
+            added = max(MAPS, key=lambda n: error(made, n) - error(own, n))
+            rows.append([r["name"], str(k), num(gain), "%s %s" % (low, num(drop[low])) if low else "-", added])
+    out += ["### The cells below %.1f dB" % mf.MIN_GAIN, ""]
+    if rows:
+        out += md(["material", "level", "gain", "worst map (dB)", "map that adds the most squared error"], rows)
+    else:
+        out += ["None.", ""]
+    return out
+
+
+def table_text(data):
+    records, words = data["materials"], data["words"]
+    assert words == words_of(records), "the words of the file do not follow from its numbers"
+    a, b = words["stored"], words["light_gain_each"]
+    if a != b:
+        first = "THE TWO WORDS ARE DIFFERENT: stored %s (the rule uses this one), light (gain_each) %s." % (a, b)
+    else:
+        first = "THE WORD (filter stored): %s. With the filter light (gain_each): %s." % (a, b)
+    lv = list(mf.WORD_LEVELS)
+    out = [first, "", "# P43: mip levels made from the decoded level 0 against the levels of the file", "",
+           "Gain: PSNR of the made level minus PSNR of the own level, over the eight channels, in dB. Above 0: the made level is",
+           "better. A star marks a gain below %.1f dB. The rule: experiments/p43_mips.py." % mf.MIN_GAIN, "",
+           "## Filter stored (the rule)", ""]
+    out += spread(records, "stored", lv)
+    figures = mf.level_figures(mf.gains(records, "stored"))
+    out += ["Levels with a median not above %.1f dB: %s." % (mf.MIN_MEDIAN, ", ".join(str(k) for k in lv
+            if not figures[k]["median"] > mf.MIN_MEDIAN) or "none")]
+    fails = ["%s level %d (%+.4f dB)" % (r["name"], k, r["levels"][k]["gain"]) for r in records.values() for k in lv
+             if r["levels"][k]["gain"] < mf.MIN_GAIN]
+    out += ["Material and level below %.1f dB: %s." % (mf.MIN_GAIN, ", ".join(fails) or "none"), "", "### Each material", ""]
+    out += grid(records, "stored", lv)
+    out += ["### PSNR: own / made, dB", ""]
+    out += md(["material", "level 0 (own)"] + ["level %d" % k for k in lv],
+              [[r["name"], num(r["levels"][0]["own_psnr"], False)]
+               + ["%s / %s" % (num(r["levels"][k]["own_psnr"], False), num(r["levels"][k]["made_psnr"], False)) for k in lv]
+               for r in records.values()])
+    out += map_tables(records)
+    out += ["## Mips 2 to 5 made from the decoded level 1 (filter stored)", "", "Gain against the own level:", ""]
+    out += spread(records, "from1", lv[1:]) + grid(records, "from1", lv[1:])
+    out += ["Made from level 1 minus made from level 0, dB:", ""]
+    out += md(["material"] + ["level %d" % k for k in lv[1:]],
+              [[r["name"]] + [num(mf.diff(r["levels"][k]["from1"]["psnr"], r["levels"][k]["made_psnr"]), False) for k in lv[1:]]
+               for r in records.values()])
+    titles = (("gain_each", "gain_each: made (light) against the light reference, minus own against the stored reference"),
+              ("gain_light", "gain_light: both against the light reference. Not fair to the file"))
+    for key, text in titles:
+        out += ["## Filter light, %s" % text, ""] + spread(records, key, lv) + grid(records, key, lv)
+    small = list(range(lv[-1] + 1, min(len(r["levels"]) for r in records.values())))
+    if small:
+        out += ["## Levels %d to %d (%d texels on a side and smaller), filter stored" % (
+            small[0], small[-1], records[next(iter(records))]["levels"][small[0]]["size"]), ""]
+        out += spread(records, "stored", small) + grid(records, "stored", small)
+    out += ["## What this test does not say", "",
+            "- These are the eight development materials. The recipe was developed on them.",
+            "- One seed.",
+            "- The medians of the filter stored were seen before this test (the note of 15 December). They are no new evidence.",
+            "- Quality is PSNR on the stored 8-bit values. No rendered picture is compared.",
+            "- RTXNTC did not get the same treatment here. So no line may say that made levels are an advantage of v3c over it.",
+            "- The cost of making the levels is not here. It is in scripts/p43_cost.py.", ""]
+    return "\n".join(out)
+
+
+def report():
+    if not os.path.exists(OUT):
+        raise SystemExit("%s is not there: run `run`" % OUT)
+    with open(OUT) as f:
+        text = table_text(json.load(f))
+    os.makedirs(os.path.dirname(TABLE) or ".", exist_ok=True)
+    with open(TABLE, "w", newline="\n") as f:
+        f.write(text)
+    print(text)
+
+
+def selftest():
+    rng = np.random.default_rng(0)
+    level0 = rng.integers(0, 256, (16, 16, 8), dtype=np.uint8)
+    from ntc.mips import build_mips
+    a, b = mf.stored(level0), build_mips(level0)
+    assert len(a) == len(b) == 5 and all(np.array_equal(x, y) for x, y in zip(a, b))
+    print("ok   stored equals ntc.mips.build_mips")
+    table = {"m%d" % i: {k: 0.5 for k in mf.WORD_LEVELS} for i in range(8)}
+    assert mf.word(table) == "NO"
+    table = {m: {k: 0.51 for k in v} for m, v in table.items()}
+    assert mf.word(table) == "YES"
+    table["m0"][5] = -1.0001
+    assert mf.word(table) == "NO"
+    print("ok   the word at its two limits")
+    print("selftest passed")
+
+
+def main(argv):
+    modes = {"check": check, "run": run, "report": report, "selftest": selftest}
+    if len(argv) != 1 or argv[0] not in modes:
+        raise SystemExit("usage: p43_mips.py %s" % " | ".join(modes))
+    if argv[0] != "selftest":
+        os.chdir(ROOT)                                                  # every path of this file is from the repo root
+    if argv[0] == "check":
+        sys.exit(0 if check() else 1)
+    modes[argv[0]]()
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
