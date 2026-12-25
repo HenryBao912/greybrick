@@ -26,6 +26,18 @@ device makes the mips of an RTXNTC file from its decoded level 0?
   Known before: the v3c side of every figure, and the own levels of RTXNTC from another run of the same settings.
   Guess (Claude Opus 5.6): PART a little more likely than GONE, HOLDS very unlikely. At 5.0 bpp every figure is below 0. At 3.75 bpp
   level 4 or 5 is near 0.
+
+THE RESULT, added on 25 Dec 2026 after the one run (RTX 4090, driver 595.112.13, 16 files, 32 records, no failure;
+results/figures/rtxntc_made_mips_table.txt). Separate filter and PSNR code on the raw PNGs gives the same numbers.
+  The word: GONE. v3c own minus RTXNTC made, levels 2 to 5: -5.04, -4.96, -1.04, -1.35 dB at 3.75 bpp and -6.25, -5.83, -1.90,
+    -2.00 dB at 5.0 bpp. v3c is above on two materials at levels 4 and 5 (WoodFloor051, Fabric061).
+  RTXNTC gains more from made levels than v3c: made is better than own on 8 of 8 at every level from 1 to 5, both rates.
+  Both with made levels, at the memory of v3c (4.67 bpp, a straight line between the two rates, not in the rule): +0.48, -0.43, -0.43,
+    -0.32, -0.22 dB for the levels 1 to 5. Level 0: +1.23 dB, v3c is above on 7 of 8. So the lead of v3c at level 0 does not reach the
+    small levels.
+  Guesses: every figure below 0 at 5.0 bpp was right. PART more likely than GONE, and a level near 0 at 3.75 bpp, were wrong.
+  Limits: development materials (they favor v3c), one seed, PSNR. RTXNTC levels move by up to 2 dB between two runs of the same
+    settings (levels 4 and 5, this run against i0001 to i0048), the made ones less, because they come from level 0.
 """
 import argparse
 import json

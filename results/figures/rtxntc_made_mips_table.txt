@@ -1,0 +1,105 @@
+THE WORD FOR RTXNTC: GONE. Figure: v3c own level minus RTXNTC level made from its level 0, INT8, median of eight, dB.
+
+v3c own - RTXNTC made   INT8 asked 3.75 bpp  L1 -0.34 (2 of 8 above 0)  L2 -5.04 (0 of 8 above 0)  L3 -4.96 (0 of 8 above 0)  L4 -1.04 (2 of 8 above 0)  L5 -1.35 (2 of 8 above 0)
+v3c own - RTXNTC made   INT8 asked 5.00 bpp  L1 -1.79 (0 of 8 above 0)  L2 -6.25 (0 of 8 above 0)  L3 -5.83 (1 of 8 above 0)  L4 -1.90 (2 of 8 above 0)  L5 -2.00 (2 of 8 above 0)
+v3c made - RTXNTC made  INT8 asked 3.75 bpp  L1 +1.13 (8 of 8 above 0)  L2 +0.04 (4 of 8 above 0)  L3 -0.04 (3 of 8 above 0)  L4 -0.14 (4 of 8 above 0)  L5 -0.03 (4 of 8 above 0)
+v3c made - RTXNTC made  INT8 asked 5.00 bpp  L1 -0.29 (2 of 8 above 0)  L2 -0.94 (2 of 8 above 0)  L3 -0.78 (1 of 8 above 0)  L4 -0.62 (1 of 8 above 0)  L5 -0.43 (2 of 8 above 0)
+v3c own - RTXNTC own    INT8 asked 3.75 bpp  L1 +0.94 (8 of 8 above 0)  L2 +3.17 (8 of 8 above 0)  L3 +2.68 (8 of 8 above 0)  L4 +7.16 (8 of 8 above 0)  L5 +11.29 (8 of 8 above 0)
+v3c own - RTXNTC own    INT8 asked 5.00 bpp  L1 -0.02 (4 of 8 above 0)  L2 +1.70 (7 of 8 above 0)  L3 +1.09 (7 of 8 above 0)  L4 +5.31 (8 of 8 above 0)  L5 +9.47 (8 of 8 above 0)
+
+v3c own - RTXNTC made   FP8  asked 3.75 bpp  L1 -0.28 (2 of 8 above 0)  L2 -4.61 (0 of 8 above 0)  L3 -4.42 (0 of 8 above 0)  L4 -1.48 (2 of 8 above 0)  L5 -1.52 (2 of 8 above 0)
+v3c own - RTXNTC made   FP8  asked 5.00 bpp  L1 -1.63 (0 of 8 above 0)  L2 -6.09 (0 of 8 above 0)  L3 -5.86 (0 of 8 above 0)  L4 -2.27 (2 of 8 above 0)  L5 -2.68 (2 of 8 above 0)
+v3c made - RTXNTC made  FP8  asked 3.75 bpp  L1 +1.25 (8 of 8 above 0)  L2 +0.41 (5 of 8 above 0)  L3 -0.01 (4 of 8 above 0)  L4 -0.33 (3 of 8 above 0)  L5 -0.54 (2 of 8 above 0)
+v3c made - RTXNTC made  FP8  asked 5.00 bpp  L1 -0.13 (4 of 8 above 0)  L2 -0.86 (1 of 8 above 0)  L3 -0.99 (0 of 8 above 0)  L4 -0.95 (1 of 8 above 0)  L5 -1.09 (0 of 8 above 0)
+v3c own - RTXNTC own    FP8  asked 3.75 bpp  L1 +1.15 (8 of 8 above 0)  L2 +3.20 (8 of 8 above 0)  L3 +2.96 (8 of 8 above 0)  L4 +7.49 (8 of 8 above 0)  L5 +11.82 (8 of 8 above 0)
+v3c own - RTXNTC own    FP8  asked 5.00 bpp  L1 +0.29 (5 of 8 above 0)  L2 +1.71 (8 of 8 above 0)  L3 +1.65 (7 of 8 above 0)  L4 +5.92 (8 of 8 above 0)  L5 +9.95 (8 of 8 above 0)
+
+Each material, v3c own - RTXNTC made, INT8, asked 3.75 bpp, levels 1 to 5:
+  hutong_wall            -0.41   -7.24   -6.54   -1.18   -1.66
+  acg_tiles101           -2.64   -4.11   -4.50   -3.87   -2.95
+  acg_ground054          +0.43   -2.86   -2.68   -0.13   -0.41
+  acg_woodfloor051       -1.26   -2.71   -1.26   +1.95   +4.20
+  acg_fabric061          -0.21   -2.23   -1.18   +2.76   +3.54
+  acg_rock035            +0.24   -5.97   -5.43   -0.90   -1.03
+  acg_bark012            -0.27   -7.75   -6.47   -3.29   -3.54
+  standin_bricks         -0.59   -7.39   -6.63   -6.02   -5.71
+
+Each material, v3c own - RTXNTC made, INT8, asked 5.00 bpp, levels 1 to 5:
+  hutong_wall            -1.90   -8.18   -7.52   -2.11   -2.54
+  acg_tiles101           -3.86   -5.13   -5.13   -4.36   -3.44
+  acg_ground054          -0.81   -3.82   -3.30   -0.59   -0.61
+  acg_woodfloor051       -2.55   -3.28   -1.56   +1.68   +3.90
+  acg_fabric061          -1.02   -2.27   +0.08   +5.32   +6.63
+  acg_rock035            -1.68   -7.37   -6.53   -1.69   -1.45
+  acg_bark012            -1.53   -8.77   -7.42   -3.98   -3.74
+  standin_bricks         -2.00   -8.53   -7.65   -6.98   -6.69
+
+RTXNTC, asked 3.75 bpp, FP8 weights, chain bpp 4.034 (8 materials)
+  stored           level 1: median gain +1.47 dB, smallest +1.03, made better on 8 of 8 | median PSNR own 36.52, made 38.38
+  stored           level 2: median gain +8.14 dB, smallest +5.57, made better on 8 of 8 | median PSNR own 35.96, made 44.27
+  stored           level 3: median gain +8.53 dB, smallest +3.87, made better on 8 of 8 | median PSNR own 40.23, made 48.47
+  stored           level 4: median gain +10.16 dB, smallest +3.91, made better on 8 of 8 | median PSNR own 41.52, made 51.57
+  stored           level 5: median gain +13.34 dB, smallest +5.32, made better on 8 of 8 | median PSNR own 38.55, made 53.64
+  stored           the lines of the rule (for information): YES
+  light, gain_each level 1: median gain +1.50 dB, smallest +1.01, made better on 8 of 8
+  light, gain_each level 2: median gain +8.17 dB, smallest +5.70, made better on 8 of 8
+  light, gain_each level 3: median gain +8.41 dB, smallest +3.74, made better on 8 of 8
+  light, gain_each level 4: median gain +9.87 dB, smallest +3.16, made better on 8 of 8
+  light, gain_each level 5: median gain +13.05 dB, smallest +3.93, made better on 8 of 8
+  light, gain_each the lines of the rule (for information): YES
+
+RTXNTC, asked 3.75 bpp, INT8 weights, chain bpp 4.034 (8 materials)
+  stored           level 1: median gain +1.46 dB, smallest +0.93, made better on 8 of 8 | median PSNR own 36.69, made 38.41
+  stored           level 2: median gain +8.41 dB, smallest +5.92, made better on 8 of 8 | median PSNR own 36.09, made 44.13
+  stored           level 3: median gain +7.66 dB, smallest +4.34, made better on 8 of 8 | median PSNR own 40.75, made 48.10
+  stored           level 4: median gain +9.08 dB, smallest +4.27, made better on 8 of 8 | median PSNR own 41.57, made 50.78
+  stored           level 5: median gain +12.46 dB, smallest +6.19, made better on 8 of 8 | median PSNR own 38.93, made 52.72
+  stored           the lines of the rule (for information): YES
+  light, gain_each level 1: median gain +1.48 dB, smallest +0.92, made better on 8 of 8
+  light, gain_each level 2: median gain +8.27 dB, smallest +5.83, made better on 8 of 8
+  light, gain_each level 3: median gain +7.55 dB, smallest +3.82, made better on 8 of 8
+  light, gain_each level 4: median gain +8.92 dB, smallest +3.50, made better on 8 of 8
+  light, gain_each level 5: median gain +12.34 dB, smallest +6.05, made better on 8 of 8
+  light, gain_each the lines of the rule (for information): YES
+
+RTXNTC, asked 5 bpp, FP8 weights, chain bpp 5.368 (8 materials)
+  stored           level 1: median gain +1.98 dB, smallest +1.44, made better on 8 of 8 | median PSNR own 37.39, made 39.70
+  stored           level 2: median gain +8.54 dB, smallest +5.07, made better on 8 of 8 | median PSNR own 36.43, made 45.35
+  stored           level 3: median gain +8.02 dB, smallest +2.83, made better on 8 of 8 | median PSNR own 41.76, made 49.33
+  stored           level 4: median gain +9.24 dB, smallest +3.22, made better on 8 of 8 | median PSNR own 42.98, made 52.18
+  stored           level 5: median gain +12.48 dB, smallest +4.65, made better on 8 of 8 | median PSNR own 41.20, made 54.10
+  stored           the lines of the rule (for information): YES
+  light, gain_each level 1: median gain +1.94 dB, smallest +1.42, made better on 8 of 8
+  light, gain_each level 2: median gain +8.45 dB, smallest +5.16, made better on 8 of 8
+  light, gain_each level 3: median gain +7.88 dB, smallest +2.65, made better on 8 of 8
+  light, gain_each level 4: median gain +9.02 dB, smallest +2.32, made better on 8 of 8
+  light, gain_each level 5: median gain +12.21 dB, smallest +2.90, made better on 8 of 8
+  light, gain_each the lines of the rule (for information): YES
+
+RTXNTC, asked 5 bpp, INT8 weights, chain bpp 5.368 (8 materials)
+  stored           level 1: median gain +1.92 dB, smallest +1.19, made better on 8 of 8 | median PSNR own 37.55, made 39.56
+  stored           level 2: median gain +8.26 dB, smallest +5.32, made better on 8 of 8 | median PSNR own 36.52, made 44.63
+  stored           level 3: median gain +6.42 dB, smallest +2.77, made better on 8 of 8 | median PSNR own 42.08, made 48.31
+  stored           level 4: median gain +7.87 dB, smallest +3.37, made better on 8 of 8 | median PSNR own 42.89, made 51.20
+  stored           level 5: median gain +10.91 dB, smallest +4.44, made better on 8 of 8 | median PSNR own 42.06, made 53.07
+  stored           the lines of the rule (for information): YES
+  light, gain_each level 1: median gain +1.92 dB, smallest +1.17, made better on 8 of 8
+  light, gain_each level 2: median gain +8.33 dB, smallest +5.23, made better on 8 of 8
+  light, gain_each level 3: median gain +6.31 dB, smallest +2.19, made better on 8 of 8
+  light, gain_each level 4: median gain +7.69 dB, smallest +2.33, made better on 8 of 8
+  light, gain_each level 5: median gain +10.88 dB, smallest +3.91, made better on 8 of 8
+  light, gain_each the lines of the rule (for information): YES
+
+v3c, from made_mips.json (8 materials)
+  stored           level 1: median gain +1.48 dB, smallest +1.13, made better on 8 of 8 | median PSNR own 38.09, made 39.53
+  stored           level 2: median gain +5.27 dB, smallest +1.99, made better on 8 of 8 | median PSNR own 38.20, made 43.86
+  stored           level 3: median gain +4.82 dB, smallest +0.74, made better on 8 of 8 | median PSNR own 43.08, made 47.57
+  stored           level 4: median gain +1.39 dB, smallest -2.26, made better on 5 of 8 | median PSNR own 49.85, made 50.66
+  stored           level 5: median gain +1.96 dB, smallest -4.29, made better on 5 of 8 | median PSNR own 51.49, made 52.77
+  stored           the lines of the rule (for information): NO
+  light, gain_each level 1: median gain +1.47 dB, smallest +1.11, made better on 8 of 8
+  light, gain_each level 2: median gain +5.25 dB, smallest +2.00, made better on 8 of 8
+  light, gain_each level 3: median gain +4.95 dB, smallest +0.33, made better on 8 of 8
+  light, gain_each level 4: median gain +1.41 dB, smallest -2.91, made better on 5 of 8
+  light, gain_each level 5: median gain +1.93 dB, smallest -4.30, made better on 5 of 8
+  light, gain_each the lines of the rule (for information): NO

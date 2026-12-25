@@ -1,0 +1,152 @@
+start Fri Dec 25 04:43:28 UTC 2026
+NVIDIA GeForce RTX 4090, 595.112.13, 24564 MiB
+LibNTC version: 0.10.1 HEAD-a8dca62
+Tools version:  main-8311b54
+acg_bark012: downloading Bark012_2K-PNG.zip
+acg_bark012: wrote 4 files
+acg_fabric061: downloading Fabric061_2K-PNG.zip
+acg_fabric061: wrote 4 files
+acg_ground054: downloading Ground054_2K-PNG.zip
+acg_ground054: wrote 4 files
+acg_rock035: downloading Rock035_2K-PNG.zip
+acg_rock035: wrote 4 files
+acg_tiles101: downloading Tiles101_2K-PNG.zip
+acg_tiles101: wrote 4 files
+acg_woodfloor051: downloading WoodFloor051_2K-PNG.zip
+acg_woodfloor051: wrote 4 files
+reference chain of standin_bricks: 12 levels, 2048 down to 1
+ok   mip chain copy equals ntc.mips.build_mips
+ok   PNG round trip of all 12 levels is exact, in the layout ntc-cli saves
+ok   scoring: identical levels give inf, one step of error gives 48.1308 dB
+ok   size count: a data chunk of 2,393,428 bytes at 2048 is 4.5651 chain bpp
+all checks passed
+=== compress and decode
+ntc-cli: LibNTC version: 0.10.1 HEAD-a8dca62 | Tools version:  main-8311b54
+i0001 rtxntc_hutong_wall_b3.75_seed1               chain bpp  4.034  PSNR by level: 32.85  36.70  34.96  40.36  41.49  38.87     11s  (Vulkan, no dithering)
+                                                                INT8 weights:  33.01  36.97  35.09  41.00  41.78  39.53
+i0002 rtxntc_hutong_wall_b5_seed1                  chain bpp  5.368  PSNR by level: 34.18  37.60  35.70  42.08  43.35  41.17     13s  (Vulkan, no dithering)
+                                                                INT8 weights:  34.41  37.98  35.86  43.00  44.08  42.08
+i0003 rtxntc_acg_tiles101_b3.75_seed1              chain bpp  4.034  PSNR by level: 41.57  43.19  41.90  41.22  41.56  38.24     10s  (Vulkan, no dithering)
+                                                                INT8 weights:  42.14  43.03  41.97  40.96  41.36  38.33
+  CHECK: ntc-cli reports 42.23 dB for level 0, this script measures 41.57 dB
+i0004 rtxntc_acg_tiles101_b5_seed1                 chain bpp  5.368  PSNR by level: 42.74  44.52  43.29  43.18  42.61  41.23     13s  (Vulkan, no dithering)
+                                                                INT8 weights:  43.22  44.23  43.47  44.08  43.80  42.04
+  CHECK: ntc-cli reports 43.47 dB for level 0, this script measures 42.74 dB
+i0005 rtxntc_acg_ground054_b3.75_seed1             chain bpp  4.034  PSNR by level: 29.77  34.72  35.71  41.75  43.33  40.69     10s  (Vulkan, no dithering)
+                                                                INT8 weights:  29.84  34.79  35.81  42.19  43.70  41.05
+i0006 rtxntc_acg_ground054_b5_seed1                chain bpp  5.368  PSNR by level: 31.01  35.31  35.81  42.72  44.85  41.93     13s  (Vulkan, no dithering)
+                                                                INT8 weights:  31.16  35.46  35.97  43.29  45.78  42.32
+i0007 rtxntc_acg_woodfloor051_b3.75_seed1          chain bpp  4.034  PSNR by level: 46.32  48.69  47.47  50.51  51.48  50.85     10s  (Vulkan, no dithering)
+                                                                INT8 weights:  46.44  48.64  47.37  50.65  51.92  50.53
+i0008 rtxntc_acg_woodfloor051_b5_seed1             chain bpp  5.368  PSNR by level: 47.60  49.76  48.54  51.96  52.61  52.22     13s  (Vulkan, no dithering)
+                                                                INT8 weights:  47.86  49.84  48.53  52.52  53.09  52.58
+  CHECK: ntc-cli reports 48.29 dB for level 0, this script measures 47.60 dB
+i0009 rtxntc_acg_fabric061_b3.75_seed1             chain bpp  4.034  PSNR by level: 33.21  36.34  36.55  40.09  42.00  41.79     11s  (Vulkan, no dithering)
+                                                                INT8 weights:  33.16  36.41  36.73  40.54  42.96  42.71
+i0010 rtxntc_acg_fabric061_b5_seed1                chain bpp  5.368  PSNR by level: 34.16  37.18  37.04  41.43  43.41  43.78     13s  (Vulkan, no dithering)
+                                                                INT8 weights:  34.02  37.11  37.07  41.17  41.98  44.08
+i0011 rtxntc_acg_rock035_b3.75_seed1               chain bpp  4.034  PSNR by level: 28.89  32.90  30.79  36.10  37.55  37.12     11s  (Vulkan, no dithering)
+                                                                INT8 weights:  28.99  33.15  30.95  36.53  38.32  37.53
+i0012 rtxntc_acg_rock035_b5_seed1                  chain bpp  5.368  PSNR by level: 30.86  34.38  32.68  38.02  39.74  38.87     13s  (Vulkan, no dithering)
+                                                                INT8 weights:  31.04  34.61  32.72  38.54  40.16  39.41
+i0013 rtxntc_acg_bark012_b3.75_seed1               chain bpp  4.034  PSNR by level: 29.37  33.16  30.95  35.14  37.04  36.80     11s  (Vulkan, no dithering)
+                                                                INT8 weights:  29.47  33.32  31.07  35.35  37.42  37.01
+i0014 rtxntc_acg_bark012_b5_seed1                  chain bpp  5.368  PSNR by level: 30.58  33.98  31.81  36.62  39.15  38.53     13s  (Vulkan, no dithering)
+                                                                INT8 weights:  30.73  34.21  31.94  36.79  39.62  38.85
+i0015 rtxntc_standin_bricks_b3.75_seed1            chain bpp  4.034  PSNR by level: 34.07  37.68  36.21  38.08  39.45  34.89     10s  (Vulkan, no dithering)
+                                                                INT8 weights:  34.16  37.86  36.37  38.35  39.96  35.24
+i0016 rtxntc_standin_bricks_b5_seed1               chain bpp  5.368  PSNR by level: 35.24  38.68  37.05  39.60  40.87  36.02     13s  (Vulkan, no dithering)
+                                                                INT8 weights:  35.33  39.00  37.34  40.10  41.67  36.25
+=== made mips
+m0001 rtxntc_hutong_wall_b3.75_seed1           FP8  gain of made levels 1-5: +1.58 +9.24 +7.90 +9.85 +14.55 dB
+m0002 rtxntc_hutong_wall_b3.75_seed1           INT8 gain of made levels 1-5: +1.44 +9.15 +7.06 +9.05 +13.11 dB
+m0003 rtxntc_hutong_wall_b5_seed1              FP8  gain of made levels 1-5: +2.19 +9.54 +6.97 +8.54 +12.60 dB
+m0004 rtxntc_hutong_wall_b5_seed1              INT8 gain of made levels 1-5: +1.91 +9.33 +6.05 +7.69 +11.43 dB
+m0005 rtxntc_acg_tiles101_b3.75_seed1          FP8  gain of made levels 1-5: +2.85 +7.91 +11.22 +12.18 +16.32 dB
+m0006 rtxntc_acg_tiles101_b3.75_seed1          INT8 gain of made levels 1-5: +3.49 +8.59 +12.64 +13.81 +17.88 dB
+m0007 rtxntc_acg_tiles101_b5_seed1             FP8  gain of made levels 1-5: +2.90 +8.08 +10.93 +12.97 +15.23 dB
+m0008 rtxntc_acg_tiles101_b5_seed1             INT8 gain of made levels 1-5: +3.51 +8.11 +10.15 +11.86 +14.67 dB
+m0009 rtxntc_acg_ground054_b3.75_seed1         FP8  gain of made levels 1-5: +1.36 +6.27 +5.20 +6.96 +11.94 dB
+m0010 rtxntc_acg_ground054_b3.75_seed1         INT8 gain of made levels 1-5: +1.35 +6.23 +4.76 +6.48 +11.37 dB
+m0011 rtxntc_acg_ground054_b5_seed1            FP8  gain of made levels 1-5: +1.90 +7.07 +4.87 +5.95 +11.06 dB
+m0012 rtxntc_acg_ground054_b5_seed1            INT8 gain of made levels 1-5: +1.93 +7.02 +4.28 +4.86 +10.30 dB
+m0013 rtxntc_acg_woodfloor051_b3.75_seed1      FP8  gain of made levels 1-5: +1.31 +5.57 +3.87 +3.91 +5.32 dB
+m0014 rtxntc_acg_woodfloor051_b3.75_seed1      INT8 gain of made levels 1-5: +1.48 +5.92 +4.34 +4.27 +6.19 dB
+m0015 rtxntc_acg_woodfloor051_b5_seed1         FP8  gain of made levels 1-5: +1.48 +5.07 +2.83 +3.22 +4.65 dB
+m0016 rtxntc_acg_woodfloor051_b5_seed1         INT8 gain of made levels 1-5: +1.56 +5.32 +2.77 +3.37 +4.44 dB
+m0017 rtxntc_acg_fabric061_b3.75_seed1         FP8  gain of made levels 1-5: +2.14 +7.79 +8.86 +10.06 +12.55 dB
+m0018 rtxntc_acg_fabric061_b3.75_seed1         INT8 gain of made levels 1-5: +2.01 +7.29 +7.60 +7.76 +10.09 dB
+m0019 rtxntc_acg_fabric061_b5_seed1            FP8  gain of made levels 1-5: +2.43 +8.41 +8.54 +9.41 +11.02 dB
+m0020 rtxntc_acg_fabric061_b5_seed1            INT8 gain of made levels 1-5: +2.11 +6.99 +5.71 +6.18 +5.64 dB
+m0021 rtxntc_acg_rock035_b3.75_seed1           FP8  gain of made levels 1-5: +1.72 +9.14 +8.21 +10.26 +13.28 dB
+m0022 rtxntc_acg_rock035_b3.75_seed1           INT8 gain of made levels 1-5: +1.57 +9.10 +7.71 +9.10 +12.15 dB
+m0023 rtxntc_acg_rock035_b5_seed1              FP8  gain of made levels 1-5: +2.06 +8.66 +7.51 +9.08 +12.35 dB
+m0024 rtxntc_acg_rock035_b5_seed1              INT8 gain of made levels 1-5: +2.04 +8.73 +6.80 +8.06 +10.69 dB
+m0025 rtxntc_acg_bark012_b3.75_seed1           FP8  gain of made levels 1-5: +1.18 +8.87 +8.85 +10.31 +13.41 dB
+m0026 rtxntc_acg_bark012_b3.75_seed1           INT8 gain of made levels 1-5: +1.12 +8.77 +8.56 +9.73 +12.77 dB
+m0027 rtxntc_acg_bark012_b5_seed1              FP8  gain of made levels 1-5: +1.60 +9.08 +8.65 +9.58 +13.10 dB
+m0028 rtxntc_acg_bark012_b5_seed1              INT8 gain of made levels 1-5: +1.48 +8.92 +8.08 +8.23 +11.13 dB
+m0029 rtxntc_standin_bricks_b3.75_seed1        FP8  gain of made levels 1-5: +1.03 +8.38 +10.61 +12.35 +18.98 dB
+m0030 rtxntc_standin_bricks_b3.75_seed1        INT8 gain of made levels 1-5: +0.93 +8.23 +10.18 +11.48 +18.10 dB
+m0031 rtxntc_standin_bricks_b5_seed1           FP8  gain of made levels 1-5: +1.44 +8.66 +10.00 +11.60 +18.40 dB
+m0032 rtxntc_standin_bricks_b5_seed1           INT8 gain of made levels 1-5: +1.19 +8.40 +9.45 +10.72 +18.07 dB
+RTXNTC, asked 3.75 bpp, FP8 weights, chain bpp 4.034 (8 materials)
+  stored           level 1: median gain +1.47 dB, smallest +1.03, made better on 8 of 8 | median PSNR own 36.52, made 38.38
+  stored           level 2: median gain +8.14 dB, smallest +5.57, made better on 8 of 8 | median PSNR own 35.96, made 44.27
+  stored           level 3: median gain +8.53 dB, smallest +3.87, made better on 8 of 8 | median PSNR own 40.23, made 48.47
+  stored           level 4: median gain +10.16 dB, smallest +3.91, made better on 8 of 8 | median PSNR own 41.52, made 51.57
+  stored           level 5: median gain +13.34 dB, smallest +5.32, made better on 8 of 8 | median PSNR own 38.55, made 53.64
+  stored           the lines of the rule (for information): YES
+  light, gain_each level 1: median gain +1.50 dB, smallest +1.01, made better on 8 of 8
+  light, gain_each level 2: median gain +8.17 dB, smallest +5.70, made better on 8 of 8
+  light, gain_each level 3: median gain +8.41 dB, smallest +3.74, made better on 8 of 8
+  light, gain_each level 4: median gain +9.87 dB, smallest +3.16, made better on 8 of 8
+  light, gain_each level 5: median gain +13.05 dB, smallest +3.93, made better on 8 of 8
+  light, gain_each the lines of the rule (for information): YES
+
+RTXNTC, asked 3.75 bpp, INT8 weights, chain bpp 4.034 (8 materials)
+  stored           level 1: median gain +1.46 dB, smallest +0.93, made better on 8 of 8 | median PSNR own 36.69, made 38.41
+  stored           level 2: median gain +8.41 dB, smallest +5.92, made better on 8 of 8 | median PSNR own 36.09, made 44.13
+  stored           level 3: median gain +7.66 dB, smallest +4.34, made better on 8 of 8 | median PSNR own 40.75, made 48.10
+  stored           level 4: median gain +9.08 dB, smallest +4.27, made better on 8 of 8 | median PSNR own 41.57, made 50.78
+  stored           level 5: median gain +12.46 dB, smallest +6.19, made better on 8 of 8 | median PSNR own 38.93, made 52.72
+  stored           the lines of the rule (for information): YES
+  light, gain_each level 1: median gain +1.48 dB, smallest +0.92, made better on 8 of 8
+  light, gain_each level 2: median gain +8.27 dB, smallest +5.83, made better on 8 of 8
+  light, gain_each level 3: median gain +7.55 dB, smallest +3.82, made better on 8 of 8
+  light, gain_each level 4: median gain +8.92 dB, smallest +3.50, made better on 8 of 8
+  light, gain_each level 5: median gain +12.34 dB, smallest +6.05, made better on 8 of 8
+  light, gain_each the lines of the rule (for information): YES
+
+RTXNTC, asked 5 bpp, FP8 weights, chain bpp 5.368 (8 materials)
+  stored           level 1: median gain +1.98 dB, smallest +1.44, made better on 8 of 8 | median PSNR own 37.39, made 39.70
+  stored           level 2: median gain +8.54 dB, smallest +5.07, made better on 8 of 8 | median PSNR own 36.43, made 45.35
+  stored           level 3: median gain +8.02 dB, smallest +2.83, made better on 8 of 8 | median PSNR own 41.76, made 49.33
+  stored           level 4: median gain +9.24 dB, smallest +3.22, made better on 8 of 8 | median PSNR own 42.98, made 52.18
+  stored           level 5: median gain +12.48 dB, smallest +4.65, made better on 8 of 8 | median PSNR own 41.20, made 54.10
+  stored           the lines of the rule (for information): YES
+  light, gain_each level 1: median gain +1.94 dB, smallest +1.42, made better on 8 of 8
+  light, gain_each level 2: median gain +8.45 dB, smallest +5.16, made better on 8 of 8
+  light, gain_each level 3: median gain +7.88 dB, smallest +2.65, made better on 8 of 8
+  light, gain_each level 4: median gain +9.02 dB, smallest +2.32, made better on 8 of 8
+  light, gain_each level 5: median gain +12.21 dB, smallest +2.90, made better on 8 of 8
+  light, gain_each the lines of the rule (for information): YES
+
+RTXNTC, asked 5 bpp, INT8 weights, chain bpp 5.368 (8 materials)
+  stored           level 1: median gain +1.92 dB, smallest +1.19, made better on 8 of 8 | median PSNR own 37.55, made 39.56
+  stored           level 2: median gain +8.26 dB, smallest +5.32, made better on 8 of 8 | median PSNR own 36.52, made 44.63
+  stored           level 3: median gain +6.42 dB, smallest +2.77, made better on 8 of 8 | median PSNR own 42.08, made 48.31
+  stored           level 4: median gain +7.87 dB, smallest +3.37, made better on 8 of 8 | median PSNR own 42.89, made 51.20
+  stored           level 5: median gain +10.91 dB, smallest +4.44, made better on 8 of 8 | median PSNR own 42.06, made 53.07
+  stored           the lines of the rule (for information): YES
+  light, gain_each level 1: median gain +1.92 dB, smallest +1.17, made better on 8 of 8
+  light, gain_each level 2: median gain +8.33 dB, smallest +5.23, made better on 8 of 8
+  light, gain_each level 3: median gain +6.31 dB, smallest +2.19, made better on 8 of 8
+  light, gain_each level 4: median gain +7.69 dB, smallest +2.33, made better on 8 of 8
+  light, gain_each level 5: median gain +10.88 dB, smallest +3.91, made better on 8 of 8
+  light, gain_each the lines of the rule (for information): YES
+
+v3c: made_mips.json is not here, so nothing is next to these numbers.
+-rw-r--r-- 1 root root 39090844 Dec 25 04:53 /root/p43_results.tgz
+543db461d07fdcfaa36a03c7dd90ba6784ecfacaaca6662bf351ce3e7553a32b  /root/p43_results.tgz
+P43_EXIT 0 Fri Dec 25 04:53:48 UTC 2026. Copy back: /root/p43_results.tgz and /root/p43.log. Then TERMINATE the pod.
