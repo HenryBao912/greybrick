@@ -12,6 +12,20 @@ pillow, no PyTorch: it runs on the pod that has ntc-cli (scripts/pod_p43.sh).
   rtxntc_mips.py report [--out FILE]
       Medians for each asked rate and weight set, the YES or NO lines of the rule for information, and v3c next to them
       from results/made_mips.json if that file is there. No value is interpolated between rates.
+
+THE RULE FOR RTXNTC, written on 25 Dec 2026 after the v3c result of P43 and before any RTXNTC mip level was made. Henry saw these
+lines in chat and then said to start the pod. Question: does the README's advantage of v3c at the small levels stay when a
+device makes the mips of an RTXNTC file from its decoded level 0?
+  Files: the eight development materials, RTXNTC asked at 3.75 and 5.0 bpp (chain about 4.03 and 5.37, v3c has 4.67), seed 1, INT8 weights.
+  Figure, for each of the levels 2 to 5 and each rate: the median over the eight materials of
+      PSNR(v3c, own level) - PSNR(RTXNTC, level made from its level 0), filter "stored", eight channels, in dB.
+    HOLDS  every figure is above 0 (four levels, two rates).
+    GONE   the figures of the levels 4 and 5 are 0 or below at both rates.
+    PART   all other cases.
+  Also reported: the same with the made levels of v3c, FP8 weights, level 1, each material, and own levels against own levels.
+  Known before: the v3c side of every figure, and the own levels of RTXNTC from another run of the same settings.
+  Guess (Claude Opus 5.6): PART a little more likely than GONE, HOLDS very unlikely. At 5.0 bpp every figure is below 0. At 3.75 bpp
+  level 4 or 5 is near 0.
 """
 import argparse
 import json
@@ -118,6 +132,44 @@ def report_text(records, v3c_path=None):
     return "\n".join(out)
 
 
+RULE_RATES, RULE_LEVELS = (3.75, 5.0), (2, 3, 4, 5)
+
+
+def against_v3c(records, v3c, weights, rate, ours, theirs):
+    """{level: {material: v3c minus RTXNTC}} for the levels 1 to 5. ours, theirs: "own_psnr" or "made_psnr"."""
+    group = {r["material"]: r for r in records if r["weights"] == weights and r.get("requested_bpp") == rate}
+    assert len(v3c) == mf.MATERIALS_IN_WORD and set(group) == set(v3c), "%s at %s bpp: %d of the %d materials" % (
+        weights, rate, len(set(group) & set(v3c)), len(v3c))
+    return {k: {m: v3c[m]["levels"][k][ours] - group[m]["levels"][k][theirs] for m in v3c} for k in mf.WORD_LEVELS}
+
+
+def rtxntc_word(figures):
+    """HOLDS, GONE or PART from {(rate, level): median}, unrounded."""
+    assert set(figures) == {(b, k) for b in RULE_RATES for k in RULE_LEVELS}
+    if all(v > 0 for v in figures.values()):
+        return "HOLDS"
+    return "GONE" if all(figures[b, k] <= 0 for b in RULE_RATES for k in (4, 5)) else "PART"
+
+
+def rule_text(records, v3c):
+    """The word of the rule for RTXNTC and the tables behind it."""
+    main_table = {b: against_v3c(records, v3c, "INT8", b, "own_psnr", "made_psnr") for b in RULE_RATES}
+    word = rtxntc_word({(b, k): mf.median(main_table[b][k].values()) for b in RULE_RATES for k in RULE_LEVELS})
+    out = ["THE WORD FOR RTXNTC: %s. Figure: v3c own level minus RTXNTC level made from its level 0, INT8, median of eight, dB." % word, ""]
+    for weights in ("INT8", "FP8"):
+        for ours, theirs, label in (("own_psnr", "made_psnr", "v3c own - RTXNTC made"), ("made_psnr", "made_psnr", "v3c made - RTXNTC made"),
+                                    ("own_psnr", "own_psnr", "v3c own - RTXNTC own")):
+            for b in RULE_RATES:
+                t = against_v3c(records, v3c, weights, b, ours, theirs)
+                out.append("%-23s %-4s asked %.2f bpp  " % (label, weights, b) + "  ".join(
+                    "L%d %+.2f (%d of 8 above 0)" % (k, mf.median(t[k].values()), sum(v > 0 for v in t[k].values())) for k in mf.WORD_LEVELS))
+        out.append("")
+    for b in RULE_RATES:
+        out.append("Each material, v3c own - RTXNTC made, INT8, asked %.2f bpp, levels 1 to 5:" % b)
+        out += ["  %-20s " % m + " ".join("%+7.2f" % main_table[b][k][m] for k in mf.WORD_LEVELS) for m in v3c] + [""]
+    return "\n".join(out)
+
+
 def main():
     p = argparse.ArgumentParser(description="Mip levels made from the decoded level 0 of RTXNTC files.")
     p.add_argument("mode", choices=("score", "report"))
@@ -129,7 +181,11 @@ def main():
     p.add_argument("--out", default=OUT)
     args = p.parse_args()
     if args.mode == "report":
-        print(report_text(read_lines(args.out)))
+        records = read_lines(args.out)
+        if os.path.exists(V3C):                                         # on the Mac. The pod has no v3c numbers
+            with open(V3C) as f:
+                print(rule_text(records, json.load(f)["materials"]))
+        print(report_text(records))
         return
     if not (args.folder and args.material and args.weights):
         raise SystemExit("score needs --folder, --material and --weights")

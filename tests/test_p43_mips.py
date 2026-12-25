@@ -283,6 +283,24 @@ def rtxntc(tmp):
     assert "no YES or NO" in text and "v3c, from made.json" in text and "for information): " in text
     text = rtxntc_mips.report_text([dict(r, requested_bpp=3.75) for r in records], os.path.join(tmp, "absent.json"))
     assert "asked 3.75 bpp, FP8 weights" in text and "for information): " in text and "nothing is next to" in text
+    rates, levels = rtxntc_mips.RULE_RATES, rtxntc_mips.RULE_LEVELS
+    up = {(b, k): 0.01 for b in rates for k in levels}
+    assert rtxntc_mips.rtxntc_word(up) == "HOLDS"
+    assert rtxntc_mips.rtxntc_word(dict(up, **{})) == "HOLDS" and rtxntc_mips.rtxntc_word({**up, (5.0, 2): 0.0}) == "PART"
+    gone = {**up, (3.75, 4): 0.0, (3.75, 5): -1.0, (5.0, 4): -1.0, (5.0, 5): 0.0}
+    assert rtxntc_mips.rtxntc_word(gone) == "GONE" and rtxntc_mips.rtxntc_word({**gone, (3.75, 4): 0.01}) == "PART"
+    side = lambda own, made: {"levels": [{"own_psnr": own + k, "made_psnr": made + k} for k in range(6)]}  # noqa: E731
+    ours = {"m%d" % i: side(40.0 + i, 42.0 + i) for i in range(8)}
+    fake = [dict(side(30.0 + i, 41.0 + i), material="m%d" % i, weights=w, requested_bpp=b) for i in range(8) for b in rates for w in ("INT8", "FP8")]
+    diff = rtxntc_mips.against_v3c(fake, ours, "INT8", 5.0, "own_psnr", "made_psnr")
+    assert all(abs(v + 1.0) < 1e-9 for t in diff.values() for v in t.values())
+    assert rtxntc_mips.rule_text(fake, ours).startswith("THE WORD FOR RTXNTC: GONE")
+    try:
+        rtxntc_mips.rule_text(fake[1:], ours)
+        raise SystemExit("a missing record was accepted")
+    except AssertionError:
+        pass
+    print("ok   the word for RTXNTC at its limits, the sign of the figure, and a missing record is refused")
     print("ok   rtxntc_mips on a fake folder: palette PNG read from the red channel, records, the folder check, the report")
 
 
