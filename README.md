@@ -17,7 +17,7 @@ Two things surprised me:
 - My own test set flattered me. On the eight materials I developed on, the codec looked level with RTXNTC. On 30 materials it had never seen, it lost.
 - Less data on disk is not less GPU memory. The files are half the size of ASTC, but in the Unity scene the texel cache takes the saving back with up to eight materials.
 
-The next goal was to beat RTXNTC. On the 30-material benchmark it is 0.8 dB ahead of this codec at the same memory, and the loss is on the easy materials. A second recipe, v2, came out of that work. In a clean test on 14 materials that no method had seen, v2 is above RTXNTC on 13 and level on one, by 1.3 dB at the median. On the 30 benchmark materials it is above on 25 of 30, by 1.1 dB at the median. On six surfaces of my own scene, which come from other sources, it is above ASTC on all six and above RTXNTC on five. v2 costs the same to decode on the laptop and the iPhone, and it runs in the Unity scenes. A third recipe, v3, fixes the one place where v2 was still behind: the small mip levels. In a second clean test, on 30 other new materials, v3 is above RTXNTC at level 0 on 25, by 1.2 dB at the median, and above at mip level 4 on all 30. Two cheaper arms of v3 then won a third clean test, on 30 more new materials: v3c has the decode cost of v2 at every level and is above RTXNTC on 28 of 30. The engine numbers below are the first recipe unless a line says v2, v3 or v3c.
+The next goal was to beat RTXNTC. On the 30-material benchmark it is 0.8 dB ahead of this codec at the same memory, and the loss is on the easy materials. A second recipe, v2, came out of that work. In a clean test on 14 materials that no method had seen, v2 is above RTXNTC on 13 and level on one, by 1.3 dB at the median. On the 30 benchmark materials it is above on 25 of 30, by 1.1 dB at the median. On six surfaces of my own scene, which come from other sources, it is above ASTC on all six and above RTXNTC on five. v2 costs the same to decode on the laptop and the iPhone, and it runs in the Unity scenes. A third recipe, v3, fixes the one place where v2 was still behind: the small mip levels. In a second clean test, on 30 other new materials, v3 is above RTXNTC at level 0 on 25, by 1.2 dB at the median, and above at mip level 4 on all 30, for the mip levels that each file decodes itself ([the limit](#the-small-mip-levels-have-a-cheaper-rival)). Two cheaper arms of v3 then won a third clean test, on 30 more new materials: v3c has the decode cost of v2 at every level and is above RTXNTC on 28 of 30. The engine numbers below are the first recipe unless a line says v2, v3 or v3c.
 
 The code, the tables and the figures call the main design "codec A". "Codec B" is a second design, kept as a negative result.
 
@@ -166,7 +166,7 @@ The 14 reserves were used, so I drew a second set of 30 new materials with the s
 | ASTC memory for the same quality | 1.56x to 5.56x, median 2.60x | 1.43x to 5.13x, median 2.40x | 1.56x to 5.68x, median 2.65x |
 | Chain bits per pixel | 4.692 | 4.680 | 4.597 |
 
-By the rule, v3 wins and v3s wins. Mip level 4 is no longer behind: it is above RTXNTC on all 30.
+By the rule, v3 wins and v3s wins. Mip level 4 is no longer behind: it is above RTXNTC on all 30. That is against the levels that the RTXNTC file decodes itself, and [a device can make better ones](#the-small-mip-levels-have-a-cheaper-rival).
 
 What v3 does not do: it is not better than v2 at level 0. The difference is +0.02 dB at the median, and v3 uses 2% more memory. All of its gain is at the small levels: about +0.4 dB at levels 2 and 3, and +8.4 dB at level 4. So the level-0 line of this table is the v2 result again, now on a third set of new materials.
 
@@ -219,7 +219,7 @@ Both passed a check on the eight development materials first, by a rule that was
 
 By the rule, both arms win, and v3 wins a second time on new materials.
 
-The price of the smaller decoder is small. At levels 0 and 1, v3c is equal to v3 (0.00 dB at the median). At levels 2 to 5 it is 0.3 to 0.7 dB below v3, and it stays 1.9 to 11 dB above RTXNTC there. v3sc is 0.16 dB below v3c at level 0 at the median, and 0.78 dB at the most.
+The price of the smaller decoder is small. At levels 0 and 1, v3c is equal to v3 (0.00 dB at the median). At levels 2 to 5 it is 0.3 to 0.7 dB below v3, and it stays 1.9 to 11 dB above RTXNTC's own levels there. v3sc is 0.16 dB below v3c at level 0 at the median, and 0.78 dB at the most.
 
 So v3c is the recipe I would use: the level-0 quality of v2 and v3, the mip level 4 of v3 within 0.6 dB, the decode cost of v2 at every level, and a file that is a little smaller than v3's. v3sc is the choice when decode time counts more than 0.2 dB.
 
@@ -254,6 +254,14 @@ The limits:
 - These 30 are from ambientCG too.
 
 Table per material: [`results/figures/holdout3_table.md`](results/figures/holdout3_table.md). The driver, with the arms and the rules: `experiments/p31_v3c.py`.
+
+#### The small mip levels have a cheaper rival
+
+All the numbers above for the small mip levels compare the levels that each file decodes itself. A device can also make them from the decoded level 0 with a box filter. I tried this on the eight development materials, for v3c and for RTXNTC, with one seed each.
+
+For v3c, made levels 1 to 3 are better than its own on all eight, but at levels 4 and 5 two materials (WoodFloor051 and Fabric061) lose 2.2 to 4.3 dB. For RTXNTC, made levels 1 to 5 are better than its own on all eight. Against RTXNTC levels made this way, v3c's own levels 2 to 5 are 1.0 to 6.3 dB behind at the median. So my lead over RTXNTC at the small levels holds only for the levels that each file decodes itself. The lead at level 0 does not change.
+
+Tables: [`results/figures/made_mips_table.md`](results/figures/made_mips_table.md) for v3c and [`results/figures/rtxntc_made_mips_table.txt`](results/figures/rtxntc_made_mips_table.txt) for RTXNTC. The rules were written before the runs: `experiments/p43_mips.py` and `scripts/rtxntc_mips.py`.
 
 ### Where the gain is small
 

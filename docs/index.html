@@ -228,7 +228,7 @@ ul.plain { padding-left: 1.2em; display: grid; gap: 8px; }
   <figcaption><b>Fig. 1</b>256 &times; 256 texels of a rock material (Rock035 from ambientCG, CC0), from a 2048 &times; 2048 file. On this material the gap to ASTC is larger than the median.</figcaption>
 </figure>
 
-<p>The results in short. At the same memory, the current recipe is <mark>1.28 dB above NVIDIA's RTXNTC</mark> in a test on 14 materials that no method had seen before: above on 13, level on one. ASTC needs <mark>2.65 times the memory</mark> for the same quality. A second person <mark>reproduced the numbers</mark> on a different GPU. A third recipe, v3, then fixed the one weak point that was left, the small mip levels: in two more tests on 30 new materials each, it is above RTXNTC on 25 and on 27 at full size, and at mip level 4 on <mark>all 60</mark>. The rest of the page explains the method and the evidence, including what still goes against it.</p>
+<p>The results in short. At the same memory, the current recipe is <mark>1.28 dB above NVIDIA's RTXNTC</mark> in a test on 14 materials that no method had seen before: above on 13, level on one. ASTC needs <mark>2.65 times the memory</mark> for the same quality. A second person <mark>reproduced the numbers</mark> on a different GPU. A third recipe, v3, then fixed the one weak point that was left, the small mip levels: in two more tests on 30 new materials each, it is above RTXNTC on 25 and on 27 at full size, and at mip level 4 on <mark>all 60</mark>. The result at mip level 4 is for the levels that each file decodes itself: a device can make better small levels from an RTXNTC file, and in a later test on eight materials that lead was then gone. The rest of the page explains the method and the evidence, including what still goes against it.</p>
 
 <h2>One grid of small numbers, and a network that reads it</h2>
 <p>A material has eight channels: colour, a normal map, roughness and ambient occlusion. ASTC compresses each texture alone. A neural codec stores one grid of latent values for all eight, because the maps of one material repeat each other. To get a texel back, a tiny network reads the nearest grid cells and returns all eight channels at once. Compressing a material means training that grid and that network on it, which is why a compression takes minutes.</p>
@@ -347,6 +347,7 @@ ul.plain { padding-left: 1.2em; display: grid; gap: 8px; }
   <li>Compression takes 3 to 4 minutes per material, against under a minute for RTXNTC.</li>
   <li>RTXNTC is still ahead on about one material in six: smooth ones with a regular pattern, such as wood floors and bamboo. It ran with one seed and its default training.</li>
   <li>v3 is not better than v2 at full size. Its gain is at the small mip levels.</li>
+  <li>The lead over RTXNTC at the small mip levels goes away if the device makes those levels from the full-size picture of the RTXNTC file (tested on the eight development materials).</li>
   <li>All test sets but one come from a single library, at one resolution, with one set of four maps.</li>
 </ul>
 
@@ -363,12 +364,13 @@ ul.plain { padding-left: 1.2em; display: grid; gap: 8px; }
     <div class="chartwrap"><svg id="v3lv" role="img" aria-label="Median difference to RTXNTC at mip levels 0 to 5, v2 and v3, on 30 new materials"></svg></div>
     <details><summary>Show these numbers as a table</summary><div class="tablewrap" id="v3Table"></div></details>
   </div>
-  <figcaption><b>Fig. 9</b>30 materials that no method had compressed before this test. v3 has three seeds per material, v2 one. Above zero is better than RTXNTC at the same memory.</figcaption>
+  <figcaption><b>Fig. 9</b>30 materials that no method had compressed before this test. v3 has three seeds per material, v2 one. Above zero is better than RTXNTC at the same memory. Both sides use the mip levels that their own files decode.</figcaption>
 </figure>
 
 <p>By the rule that was fixed before the test, v3 wins: it is <mark>1.20 dB above RTXNTC</mark> at full size, above on 25 materials, below on 4 and level on one. At mip level 4 it is above on all 30. What v3 does not do: it is not better than v2 at full size. All of its gain is at the small levels.</p>
 <p>A second arm, v3s, has a decoder that is 1.7 times cheaper for the two largest levels. It gives up 0.19 dB at the median and still wins by the same rule. The larger decoder of the small levels has a price too: those levels take 1.75 times longer to decode. </p>
 <p>So the last recipe, v3c, keeps the finer grids and goes back to the small decoder of v2 at every level. It had its own clean test on 30 more new materials: <mark>1.25 dB above RTXNTC</mark> at full size, above on 28 and below on 2, and above at mip level 4 on all 30. It gives up 0.3 to 0.7 dB at the small levels against v3, and it costs the same to decode as v2. This is the recipe I would use.</p>
+<p>One limit came later. A device can also make the small levels from the decoded full-size picture with a simple filter. I tried this on the eight development materials. RTXNTC gets better small levels this way on all eight, and v3c's own levels 2 to 5 are then 1.0 to 6.3 dB behind them at the median. So the lead at the small levels holds only for the levels that each file decodes itself. The lead at full size does not change.</p>
 
 <h2>Next</h2>
 <p>The quality question is answered for this size and these materials. The open questions are about use: how the decode cost compares with RTXNTC on the same GPU, how the codec does at other memory sizes, and where it gives a game a real gain. After that, the codec goes back into the Unreal scene that started all this.</p>
