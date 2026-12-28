@@ -19,6 +19,8 @@ for tiles, computed in ((628, 30.66), (1256, 39.48), (2512, 56.80)):            
 assert p45.break_even(4266238) == 22 and p45.break_even(3.42e6) == 45 and p45.break_even(2.5e6) is None
 assert p45.break_even(3734538) == 32 and p45.break_even(3734537) == 33             # the gate, one byte apart
 
+assert p45.break_even(3811882) == 30 and p45.break_even(3811882, more=129600) == 31  # the run, also found by separate code
+
 rng = np.random.default_rng(0)                                                     # one tile by itself = its part of the level
 p45.SIZE = 128
 level = np.kron(rng.integers(0, 256, (16, 16, 8)), np.ones((8, 8, 1), int)).astype(np.uint8) ^ rng.integers(0, 16, (128, 128, 8), dtype=np.uint8)

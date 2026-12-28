@@ -1,0 +1,37 @@
+heavy.lock taken 17:01:37
+built    pooled acg_tiles101      38 mixes read, 0 scored now
+thorough pooled acg_tiles101      38 mixes read, 0 scored now
+built    pooled acg_woodfloor051  38 mixes read, 0 scored now
+built    pooled standin_bricks    75 mixes read, 0 scored now
+thorough pooled acg_woodfloor051  38 mixes read, 0 scored now
+thorough pooled acg_bark012       80 mixes read, 0 scored now
+built    pooled acg_bark012       74 mixes read, 4 scored now
+thorough pooled standin_bricks    80 mixes read, 0 scored now
+built    each   acg_tiles101      38 mixes read, 0 scored now
+built    pooled acg_ground054     168 mixes read, 9 scored now
+thorough pooled hutong_wall       104 mixes read, 10 scored now
+built    each   acg_woodfloor051  38 mixes read, 0 scored now
+thorough pooled acg_ground054     175 mixes read, 9 scored now
+built    pooled hutong_wall       104 mixes read, 12 scored now
+built    each   acg_bark012       74 mixes read, 2 scored now
+thorough pooled acg_rock035       160 mixes read, 17 scored now
+built    each   standin_bricks    80 mixes read, 4 scored now
+built    each   hutong_wall       104 mixes read, 12 scored now
+thorough each   acg_tiles101      39 mixes read, 0 scored now
+built    pooled acg_rock035       160 mixes read, 22 scored now
+thorough each   acg_woodfloor051  39 mixes read, 0 scored now
+thorough each   acg_bark012       74 mixes read, 0 scored now
+thorough each   standin_bricks    80 mixes read, 0 scored now
+built    each   acg_ground054     168 mixes read, 14 scored now
+thorough pooled acg_fabric061     265 mixes read, 26 scored now
+thorough each   hutong_wall       104 mixes read, 10 scored now
+thorough each   acg_ground054     175 mixes read, 9 scored now
+thorough each   acg_fabric061     265 mixes read, 17 scored now
+built    each   acg_rock035       160 mixes read, 33 scored now
+thorough each   acg_rock035       160 mixes read, 25 scored now
+built    pooled acg_fabric061     265 mixes read, 62 scored now
+built    each   acg_fabric061     265 mixes read, 59 scored now
+SCAN DONE
+real 582.57
+user 3654.41
+sys 191.62

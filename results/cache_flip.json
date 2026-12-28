@@ -1,0 +1,498 @@
+{
+ "word": "GO",
+ "break_even": 30,
+ "V": 2588784,
+ "cache": 36664112,
+ "summary": {
+  "the encoder in Unity, FLIP (the rule)": {
+   "mean": 3811882.0,
+   "median": 3710960.0,
+   "break_even": {
+    "628": 9,
+    "1256": 16,
+    "2512": 30,
+    "4586": 54
+   },
+   "without": {
+    "hutong_wall": 31,
+    "acg_tiles101": 24,
+    "acg_ground054": 35,
+    "acg_woodfloor051": 25,
+    "acg_fabric061": 46,
+    "acg_rock035": 35,
+    "acg_bark012": 29,
+    "standin_bricks": 29
+   }
+  },
+  "the same, 0.001 more error": {
+   "mean": 3639662.0,
+   "median": 3710960.0,
+   "break_even": {
+    "628": 11,
+    "1256": 19,
+    "2512": 35,
+    "4586": 63
+   },
+   "without": {
+    "hutong_wall": 37,
+    "acg_tiles101": 27,
+    "acg_ground054": 43,
+    "acg_woodfloor051": 29,
+    "acg_fabric061": 51,
+    "acg_rock035": 40,
+    "acg_bark012": 34,
+    "standin_bricks": 33
+   }
+  },
+  "the same, an exposure for each case": {
+   "mean": 3945684.0,
+   "median": 3723352.0,
+   "break_even": {
+    "628": 8,
+    "1256": 15,
+    "2512": 28,
+    "4586": 49
+   },
+   "without": {
+    "hutong_wall": 28,
+    "acg_tiles101": 23,
+    "acg_ground054": 31,
+    "acg_woodfloor051": 23,
+    "acg_fabric061": 39,
+    "acg_rock035": 30,
+    "acg_bark012": 26,
+    "standin_bricks": 26
+   }
+  },
+  "the same, ASTC by the PSNR of the maps": {
+   "mean": 4743930.0,
+   "median": 4819120.0,
+   "break_even": {
+    "628": 5,
+    "1256": 9,
+    "2512": 18,
+    "4586": 31
+   },
+   "without": {
+    "hutong_wall": 18,
+    "acg_tiles101": 17,
+    "acg_ground054": 19,
+    "acg_woodfloor051": 15,
+    "acg_fabric061": 20,
+    "acg_rock035": 18,
+    "acg_bark012": 18,
+    "standin_bricks": 17
+   }
+  },
+  "astcenc -thorough in the cache, FLIP": {
+   "mean": 3902558.0,
+   "median": 3723352.0,
+   "break_even": {
+    "628": 9,
+    "1256": 15,
+    "2512": 28,
+    "4586": 50
+   },
+   "without": {
+    "hutong_wall": 29,
+    "acg_tiles101": 22,
+    "acg_ground054": 33,
+    "acg_woodfloor051": 25,
+    "acg_fabric061": 41,
+    "acg_rock035": 32,
+    "acg_bark012": 27,
+    "standin_bricks": 27
+   }
+  },
+  "the same, an exposure for each case (-thorough)": {
+   "mean": 4102260.0,
+   "median": 3723352.0,
+   "break_even": {
+    "628": 7,
+    "1256": 13,
+    "2512": 25,
+    "4586": 44
+   },
+   "without": {
+    "hutong_wall": 25,
+    "acg_tiles101": 22,
+    "acg_ground054": 27,
+    "acg_woodfloor051": 22,
+    "acg_fabric061": 33,
+    "acg_rock035": 27,
+    "acg_bark012": 23,
+    "standin_bricks": 23
+   }
+  }
+ },
+ "materials": {
+  "hutong_wall": {
+   "built pooled": {
+    "score": 0.07911484390497207,
+    "score_file": 0.074036405980587,
+    "psnr": 33.337713002075574,
+    "psnr_file": 34.91636606569591,
+    "match": true,
+    "bytes": 4024112.0,
+    "bytes_0.001": 4024112.0,
+    "label": "three textures, AO and roughness as L+A: 10x10 6x6 12x12",
+    "bytes_psnr": 5116080.0
+   },
+   "built each": {
+    "score": 0.08316361308097839,
+    "score_file": 0.07788310647010803,
+    "psnr": 33.337713002075574,
+    "psnr_file": 34.91636606569591,
+    "match": true,
+    "bytes": 4024112.0,
+    "bytes_0.001": 4024112.0,
+    "label": "three textures, AO and roughness as L+A: 10x10 6x6 12x12",
+    "bytes_psnr": 5116080.0
+   },
+   "thorough pooled": {
+    "score": 0.07620862722396851,
+    "score_file": 0.074036405980587,
+    "psnr": 34.16523284928455,
+    "psnr_file": 34.91636606569591,
+    "match": true,
+    "bytes": 4024112.0,
+    "bytes_0.001": 4024112.0,
+    "label": "three textures, AO and roughness as L+A: 10x10 6x6 12x12",
+    "bytes_psnr": 5887920.0
+   },
+   "thorough each": {
+    "score": 0.08013878464698791,
+    "score_file": 0.07788310647010803,
+    "psnr": 34.16523284928455,
+    "psnr_file": 34.91636606569591,
+    "match": true,
+    "bytes": 4024112.0,
+    "bytes_0.001": 4024112.0,
+    "label": "three textures, AO and roughness as L+A: 10x10 6x6 12x12",
+    "bytes_psnr": 5887920.0
+   }
+  },
+  "acg_tiles101": {
+   "built pooled": {
+    "score": 0.04289641128852963,
+    "score_file": 0.0394443966448307,
+    "psnr": 38.47534804801511,
+    "psnr_file": 42.792537226299245,
+    "match": true,
+    "bytes": 1252608.0000000002,
+    "bytes_0.001": 1252608.0000000002,
+    "label": "color+AO, normal XY+roughness: 12x12 12x12",
+    "bytes_psnr": 4024112.0
+   },
+   "built each": {
+    "score": 0.07579954788088798,
+    "score_file": 0.06359626725316048,
+    "psnr": 38.47534804801511,
+    "psnr_file": 42.792537226299245,
+    "match": true,
+    "bytes": 2024448.0,
+    "bytes_0.001": 2024448.0,
+    "label": "color+AO, normal XY+roughness: 8x8 12x12",
+    "bytes_psnr": 4024112.0
+   },
+   "thorough pooled": {
+    "score": 0.03931909399107099,
+    "score_file": 0.0394443966448307,
+    "psnr": 41.949946244702225,
+    "psnr_file": 42.792537226299245,
+    "match": true,
+    "bytes": 1252608.0000000002,
+    "bytes_0.001": 1252608.0000000002,
+    "label": "color+AO, normal XY+roughness: 12x12 12x12",
+    "bytes_psnr": 6987488.0
+   },
+   "thorough each": {
+    "score": 0.06485628560185433,
+    "score_file": 0.06359626725316048,
+    "psnr": 41.949946244702225,
+    "psnr_file": 42.792537226299245,
+    "match": true,
+    "bytes": 2650752.0,
+    "bytes_0.001": 2650752.0,
+    "label": "three textures, AO and roughness as L+A: 8x8 12x12 12x12",
+    "bytes_psnr": 6987488.0
+   }
+  },
+  "acg_ground054": {
+   "built pooled": {
+    "score": 0.10075689852237701,
+    "score_file": 0.09482999593019485,
+    "psnr": 31.345959495081495,
+    "psnr_file": 32.11335604813903,
+    "match": true,
+    "bytes": 4987824.0,
+    "bytes_0.001": 4987824.0,
+    "label": "color, normal XY+roughness+AO: 8x8 5x5",
+    "bytes_psnr": 5614128.0
+   },
+   "built each": {
+    "score": 0.1067962259054184,
+    "score_file": 0.10039247572422028,
+    "psnr": 31.345959495081495,
+    "psnr_file": 32.11335604813903,
+    "match": true,
+    "bytes": 4987824.0,
+    "bytes_0.001": 4987824.0,
+    "label": "color, normal XY+roughness+AO: 8x8 5x5",
+    "bytes_psnr": 5614128.0
+   },
+   "thorough pooled": {
+    "score": 0.09851483404636383,
+    "score_file": 0.09482999593019485,
+    "psnr": 31.65961144135011,
+    "psnr_file": 32.11335604813903,
+    "match": true,
+    "bytes": 5116080.0,
+    "bytes_0.001": 4987824.0,
+    "label": "three textures, AO and roughness as L+A: 10x10 5x5 12x12",
+    "bytes_psnr": 5887920.0
+   },
+   "thorough each": {
+    "score": 0.10431941598653793,
+    "score_file": 0.10039247572422028,
+    "psnr": 31.65961144135011,
+    "psnr_file": 32.11335604813903,
+    "match": true,
+    "bytes": 5116080.0,
+    "bytes_0.001": 4987824.0,
+    "label": "three textures, AO and roughness as L+A: 10x10 5x5 12x12",
+    "bytes_psnr": 5887920.0
+   }
+  },
+  "acg_woodfloor051": {
+   "built pooled": {
+    "score": 0.03141324762254953,
+    "score_file": 0.02696452718228102,
+    "psnr": 44.672288785688636,
+    "psnr_file": 46.8264737607919,
+    "match": true,
+    "bytes": 1878912.0,
+    "bytes_0.001": 1878912.0,
+    "label": "three textures, AO and roughness as L+A: 12x12 12x12 12x12",
+    "bytes_psnr": 2650752.0
+   },
+   "built each": {
+    "score": 0.06056266948580742,
+    "score_file": 0.05315684825181961,
+    "psnr": 44.672288785688636,
+    "psnr_file": 46.8264737607919,
+    "match": true,
+    "bytes": 2152704.0,
+    "bytes_0.001": 2152704.0,
+    "label": "three textures, AO and roughness as L+A: 10x10 12x12 12x12",
+    "bytes_psnr": 2650752.0
+   },
+   "thorough pooled": {
+    "score": 0.027565916627645494,
+    "score_file": 0.02696452718228102,
+    "psnr": 46.34927955205997,
+    "psnr_file": 46.8264737607919,
+    "match": true,
+    "bytes": 2426496.0,
+    "bytes_0.001": 2426496.0,
+    "label": "three textures, AO and roughness as L+A: 10x10 10x10 12x12",
+    "bytes_psnr": 3750320.0
+   },
+   "thorough each": {
+    "score": 0.05523026138544083,
+    "score_file": 0.05315684825181961,
+    "psnr": 46.34927955205997,
+    "psnr_file": 46.8264737607919,
+    "match": true,
+    "bytes": 2650752.0,
+    "bytes_0.001": 2650752.0,
+    "label": "three textures, AO and roughness as L+A: 8x8 12x12 12x12",
+    "bytes_psnr": 3750320.0
+   }
+  },
+  "acg_fabric061": {
+   "built pooled": {
+    "score": 0.0635361723601818,
+    "score_file": 0.0549313947558403,
+    "psnr": 33.475929960517476,
+    "psnr_file": 35.211445425012016,
+    "match": true,
+    "bytes": 6713696.0,
+    "bytes_0.001": 5887920.0,
+    "label": "three textures, AO and roughness as L+A: 6x6 5x5 12x12",
+    "bytes_psnr": 6385968.0
+   },
+   "built each": {
+    "score": 0.06875137835741044,
+    "score_file": 0.05932615101337433,
+    "psnr": 33.475929960517476,
+    "psnr_file": 35.211445425012016,
+    "match": true,
+    "bytes": 6713696.0,
+    "bytes_0.001": 6385968.000000001,
+    "label": "three textures, AO and roughness as L+A: 6x6 5x5 12x12",
+    "bytes_psnr": 6385968.0
+   },
+   "thorough pooled": {
+    "score": 0.05922456532716751,
+    "score_file": 0.0549313947558403,
+    "psnr": 34.63570760940139,
+    "psnr_file": 35.211445425012016,
+    "match": true,
+    "bytes": 6713696.0,
+    "bytes_0.001": 6713696.0,
+    "label": "three textures, AO and roughness as L+A: 6x6 5x5 12x12",
+    "bytes_psnr": 7485536.0
+   },
+   "thorough each": {
+    "score": 0.06409969404339791,
+    "score_file": 0.05932615101337433,
+    "psnr": 34.63570760940139,
+    "psnr_file": 35.211445425012016,
+    "match": true,
+    "bytes": 6713696.0,
+    "bytes_0.001": 6713696.0,
+    "label": "three textures, AO and roughness as L+A: 6x6 5x5 12x12",
+    "bytes_psnr": 7485536.0
+   }
+  },
+  "acg_rock035": {
+   "built pooled": {
+    "score": 0.10983909219503403,
+    "score_file": 0.0996554285287857,
+    "psnr": 29.95771470774271,
+    "psnr_file": 32.09481425635822,
+    "match": true,
+    "bytes": 4842288.0,
+    "bytes_0.001": 4489776.0,
+    "label": "three textures, AO and roughness as L+A: 12x12 5x5 12x12",
+    "bytes_psnr": 4842288.0
+   },
+   "built each": {
+    "score": 0.12340452075004578,
+    "score_file": 0.1120670348405838,
+    "psnr": 29.95771470774271,
+    "psnr_file": 32.09481425635822,
+    "match": true,
+    "bytes": 4842288.0,
+    "bytes_0.001": 4489776.0,
+    "label": "three textures, AO and roughness as L+A: 12x12 5x5 12x12",
+    "bytes_psnr": 4842288.0
+   },
+   "thorough pooled": {
+    "score": 0.10639654397964478,
+    "score_file": 0.0996554285287857,
+    "psnr": 30.71545971398699,
+    "psnr_file": 32.09481425635822,
+    "match": true,
+    "bytes": 4842288.0,
+    "bytes_0.001": 4842288.0,
+    "label": "three textures, AO and roughness as L+A: 12x12 5x5 12x12",
+    "bytes_psnr": 6218736.0
+   },
+   "thorough each": {
+    "score": 0.1195075824856758,
+    "score_file": 0.1120670348405838,
+    "psnr": 30.71545971398699,
+    "psnr_file": 32.09481425635822,
+    "match": true,
+    "bytes": 4842288.0,
+    "bytes_0.001": 4842288.0,
+    "label": "three textures, AO and roughness as L+A: 12x12 5x5 12x12",
+    "bytes_psnr": 6218736.0
+   }
+  },
+  "acg_bark012": {
+   "built pooled": {
+    "score": 0.12962494641542435,
+    "score_file": 0.12439429461956024,
+    "psnr": 29.974920882438948,
+    "psnr_file": 31.296915299424168,
+    "match": true,
+    "bytes": 3397808.0,
+    "bytes_0.001": 3397808.0,
+    "label": "color, normal XY+roughness+AO: 10x10 6x6",
+    "bytes_psnr": 4795952.0
+   },
+   "built each": {
+    "score": 0.14071430563926696,
+    "score_file": 0.1352042943239212,
+    "psnr": 29.974920882438948,
+    "psnr_file": 31.296915299424168,
+    "match": true,
+    "bytes": 3397808.0,
+    "bytes_0.001": 3397808.0,
+    "label": "color, normal XY+roughness+AO: 10x10 6x6",
+    "bytes_psnr": 4795952.0
+   },
+   "thorough pooled": {
+    "score": 0.1260833814740181,
+    "score_file": 0.12439429461956024,
+    "psnr": 30.875356569058127,
+    "psnr_file": 31.296915299424168,
+    "match": true,
+    "bytes": 3422591.9999999995,
+    "bytes_0.001": 3397808.0,
+    "label": "three textures, AO and roughness as L+A: 8x8 8x8 12x12",
+    "bytes_psnr": 5614128.0
+   },
+   "thorough each": {
+    "score": 0.13696839213371276,
+    "score_file": 0.1352042943239212,
+    "psnr": 30.875356569058127,
+    "psnr_file": 31.296915299424168,
+    "match": true,
+    "bytes": 3397808.0,
+    "bytes_0.001": 3397808.0,
+    "label": "color, normal XY+roughness+AO: 10x10 6x6",
+    "bytes_psnr": 5614128.0
+   }
+  },
+  "standin_bricks": {
+   "built pooled": {
+    "score": 0.05923553928732872,
+    "score_file": 0.05688821971416473,
+    "psnr": 34.3815880040778,
+    "psnr_file": 35.412354365104555,
+    "match": true,
+    "bytes": 3397808.0,
+    "bytes_0.001": 3198336.0,
+    "label": "color+AO, normal XY+roughness: 10x10 6x6",
+    "bytes_psnr": 4522160.0
+   },
+   "built each": {
+    "score": 0.07532355189323425,
+    "score_file": 0.07211876660585403,
+    "psnr": 34.3815880040778,
+    "psnr_file": 35.412354365104555,
+    "match": true,
+    "bytes": 3422591.9999999995,
+    "bytes_0.001": 3397808.0,
+    "label": "three textures, AO and roughness as L+A: 8x8 8x8 12x12",
+    "bytes_psnr": 4522160.0
+   },
+   "thorough pooled": {
+    "score": 0.057692676037549975,
+    "score_file": 0.05688821971416473,
+    "psnr": 35.054290104362515,
+    "psnr_file": 35.412354365104555,
+    "match": true,
+    "bytes": 3422591.9999999995,
+    "bytes_0.001": 3422591.9999999995,
+    "label": "three textures, AO and roughness as L+A: 8x8 8x8 12x12",
+    "bytes_psnr": 4795952.0
+   },
+   "thorough each": {
+    "score": 0.0731460765004158,
+    "score_file": 0.07211876660585403,
+    "psnr": 35.054290104362515,
+    "psnr_file": 35.412354365104555,
+    "match": true,
+    "bytes": 3422591.9999999995,
+    "bytes_0.001": 3422591.9999999995,
+    "label": "three textures, AO and roughness as L+A: 8x8 8x8 12x12",
+    "bytes_psnr": 4795952.0
+   }
+  }
+ }
+}

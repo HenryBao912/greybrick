@@ -41,6 +41,18 @@ above T on all eight. With astcenc -thorough: A between 3.8 and 4.1 MB, N betwee
 THE LIMITS: those of P44. Development materials, one seed, level 0, computed sizes. The Python encoder is not the GPU: on
 the first recipe 99.10% of the blocks were equal.
 
+Added on 28 Dec 2026 after the run (32 searches in 10 minutes, one report). The text above and the code are those of commit
+2c07cc4, which is older than the first score.
+  The word: GO. A is 3.81 MB and N is 30. With one more feedback picture, for more than eight materials, it is 31.
+  It is a thin GO. At 32 materials v3c needs 2% less memory than ASTC (119.5 against 122.0 MB), at 64 materials 17% less.
+  Without any one material N is 24 to 46, and with 0.001 more allowed error it is 35, which would be STOP. With an exposure
+  for each case it is 28, with astcenc -thorough in the cache 28.
+  Guesses. Right: T2 is above T on all eight; with -thorough A is 3.90 MB, N is 28, GO. Wrong: the word, A (3.3 to 3.8), N
+  (31 to 52), and the cost of the second compression, which is 0.76 to 4.31 dB (guess: 1 to 4). By FLIP, ASTC gets 0.89 times
+  smaller, not 0.80 as by PSNR on the first recipe.
+  Separate code for the tiles, the light and the maps gives the same targets and scores (within 0.000002) and the same N.
+  For this cache Unity measured 53.1 and 57.3 MB with eight materials of the first recipe, and the formats give 56.80.
+
 Usage, from the repo root (Mac):
   p45_cache_flip.py check | scan | report       report: results/cache_flip.json and results/figures/cache_flip_table.md
 """
