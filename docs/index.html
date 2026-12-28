@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A neural texture codec for game materials. The same quality as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit. An interactive overview of the method and the tests.">
+<meta name="description" content="A neural texture codec for game materials. The same PSNR as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit. An interactive overview of the method and the tests.">
 <meta property="og:title" content="Greybrick">
-<meta property="og:description" content="A neural texture codec for game materials. The same quality as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit. An interactive overview of the method and the tests.">
+<meta property="og:description" content="A neural texture codec for game materials. The same PSNR as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit. An interactive overview of the method and the tests.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://henrybao912.github.io/greybrick/">
 <meta property="og:image" content="https://henrybao912.github.io/greybrick/figures/overview.png">
@@ -199,7 +199,7 @@ ul.plain { padding-left: 1.2em; display: grid; gap: 8px; }
 <div class="lead">
 <div>
 <div class="top"><span class="brick" data-mood="happy"></span><h1>Greybrick</h1></div>
-<p class="claim">A neural texture codec for game materials. The same quality as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit.</p>
+<p class="claim">A neural texture codec for game materials. The same PSNR as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit.</p>
 <p class="links"><a href="https://github.com/HenryBao912/greybrick#readme">Full write-up</a><a href="https://github.com/HenryBao912/greybrick">Code and records</a><a href="https://github.com/HenryBao912/greybrick/tree/main/results/figures">Result tables</a><a href="https://github.com/HenryBao912/greybrick/blob/main/docs/reproduce.md">Reproduce it</a><a href="https://github.com/HenryBao912/greybrick/releases">Releases</a></p>
 </div>
 <svg id="iso" role="img" aria-label="Exploded drawing of one compressed material: two latent grids, a small decoder, and the eight channels of one texel"></svg>
@@ -228,7 +228,7 @@ ul.plain { padding-left: 1.2em; display: grid; gap: 8px; }
   <figcaption><b>Fig. 1</b>256 &times; 256 texels of a rock material (Rock035 from ambientCG, CC0), from a 2048 &times; 2048 file. On this material the gap to ASTC is larger than the median.</figcaption>
 </figure>
 
-<p>The results in short. At the same memory, the current recipe is <mark>1.28 dB above NVIDIA's RTXNTC</mark> in a test on 14 materials that no method had seen before: above on 13, level on one. ASTC needs <mark>2.65 times the memory</mark> for the same quality. A second person <mark>reproduced the numbers</mark> on a different GPU. A third recipe, v3, then fixed the one weak point that was left, the small mip levels: in two more tests on 30 new materials each, it is above RTXNTC on 25 and on 27 at full size, and at mip level 4 on <mark>all 60</mark>. The result at mip level 4 is for the levels that each file decodes itself: a device can make better small levels from an RTXNTC file, and in a later test on eight materials that lead was then gone. The rest of the page explains the method and the evidence, including what still goes against it.</p>
+<p>The results in short. At the same memory, the current recipe is <mark>1.28 dB above NVIDIA's RTXNTC</mark> in a test on 14 materials that no method had seen before: above on 13, level on one. ASTC needs <mark>2.65 times the memory</mark> for the same PSNR. For the same lit picture, compared with the perceptual measure FLIP, it needs 1.62 times the memory (eight development materials). A second person <mark>reproduced the numbers</mark> on a different GPU. A third recipe, v3, then fixed the one weak point that was left, the small mip levels: in two more tests on 30 new materials each, it is above RTXNTC on 25 and on 27 at full size, and at mip level 4 on <mark>all 60</mark>. The result at mip level 4 is for the levels that each file decodes itself: a device can make better small levels from an RTXNTC file, and in a later test on eight materials that lead was then gone. The rest of the page explains the method and the evidence, including what still goes against it.</p>
 
 <h2>One grid of small numbers, and a network that reads it</h2>
 <p>A material has eight channels: colour, a normal map, roughness and ambient occlusion. ASTC compresses each texture alone. A neural codec stores one grid of latent values for all eight, because the maps of one material repeat each other. To get a texel back, a tiny network reads the nearest grid cells and returns all eight channels at once. Compressing a material means training that grid and that network on it, which is why a compression takes minutes.</p>
@@ -343,7 +343,7 @@ ul.plain { padding-left: 1.2em; display: grid; gap: 8px; }
 
 <h3>What still goes against it</h3>
 <ul class="plain">
-  <li>One decode costs 110 to 150 times an ASTC sample. A renderer cannot sample this codec per pixel. It needs a cache of decoded texels, and that cache is uncompressed.</li>
+  <li>One decode costs 110 to 150 times an ASTC sample. A renderer cannot sample this codec per pixel. It needs a cache of decoded texels, and that cache is uncompressed. With it, the codec needs less memory than ASTC only from about 58 materials on, for the same lit picture (by arithmetic).</li>
   <li>Compression takes 3 to 4 minutes per material, against under a minute for RTXNTC.</li>
   <li>RTXNTC is still ahead on about one material in six: smooth ones with a regular pattern, such as wood floors and bamboo. It ran with one seed and its default training.</li>
   <li>v3 is not better than v2 at full size. Its gain is at the small mip levels.</li>
@@ -770,7 +770,7 @@ function seg(id, fn) {
     const cell = (v, l) => { const d = h("div"); d.append(h("div", "v", v), h("div", "l", l)); return d; };
     sum.append(cell(fmt(s2.diff[2]) + " dB", "v2 against RTXNTC, median. First recipe: " + fmt(s1.diff[2]) + " dB."),
       cell(s2.wins["codec A"] + " / " + s2.wins.RTXNTC + " / " + s2.wins.level, "v2 above / RTXNTC above / level. First recipe: " + s1.wins["codec A"] + " / " + s1.wins.RTXNTC + " / " + s1.wins.level + "."),
-      cell(s2.astc_ratio[2].toFixed(2) + "×", "ASTC memory for the quality of v2, median. v2 is above ASTC on " + s2.astc_wins + " of " + S.rows.length + "."));
+      cell(s2.astc_ratio[2].toFixed(2) + "×", "ASTC memory for the PSNR of v2, median. v2 is above ASTC on " + s2.astc_wins + " of " + S.rows.length + "."));
     const note = { reserve: "No method had compressed these 14 before this test. Three seeds per material.",
       bench: "Not a clean test for v2: I knew where the first recipe lost on these 30 when I looked for changes. Three seeds per material.",
       scene: "Six surfaces of my Unreal scene, Hutong After Rain. They come from other libraries than every other set. One seed; three of them have no AO map." };
