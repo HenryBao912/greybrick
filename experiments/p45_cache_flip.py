@@ -48,7 +48,7 @@ Added on 28 Dec 2026 after the run (32 searches in 10 minutes, one report). The 
   Without any one material N is 24 to 46, and with 0.001 more allowed error it is 35, which would be STOP. With an exposure
   for each case it is 28, with astcenc -thorough in the cache 28.
   Guesses. Right: T2 is above T on all eight; with -thorough A is 3.90 MB, N is 28, GO. Wrong: the word, A (3.3 to 3.8), N
-  (31 to 52), and the cost of the second compression, which is 0.76 to 4.31 dB (guess: 1 to 4). By FLIP, ASTC gets 0.89 times
+  (31 to 52), and the cost of the second compression, which is 0.77 to 4.32 dB (guess: 1 to 4). By FLIP, ASTC gets 0.89 times
   smaller, not 0.80 as by PSNR on the first recipe.
   Separate code for the tiles, the light and the maps gives the same targets and scores (within 0.000002) and the same N.
   For this cache Unity measured 53.1 and 57.3 MB with eight materials of the first recipe, and the formats give 56.80.

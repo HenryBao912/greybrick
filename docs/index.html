@@ -343,7 +343,7 @@ ul.plain { padding-left: 1.2em; display: grid; gap: 8px; }
 
 <h3>What still goes against it</h3>
 <ul class="plain">
-  <li>One decode costs 110 to 150 times an ASTC sample. A renderer cannot sample this codec per pixel. It needs a cache of decoded texels, and that cache is uncompressed. With a cache of 2,512 tiles, v3c needs less memory than ASTC only from 58 materials on, for a mean FLIP error that is not higher. With 1,256 tiles it is 29, but then 58% of the pixels are too coarse in a view of eight walls. This is computed, not measured.</li>
+  <li>One decode costs 110 to 150 times an ASTC sample. A renderer cannot sample this codec per pixel. It needs a cache of decoded texels, and that cache takes the memory saving back. I calculated it for scenes with many materials, for a mean FLIP error that is not higher. With the plain cache, v3c needs less memory than ASTC from 58 materials on. With the cache stored as ASTC it is 31. But walls with 32 materials that fill a 1080p screen need a larger cache than that second number allows. So I do not claim that v3c saves GPU memory.</li>
   <li>Compression takes 3 to 4 minutes per material, against under a minute for RTXNTC.</li>
   <li>RTXNTC is still ahead on about one material in six: smooth ones with a regular pattern, such as wood floors and bamboo. It ran with one seed and its default training.</li>
   <li>v3 is not better than v2 at full size. Its gain is at the small mip levels.</li>
@@ -373,7 +373,7 @@ ul.plain { padding-left: 1.2em; display: grid; gap: 8px; }
 <p>One limit came later. A device can also make the small levels from the decoded full-size picture with a simple filter. I tried this on the eight development materials, with RTXNTC at 4.03 and 5.37 bits per pixel and v3c at 4.67. RTXNTC gets better small levels this way on all eight, and v3c's own levels 2 to 5 are then 1.0 to 6.3 dB behind them at the median. So the lead at the small levels holds only for the levels that each file decodes itself. The lead at full size does not change.</p>
 
 <h2>Next</h2>
-<p>The quality question is answered for this size and these materials. The open questions are about use: how the decode cost compares with RTXNTC on the same GPU, how the codec does at other memory sizes, and where it gives a game a real gain. After that, the codec goes back into the Unreal scene that started all this.</p>
+<p>The quality question is answered for this size and these materials. Two questions about use have an answer too, and both go against the codec: on the same GPU, RTXNTC decodes about 13 times faster, and I found no saving of GPU memory that a game can count on. Still open: how the codec does at other memory sizes, and a decoder with 8-bit weights, which is faster but loses too much on one material. After that, the codec goes back into the Unreal scene that started all this.</p>
 
 <p class="signoff small">Code, records and every table: <a href="https://github.com/HenryBao912/greybrick">github.com/HenryBao912/greybrick</a>. MIT licence. Materials: ambientCG, CC0. Every number on this page comes from the run records in the repository. Thanks to the friend who ran the reproduction.</p>
 

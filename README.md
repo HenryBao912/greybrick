@@ -30,7 +30,7 @@ A file is 4.67 bits per pixel for the whole mip chain at 2048x2048.
 ## The limits, in short
 
 - **A renderer cannot sample it per pixel.** On an Apple M5 Pro, one decode per pixel with the first recipe costs 140 times an ASTC sample, and v3c is not cheaper. It needs a cache of decoded texels.
-- **That cache takes the saving back.** In the Unity scene there is no memory saving with up to eight materials. By arithmetic, for the FLIP rule above, v3c needs less memory than ASTC from 58 materials on with a cache of 2,512 tiles, and from 29 on with 1,256 tiles.
+- **That cache takes the saving back.** In the Unity scene there is no memory saving with up to eight materials. For more materials I calculated it. With the cache stored as ASTC, v3c needs less memory than ASTC from 31 materials on, but a view of 32 materials can need a larger cache than that allows. So I do not claim that v3c saves GPU memory ([the three steps](#gpu-memory-with-the-texel-cache)).
 - **The gain is smaller for the eye than by PSNR.** Compare the first two rows of the table.
 - **For the download alone, AVIF is smaller.** A GPU cannot sample an AVIF file, so it must be unpacked first.
 - **The lead over RTXNTC is at level 0.** At the small mip levels it holds only [for the levels that each file decodes itself](#the-small-mip-levels-have-a-cheaper-rival).
@@ -70,9 +70,26 @@ ASTC is astcenc 5.7.1 at `-exhaustive`. For each material it gets the best of fi
 
 - **By PSNR,** ASTC needs 2.65 times the memory of a v3c file at the median of the 30 new materials, and 2.61 times on the eight development materials.
 - **By the lit picture,** it needs 1.62 times on the same eight. I rendered each material under five light cases and compared the pictures with FLIP, a perceptual measure. The rival is the smallest ASTC mix whose mean error is not higher. ASTC is smaller on one, Tiles101. At equal memory v3c has the lower error on seven. Only level 0 is scored, and whole chains are counted.
-- **With the texel cache,** the size of the cache decides. With 2,512 tiles, v3c needs less memory from 58 materials on by FLIP, and from 25 on by PSNR. With 1,256 tiles it is 29 by FLIP, but then 58% of the pixels are on a coarser level in a view of eight walls. This is computed, not measured: with eight materials Unity measured more memory for the large cache than the formats give (129.3 against 109.9 MB). My line for building a scene with many materials was 32, so I stopped there.
 
-Tables: [`results/figures/astc_flip_table.md`](results/figures/astc_flip_table.md) (`experiments/p44_astc_flip.py`). The long comparison for the first recipe: [`docs/astc-vs-ours.md`](docs/astc-vs-ours.md).
+Table: [`results/figures/astc_flip_table.md`](results/figures/astc_flip_table.md) (`experiments/p44_astc_flip.py`). The long comparison for the first recipe: [`docs/astc-vs-ours.md`](docs/astc-vs-ours.md).
+
+### GPU memory with the texel cache
+
+The sizes above are for the file alone. A game also needs the texel cache. I asked from how many materials v3c plus its cache needs less memory than ASTC, for a mean FLIP error that is not higher. My line was 32 materials. I wrote the rule of each step before its first score, and I found no saving that a game can count on.
+
+| Step | Result | By its rule |
+|---|---|---|
+| 1. The plain cache, 2,512 tiles | v3c needs less memory from 58 materials on | stop |
+| 2. The same cache stored as ASTC, 2.5 times smaller | from 31 materials on; at 32 the saving is 2% | go on, but it is close |
+| 3. The cache that a 1080p view needs with 32 materials. Step 2 allows 2,656 tiles | walls that fill the screen 2,743, a closed room 1,450, a floor with boxes 673 | stop |
+
+- **Step 1.** By PSNR the number is 25. With 1,256 tiles it is 29 by FLIP, but then 58% of the pixels are on a coarser level in a view of eight walls.
+- **Step 2.** The second compression costs v3c 0.77 to 4.32 dB, so ASTC has a lower quality to match. The number is not solid: without any one of the eight development materials it is 24 to 46.
+- **Step 3.** The need is the 95th percentile of 1,000 random views. The walls fail by 3%, and only close to a whole mip level, where my shader asks for extra tiles. At 2560x1440 they need 4,774.
+- **All of this is computed, not measured.** With eight materials Unity measured more memory for the large plain cache than the formats give (129.3 against 109.9 MB). The tile counts of step 3 are from a simulation that gives all 12 counts that Unity measured.
+- **ASTC had no cache of its own here.** Both sides keep whole files in GPU memory. ASTC can also keep its files on the disk and load tiles. I did not test that. One of its tiles takes about 2.8 KB at the mean, and a tile of the v3c cache takes 13.9 KB, so I expect ASTC to need less memory there.
+
+Tables: [`cache_flip_table.md`](results/figures/cache_flip_table.md) (`experiments/p45_cache_flip.py`) and [`tile_need_table.md`](results/figures/tile_need_table.md) (`experiments/p46_tile_need.py`).
 
 ### As a download
 
@@ -156,7 +173,7 @@ Part of the gain is that ASTC compresses each texture alone, while one set of la
 ## What is not here
 
 - One phone, a high-end one, in short runs of two to six minutes at 1080p off screen. No Android device, no mid-range phone, no long session, no power draw. Every other runtime number is from one laptop GPU, except the comparison with RTXNTC on an RTX 4090.
-- The texel cache in Unity is measured with up to eight materials. More than eight, a better encoder for the compressed cache, a rule against pop-in and anisotropic filtering are not done. The Unity scene ran on one iPhone, in one round of about six minutes.
+- The texel cache in Unity is measured with up to eight materials. The numbers for more are computed. A scene with more than eight, a better encoder for the compressed cache, a rule against pop-in and anisotropic filtering are not done. The Unity scene ran on one iPhone, in one round of about six minutes.
 - Quality is PSNR and normal angle, with an SSIM check at one rate. The only perceptual tests are FLIP against Basis, ASTC and AVIF, on the eight development materials with one seed. For AVIF the files were chosen by PSNR, not by FLIP. The comparison with RTXNTC has no perceptual measure.
 - ASTC has the six square block sizes only (not the eight non-square ones), and the same block size on every mip level. RTXNTC has one seed and its default settings.
 - The eight development materials are not a held-out test. Every recipe was chosen with them in view, so their results favor codec A. The new materials of the clean tests are from ambientCG only, at one resolution, with one set of four maps. Six surfaces from other sources were tested with v2, with one seed.
@@ -195,7 +212,7 @@ For the Unity demo, run `.venv/bin/python scripts/unity_export.py` once (it writ
 |---|---|
 | `ntc/` | The codec: model, training, mip chain, file format, ASTC wrapper, metrics |
 | `compress.py`, `evaluate.py` | Command line: train and write a file; decode a file and score it |
-| `experiments/` | One script per experiment (`p0` to `p44`, with gaps) |
+| `experiments/` | One script per experiment (`p0` to `p46`, with gaps) |
 | `scripts/` | Reports, figures, plane renders, the cache simulation, shader drivers, the RTXNTC comparison |
 | `phone/` | The Metal measurements as an iPhone app |
 | `shader/` | Metal programs: decode timing, the mip chain with filtering, the texel cache prototype |
