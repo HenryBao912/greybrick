@@ -1,0 +1,9 @@
+pooled acg_fabric061: target 0.054931, 0 lines done
+  pooled acg_fabric061    0  1.25 MB  5 cases
+  pooled acg_fabric061   50  2.92 MB  3 cases
+  pooled acg_fabric061  100  3.90 MB  3 cases
+  pooled acg_fabric061  150  4.80 MB  4 cases
+  pooled acg_fabric061  200  5.61 MB  4 cases
+  pooled acg_fabric061  250  6.39 MB  4 cases
+  pooled acg_fabric061  300  7.12 MB  4 cases
+  pooled acg_fabric061  347  7.81 MB  5 cases  FIRST MATCH  END

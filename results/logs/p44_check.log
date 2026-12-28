@@ -1,0 +1,11 @@
+heavy.lock taken 12:34:44
+hutong_wall        checks passed: 54 decodes, v3c errors within 0.0e+00, 40 mixes within 0.000000 dB, equal PSNR 6.386 MB
+acg_tiles101       checks passed: 54 decodes, v3c errors within 0.0e+00, 40 mixes within 0.000000 dB, equal PSNR 7.891 MB
+acg_ground054      checks passed: 54 decodes, v3c errors within 0.0e+00, 40 mixes within 0.000000 dB, equal PSNR 6.087 MB
+acg_woodfloor051   checks passed: 54 decodes, v3c errors within 0.0e+00, 40 mixes within 0.000000 dB, equal PSNR 4.024 MB
+acg_fabric061      checks passed: 54 decodes, v3c errors within 0.0e+00, 40 mixes within 0.000000 dB, equal PSNR 7.486 MB
+acg_rock035        checks passed: 54 decodes, v3c errors within 0.0e+00, 40 mixes within 0.000000 dB, equal PSNR 6.493 MB
+acg_bark012        checks passed: 54 decodes, v3c errors within 0.0e+00, 40 mixes within 0.000000 dB, equal PSNR 6.386 MB
+standin_bricks     checks passed: 54 decodes, v3c errors within 0.0e+00, 40 mixes within 0.000000 dB, equal PSNR 5.614 MB
+ALL CHECKS PASSED
+/private/tmp/claude-501/s/438865202361/scratchpad/heavy.sh $PY -u  check  195.02s user 35.41s system 681% cpu 33.796 total

@@ -1,0 +1,9 @@
+each acg_fabric061: target 0.059326, 0 lines done
+  each acg_fabric061    0  1.25 MB  5 cases
+  each acg_fabric061   50  2.92 MB  3 cases
+  each acg_fabric061  100  3.90 MB  3 cases
+  each acg_fabric061  150  4.80 MB  4 cases
+  each acg_fabric061  200  5.61 MB  4 cases
+  each acg_fabric061  250  6.39 MB  4 cases
+  each acg_fabric061  300  7.12 MB  4 cases
+  each acg_fabric061  347  7.81 MB  5 cases  FIRST MATCH  END

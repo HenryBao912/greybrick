@@ -1,0 +1,5 @@
+pooled hutong_wall: target 0.074036, 0 lines done
+  pooled hutong_wall    0  1.25 MB  5 cases
+  pooled hutong_wall   50  2.92 MB  4 cases
+  pooled hutong_wall  100  3.90 MB  5 cases
+  pooled hutong_wall  135  4.52 MB  5 cases  FIRST MATCH  END

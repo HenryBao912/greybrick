@@ -1,0 +1,4 @@
+pooled standin_bricks: target 0.056888, 0 lines done
+  pooled standin_bricks    0  1.25 MB  5 cases
+  pooled standin_bricks   50  2.92 MB  5 cases
+  pooled standin_bricks   79  3.42 MB  5 cases  FIRST MATCH  END

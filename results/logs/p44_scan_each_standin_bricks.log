@@ -1,0 +1,4 @@
+each standin_bricks: target 0.072119, 0 lines done
+  each standin_bricks    0  1.25 MB  5 cases
+  each standin_bricks   50  2.92 MB  5 cases
+  each standin_bricks   79  3.42 MB  5 cases  FIRST MATCH  END

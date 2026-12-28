@@ -1,0 +1,4 @@
+2026-12-28 12:34:44  the rule and the code, before the first score of an ASTC mix
+1a4549a93767af429dbcb3d01b79250c7856ad9e79033b8abac7ab9deaedb3b1  experiments/p44_astc_flip.py
+9cb75141d2516301c5975a41e6c79fb6e701bf23e0ac9a6ea0142f5f73c08eab  tests/test_p44.py
+ls: results/flip_astc: No such file or directory
