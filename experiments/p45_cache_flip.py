@@ -53,8 +53,24 @@ Added on 28 Dec 2026 after the run (32 searches in 10 minutes, one report). The 
   Separate code for the tiles, the light and the maps gives the same targets and scores (within 0.000002) and the same N.
   For this cache Unity measured 53.1 and 57.3 MB with eight materials of the first recipe, and the formats give 56.80.
 
+Changed on 28 Dec 2026 after a review by Codex gpt-6.3-astra (ACCEPT WITH CHANGES; it found 30 with its own code). The rule, the
+word, the scores and the search did not change. Corrections:
+  - The formula of the rule leaves out four small costs of TexelCache.cs and CodecFile.cs: whole rows of 12 slots, 4,400 bytes of
+    the feedback picture, the tile list, one uint for each file. At 30 materials they are 36,464 bytes and the margin was
+    28,828. With them N is 31, still GO. The report gives both numbers.
+  - "The same lit picture" says too much. It is: a mean FLIP error of five light cases on level 0 that is not higher. On Tiles101 and
+    WoodFloor051 the ASTC rival has the higher error in four of the five cases.
+  - The word is close to a change: 0.00058 more allowed FLIP error gives STOP (the text above says 0.001).
+  - astcenc -thorough in the cache is not an upper limit. It also has another block grid and another layout for AO and roughness.
+  - One texture of this layout holds 2,880 slots (16,384 texels high). At 32 materials that is a cache of 2,656 tiles. More
+    materials or tiles need more slots in a row.
+  Two measurements that the review asked for (`extra`): the ASTC rivals have the higher error at levels 1 to 5 on 39 of 40 pairs
+  (all but level 1 of Tiles101), so level 0 alone is kind to ASTC here. And the GPU's own blocks move the FLIP score of a tile by
+  at most 0.00005 on the first recipe; the first change of N needs 0.00033.
+  Open: 2,512 tiles is the need of eight walls. Nobody has measured what a view of 32 materials needs, and that can turn the result.
+
 Usage, from the repo root (Mac):
-  p45_cache_flip.py check | scan | report       report: results/cache_flip.json and results/figures/cache_flip_table.md
+  p45_cache_flip.py check | scan | extra | report     report: results/cache_flip.json and results/figures/cache_flip_table.md
 """
 import json
 import math
@@ -78,7 +94,7 @@ SIZE, BORDER = 2048, 2
 SLOT = 3 * 68 * 68                                                                # three maps, 8 bits a texel
 PASSING = 2 * 68 * (32 * 68) * 4 + 51 * (32 * 17) * 16                            # TexelCache.cs, CacheBytes
 FILE = p44.V3C_FILE + p44.FLOAT_WEIGHTS
-ENCODERS = ("built", "thorough")
+ENCODERS, ROW = ("built", "thorough"), 12                                         # slots in a row of the cache texture
 WORKERS = int(os.environ.get("WORKERS", "6"))
 
 
@@ -96,10 +112,26 @@ def break_even(astc, tiles=p44.TILES, more=0):
     return math.floor((cache_bytes(tiles) + more) / (astc - v)) + 1 if astc > v else None
 
 
+def allocated(n, tiles=p44.TILES, more=0):
+    """All bytes that Unity allocates for n materials, by its source (after the review; the rule uses the formula above)."""
+    rows = math.ceil((tiles + p44.FIXED_TILES * n) / ROW)
+    lists = 5 * max(32, p44.FIXED_TILES * n) * 4                                  # tileBuffer
+    return n * (FILE + 4 + p44.PAGE_TABLE) + rows * ROW * SLOT + PASSING + 240 * 135 * 6 + lists + more
+
+
+def corrected(astc, tiles=p44.TILES, more=0):
+    return next((n for n in range(1, 2000) if n * astc > allocated(n, tiles, more)), None)
+
+
+def most_tiles(n, astc):
+    """The largest cache with which n materials still need less memory than ASTC, and the largest one that fits in one texture."""
+    return max(t for t in range(8192) if n * astc > allocated(n, t)), 16384 // 68 * ROW - p44.FIXED_TILES * n
+
+
 # ---- what the cache holds ----------------------------------------------------------------------------------------------
 def eight(colour, xy, ao_rough):
     from p18_astc_layouts import rebuild_z
-    out = np.zeros((SIZE, SIZE, 8), np.uint8)
+    out = np.zeros(colour.shape[:2] + (8,), np.uint8)
     out[..., :3], out[..., 3:5], out[..., 7], out[..., 6] = colour, xy, ao_rough[..., 0], ao_rough[..., 1]
     out[..., 5] = rebuild_z(out[..., 3], out[..., 4])
     return out
@@ -242,7 +274,73 @@ def scan():
     print("SCAN DONE", flush=True)
 
 
+# ---- after the review: the smaller levels, and the GPU's own blocks ----------------------------------------------------
+def smaller_levels(material):
+    """[level, score of v3c in the cache, score of the ASTC rival of level 0], levels 1 to 5, each with its own exposure."""
+    from p18_astc_layouts import TEXTURES, rebuild_z, roundtrip
+    from v2_shader_bench import load
+    folder, _, _ = p39.materials()[material]
+    ref, model, rows = p39.reference(material), load(folder), []
+    layout, mix = next(r for r in p39.whole_lines(out_path("built", "pooled", material)) if r.get("first"))["label"].split(": ")
+    with tempfile.TemporaryDirectory() as work:
+        for k in range(1, 6):
+            held = stored(np.asarray(model.decode_level(k), np.uint8), "built")
+            rival, z = np.zeros_like(held), False
+            for texture, block in zip(p44.LAYOUTS[layout], mix.split()):
+                d = roundtrip(TEXTURES[texture][0](ref[k]), block, texture, work)[0]
+                for slots, channels in p44.PLACE[texture].items():
+                    rival[..., list(slots)] = d[..., list(channels)]
+                z = z or texture == "normal"
+            if not z:
+                rival[..., 5] = rebuild_z(rival[..., 3], rival[..., 4])
+            scene = p44.Scene(ref[k], "pooled")
+            rows.append([k, sum(scene.errors(held)) / 5, sum(scene.errors(rival)) / 5])
+    return rows
+
+
+def gpu_shift(name):
+    """The FLIP score with the GPU's blocks minus the one with the Python blocks, on six tiles of the first recipe, for one tile area."""
+    from astc_cache_quality import ASTCENC
+    from ntc import mip_container
+    from ntc.data import load_material
+    model = mip_container.load(os.path.join("unity", "Assets", "StreamingAssets", "materials", name))
+    ref = load_material(model.cfg["material"], model.cfg.get("size"))[0]
+    twin = stored(model.decode_level(0), "built")
+    maps = [twin[..., :3].copy(), twin[..., 3:5].copy(), twin[..., [7, 6]].copy()]
+    with tempfile.TemporaryDirectory() as work:
+        for j, (tx, ty) in enumerate(level0_tiles()):
+            raw = np.fromfile("unity/Build/astc_check/%s_L0_%d.blocks" % (name, j), np.uint8).reshape(17, 51, 16)
+            for m in range(3):
+                path = os.path.join(work, "t")
+                ab.write_astc(path + ".astc", raw[:, 17 * m:17 * m + 17].reshape(-1, 16), 68, 68)
+                subprocess.run([ASTCENC, "-dl", path + ".astc", path + ".png"], check=True, capture_output=True)
+                d = np.asarray(Image.open(path + ".png").convert("RGBA"))[2:66, 2:66]
+                maps[m][64 * ty:64 * ty + 64, 64 * tx:64 * tx + 64] = d[..., [0, 1, 2] if m == 0 else [0, 3]]
+    scene = p44.Scene(ref, "pooled")
+    return (sum(scene.errors(eight(*maps))) - sum(scene.errors(twin))) / 5 * 1024 / 6
+
+
+def extra():
+    import multiprocessing as mp
+    from astc_cache_quality import NAMES
+    with mp.Pool(WORKERS) as pool:
+        levels, shift = pool.map_async(smaller_levels, list(p39.materials()), 1), pool.map_async(gpu_shift, NAMES, 1)
+        out = {"levels": dict(zip(p39.materials(), levels.get())), "gpu_shift": dict(zip(NAMES, shift.get()))}
+    json.dump(out, open("results/cache_flip_extra.json", "w"), indent=1)
+    print(json.dumps(out["gpu_shift"]), flush=True)
+
+
 # ---- the report --------------------------------------------------------------------------------------------------------
+def flip_of_word():
+    """The smallest extra FLIP error for ASTC with which the word of the rule is STOP."""
+    found = {m: p39.whole_lines(out_path("built", "pooled", m)) for m in p39.materials()}
+    full = {m: [(sum(r["errors"]) / 5 - f[0]["score"], r["down"]) for r in f[1:] if len(r["errors"]) == 5] for m, f in found.items()}
+    for extra_error in sorted({0.0} | {d for rows in full.values() for d, _ in rows if 0 < d <= max(p39.TOLERANCES)}):
+        astc = sum(p44.to_bytes(next(down for d, down in rows if d <= extra_error)) for rows in full.values()) / len(full)
+        if p44.word_of(break_even(astc)) == "STOP":
+            return extra_error
+
+
 def report():
     from astc_layouts_report import mean, med
     records, rows = p44.astc_records(), {}
@@ -271,26 +369,36 @@ def report():
     for key, (run, what) in columns.items():
         v = {m: r[run][what] for m, r in rows.items()}
         a = mean(list(v.values()))
-        sums[key] = {"mean": a, "median": med(list(v.values())), "break_even": {t: break_even(a, t) for t in p44.CACHES},
-                     "without": {m: break_even(mean([x for k, x in v.items() if k != m])) for m in v}}
+        sums[key] = {"mean": a, "median": med(list(v.values())), "break_even": {t: break_even(a, t) for t in p44.CACHES}, "corrected": {t: corrected(a, t) for t in p44.CACHES},
+                     "without": {m: corrected(mean([x for k, x in v.items() if k != m])) for m in v}}
     main = sums["the encoder in Unity, FLIP (the rule)"]
     n = main["break_even"][p44.TILES]
     word, unmatched = p44.word_of(n), [m for m, r in rows.items() if not r["built pooled"]["match"]]
     show = lambda b: "never" if b is None else str(b)  # noqa: E731
     mb = lambda b: "%.2f MB" % (b / 1e6)  # noqa: E731
-    out = ["# The texel cache stored as ASTC: GPU memory of v3c against ASTC with the same lit picture (P45)", "",
+    now, (most, fits) = main["corrected"][p44.TILES], most_tiles(p44.GATE, main["mean"])
+    flips = flip_of_word()
+    more = json.load(open("results/cache_flip_extra.json"))
+    pairs = [(v, a) for rows_ in more["levels"].values() for _, v, a in rows_]
+    out = ["# The texel cache stored as ASTC: GPU memory of v3c against ASTC with a mean FLIP error that is not higher (P45)", "",
            "Eight development materials, one seed, level 0 scored, whole chains counted, sizes computed. The rule and the checks:",
            "`experiments/p45_cache_flip.py`. Records: `results/flip_cache/`. The cache without the second compression: `astc_flip_table.md`.", "",
-           "**The word of the rule: %s.** ASTC with the lit picture of the cache takes %s at the mean. v3c takes %s for each material and %s for a cache of %d tiles." % (
-               word, mb(main["mean"]), mb(per_material()), mb(cache_bytes(p44.TILES)), p44.TILES),
-           "ASTC needs more memory from %s materials on. The gate is %d. With one more feedback picture, for more than eight materials: %s." % (
-               show(n), p44.GATE, show(break_even(main["mean"], more=129600))), ""]
+           "**The word of the rule: %s, from %s materials on (the gate is %d).** With every allocation of the Unity code counted it is **%s**. A development result, computed, not measured." % (
+               word, show(n), p44.GATE, show(now)), "",
+           "- ASTC takes %s at the mean. v3c takes %s for each material and %s for a cache of %d tiles." % (mb(main["mean"]), mb(per_material()), mb(cache_bytes(p44.TILES)), p44.TILES),
+           "- The saving at 32 materials is %.1f%%, at 64 materials %.1f%%." % tuple(100 * (1 - allocated(k) / (k * main["mean"])) for k in (32, 64)),
+           "- %.5f more allowed FLIP error for ASTC turns the word into STOP." % (math.ceil(flips * 1e5) / 1e5),
+           "- 2,512 tiles is the need of a view of eight walls. What 32 materials need is not measured. At 32 materials the saving is gone above %s tiles, and one texture holds %s." % (
+               format(most, ","), format(fits, ",")),
+           "- The caches of 4,586 tiles, and more than %d materials with 2,512 tiles, need more slots in a row than the texture has now." % ((16384 // 68 * ROW - p44.TILES) // p44.FIXED_TILES),
+           "- Only level 0 is matched. At levels 1 to 5 the same ASTC mixes have the higher error in %d of %d pairs." % (sum(a > v for v, a in pairs), len(pairs)),
+           "- With the cache without the second compression (P44) the number is 58, and that word is STOP: `astc_flip_table.md`.", ""]
     if unmatched:
         out += ["No ASTC mix matches on: %s. The word %s on it." % (", ".join(unmatched), "DEPENDS" if p44.depends(word, unmatched) else "does not depend"), ""]
-    out += ["| cache and measure | ASTC, mean | median | " + " | ".join("break-even, %d tiles" % t for t in p44.CACHES) + " | without one material |", "|" + "---|" * 8]
+    out += ["| cache and measure | ASTC, mean | median | " + " | ".join("break-even, %d tiles" % t for t in p44.CACHES) + " | 2,512 tiles, the formula of the rule | 2,512 tiles, without one material |", "|" + "---|" * 9]
     for key, s in sums.items():
         left = [x if x is not None else float("inf") for x in s["without"].values()]
-        out.append("| %s | %s | %s | %s | %s to %s |" % (key, mb(s["mean"]), mb(s["median"]), " | ".join(show(s["break_even"][t]) for t in p44.CACHES), min(left), max(left)))
+        out.append("| %s | %s | %s | %s | %s | %s to %s |" % (key, mb(s["mean"]), mb(s["median"]), " | ".join(show(s["corrected"][t]) for t in p44.CACHES), show(s["break_even"][p44.TILES]), min(left), max(left)))
     out += ["", "| material | PSNR: file / Unity's encoder / -thorough | FLIP: file / Unity's encoder / -thorough | ASTC for the file (P44) | for Unity's encoder | its mix | for -thorough |", "|" + "---|" * 7]
     for m, r in rows.items():
         b, t = r["built pooled"], r["thorough pooled"]
@@ -298,13 +406,13 @@ def report():
             p39.name(m), b["psnr_file"], b["psnr"], t["psnr"], b["score_file"], b["score"], t["score"], mb(p44_rivals[m]["pooled"]["bytes"]),
             "" if b["match"] else "above ", mb(b["bytes"]), b["label"] or "-", "" if t["match"] else "above ", mb(t["bytes"])))
     text = "\n".join(out) + "\n"
-    json.dump({"word": word, "break_even": n, "V": per_material(), "cache": cache_bytes(p44.TILES), "summary": sums, "materials": rows}, open("results/cache_flip.json", "w"), indent=1)
+    json.dump({"word": word, "break_even": n, "corrected": now, "error_that_gives_stop": flips, "V": per_material(), "cache": cache_bytes(p44.TILES), "summary": sums, "materials": rows}, open("results/cache_flip.json", "w"), indent=1)
     open("results/figures/cache_flip_table.md", "w").write(text)
     print(text)
 
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) == 2 else ""
-    if what not in ("check", "scan", "report"):
+    if what not in ("check", "scan", "extra", "report"):
         raise SystemExit(__doc__)
-    {"check": check, "scan": scan, "report": report}[what]()
+    {"check": check, "scan": scan, "extra": extra, "report": report}[what]()

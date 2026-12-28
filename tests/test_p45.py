@@ -21,6 +21,11 @@ assert p45.break_even(3734538) == 32 and p45.break_even(3734537) == 33          
 
 assert p45.break_even(3811882) == 30 and p45.break_even(3811882, more=129600) == 31  # the run, also found by separate code
 
+rival = 3811882                                                                    # exact, from the Unity source (found by Codex)
+assert [round(n * rival - p45.allocated(n)) for n in (30, 31, 32)] == [-7636, 1145958, 2466016]
+assert p45.corrected(rival) == 31 and p45.corrected(rival, more=129600) == 31 and p45.most_tiles(32, rival) == (2680, 2656)
+assert 0 < p45.allocated(30) - 30 * p45.per_material() - p45.cache_bytes(2512) == 36464
+
 rng = np.random.default_rng(0)                                                     # one tile by itself = its part of the level
 p45.SIZE = 128
 level = np.kron(rng.integers(0, 256, (16, 16, 8)), np.ones((8, 8, 1), int)).astype(np.uint8) ^ rng.integers(0, 16, (128, 128, 8), dtype=np.uint8)
