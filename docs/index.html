@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A neural texture codec for game materials. The same PSNR as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit. An interactive overview of the method and the tests.">
+<meta name="description" content="A neural texture codec for game materials. At the median, the same PSNR as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit. An interactive overview of the method and the tests.">
 <meta property="og:title" content="Greybrick">
-<meta property="og:description" content="A neural texture codec for game materials. The same PSNR as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit. An interactive overview of the method and the tests.">
+<meta property="og:description" content="A neural texture codec for game materials. At the median, the same PSNR as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit. An interactive overview of the method and the tests.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://henrybao912.github.io/greybrick/">
 <meta property="og:image" content="https://henrybao912.github.io/greybrick/figures/overview.png">
@@ -199,7 +199,7 @@ ul.plain { padding-left: 1.2em; display: grid; gap: 8px; }
 <div class="lead">
 <div>
 <div class="top"><span class="brick" data-mood="happy"></span><h1>Greybrick</h1></div>
-<p class="claim">A neural texture codec for game materials. The same PSNR as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit.</p>
+<p class="claim">A neural texture codec for game materials. At the median, the same PSNR as ASTC in less than half the memory, and above NVIDIA's RTXNTC on quality per bit.</p>
 <p class="links"><a href="https://github.com/HenryBao912/greybrick#readme">Full write-up</a><a href="https://github.com/HenryBao912/greybrick">Code and records</a><a href="https://github.com/HenryBao912/greybrick/tree/main/results/figures">Result tables</a><a href="https://github.com/HenryBao912/greybrick/blob/main/docs/reproduce.md">Reproduce it</a><a href="https://github.com/HenryBao912/greybrick/releases">Releases</a></p>
 </div>
 <svg id="iso" role="img" aria-label="Exploded drawing of one compressed material: two latent grids, a small decoder, and the eight channels of one texel"></svg>
@@ -228,7 +228,7 @@ ul.plain { padding-left: 1.2em; display: grid; gap: 8px; }
   <figcaption><b>Fig. 1</b>256 &times; 256 texels of a rock material (Rock035 from ambientCG, CC0), from a 2048 &times; 2048 file. On this material the gap to ASTC is larger than the median.</figcaption>
 </figure>
 
-<p>The results in short. At the same memory, the current recipe is <mark>1.28 dB above NVIDIA's RTXNTC</mark> in a test on 14 materials that no method had seen before: above on 13, level on one. ASTC needs <mark>2.65 times the memory</mark> for the same PSNR. For the same lit picture, compared with the perceptual measure FLIP, it needs 1.62 times the memory (eight development materials). A second person <mark>reproduced the numbers</mark> on a different GPU. A third recipe, v3, then fixed the one weak point that was left, the small mip levels: in two more tests on 30 new materials each, it is above RTXNTC on 25 and on 27 at full size, and at mip level 4 on <mark>all 60</mark>. The result at mip level 4 is for the levels that each file decodes itself: a device can make better small levels from an RTXNTC file, and in a later test on eight materials that lead was then gone. The rest of the page explains the method and the evidence, including what still goes against it.</p>
+<p>The results in short. At the same memory, the current recipe is <mark>1.28 dB above NVIDIA's RTXNTC</mark> in a test on 14 materials that no method had seen before: above on 13, level on one. ASTC needs <mark>2.65 times the memory</mark> for the same PSNR, at the median. A second person <mark>reproduced a part of these numbers</mark> on a different GPU. A third recipe, v3, then fixed the one weak point that was left, the small mip levels: in two more tests on 30 new materials each, it is above RTXNTC on 25 and on 27 at full size, and at mip level 4 on <mark>all 60</mark>. The result at mip level 4 is for the levels that each file decodes itself: a device can make better small levels from an RTXNTC file, and in a later test on eight materials that lead was then gone. The last recipe, v3c, also has a test with the perceptual measure FLIP. On the eight development materials ASTC needs 2.61 times the size of a v3c file by PSNR, and 1.62 times for a mean FLIP error that is not higher (five lights, full size), at the median. On 30 new materials it is 2.65 times by PSNR. The rest of the page explains the method and the evidence, including what still goes against it.</p>
 
 <h2>One grid of small numbers, and a network that reads it</h2>
 <p>A material has eight channels: colour, a normal map, roughness and ambient occlusion. ASTC compresses each texture alone. A neural codec stores one grid of latent values for all eight, because the maps of one material repeat each other. To get a texel back, a tiny network reads the nearest grid cells and returns all eight channels at once. Compressing a material means training that grid and that network on it, which is why a compression takes minutes.</p>
@@ -343,7 +343,7 @@ ul.plain { padding-left: 1.2em; display: grid; gap: 8px; }
 
 <h3>What still goes against it</h3>
 <ul class="plain">
-  <li>One decode costs 110 to 150 times an ASTC sample. A renderer cannot sample this codec per pixel. It needs a cache of decoded texels, and that cache is uncompressed. With it, the codec needs less memory than ASTC only from about 58 materials on, for the same lit picture (by arithmetic).</li>
+  <li>One decode costs 110 to 150 times an ASTC sample. A renderer cannot sample this codec per pixel. It needs a cache of decoded texels, and that cache is uncompressed. With a cache of 2,512 tiles, v3c needs less memory than ASTC only from 58 materials on, for a mean FLIP error that is not higher. With 1,256 tiles it is 29, but then 58% of the pixels are too coarse in a view of eight walls. This is computed, not measured.</li>
   <li>Compression takes 3 to 4 minutes per material, against under a minute for RTXNTC.</li>
   <li>RTXNTC is still ahead on about one material in six: smooth ones with a regular pattern, such as wood floors and bamboo. It ran with one seed and its default training.</li>
   <li>v3 is not better than v2 at full size. Its gain is at the small mip levels.</li>
@@ -370,7 +370,7 @@ ul.plain { padding-left: 1.2em; display: grid; gap: 8px; }
 <p>By the rule that was fixed before the test, v3 wins: it is <mark>1.20 dB above RTXNTC</mark> at full size, above on 25 materials, below on 4 and level on one. At mip level 4 it is above on all 30. What v3 does not do: it is not better than v2 at full size. All of its gain is at the small levels.</p>
 <p>A second arm, v3s, has a decoder that is 1.7 times cheaper for the two largest levels. It gives up 0.19 dB at the median and still wins by the same rule. The larger decoder of the small levels has a price too: those levels take 1.75 times longer to decode. </p>
 <p>So the last recipe, v3c, keeps the finer grids and goes back to the small decoder of v2 at every level. It had its own clean test on 30 more new materials: <mark>1.25 dB above RTXNTC</mark> at full size, above on 28 and below on 2, and above at mip level 4 on all 30. It gives up 0.3 to 0.7 dB at the small levels against v3, and it costs the same to decode as v2. This is the recipe I would use.</p>
-<p>One limit came later. A device can also make the small levels from the decoded full-size picture with a simple filter. I tried this on the eight development materials. RTXNTC gets better small levels this way on all eight, and v3c's own levels 2 to 5 are then 1.0 to 6.3 dB behind them at the median. So the lead at the small levels holds only for the levels that each file decodes itself. The lead at full size does not change.</p>
+<p>One limit came later. A device can also make the small levels from the decoded full-size picture with a simple filter. I tried this on the eight development materials, with RTXNTC at 4.03 and 5.37 bits per pixel and v3c at 4.67. RTXNTC gets better small levels this way on all eight, and v3c's own levels 2 to 5 are then 1.0 to 6.3 dB behind them at the median. So the lead at the small levels holds only for the levels that each file decodes itself. The lead at full size does not change.</p>
 
 <h2>Next</h2>
 <p>The quality question is answered for this size and these materials. The open questions are about use: how the decode cost compares with RTXNTC on the same GPU, how the codec does at other memory sizes, and where it gives a game a real gain. After that, the codec goes back into the Unreal scene that started all this.</p>

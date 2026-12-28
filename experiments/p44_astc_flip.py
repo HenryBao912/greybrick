@@ -56,7 +56,8 @@ cache mode is arithmetic from sizes that were measured with eight materials in U
 same block size on every mip level and no mip streaming. No scene is drawn and no frame time is a result.
 
 Added on 28 Dec 2026 after the run (16 searches, 12:35 to 13:07, one report). The text above and the code did not change
-after the first score: results/logs/p44_rule_hash.log has the hash of 12:34 (it is the hash of this file without this note).
+after the first score: results/logs/p44_rule_hash.log has the hash of 12:34 (it is the
+  hash of this file in commit 8f01a4c without this note).
   The word: STOP. A is 4.27 MB (1.74 times the v3c file at the mean, 1.62 at the median; by PSNR 2.57 and 2.61 on the
   same eight). N is 58. With an exposure for each case: 4.47 MB and 51. Without any one material: 45 to 86.
   At equal memory, the file alone and no cache, v3c has the lower FLIP error on 7 of 8 (8 of 8 with an exposure for each case).
@@ -64,6 +65,18 @@ after the first score: results/logs/p44_rule_hash.log has the hash of 12:34 (it 
   smaller than the Basis rival on the GPU on 5 of 8, not 6. Two are equal. On the hutong wall it is larger: ASTC with the
   blocks of the Basis rival has 0.0760 and the target is 0.0740.
   Separate code for the light and the maps gives the same score for the eight rivals (within 0.000003).
+
+Changed on 28 Dec 2026 after two reviews (Codex gpt-6.3-astra and Kimi k3.1-pro, both ACCEPT WITH CHANGES, both found 58
+with their own code). The rule, the word and the scores did not change. Only the report changed:
+  - It checks the order and the end of each saved search, and it says if the word depends on a material with no match.
+  - The Basis sizes use the exact block count of all 12 levels, as the ASTC sizes do. They had an estimate for levels 6 to 11.
+  - It gives the largest cache with which v3c still needs less memory at 32 materials: 1,400 tiles.
+  Two corrections of the text above. The 43.6 and 109.9 MB are sizes COMPUTED from the formats (docs/unity-demo.md). Unity
+  MEASURED 47.0 and 129.3 MB, so this model is kind to v3c. And the cache size carries the word: with 1,256 tiles the
+  break-even is 29, which is GO. 2,512 is the right size for the scene of the plan, because its view of eight walls wants
+  2,336 tiles, and with 1,256 tiles 58% of its pixels are on a coarser level.
+  Not in the model: the feedback picture has 3 bits for the material, so more than eight materials need a wider one. One
+  more RGBA8 picture is 129,600 bytes. The break-even stays 58.
 
 Usage, from the repo root (Mac):
   p44_astc_flip.py check                        the four checks
@@ -118,6 +131,31 @@ def to_bytes(chain_bpp):
 
 def word_of(n):
     return "GO" if n is not None and n <= GATE else "STOP"
+
+
+def depends(word, unmatched):
+    """A material with no match counts with its largest mix, a lower limit. A larger size can turn STOP into GO, never GO into STOP."""
+    return bool(unmatched) and word == "STOP"
+
+
+def most_tiles(n, astc):
+    """The largest cache with which ASTC still needs more memory than v3c at n materials."""
+    return max(0, math.ceil((n * (astc - V) - FEEDBACK) / SLOT) - 1)
+
+
+def check_saved(found, order, down, budget):
+    """The lines of an ended search: each mix in its place, the first match is the first, and the end is where it must be."""
+    head, rest = found[0], found[1:]
+    whole = lambda r: len(r["errors"]) == 5  # noqa: E731
+    for k, r in enumerate(rest):
+        assert r["pos"] == k and r["mix"] == int(order[k]) and abs(r["down"] - float(down[order[k]])) <= 1e-12, (head["material"], k)
+        assert whole(r) or sum(r["errors"]) > 5 * head["score"], "mix %d of %s was left too early" % (r["mix"], head["material"])
+        assert ("end" in r) == (k == len(rest) - 1), (head["material"], k)
+    hits = [k for k, r in enumerate(rest) if whole(r) and sum(r["errors"]) / 5 <= head["score"]]
+    firsts = [k for k, r in enumerate(rest) if r.get("first")]
+    assert firsts == hits[:1], (head["material"], firsts, hits[:1])
+    assert rest[-1]["end"] == ("match" if hits else "no match") and (hits or len(rest) == len(order)), head["material"]
+    assert len(rest) == len(order) or float(down[order[len(rest)]]) > budget, head["material"]
 
 
 # ---- ASTC: the kept decodes and the mixes ------------------------------------------------------------------------------
@@ -270,19 +308,21 @@ def scan(picture, names):
 
 # ---- the report --------------------------------------------------------------------------------------------------------
 def report():
-    from astc_layouts_report import mean, med
+    import re
+    from astc_layouts_report import chain_bpp, mean, med
     records, rows = astc_records(), {}
     for material, (_, rec, _) in p39.materials().items():
         mixes = Mixes(material, records)
         same = rules(mixes.all, rec["bpp"], [lv["psnr_all"] for lv in rec["mips"]][:6])["enough"]
         row = {"v3c_bytes": rec["bytes"], "v3c_psnr": rec["mips"][0]["psnr_all"], "psnr": {"bytes": to_bytes(same["chain_bpp"]), "label": same["layout"] + ": " + " ".join(same["mix"])}}
         basis = next(r for r in p39.whole_lines("results/flip/dev/%s.jsonl" % material) if r.get("first"))
-        row["basis_gpu_bytes"] = to_bytes(basis["gpu"])
+        row["basis_gpu_bytes"] = to_bytes(chain_bpp(re.findall(r"\d+x\d+", basis["label"]), SIZE))
         for picture in PICTURES:
             found = p39.whole_lines(out_path(picture, material))
             if not found or not found[-1].get("end"):
                 raise SystemExit("NOT COMPLETE, nothing is written: %s %s" % (picture, material))
             head = found[0]
+            check_saved(found, mixes.order, mixes.down, head["bpp"] * BAND)
             fig = p39.figures_of(head["score"], head["bpp"], found[1:], 5, float(mixes.down.max()))
             loose = fig["by_tolerance"][0.001]
             row[picture] = {"target": head["score"], "match": fig["match"], "bytes": to_bytes(fig["figure"] * head["bpp"]),
@@ -307,9 +347,13 @@ def report():
            "The rule, the picture and the checks: `experiments/p44_astc_flip.py`. Records: `results/flip_astc/`.", "",
            "**The word of the rule: %s.** ASTC with the same lit picture takes %s at the mean, v3c takes %s for each material and %s for a cache of %d tiles." % (
                word, mb(sums["FLIP, the rule"]["mean"]), mb(V), mb(cache_bytes(TILES)), TILES),
-           "ASTC needs more memory from %s materials on. The gate is %d." % (show(n), GATE), ""]
+           "ASTC needs more memory from %s materials on. The gate is %d." % (show(n), GATE),
+           "The cache size carries this number: at %d materials v3c needs less memory only with a cache of at most %d tiles." % (
+               GATE, most_tiles(GATE, sums["FLIP, the rule"]["mean"])), "",
+           "Score = the mean FLIP error of five light cases on level 0. The sizes count all 12 levels. The cache mode is computed, not measured.", ""]
     if unmatched:
-        out += ["No ASTC mix matches v3c on: %s. Their largest mix counts, so the mean is a lower limit." % ", ".join(unmatched), ""]
+        out += ["No ASTC mix matches v3c on: %s. Their largest mix counts, so the mean is a lower limit. The word %s on it." % (
+            ", ".join(unmatched), "DEPENDS" if depends(word, unmatched) else "does not depend"), ""]
     out += ["| ASTC chosen by | mean size | median size | " + " | ".join("break-even, %d tiles" % t for t in CACHES) + " | " + " | ".join("ASTC / v3c, %d materials, %d tiles" % (k, TILES) for k in COUNTS)
             + " | break-even without one material |", "|" + "---|" * (4 + len(CACHES) + len(COUNTS))]
     for key, s in sums.items():

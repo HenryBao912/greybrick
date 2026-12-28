@@ -5,6 +5,9 @@ The rule, the picture and the checks: `experiments/p44_astc_flip.py`. Records: `
 
 **The word of the rule: STOP.** ASTC with the same lit picture takes 4.27 MB at the mean, v3c takes 2.74 MB for each material and 87.73 MB for a cache of 2512 tiles.
 ASTC needs more memory from 58 materials on. The gate is 32.
+The cache size carries this number: at 32 materials v3c needs less memory only with a cache of at most 1400 tiles.
+
+Score = the mean FLIP error of five light cases on level 0. The sizes count all 12 levels. The cache mode is computed, not measured.
 
 | ASTC chosen by | mean size | median size | break-even, 628 tiles | break-even, 1256 tiles | break-even, 2512 tiles | break-even, 4586 tiles | ASTC / v3c, 30 materials, 2512 tiles | ASTC / v3c, 32 materials, 2512 tiles | ASTC / v3c, 64 materials, 2512 tiles | break-even without one material |
 |---|---|---|---|---|---|---|---|---|---|---|

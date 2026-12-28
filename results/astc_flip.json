@@ -113,7 +113,7 @@
     "bytes": 6385968.0,
     "label": "three textures, AO and roughness as L+A: 8x8 5x5 8x8"
    },
-   "basis_gpu_bytes": 4023722.3984375,
+   "basis_gpu_bytes": 4024112.0,
    "pooled": {
     "target": 0.074036405980587,
     "match": true,
@@ -170,7 +170,7 @@
     "bytes": 7890672.0,
     "label": "three textures, AO and roughness as L+A: 4x4 8x8 10x10"
    },
-   "basis_gpu_bytes": 1252447.90625,
+   "basis_gpu_bytes": 1252608.0,
    "pooled": {
     "target": 0.0394443966448307,
     "match": true,
@@ -227,7 +227,7 @@
     "bytes": 6087392.0,
     "label": "color+roughness, normal XY+AO: 6x6 5x5"
    },
-   "basis_gpu_bytes": 6218628.953125,
+   "basis_gpu_bytes": 6218736.0,
    "pooled": {
     "target": 0.09482999593019485,
     "match": true,
@@ -284,7 +284,7 @@
     "bytes": 4024112.0,
     "label": "three textures, AO and roughness as L+A: 6x6 12x12 10x10"
    },
-   "basis_gpu_bytes": 3198047.7890625,
+   "basis_gpu_bytes": 3198336.0,
    "pooled": {
     "target": 0.02696452718228102,
     "match": true,
@@ -341,7 +341,7 @@
     "bytes": 7485536.0,
     "label": "three textures, AO and roughness as L+A: 6x6 5x5 8x8"
    },
-   "basis_gpu_bytes": 7805082.1796875,
+   "basis_gpu_bytes": 7805664.0,
    "pooled": {
     "target": 0.0549313947558403,
     "match": true,
@@ -398,7 +398,7 @@
     "bytes": 6492528.0,
     "label": "color+AO, normal XY+roughness: 10x10 4x4"
    },
-   "basis_gpu_bytes": 6218628.953125,
+   "basis_gpu_bytes": 6218736.0,
    "pooled": {
     "target": 0.0996554285287857,
     "match": true,
@@ -455,7 +455,7 @@
     "bytes": 6385968.0,
     "label": "three textures: 8x8 5x5 8x8"
    },
-   "basis_gpu_bytes": 3895626.42578125,
+   "basis_gpu_bytes": 3895856.0,
    "pooled": {
     "target": 0.12439429461956024,
     "match": true,
@@ -512,7 +512,7 @@
     "bytes": 5614128.0,
     "label": "three textures: 8x8 5x5 12x12"
    },
-   "basis_gpu_bytes": 3895626.42578125,
+   "basis_gpu_bytes": 3895856.0,
    "pooled": {
     "target": 0.05688821971416473,
     "match": true,
